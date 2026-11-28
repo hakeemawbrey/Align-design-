@@ -10,7 +10,7 @@ Update the posting plans to add a new series: **The Star Race**, a 32-video marb
 
 ## Rules
 
-1. **Start tomorrow morning** (Thu 26 Nov) at each account's first slot of the day.
+1. **Start today** (Sat 28 Nov) at each account's next open slot that hasn't passed yet. Today counts as Day 1 even if fewer slots are left: any Day 1 videos that don't fit today go into the first slots tomorrow, ahead of Day 2, still in order.
 2. **Star Race videos take the first slots of each day** on their account, in the order listed below, until the series is used up. Keep the existing slot times and the spacing between star_talk and star_advice so the two accounts never post at the same minute.
 3. **Don't drop anything already planned.** Videos pushed out of those slots move later in the plan, in their original order, and the plan's end date moves out to fit them.
 4. **Keep the story order exactly as listed:** Race 1 → the 12 sign POVs of Race 1 → the 12 between-race episodes → the 6 "night before Race 2" episodes → Race 2 last (it's the finale).
@@ -19,13 +19,13 @@ Update the posting plans to add a new series: **The Star Race**, a 32-video marb
 7. Use each video's caption exactly as written below.
 
 That's 32 videos per version, so the series runs:
-- **star_talk:** 20 on Thu 26 Nov, then 12 on Fri 27 Nov (Race 2 lands Friday).
-- **star_advice posts:** 10 a day Thu 26 to Sat 28 Nov, then 2 on Sun 29 Nov.
+- **star_talk:** 20 on Sat 28 Nov, then 12 on Sun 29 Nov (Race 2 lands Sunday).
+- **star_advice posts:** 10 a day Sat 28 Nov to Mon 30 Nov, then 2 on Tue 1 Dec.
 - **star_advice trial reels:** the same split as the posts.
 
 On days the series doesn't fill, the remaining slots go back to the existing plan.
 
-When you're done, show me the new Day 1 and Day 2 schedules for both accounts and tell me the new end date of each plan.
+When you're done, show me today's and tomorrow's schedules for both accounts and tell me the new end date of each plan.
 
 ## Version A · star_talk (20 a day)
 
