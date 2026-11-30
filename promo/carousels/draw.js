@@ -1,7 +1,9 @@
 // Star Talk carousels: canvas renderer (1080 x 1080 slides). Pure drawing, no DOM at module top level.
 import { drawStarChar, signStar, STAR } from '../films/startalk.js'
 import { SIGNS } from '../films/wheel.js'
-import { CAROUSELS, SIGN_IDS } from './content.js'
+import { CAROUSELS as BATCH1, SIGN_IDS } from './content.js'
+import { CAROUSELS2 } from './content2.js'
+const CAROUSELS = [...BATCH1, ...CAROUSELS2]
 
 const W = 1080
 const C = { ink: '#0b0620', deep: '#1a0f3d', gold: '#f7cf68', bone: '#efe6d6', muted: '#a99cd0', panel: 'rgba(16,9,38,0.92)' }
@@ -85,7 +87,10 @@ function chrome(ctx, i, n, cover) {
 }
 
 function hook(ctx, c, y = 210) {
-  const end = text(ctx, c.cover.hook, W / 2, y, { font: `700 78px ${MONO}`, color: [C.bone, C.gold], align: 'center', maxW: 980, lh: 1.15 })
+  let fs = 78
+  ctx.font = `700 ${fs}px ${MONO}`
+  while (fs > 56 && c.cover.hook.split('|').some(l => ctx.measureText(l).width > 980)) { fs -= 2; ctx.font = `700 ${fs}px ${MONO}` }
+  const end = text(ctx, c.cover.hook, W / 2, y, { font: `700 ${fs}px ${MONO}`, color: [C.bone, C.gold], align: 'center', maxW: 980, lh: 1.15 })
   return text(ctx, c.cover.sub, W / 2, end + 6, { font: `400 34px ${MONO}`, color: C.muted, align: 'center', maxW: 900 })
 }
 function twelve(ctx, y1 = 640, y2 = 830, size = 130) {
@@ -284,13 +289,54 @@ K.achieve = {
   },
 }
 
+const MOODS = ['wide', 'eyeroll', 'squint', 'wink', 'sparkle', 'neutral', 'happy']
+K.sigcall = {
+  cover(ctx, c) {
+    hook(ctx, c, 220)
+    star(ctx, W / 2, 680, 380, { sign: c.sign, mood: c.sign === 'pisces' ? 'sparkle' : 'eyeroll' })
+    if (c.sign === 'pisces') tears(ctx, W / 2, 680, 380)
+  },
+  pages(c) { const s = sign(c.sign); return c.items.map((t, k) => ctx => {
+    signTag(ctx, c.sign, 60, 180, { size: 40 })
+    text(ctx, `CALLOUT #${k + 1}`, W - 60, 180, { font: `700 40px ${MONO}`, color: s.color, align: 'right' })
+    const mood = c.sign === 'pisces' && k % 2 === 0 ? 'sparkle' : MOODS[k % MOODS.length]
+    star(ctx, W / 2, 380, 270, { sign: c.sign, mood, seed: k + 1 })
+    if (c.sign === 'pisces' && k % 2 === 0) tears(ctx, W / 2, 380, 270)
+    box(ctx, 60, 580, 960, 380)
+    box(ctx, 90, 550, 300, 60, { fill: C.ink, st: 6, lw: 4, hair: false })
+    text(ctx, '★ THE STARS', 240, 592, { font: `700 28px ${MONO}`, color: C.gold, align: 'center', shadow: false })
+    text(ctx, t, 110, 690, { font: `700 50px ${MONO}`, color: C.bone, maxW: 860, lh: 1.3, shadow: false })
+  }) },
+}
+function arrowDown(ctx, x, y, s, color) {
+  const A = ['..XX..', '..XX..', '..XX..', 'XXXXXX', '.XXXX.', '..XX..']
+  ctx.fillStyle = color; A.forEach((row, j) => [...row].forEach((ch, i) => { if (ch === 'X') ctx.fillRect(x + (i - 3) * s, y + j * s, s, s) }))
+}
+K.decode = {
+  cover(ctx, c) {
+    hook(ctx, c, 220)
+    star(ctx, W / 2 - 150, 690, 300, { sign: c.sign, mood: 'heart', seed: 2 })
+    drawStarChar(ctx, W / 2 + 170, 700, 240, T, { color: STAR.sky, look: [-1, 0], blink: false, bob: 0, seed: 5, mood: 'sparkle' })
+  },
+  pages(c) { const s = sign(c.sign), N = s.name.toUpperCase(); return c.pairs.map(([does, means], k) => ctx => {
+    box(ctx, 60, 200, 960, 290, { border: hexA(C.bone, 0.5) })
+    text(ctx, `WHAT ${N} DOES`, 100, 268, { font: `700 30px ${MONO}`, color: C.muted, shadow: false })
+    text(ctx, does, 100, 340, { font: `700 48px ${MONO}`, color: C.bone, maxW: 870, lh: 1.25, shadow: false })
+    arrowDown(ctx, W / 2, 510, 10, s.color)
+    box(ctx, 60, 590, 960, 360, { border: s.color })
+    text(ctx, 'WHAT IT MEANS', 100, 658, { font: `700 30px ${MONO}`, color: s.color, shadow: false })
+    text(ctx, means, 100, 735, { font: `600 46px ${SANS}`, color: C.bone, maxW: 700, lh: 1.3, shadow: false })
+    star(ctx, 915, 860, 150, { sign: c.sign, mood: 'heart', seed: k + 3 })
+  }) },
+}
+
 function endSlide(ctx, c) {
   if (c.lesson) {
     box(ctx, 140, 150, 800, 150, { border: C.gold })
     text(ctx, '★ LESSON UNLOCKED', W / 2, 212, { font: `700 34px ${MONO}`, color: C.gold, align: 'center', shadow: false })
     text(ctx, c.lesson, W / 2, 265, { font: `700 36px ${MONO}`, color: C.bone, align: 'center', shadow: false })
   }
-  star(ctx, W / 2, c.lesson ? 470 : 400, 300, { mood: 'happy' })
+  star(ctx, W / 2, c.lesson ? 470 : 400, 300, { sign: c.sign, mood: c.sign === 'pisces' ? 'sparkle' : 'happy' })
   text(ctx, c.end, W / 2, c.lesson ? 700 : 660, { font: `700 46px ${MONO}`, color: C.bone, align: 'center', maxW: 900, lh: 1.25 })
   box(ctx, 200, 850, 680, 100, { fill: C.gold, border: null, st: 10, hair: false })
   text(ctx, 'come align ★ join the beta', W / 2, 912, { font: `700 30px ${MONO}`, color: C.ink, align: 'center', shadow: false })
@@ -308,7 +354,7 @@ const TINT = { c01: '#f7cf68', c02: '#ef5c94', c03: '#38c4ec', c04: '#f7cf68', c
 export function render(canvas, c, i) {
   const ctx = canvas.getContext('2d'), pages = slideFns(c), p = pages[i]
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, W)
-  bg(ctx, i + c.id.charCodeAt(2) * 31, TINT[c.id] || C.gold)
+  bg(ctx, i + c.id.charCodeAt(2) * 31 + c.id.length * 7, TINT[c.id] || (c.sign ? sign(c.sign).color : C.gold))
   p.draw(ctx)
   chrome(ctx, i + 1, pages.length, p.cover)
   return pages.length
