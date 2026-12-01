@@ -1,7 +1,7 @@
 // npm run render -- [options]
 //
-// Renders finished 1080×1920 MP4 reels (with sound) plus a caption file for
-// each, dealing lines from content/ without repeats across runs.
+// Renders finished 1080×1920 MP4 reels (with sound), a caption file and a
+// cover image (-cover.jpg) for each, dealing lines from content/ without repeats across runs.
 //
 //   --count 12          how many reels (default 1)
 //   --sign scorpio      only this sign (default: rotate through all 12)
@@ -167,6 +167,9 @@ while (made < COUNT && !stopping) {
   enc.stdin.end()
   await enc.done
   fs.renameSync(mp4, path.join(OUT, base + '.mp4'))
+  // a cover still for the post, with the line on it and the account handle
+  const cover = await page.evaluate((h) => window.ZEXE.cover(h), HANDLE || '@align.hq')
+  fs.writeFileSync(path.join(OUT, base + '-cover.jpg'), Buffer.from(cover, 'base64'))
   fs.unlinkSync(wav)
   fs.writeFileSync(path.join(OUT, base + '.txt'), info.caption + '\n')
   fs.appendFileSync(path.join(OUT, 'manifest.jsonl'), JSON.stringify({ file: base + '.mp4', sign: line.sign, topic: line.topic, text: line.text, world: info.world, seed, duration: info.duration }) + '\n')

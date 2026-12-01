@@ -37,6 +37,10 @@ if (params.has('pfp')) {
       reel.renderAt(t)
       return canvas.toDataURL('image/jpeg', quality).slice(23)
     },
+    cover(handle = '@align.hq', quality = 0.92) {
+      reel.renderCover(handle)
+      return canvas.toDataURL('image/jpeg', quality).slice(23)
+    },
   }
   window.ZEXE_READY = true
 } else {

@@ -26,6 +26,7 @@ npm install
 npm run dev                      # the endless player → http://localhost:5178
 npm run render -- --count 12     # 12 finished MP4s + captions in out/, one per sign
 npm run check                    # validate the line library
+npm run covers -- --from all-240-reels.csv   # cover images for reels you already have
 npm run plan -- --count 240      # pick a balanced batch (even per sign and world, no repeats)
 npm run render -- --from out/plan.json --jobs 4   # render it in 4 parallel workers; rerun to resume
 ```
@@ -39,7 +40,7 @@ video file in the browser. Arrow keys skip, space pauses.
 ### The exporter (`npm run render`)
 
 Renders 1080×1920, 30 fps H.264 + AAC MP4s in headless Chromium, ready to post,
-with a `.txt` caption next to each and a `manifest.jsonl` log. A ledger in
+with a `.txt` caption and a `-cover.jpg` cover image next to each and a `manifest.jsonl` log. A ledger in
 `out/ledger.json` makes sure no line repeats until a sign's whole deck is used.
 About 90 seconds per reel on a laptop CPU.
 

@@ -96,8 +96,16 @@ Post times, so the 20 aren't bunched together:
 - **Every day after:** 9:00, 9:40, 10:20, 11:00, 11:40 am, 12:20, 1:00, 1:40, 2:20,
   3:00, 3:40, 4:20, 5:00, 5:40, 6:20, 7:00, 7:40, 8:20, 9:00, 9:40 pm.
 
-For each post: upload `NNN-<sign>-<id>.mp4` and paste the caption from the
-`.txt` file with the same name. Post the same file to TikTok if you run both.
+For each post: upload `NNN-<sign>-<id>.mp4`, set `NNN-<sign>-<id>-cover.jpg`
+as its cover ("Edit cover" → "Add from camera roll" on Instagram, "Select
+cover" → "Upload" on TikTok), and paste the caption from the `.txt` file with
+the same name. Post the same file to TikTok if you run both.
+
+Each cover shows the reel's world, its sign glowing big, the full advice line
+in the popup, and `@align.hq`, all inside the middle 3:4 so it reads in the
+profile grid. New batches write covers automatically. For the 240 launch
+reels, make them with `npm run covers -- --from all-240-reels.csv` (the CSV
+that came with the zips); they're named to match each video.
 
 Schedule a day at a time instead of posting live: Instagram's own scheduler
 (Meta Business Suite, or "Advanced settings → Schedule" when posting a reel)

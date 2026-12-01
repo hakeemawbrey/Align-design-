@@ -186,7 +186,7 @@ export function createReelRenderer(canvas, { width = 1080, height = 1920, intern
 
     state = {
       item, seed, scene, world, figure, crowd, speaker, glyph, camera, shots, tl, layout, title, hero,
-      baseYaw, turn: dy * 0.62, handle, brand, aura, noisePhase: rng.range(0, 100), lastOverlay: '',
+      baseYaw, turn: dy * 0.62, handle, brand, aura, sign, noisePhase: rng.range(0, 100), lastOverlay: '',
     }
     return { duration: tl.duration, plan: { seed: String(seed), duration: tl.duration, ...tl }, world: worldName }
   }
@@ -290,8 +290,68 @@ export function createReelRenderer(canvas, { width = 1080, height = 1920, intern
     octx.restore()
   }
 
+  // The cover: one still that reads in the profile grid (Instagram crops it
+  // to the middle 3:4, roughly y 12%–88%), so everything sits in there: the
+  // sign glowing big, the popup with the whole line, and the account handle.
+  function drawCover() {
+    const { item, title, aura, sign } = state
+    const cx = width / 2
+    octx.save()
+    // a soft dark backing so the sign reads on bright skies too
+    const sy = height * 0.235
+    const scrim = octx.createRadialGradient(cx, sy, 0, cx, sy, width * 0.32)
+    scrim.addColorStop(0, 'rgba(6,4,18,0.55)')
+    scrim.addColorStop(0.6, 'rgba(6,4,18,0.3)')
+    scrim.addColorStop(1, 'rgba(6,4,18,0)')
+    octx.fillStyle = scrim
+    octx.beginPath()
+    octx.ellipse(cx, sy, width * 0.32, width * 0.24, 0, 0, Math.PI * 2)
+    octx.fill()
+    octx.textAlign = 'center'
+    octx.textBaseline = 'middle'
+    octx.font = `700 ${Math.round(width * 0.17)}px "ZSymbols", sans-serif`
+    octx.shadowColor = aura.color
+    for (const b of [width * 0.06, width * 0.02]) {
+      octx.shadowBlur = b
+      octx.fillStyle = aura.light
+      octx.fillText(GLYPH[sign] + '\uFE0E', cx, height * 0.215)
+    }
+    octx.shadowColor = 'rgba(0,0,0,0.6)'
+    octx.shadowBlur = 8
+    octx.fillStyle = '#ffffff'
+    octx.font = `700 ${Math.round(width * 0.03)}px "ZPoppins", sans-serif`
+    octx.letterSpacing = `${Math.round(width * 0.012)}px`
+    octx.fillText(sign.toUpperCase(), cx, height * 0.29)
+    octx.restore()
+    // the reel's popup, bigger, with the whole line typed
+    const L = layoutPopup(octx, Math.round(width * 1.22), height, item.text)
+    L.x = Math.round((width - L.w) / 2)
+    L.y = Math.round(height * 0.325)
+    drawPopup(octx, L, title, item.text, item.text.length, 1)
+    octx.save()
+    octx.textAlign = 'center'
+    octx.fillStyle = '#ffffff'
+    octx.globalAlpha = 0.85
+    octx.font = `700 ${Math.round(width * 0.03)}px "ZPoppins", sans-serif`
+    octx.shadowColor = 'rgba(0,0,0,0.6)'
+    octx.shadowBlur = 8
+    octx.fillText(state.coverHandle || 'align ✦', cx, height * 0.83)
+    octx.restore()
+  }
+
   function drawOverlay(t) {
     const { tl, layout, title, item, handle, brand } = state
+    if (state.coverMode) {
+      if (state.lastOverlay === 'cover') return
+      state.lastOverlay = 'cover'
+      octx.clearRect(0, 0, width, height)
+      octx.fillStyle = 'rgba(0,0,0,0.01)'
+      octx.fillRect(0, 0, 1, 1)
+      post.uniforms.uOverlayOn.value = 1
+      drawCover()
+      overlayTex.needsUpdate = true
+      return
+    }
     let appear = 0
     if (t >= tl.tPopup && t < tl.tClose) appear = clamp((t - tl.tPopup) / 0.1)
     else if (t >= tl.tClose && t < tl.tClose + 0.08) appear = 1 - (t - tl.tClose) / 0.08
@@ -390,9 +450,24 @@ export function createReelRenderer(canvas, { width = 1080, height = 1920, intern
     renderer.render(postScene, postCam)
   }
 
+  // A still for the reel's cover: the opening shot, with the whole line on it.
+  function renderCover(handle = '@align.hq') {
+    if (!state) return
+    state.coverMode = true
+    state.coverHandle = handle
+    state.lastOverlay = ''
+    // the opening shot: world, figure and stars all in frame
+    const t = 0.7
+    for (let k = 0; k < 8; k++) renderAt(t - 0.4 + k * 0.05)
+    renderAt(t)
+    state.coverMode = false
+    state.lastOverlay = ''
+  }
+
   return {
     load,
     renderAt,
+    renderCover,
     get state() {
       return state
     },
