@@ -79,8 +79,6 @@ function signTag(ctx, id, x, y, { size = 40, align = 'left', suffix = '' } = {})
 }
 
 function chrome(ctx, i, n, cover) {
-  box(ctx, 36, 34, 250, 58, { fill: 'rgba(16,9,38,0.85)', st: 6, lw: 4, hair: false })
-  text(ctx, '★ STAR TALK', 161, 73, { font: `700 26px ${MONO}`, color: C.gold, align: 'center', shadow: false })
   text(ctx, `${i}/${n}`, W - 44, 73, { font: `700 26px ${MONO}`, color: C.muted, align: 'right', shadow: false })
   text(ctx, 'come align · join the beta', W / 2, W - 30, { font: `400 24px ${MONO}`, color: hexA(C.bone, 0.6), align: 'center', shadow: false })
   if (cover) { text(ctx, 'SWIPE ▶', W - 44, W - 30, { font: `700 30px ${MONO}`, color: C.gold, align: 'right' }) }
