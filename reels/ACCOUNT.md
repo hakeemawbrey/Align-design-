@@ -85,36 +85,56 @@ After two weeks, replace pins 1 and 2 with your best reels by shares + saves
 
 ## 4. Posting plan
 
-### Cadence
+### Launch schedule: 20 reels a day, starting tonight (Tue Dec 1, 2026)
 
-| Phase | Per platform per day | Per week | Notes |
+The 240-reel batch is already in posting order: the files are numbered
+`001`–`240` (inside the per-sign zips, and listed in `all-240-reels.csv`).
+Post them in number order, 20 a day, and the batch lasts 12 days, Tue Dec 1
+to Sat Dec 12. Each day's block of 20 covers all 12 signs at least once,
+because the numbers rotate Aries → Pisces.
+
+| Day | Date | Post files | Times (your local time) |
 |---|---|---|---|
-| Weeks 1–2 | 2 | 14 | 12 rotation + 2 encore slots |
-| Week 3+ (if 3s hold rate holds) | 3 | 21 | 12 rotation + 9: top 3 signs get a second and third post |
+| 1 | Tue Dec 1 **tonight** | `001` – `020` | from 6:00 pm, every 15 min, last at 10:45 pm |
+| 2 | Wed Dec 2 tomorrow | `021` – `040` | 9:00 am to 9:40 pm, every 40 min |
+| 3 | Thu Dec 3 | `041` – `060` | 9:00 am to 9:40 pm, every 40 min |
+| 4 | Fri Dec 4 | `061` – `080` | 9:00 am to 9:40 pm, every 40 min |
+| 5 | Sat Dec 5 | `081` – `100` | 9:00 am to 9:40 pm, every 40 min |
+| 6 | Sun Dec 6 | `101` – `120` | 9:00 am to 9:40 pm, every 40 min |
+| 7 | Mon Dec 7 | `121` – `140` | 9:00 am to 9:40 pm, every 40 min |
+| 8 | Tue Dec 8 | `141` – `160` | 9:00 am to 9:40 pm, every 40 min |
+| 9 | Wed Dec 9 | `161` – `180` | 9:00 am to 9:40 pm, every 40 min |
+| 10 | Thu Dec 10 | `181` – `200` | 9:00 am to 9:40 pm, every 40 min |
+| 11 | Fri Dec 11 | `201` – `220` | 9:00 am to 9:40 pm, every 40 min |
+| 12 | Sat Dec 12 | `221` – `240` | 9:00 am to 9:40 pm, every 40 min |
 
-Post the same file to both platforms. Spread the slots, e.g. ~12:00 and
-~20:00 in your audience's main time zone (add ~08:00 when you go to 3/day).
-After two weeks, move slots to whatever the native analytics show.
+Post times, so the 20 aren't bunched together:
 
-### 12-sign rotation (2/day week)
+- **Tonight (day 1):** 6:00, 6:15, 6:30, 6:45, 7:00, 7:15, 7:30, 7:45, 8:00, 8:15,
+  8:30, 8:45, 9:00, 9:15, 9:30, 9:45, 10:00, 10:15, 10:30, 10:45 pm.
+- **Every day after:** 9:00, 9:40, 10:20, 11:00, 11:40 am, 12:20, 1:00, 1:40, 2:20,
+  3:00, 3:40, 4:20, 5:00, 5:40, 6:20, 7:00, 7:40, 8:20, 9:00, 9:40 pm.
 
-Zodiac order, which is exactly what `npm run render` deals if you don't pass
-`--sign` (it picks up after the last sign it rendered, saved in
-`out/ledger.json`).
+For each post: upload `NNN-<sign>-<id>.mp4` and paste the caption from the
+`.txt` file with the same name. Post the same file to TikTok if you run both.
 
-| Day | Slot A | Slot B |
-|---|---|---|
-| Mon | aries | taurus |
-| Tue | gemini | cancer |
-| Wed | leo | virgo |
-| Thu | libra | scorpio |
-| Fri | sagittarius | capricorn |
-| Sat | aquarius | pisces |
-| Sun | encore: current season's sign | encore: last week's top sign |
+Schedule a day at a time instead of posting live: Instagram's own scheduler
+(Meta Business Suite, or "Advanced settings → Schedule" when posting a reel)
+and TikTok's desktop scheduler both take a date and time per post.
 
-Every sign gets at least one post a week. Sunday slots go to the sign whose
-season it is (Libra until Oct 22, then Scorpio until Nov 21, and so on) and
-to whichever sign won the previous week.
+20 reels a day is far above what most accounts post. Instagram can slow the
+reach of accounts that post in bulk, so watch views per reel over the first
+3 days. If they drop off, cut to 6–10 a day; the batch then lasts 3–5 weeks
+instead of 12 days, in the same number order.
+
+**When the 240 run out (Dec 13):** render the next batch with
+`npm run plan -- --count 240` and `npm run render -- --from out/plan.json --jobs 4`.
+It takes about 3 hours with 4 workers, so start it on Dec 11.
+
+### Pinning and the season
+
+Sagittarius season runs Nov 22 – Dec 21, so a Sagittarius reel is a good
+pick for the first pin (see section 3). Capricorn season starts Dec 22.
 
 ### Reel best practice for 6–9 second reels
 
@@ -289,32 +309,31 @@ Render flags (full list in the header of `src/render.mjs`):
 Files in `out/`: `<stamp>-<nnn>-<sign>-<id>.mp4` + matching `.txt`,
 `manifest.jsonl` (one row per reel) and `ledger.json` (which lines are used
 and the last sign). Do not delete `ledger.json`, or lines will start
-repeating. Each sign has 60 lines now (720 total), so at 2/day a sign's deck
-lasts about a year. Top up a sign before it runs out (the renderer warns
-when it reshuffles).
+repeating. Each sign has 70 lines now (840 total). At 20 reels a day that's
+about 20 lines per sign per 240-reel batch, so the library covers three
+batches (about 5 weeks) before lines repeat. Top up every sign with
+`npm run write -- --all --n 20` before the fourth batch.
 
-### Weekly routine (one sitting, ~1 hour plus render time)
+### Routine at 20 a day
 
-1. **Review (10 min).** Last week's analytics: top 3 reels by shares and
-   saves, worst 3 by 3s hold. Note which signs, topics, worlds won.
+**Every evening (15 min):** load the next day's 20 files into Meta Business
+Suite and TikTok's scheduler at the times in section 4, in number order,
+with the captions from their `.txt` files. Choose cover frames.
+
+**Every 12 days, one batch (start two days before the current one runs out):**
+
+1. **Review (10 min).** Analytics for the batch: top 10 reels by shares and
+   saves, worst 10 by 3s hold. Note which signs, topics and worlds won.
 2. **Write (10 min).** Top up the signs that won or are running low:
    `npm run write -- --sign <sign> --n 20`. Add comment-derived lines by
    hand. Then `npm run check` until it says `all good`.
-3. **Preview (5 min).** `npm run dev`, skim new lines in the player. Delete
-   any that don't land in one read.
-4. **Render (unattended).**
-   - Rotation: `npm run render -- --count 12 --handle @zodiac.exe`
-   - Encores: `npm run render -- --sign <season sign> --count 1` and
-     `npm run render -- --sign <top sign> --count 1`
-   - A/B arm this week, if any: add `--topic` or `--world` to one of the
-     above.
-5. **Fix captions (10 min).** Open the `.txt` files. Swap `#<sign>season`
-   where it's out of season, trim tags for Instagram if needed.
-6. **Schedule (20 min).** Load all 14 into Meta Business Suite (Instagram)
-   and TikTok's scheduler in the rotation order above. Choose cover frames.
-   Queue the first-comment prompts.
-7. **Log.** Copy this week's rows from `out/manifest.jsonl` into the
-   tracking sheet.
+3. **Plan and render (unattended, ~3 hours).**
+   `npm run plan -- --count 240` then
+   `npm run render -- --from out/plan.json --jobs 4`. Rerun the second
+   command if it stops; it skips what's done.
+4. **Fix captions (10 min).** Swap `#<sign>season` where it's out of season,
+   trim tags for Instagram if needed.
+5. **Log.** Keep `out/manifest.jsonl` with the batch in the tracking sheet.
 
 ## 8. Guardrails
 
