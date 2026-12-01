@@ -66,28 +66,28 @@ After two weeks, replace pins 1 and 2 with your best reels by shares + saves
 
 ## 4. Posting plan
 
-### Launch schedule: 20 reels a day, starting tonight (Tue Dec 1, 2026)
+### Launch schedule: 20 reels a day, starting tonight (Wed Dec 2, 2026)
 
-The 240-reel batch is already in posting order: the files are numbered
-`001`–`240` (inside the per-sign zips, and listed in `all-240-reels.csv`).
-Post them in number order, 20 a day, and the batch lasts 12 days, Tue Dec 1
-to Sat Dec 12. Each day's block of 20 covers all 12 signs at least once,
+The 240-reel batch is in the shared Drive folder in posting order: the files
+are numbered `001`–`240`, and `all-240-reels.csv` lists them all.
+Post them in number order, 20 a day, and the batch lasts 12 days, Wed Dec 2
+to Sun Dec 13. Each day's block of 20 covers all 12 signs at least once,
 because the numbers rotate Aries → Pisces.
 
 | Day | Date | Post files | Times (your local time) |
 |---|---|---|---|
-| 1 | Tue Dec 1 **tonight** | `001` – `020` | from 6:00 pm, every 15 min, last at 10:45 pm |
-| 2 | Wed Dec 2 tomorrow | `021` – `040` | 9:00 am to 9:40 pm, every 40 min |
-| 3 | Thu Dec 3 | `041` – `060` | 9:00 am to 9:40 pm, every 40 min |
-| 4 | Fri Dec 4 | `061` – `080` | 9:00 am to 9:40 pm, every 40 min |
-| 5 | Sat Dec 5 | `081` – `100` | 9:00 am to 9:40 pm, every 40 min |
-| 6 | Sun Dec 6 | `101` – `120` | 9:00 am to 9:40 pm, every 40 min |
-| 7 | Mon Dec 7 | `121` – `140` | 9:00 am to 9:40 pm, every 40 min |
-| 8 | Tue Dec 8 | `141` – `160` | 9:00 am to 9:40 pm, every 40 min |
-| 9 | Wed Dec 9 | `161` – `180` | 9:00 am to 9:40 pm, every 40 min |
-| 10 | Thu Dec 10 | `181` – `200` | 9:00 am to 9:40 pm, every 40 min |
-| 11 | Fri Dec 11 | `201` – `220` | 9:00 am to 9:40 pm, every 40 min |
-| 12 | Sat Dec 12 | `221` – `240` | 9:00 am to 9:40 pm, every 40 min |
+| 1 | Wed Dec 2 **tonight** | `001` – `020` | from 6:00 pm, every 15 min, last at 10:45 pm |
+| 2 | Thu Dec 3 tomorrow | `021` – `040` | 9:00 am to 9:40 pm, every 40 min |
+| 3 | Fri Dec 4 | `041` – `060` | 9:00 am to 9:40 pm, every 40 min |
+| 4 | Sat Dec 5 | `061` – `080` | 9:00 am to 9:40 pm, every 40 min |
+| 5 | Sun Dec 6 | `081` – `100` | 9:00 am to 9:40 pm, every 40 min |
+| 6 | Mon Dec 7 | `101` – `120` | 9:00 am to 9:40 pm, every 40 min |
+| 7 | Tue Dec 8 | `121` – `140` | 9:00 am to 9:40 pm, every 40 min |
+| 8 | Wed Dec 9 | `141` – `160` | 9:00 am to 9:40 pm, every 40 min |
+| 9 | Thu Dec 10 | `161` – `180` | 9:00 am to 9:40 pm, every 40 min |
+| 10 | Fri Dec 11 | `181` – `200` | 9:00 am to 9:40 pm, every 40 min |
+| 11 | Sat Dec 12 | `201` – `220` | 9:00 am to 9:40 pm, every 40 min |
+| 12 | Sun Dec 13 | `221` – `240` | 9:00 am to 9:40 pm, every 40 min |
 
 Post times, so the 20 aren't bunched together:
 
@@ -116,9 +116,9 @@ reach of accounts that post in bulk, so watch views per reel over the first
 3 days. If they drop off, cut to 6–10 a day; the batch then lasts 3–5 weeks
 instead of 12 days, in the same number order.
 
-**When the 240 run out (Dec 13):** render the next batch with
+**When the 240 run out (Dec 14):** render the next batch with
 `npm run plan -- --count 240` and `npm run render -- --from out/plan.json --jobs 4`.
-It takes about 3 hours with 4 workers, so start it on Dec 11.
+It takes about 3 hours with 4 workers, so start it on Dec 12.
 
 ### Pinning and the season
 

@@ -14,6 +14,7 @@
 //   --world cavelake    force a world (cavelake poolrooms meadow checker dunes nightsea snow cloudtops)
 //   --handle @name      small watermark, lower left
 //   --no-brand          leave out the small align ✦ mark
+//   --small             cap the bitrate so each MP4 stays under ~10 MB
 //   --fps 30  --internal 0.5  --out out/
 import fs from 'node:fs'
 import path from 'node:path'
@@ -39,6 +40,8 @@ const SIGN = opt('sign', null)
 const TOPIC = opt('topic', null)
 const HANDLE = opt('handle', '') === true ? '' : opt('handle', '')
 const BRAND = !args.includes('--no-brand')
+// --small keeps each MP4 under ~10 MB (for uploaders with a size cap)
+const SMALL = args.includes('--small')
 const WORLD = opt('world', null)
 const LINE = opt('line', null)
 const INTERNAL = +opt('internal', 0.5)
@@ -123,7 +126,7 @@ function ffmpeg(file, wavPath) {
     '-y', '-loglevel', 'error',
     '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
     '-i', wavPath,
-    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '14M', '-bufsize', '28M', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', SMALL ? '7M' : '14M', '-bufsize', SMALL ? '14M' : '28M', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
     '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart',
     file,
   ], { stdio: ['pipe', 'inherit', 'inherit'] })
