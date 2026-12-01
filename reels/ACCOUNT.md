@@ -1,10 +1,12 @@
-# zodiac.exe — account kit
+# @align.hq — account kit
 
-Instagram + TikTok account for short weirdcore low-poly 3D reels. One reel =
-one liminal world, one Win98 popup titled `<sign>.exe` typing one line of
-love or self advice to that sign, then the glyph pops over the shiny figure.
-Voice and line rules live in `CONTENT.md`. This file is everything around the
-lines: name, profile, posting, captions, engagement, workflow, guardrails.
+Instagram + TikTok account **@align.hq**, Align's own account for short
+weirdcore low-poly 3D reels. One reel = one liminal world, one Win98 popup
+titled `<sign>.exe` typing one line of love or self advice to that sign,
+then the glyph pops over the shiny figure, its aura surges, and the reel ends
+on "come align" with a "join the beta" button. Voice and line rules live in
+`CONTENT.md`. This file is everything around the lines: name, profile,
+posting, captions, engagement, workflow, guardrails.
 
 Format reference: @whonagy, "Break the loop 👁" ("The cycle ends when the
 pattern changes."). We borrow the format, not their lines or name.
@@ -13,58 +15,37 @@ pattern changes."). We borrow the format, not their lines or name.
 
 ## 1. Name
 
-Lead pick: **zodiac.exe** (it is already the popup title in the player and
-the project name).
+Handle: **@align.hq** on Instagram and TikTok. Display name: `align`.
 
-Alternatives, same spirit:
-
-| Handle | Why |
-|---|---|
-| `astro.exe` | shortest, same joke |
-| `zodiac.sys` | system-file feel, reads as "the core file" |
-| `natal.exe` | a little more insider, astrology people get it instantly |
-| `12signs.exe` | says the premise in the name |
-| `zodiacloop` | ties to "break the loop", no punctuation, easy to type |
-
-Fallback spellings if the lead is gone: `zodiac.exe_`, `the.zodiac.exe`,
-`zodiacexe`. Both platforms allow periods in usernames (not at the very end).
-
-Availability is not verified. Check every candidate by hand on Instagram and
-TikTok before committing, and grab the same handle on both. If you can only
-get it on one, use the closest fallback on the other and keep the display
-name `zodiac.exe` on both.
+Grab `@align.hq` on both platforms before posting anything. If TikTok has it
+taken, use the closest free spelling there (`@alignhq`, `@align.hq_`) and keep
+the display name `align` on both, so search finds the same name.
 
 ## 2. Bio and profile picture
 
-Display name: `zodiac.exe`. Bio options (all under 150 chars):
+Display name: `align`. Bio options (all under 150 chars, link in bio = the
+beta signup):
 
-1. `a message from the simulation for all 12 signs. find yours. it repeats until you listen 👁` (89)
-2. `zodiac.exe has stopped responding to your excuses. love and self advice for every sign 👁` (88)
-3. `12 signs. one popup each. not a forecast, just a pattern you can change 👁` (73)
+1. `a message from the stars for all 12 signs. come align ✦ join the beta ↓` (72)
+2. `love and self advice for every sign, from the sky itself. come align ✦ beta ↓` (77)
+3. `12 signs. one popup each. not a forecast, just a pattern you can change ✦ join the beta ↓` (88)
 
 Option 3 doubles as a guardrail (it says out loud that this is not a
-prediction). Lowercase, no hashtags, one 👁 to match the captions.
+prediction). Lowercase, no hashtags. Put the beta signup link in the bio
+link: every caption says "join the beta, link in bio".
 
-Profile picture. It shows as a ~110px circle, so it needs one shape that
-reads small:
+Profile picture: ready-made 1080×1080 PNGs are in `pfp/` (see
+`pfp/preview-circles.png` for how each looks in the circle):
 
-- First choice: the shiny figure, centered, mid-frame, before the popup
-  appears (the first second of any reel). Bright worlds read best at tiny
-  size: `cloudtops`, `snow`, `poolrooms`. Avoid `nightsea`/`cavelake` (go
-  muddy in a circle).
-- Alternative: a tight crop of an empty Win98 popup with the title bar
-  `zodiac.exe` (the player's own window chrome shows this title).
-- No glyph in the avatar. It would make the account look like it belongs to
-  one sign.
+- **`pfp-star.png`**: first choice. The solid gold star with eyes over the
+  checker floor; it reads clearly at ~110px.
+- **`pfp-popup.png`**: the same star in a Win98 window titled `align.hq`,
+  closest to the reels' popups.
+- `pfp-aura.png`, `pfp-gaze.png`: the figure versions, better as story or
+  highlight covers than as the avatar.
 
-How to grab it: run `npm run render -- --count 1 --world cloudtops`, then pull
-a clean full-res frame from the start of the MP4:
-
-```
-ffmpeg -ss 0.5 -i out/<file>.mp4 -frames:v 1 pfp.png
-```
-
-Crop square around the figure. Use the same image on both platforms.
+Use the same image on both platforms. Re-render with `npm run pfp`
+(`--label` sets the window title).
 
 ## 3. Pinned posts (first 3)
 
@@ -159,10 +140,10 @@ length by line length:
 - **Safe zones** (1080×1920). Keep important text out of roughly the bottom
   ~420px (caption, audio row, TikTok's bar), the right ~140px (like/comment/
   share buttons) and the top ~200px. Spot-check the popup on a phone in both
-  apps the first week. The `--handle` watermark sits top-left at ~115px from
-  the top, which can fall under TikTok's top UI. That's fine for a
-  watermark (it's there so reposts carry the handle); drop `--handle` if it
-  bothers you.
+  apps the first week. `--handle @align.hq` adds a small handle watermark
+  at the lower left, about two thirds down, clear of both apps' buttons, so
+  reposts carry the account name. The 240-reel launch batch was rendered
+  without it (it carries the small `align ✦` mark at the top instead).
 - **Sound.** Every MP4 ships with its own original soundtrack (typing clicks,
   popup sound, glyph hit). Post with it on. Many people watch muted, but the
   line is fully readable without sound, so muted views lose nothing.
@@ -302,7 +283,7 @@ Render flags (full list in the header of `src/render.mjs`):
 | `--topic love\|self` | only this topic |
 | `--forever` | keep rendering until Ctrl+C (finishes the current reel first) |
 | `--world cavelake` | force a world: cavelake poolrooms meadow checker dunes nightsea snow cloudtops |
-| `--handle @zodiac.exe` | small watermark, top-left |
+| `--handle @align.hq` | small handle watermark, lower left |
 | `--line "<text>"` | render one exact line (needs `--sign`) |
 | `--fps 30 --internal 0.5 --out out/` | output frame rate, internal render scale, output folder |
 

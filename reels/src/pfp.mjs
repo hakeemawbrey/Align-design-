@@ -1,4 +1,4 @@
-// npm run pfp -- [--variants star,aura,popup,gaze] [--label align.exe] [--seed x] [--out pfp]
+// npm run pfp -- [--variants star,aura,popup,gaze] [--label align.hq] [--seed x] [--out pfp]
 // Renders 1080×1080 profile pictures (PNG) from the reels' cast.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -13,7 +13,7 @@ const opt = (name, def) => {
 }
 const VARIANTS = opt('variants', 'star,aura,popup,gaze').split(',')
 const SEED = opt('seed', 'align')
-const LABEL = opt('label', 'align.exe')
+const LABEL = opt('label', 'align.hq')
 const OUT = path.resolve(ROOT, opt('out', 'pfp'))
 fs.mkdirSync(OUT, { recursive: true })
 

@@ -98,7 +98,7 @@ The player is also the review desk:
 | --- | --- |
 | `pfp-star.png` | one solid gold ✦ star with eyes over the checker floor, looking at you |
 | `pfp-aura.png` | the holographic figure in its aura, a gold star over its head |
-| `pfp-popup.png` | the star inside the reels' Windows-98 popup, titled `align.exe` |
+| `pfp-popup.png` | the star inside the reels' Windows-98 popup, titled `align.hq` |
 | `pfp-gaze.png` | the figure from behind, looking up at a giant star |
 
-Re-render with `npm run pfp` (`--label yourname.exe` changes the popup title).
+Re-render with `npm run pfp` (`--label` changes the popup title; default `align.hq`, the account's handle).

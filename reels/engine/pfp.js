@@ -139,7 +139,7 @@ function popupFrame(ctx, art, label) {
   ctx.drawImage(art, (SIZE - bw) / 2, (SIZE - bh) / 2 + title * 0.25, bw, bh, bx, byy, bw, bh)
 }
 
-export async function renderPfp(variant = 'star', { seed = 'pfp', label = 'align.exe', aura = { color: '#a35cf0', light: '#dcbcff' } } = {}) {
+export async function renderPfp(variant = 'star', { seed = 'pfp', label = 'align.hq', aura = { color: '#a35cf0', light: '#dcbcff' } } = {}) {
   await loadFonts()
   const glCanvas = document.createElement('canvas')
   const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true })
