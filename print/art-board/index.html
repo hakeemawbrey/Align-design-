@@ -169,9 +169,9 @@ const ELEMENT = { aries:'fire', leo:'fire', sagittarius:'fire', taurus:'earth', 
 // the part of each image kept in the window when zoomed: series default, then per-image tweaks
 const FOCAL = { A: '50% 1%', B: '50% 45%', C: '50% 50%', D: '50% 35%', E: '50% 50%' }
 // Guardians use their own Pantheon card (name and copy written for the god); see houston-cards/pantheon.js
-const GODCARD = { 'met-368142':'athena', 'met-368131':'aphrodite', 'met-368132':'apollo', 'met-368135':'hermes', 'met-368123':'zeus',
-  'met-368136':'demeter', 'met-368141':'hephaestus', 'met-368130':'ares', 'met-368134':'artemis', 'met-368122':'ops', 'met-368124':'hera',
-  'met-368125':'poseidon', 'met-368120':'saturn', 'met-368127':'thetis', 'met-368128':'pluto', 'met-368129':'proserpina',
+const GODCARD = { 'met-368130':'ares', 'met-368131':'aphrodite', 'met-368135':'hermes', 'met-368134':'artemis', 'met-368132':'apollo',
+  'met-368136':'demeter', 'met-368142':'athena', 'met-368128':'hades', 'met-368123':'zeus', 'met-368120':'kronos', 'met-368124':'hera',
+  'met-368125':'poseidon', 'met-368141':'hephaestus', 'met-368122':'ops', 'met-368127':'thetis', 'met-368129':'proserpina',
   'met-368137':'hercules', 'met-397520':'hebe' }
 const RARITY = { A: 'gold', B: 'pearl', C: 'print', D: 'silver', E: 'goldpaper' }
 const EDGE = { aries:'#fbc1b1', taurus:'#d5fbb1', gemini:'#fbdeb1', cancer:'#b1d1fb', leo:'#fbd0b1', virgo:'#fbb1c4', libra:'#eab1fb', scorpio:'#fbb1cc', sagittarius:'#deb1fb', capricorn:'#b1fbec', aquarius:'#b1defb', pisces:'#c5b1fb' }
@@ -179,15 +179,15 @@ const DOTS = { aries:[3,2,3], taurus:[3,2,2], gemini:[3,3,2], cancer:[2,2,3], le
   libra:[3,2,3], scorpio:[3,3,2], sagittarius:[3,2,2], capricorn:[2,2,3], aquarius:[2,3,2], pisces:[3,2,3] }
 const SERIES = [
   { k:'A', title:'Guardians', meta:'Caraglio after Rosso Fiorentino · 1526 · The Met, CC0', wide:false,
-    note:'One engraver, one frame: every god stands in the same arched niche. The most consistent set we have. A1 to A12 are the picks; A13 to A18 are spares from the same series.',
+    note:'One engraver, one frame: every god stands in the same arched niche. Each sign gets the god of its ruling planet (Mars rules Aries, so Ares), the matching most people know; Libra takes Athena for justice and Aquarius keeps Hera. A1 to A12 are the picks; A13 to A18 are spares from the same series.',
     items:[
-      ['met-368142','Athena','aries'], ['met-368131','Aphrodite','taurus','Nude'], ['met-368132','Apollo','gemini'],
-      ['met-368135','Hermes','cancer'], ['met-368123','Zeus','leo'], ['met-368136','Demeter','virgo'],
-      ['met-368141','Hephaestus','libra'], ['met-368130','Ares','scorpio'], ['met-368134','Artemis','sagittarius'],
-      ['met-368122','Ops, Hestia’s mother','capricorn','Nude · goat at her feet'], ['met-368124','Hera','aquarius','Nude, from behind'], ['met-368125','Poseidon','pisces','Nude'],
-      ['met-368120','Saturn','capricorn','Spare · eating his son',1], ['met-368127','Thetis','pisces','Spare · Cancer or Pisces'],
-      ['met-368128','Pluto','scorpio','Spare'], ['met-368129','Proserpina','virgo','Spare'],
-      ['met-368137','Hercules','leo','Spare · nude, from behind'], ['met-397520','Hebe','gemini','Spare · second impression'],
+      ['met-368130','Ares','aries','Mars rules Aries'], ['met-368131','Aphrodite','taurus','Venus rules Taurus · nude'], ['met-368135','Hermes','gemini','Mercury rules Gemini'],
+      ['met-368134','Artemis','cancer','The Moon rules Cancer'], ['met-368132','Apollo','leo','The Sun rules Leo'], ['met-368136','Demeter','virgo','The harvest maiden'],
+      ['met-368142','Athena','libra','Goddess of justice'], ['met-368128','Hades','scorpio','Pluto rules Scorpio'], ['met-368123','Zeus','sagittarius','Jupiter rules Sagittarius'],
+      ['met-368120','Kronos','capricorn','Saturn rules Capricorn · eating his son',1], ['met-368124','Hera','aquarius','Aquarius’s guardian (Manilius) · nude, from behind'], ['met-368125','Poseidon','pisces','Neptune rules Pisces · nude'],
+      ['met-368141','Hephaestus','libra','Spare'], ['met-368122','Ops, Hestia’s mother','capricorn','Spare · nude · goat at her feet'],
+      ['met-368127','Thetis','pisces','Spare'], ['met-368129','Persephone','virgo','Spare'],
+      ['met-368137','Heracles','leo','Spare · nude, from behind'], ['met-397520','Hebe','gemini','Spare · second impression'],
     ]},
   { k:'B', title:'Rulers', meta:'Virgil Solis · The Seven Planets · 1524–62 · Rijksmuseum, CC0', wide:true,
     note:'Each planet god rides a chariot with the signs it rules drawn in the wheels. Seven plates cover all twelve signs.',
