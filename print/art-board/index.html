@@ -39,6 +39,10 @@
 
   .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--panel); border-block: 1px solid var(--line); }
   .bar .wrap { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding-block: 10px; }
+  .tabs { display: flex; gap: 4px; margin-right: auto; }
+  .tabs a { font: 600 14px/1 var(--body); color: var(--ink-2); text-decoration: none; padding: 9px 12px; border-radius: 8px; }
+  .tabs a[aria-selected="true"] { background: var(--chip); color: var(--chip-ink); }
+  .tabs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .grp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .grp > span { font-family: var(--label); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); margin-right: 2px; }
   .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
@@ -121,6 +125,9 @@
 </header>
 
 <div class="bar"><div class="wrap">
+  <div class="tabs" role="tablist">
+    <a href="#guardians" role="tab" data-tab="guardians">Guardians</a><a href="#other-art" role="tab" data-tab="other-art">Everything else</a>
+  </div>
   <div class="grp"><span>Effect</span><div class="seg" id="fx">
     <button data-v="rarity">By rarity</button><button data-v="print">Print</button><button data-v="silver">Silver foil</button><button data-v="gold">Gold foil</button><button data-v="pearl">Pearl foil</button><button data-v="goldpaper">Gold on cream</button>
   </div></div>
@@ -199,6 +206,7 @@ const dots = n => [1, 2, 3].map(i => `<i${i > n ? ' class="o"' : ''}></i>`).join
 const board = document.getElementById('board')
 for (const s of SERIES) {
   const sec = document.createElement('section')
+  sec.dataset.tab = s.k === 'A' ? 'guardians' : 'other-art'
   sec.innerHTML = `<div class="shead"><span class="letter">${s.k}</span><h2>${s.title}</h2><span class="meta">${s.meta} · ${s.items.filter(i => i[0]).length} images</span></div><p class="snote">${s.note}</p>`
   const grid = document.createElement('div'); grid.className = 'grid'
   s.items.forEach(([file, name, sign, note, warn], i) => {
@@ -214,6 +222,15 @@ for (const s of SERIES) {
   })
   sec.appendChild(grid); board.appendChild(sec)
 }
+
+// tabs: Guardians first; everything else on its own tab
+function showTab() {
+  const t = location.hash === '#other-art' ? 'other-art' : 'guardians'
+  document.querySelectorAll('#board section').forEach(sec => { sec.hidden = sec.dataset.tab !== t })
+  document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-selected', String(a.dataset.tab === t)))
+}
+window.addEventListener('hashchange', () => { showTab(); scrollTo(0, 0) })
+showTab()
 
 // foil sheen follows the pointer
 board.addEventListener('pointermove', e => {
