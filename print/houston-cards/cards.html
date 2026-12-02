@@ -109,6 +109,18 @@
   .b-qr img { display: block; width: 100%; height: 100%; }
   .b-scan { left: 0; right: 0; top: 229pt; text-align: center; font-family: var(--mono); font-size: 4.5pt; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(220,188,255,0.72); }
 
+  /* Pantheon back (?back=pantheon): TCG-style, one centred emblem on a sunburst, the name, a small QR */
+  .pb-rays { position: absolute; inset: 0; pointer-events: none;
+    background: repeating-conic-gradient(from 0deg at 50% 40%, rgba(226,200,255,0.10) 0deg 0.7deg, transparent 0.7deg 4deg);
+    -webkit-mask-image: radial-gradient(60% 46% at 50% 40%, #000 0%, rgba(0,0,0,0.5) 55%, transparent 100%);
+            mask-image: radial-gradient(60% 46% at 50% 40%, #000 0%, rgba(0,0,0,0.5) 55%, transparent 100%); }
+  .pb-sol { left: 35pt; top: 38pt; width: 110pt; height: 110pt; }
+  .pb-name { left: 0; right: 0; top: 154pt; text-align: center; font-family: var(--serif); font-style: italic; font-size: 25pt; line-height: 1; color: #f4ecdf; letter-spacing: 0.01em; }
+  .pb-set { left: 0; right: 0; top: 183pt; text-align: center; font-family: var(--mono); font-size: 4.6pt; letter-spacing: 0.42em; text-transform: uppercase; color: rgba(226,200,255,0.7); }
+  .pb-qr { left: 72pt; top: 194pt; width: 36pt; height: 36pt; padding: 2.6pt; border-radius: 3pt; background: #f4eeff; box-shadow: 0 0 10pt rgba(170,130,255,0.35); }
+  .pb-qr img { display: block; width: 100%; height: 100%; }
+  .pb-url { left: 0; right: 0; top: 236pt; text-align: center; font-family: var(--mono); font-size: 3.6pt; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(226,200,255,0.5); }
+
   /* ───────── simplified front (?style=simple) ───────── */
   .s-art { left: 14pt; right: 14pt; top: 37.5pt; height: 108pt; border-radius: 5pt; overflow: hidden; background: #07060a; }
   .s-art .frame-img { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); }
@@ -370,7 +382,28 @@ function seedOfLife(clean = false) {  // clean: just the logo, no outer ring of 
   </svg>`
 }
 
+function backPantheon() {
+  return el(`
+  <div class="card back">
+    <div class="pearl" style="background:${PEARL}"></div>
+    <div class="ppanel-edge"></div>
+    <div class="ppanel" style="background:
+      radial-gradient(52% 36% at 50% 40%, rgba(150,100,250,0.6) 0%, rgba(150,100,250,0) 100%),
+      radial-gradient(120% 90% at 50% 45%, #34167a 0%, #22104f 55%, #120829 100%)">
+      <div class="pb-rays"></div>
+    </div>
+    <div class="trim">
+      <div class="abs pb-sol">${seedOfLife(true)}</div>
+      <div class="abs pb-name">Align</div>
+      <div class="abs pb-set">Beta invite · scan to join</div>
+      <div class="abs pb-qr"><img src="qr.svg" alt=""></div>
+      <div class="abs pb-url">comealign.com</div>
+    </div>
+  </div>`)
+}
+
 function back() {
+  if (Q.get('back') === 'pantheon') return backPantheon()
   const b = CARD_BACK
   return el(`
   <div class="card back">
