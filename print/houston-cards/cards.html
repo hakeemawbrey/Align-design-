@@ -285,7 +285,7 @@ function front(s, n) {
 
       <div class="abs foot"${Q.has('nofoot') ? ' style="visibility:hidden"' : ''}>
         <span style="color:var(--ink-2)">ALIGN · ${EDITION.code}</span>
-        <span class="serial" style="color:var(--align)${Q.has('noserial') ? '; visibility:hidden' : ''}">№ ${n ? pad(n) : '__'}/${EDITION.run}</span>
+        <span class="serial" style="color:var(--align)${Q.has('noserial') ? '; visibility:hidden' : ''}">${/^[A-Z]{1,3}$/.test(Q.get('rarity') || '') ? `<b style="font-weight:700; letter-spacing:0.12em">${Q.get('rarity')}</b> · ` : ''}№ ${n ? pad(n) : '__'}/${EDITION.run}</span>
       </div>
     </div>
   </div>`)
