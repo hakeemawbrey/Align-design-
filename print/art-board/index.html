@@ -51,7 +51,28 @@
   .wide .frame { height: 200px; }
   .frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
   body.crop .frame { height: auto; aspect-ratio: 1; }
-  body.crop .frame img { object-fit: cover; }
+  body.crop .frame img { object-fit: cover; object-position: 50% 38%; }
+  body.full .frame { height: auto; aspect-ratio: 5 / 7; }
+  body.full .frame img { object-fit: cover; object-position: 50% 40%; }
+
+  .mockrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 760px) { .mockrow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .rowlab { font-family: var(--label); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin: 18px 0 8px; }
+  .mock { position: relative; aspect-ratio: 5 / 7; max-width: 100%; border-radius: 10px; padding: 6.5%; box-shadow: 0 10px 24px rgba(20, 10, 40, 0.25);
+    background: linear-gradient(125deg, #c9b6ef 0%, #f1e3ff 10%, #ffd9ec 20%, #fff1df 30%, #d5e6ff 42%, #ffffff 50%, #e6d4ff 60%, #ffdcef 70%, #fff3e3 80%, #cfe0ff 90%, #c6b3ee 100%); }
+  .mock .in { position: relative; height: 100%; border-radius: 5px; overflow: hidden; background: #241040; display: flex; flex-direction: column; color: #f5eefc; }
+  .mock .nm { font-family: var(--display); font-style: italic; font-size: clamp(15px, 2vw, 20px); line-height: 1; padding: 8% 8% 5%; }
+  .mock .sq { margin: 0 8%; aspect-ratio: 1; overflow: hidden; border-radius: 3px; background: #efe6d4; }
+  .mock .sq img, .mock .bleed img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; display: block; }
+  .mock .lines { padding: 6% 8%; display: flex; flex-direction: column; gap: 5px; }
+  .mock .lines i { display: block; height: 4px; border-radius: 2px; background: rgba(245, 238, 252, 0.28); }
+  .mock .lines i:nth-child(2) { width: 82%; } .mock .lines i:nth-child(3) { width: 64%; }
+  .mock .bleed { position: absolute; inset: 0; background: #efe6d4; }
+  .mock .band { position: absolute; inset: auto 0 0 0; padding: 30% 8% 7%; background: linear-gradient(to top, rgba(26, 10, 52, 0.96) 45%, rgba(26, 10, 52, 0)); }
+  .mock .band .nm { padding: 0 0 6px; }
+  .mock .rd { display: flex; gap: 8px; font-family: var(--label); font-size: 8.5px; letter-spacing: 0.1em; color: #f5eefc; opacity: 0.85; }
+  .mock .code { top: 4px; left: 4px; }
+  .verdict { color: var(--ink-2); margin: 14px 0 0; max-width: 80ch; }
   body.grain .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.32; mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   body.vignette .frame::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; box-shadow: inset 0 0 38px rgba(20, 10, 40, 0.45); }
@@ -77,11 +98,22 @@
     <button data-v="orig">Original</button><button data-v="sepia">Ink &amp; paper</button><button data-v="violet">Align violet</button><button data-v="element">By element</button><button data-v="sign">By sign colour</button>
   </div></div>
   <div class="grp"><span>Contrast</span><div class="seg" id="even"><button data-v="0">As scanned</button><button data-v="1">Evened out</button></div></div>
-  <div class="grp"><span>Crop</span><div class="seg" id="crop"><button data-v="0">Whole image</button><button data-v="1">Card window</button></div></div>
+  <div class="grp"><span>Crop</span><div class="seg" id="crop"><button data-v="0">Whole image</button><button data-v="1">Square window (now)</button><button data-v="2">Full card</button></div></div>
+  <div class="grp"><span>Relics</span><div class="seg" id="relic"><button data-v="eng">Engraved</button><button data-v="photo">Photo</button></div></div>
   <div class="grp"><span>Finish</span><div class="seg" id="finish"><button data-v="none">Clean</button><button data-v="grain">Grain</button><button data-v="both">Grain + vignette</button></div></div>
 </div></div>
 
-<main class="wrap" id="board"></main>
+<main class="wrap" id="board">
+  <section>
+    <div class="shead"><span class="letter">W</span><h2>Card window</h2><span class="meta">Same art, two layouts</span></div>
+    <p class="snote">The art comes in three shapes: the gods are tall (about 1 : 1.9), the planet plates are near card shape, the star charts are wide. A square box crops the tall gods hardest. Letting the art fill the whole card, with the name and readings on a dark band at the bottom, fits most of the set and gives the engravings room.</p>
+    <div class="rowlab">Now · square window</div>
+    <div class="mockrow" id="mock-sq"></div>
+    <div class="rowlab">Proposed · art fills the card</div>
+    <div class="mockrow" id="mock-full"></div>
+    <p class="verdict">My pick: art fills the card. It matches the card’s own shape (2.5 × 3.5 in), so the planet plates fit almost uncropped and the gods lose only the top of the arch and the plinth. Wide star charts and the engraved relics sit on their paper ground, which extends to fill any gap. Use “Full card” in the Crop bar to see every image cropped this way.</p>
+  </section>
+</main>
 
 <footer class="wrap">
   <p>Rights: every image is a pre-1930 work. The museum scans (The Met, Rijksmuseum, Library of Congress) are marked public domain or CC0 by the museum. The Jamieson and Dürer star maps are public-domain works too, but I still need to record which scan we use before print.</p>
@@ -148,11 +180,11 @@ const SERIES = [
       ['met-436042','Venus and Cupid','taurus','Cranach · nude'],
     ]},
   { k:'E', title:'Relics', meta:'Coins, cameos and pottery · The Met, CC0', wide:true,
-    note:'Real ancient objects with the signs on them. Photographed in 3D, so colour and lighting vary the most.',
+    note:'Real ancient objects with the signs on them. The museum photos don’t match the prints, so I redrew each one as a line engraving from its photo: parallel hatching that follows the surface, cross-hatching in the shadows, ink on paper. Switch Relics to Photo in the bar to compare.',
     items:[
-      ['met-248690','Phrixus on the golden ram','aries','Greek terracotta, c. 450 BCE'], ['met-248032','Coin of the Dioscuri','gemini','Roman silver, c. 96 BCE'],
-      ['met-444860','Gemini coin','gemini','Mughal gold, 1618'], ['met-444867','Leo coin','leo','Mughal gold, 1624'],
-      ['met-256598','Heracles and the lion','leo','Greek amphora, c. 500 BCE'], ['met-253042','Double capricorn cameo','capricorn','Roman sardonyx, Augustus'],
+      ['engraved-248690|met-248690','Phrixus on the golden ram','aries','Greek terracotta, c. 450 BCE'], ['engraved-248032|met-248032','Coin of the Dioscuri','gemini','Roman silver, c. 96 BCE'],
+      ['engraved-444860|met-444860','Gemini coin','gemini','Mughal gold, 1618'], ['engraved-444867|met-444867','Leo coin','leo','Mughal gold, 1624'],
+      ['engraved-256598|met-256598','Heracles and the lion','leo','Greek amphora, c. 500 BCE'], ['engraved-253042|met-253042','Double capricorn cameo','capricorn','Roman sardonyx, Augustus'],
     ]},
 ]
 
@@ -164,14 +196,21 @@ for (const s of SERIES) {
   const grid = document.createElement('div'); grid.className = 'grid' + (s.wide ? ' wide' : '')
   s.items.forEach(([file, name, sign, note, warn], i) => {
     const code = s.k + (i + 1)
+    const [eng, photo] = (file || '').split('|')
     const f = document.createElement('figure'); f.className = 't' + (file ? '' : ' missing')
+    if (photo) { f.dataset.eng = eng; f.dataset.photo = photo }
     f.dataset.sign = sign
-    f.innerHTML = `<div class="frame"><span class="code">${code}</span>${file ? `<img src="img/${file}.jpg" alt="${name}" loading="lazy">` : 'Not scanned<br>yet'}</div>
+    f.innerHTML = `<div class="frame"><span class="code">${code}</span>${file ? `<img src="img/${eng}.jpg" alt="${name}" loading="lazy">` : 'Not scanned<br>yet'}</div>
       <figcaption><b>${name}</b><span class="sg">${cap(sign)} · ${ELEMENT[sign]}</span>${note ? `<span class="nt${warn ? ' w' : ''}">${note}</span>` : ''}</figcaption>`
     grid.appendChild(f)
   })
   sec.appendChild(grid); board.appendChild(sec)
 }
+
+const MOCKS = [['A1', 'met-368142', 'Aries', 'aries'], ['B1', 'solis-mars', 'Aries', 'aries'], ['C2', 'urania-taurus', 'Taurus', 'taurus'], ['E4', 'engraved-444867', 'Leo', 'leo']]
+const readings = '<div class="rd"><span>SPARK</span><span>CLASH</span><span>ALIGN</span></div>'
+document.getElementById('mock-sq').innerHTML = MOCKS.map(([c, f, n, sg]) => `<div class="mock" data-sign="${sg}"><div class="in"><span class="code">${c}</span><div class="nm">${n}</div><div class="sq"><img src="img/${f}.jpg" alt="${n}"></div><div class="lines"><i></i><i></i><i></i></div></div></div>`).join('')
+document.getElementById('mock-full').innerHTML = MOCKS.map(([c, f, n, sg]) => `<div class="mock" data-sign="${sg}"><div class="in"><div class="bleed"><img src="img/${f}.jpg" alt="${n}"></div><span class="code">${c}</span><div class="band"><div class="nm">${n}</div>${readings}</div></div></div>`).join('')
 
 // one duotone filter per look: luminance → table from ink to paper
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)
@@ -181,24 +220,26 @@ document.getElementById('filters').innerHTML = Object.entries(TONES).map(([k, [i
   return `<filter id="t-${k}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0 0 0 1 0"/><feComponentTransfer>${fn('R')}${fn('G')}${fn('B')}</feComponentTransfer></filter>`
 }).join('')
 
-const state = { tone: 'orig', even: '0', crop: '0', finish: 'none' }
+const state = { tone: 'orig', even: '0', crop: '0', finish: 'none', relic: 'eng' }
 try { Object.assign(state, JSON.parse(localStorage.getItem('pantheon-board') || '{}')) } catch {}
 function apply() {
   document.body.classList.toggle('crop', state.crop === '1')
+  document.body.classList.toggle('full', state.crop === '2')
+  document.querySelectorAll('figure[data-photo]').forEach(f => { f.querySelector('img').src = `img/${state.relic === 'photo' ? f.dataset.photo : f.dataset.eng}.jpg` })
   document.body.classList.toggle('grain', state.finish !== 'none')
   document.body.classList.toggle('vignette', state.finish === 'both')
   const pre = state.even === '1' ? 'contrast(1.18) brightness(1.04) ' : ''
-  document.querySelectorAll('figure.t').forEach(f => {
+  document.querySelectorAll('figure.t, .mock').forEach(f => {
     const img = f.querySelector('img'); if (!img) return
     const sign = f.dataset.sign
     const key = state.tone === 'element' ? ELEMENT[sign] : state.tone === 'sign' ? sign : state.tone
     img.style.filter = (pre + (key === 'orig' ? '' : `url(#t-${key})`)).trim() || 'none'
   })
-  for (const id of ['tone', 'even', 'crop', 'finish'])
+  for (const id of ['tone', 'even', 'crop', 'finish', 'relic'])
     document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state[id])))
   try { localStorage.setItem('pantheon-board', JSON.stringify(state)) } catch {}
 }
-for (const id of ['tone', 'even', 'crop', 'finish'])
+for (const id of ['tone', 'even', 'crop', 'finish', 'relic'])
   document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state[id] = b.dataset.v; apply() } })
 apply()
 </script>
