@@ -53,6 +53,13 @@ COLS, ROWS, CELLW, CELLH = 3, 2, CW + 2 * B, CH + 2 * B
 X0, Y0 = (LW - COLS * CELLW) / 2, (LH - ROWS * CELLH) / 2          # from the top-left, as in cards.html
 def top(y): return LH - y                                           # cards.html measures from the top; PDF from the bottom
 def sheet_marks(c, L=18, GAP=5):
+    # cut lines run the full width and height of the page along every trim edge (on top of the cards, so they
+    # show exactly where to cut); the margin marks stay as well
+    c.setLineWidth(0.3); c.setStrokeColorRGB(0, 0, 0)
+    for col in range(COLS):
+        for x in (X0 + col * CELLW + B, X0 + col * CELLW + CELLW - B): c.line(x, 0, x, LH)
+    for row in range(ROWS):
+        for y in (Y0 + row * CELLH + B, Y0 + row * CELLH + CELLH - B): c.line(0, top(y), LW, top(y))
     c.setLineWidth(0.5); c.setStrokeColorRGB(0, 0, 0)
     for col in range(COLS):
         for x in (X0 + col * CELLW + B, X0 + col * CELLW + CELLW - B):
