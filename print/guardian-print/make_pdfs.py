@@ -5,7 +5,7 @@
 # and the serial is stamped on top, so the PDFs stay small.
 #   Pantheon-Guardians-numbered.pdf       600 fronts, one per page at actual size with crop marks (god order, 01→50)
 #   Pantheon-Guardians-back.pdf           the shared back, one page, same size
-#   Pantheon-Guardians-1-each.pdf         proof: back + every god in every finish (first number of each rarity)
+#   Pantheon-Guardians-proof.pdf         proof: back + every god in every finish (first number of each rarity)
 #   Pantheon-Guardians-letter-sheets.pdf  letter landscape, 3 x 2 like the SF-01 sheets, fronts then backs (200 pages)
 import glob, os
 from PIL import Image
@@ -48,7 +48,7 @@ def single(name, items, title):
 
 single('Pantheon-Guardians-numbered.pdf', [(ART[g, rarity(n)], n) for g in gods for n in range(1, RUN + 1)], 'Align Pantheon · Guardians · 12 x 50 numbered fronts')
 single('Pantheon-Guardians-back.pdf', [(BACK, None)], 'Align Pantheon · card back')
-single('Pantheon-Guardians-1-each.pdf', [(BACK, None)] + [(ART[g, r], FIRST[r]) for g in gods for r in ['C', 'MR', 'GR', 'UR', 'SR']], 'Align Pantheon · Guardians · proof, every god in every finish')
+single('Pantheon-Guardians-proof.pdf', [(BACK, None)] + [(ART[g, r], FIRST[r]) for g in gods for r in ['C', 'MR', 'GR', 'UR', 'SR']], 'Align Pantheon · Guardians · proof, every god in every finish')
 
 # letter sheets, laid out exactly like the SF-01 sheets (cards.html view=sheet): letter landscape, 3 x 2 cards packed
 # edge to edge (each 198 x 270 pt with its bleed), centred; crop marks only in the outer margins, lined up with every
