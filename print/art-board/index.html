@@ -1,19 +1,26 @@
 <title>Pantheon Art Board</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-  /* Layout: a lightbox. A sticky treatment bar on top applies one look to every image at once;
-     below it, five series laid out as contact sheets, every tile with a code (A1, B3...) to point at. */
+  /* Layout: a lightbox of finished cards. A sticky bar picks the layout and the print effect;
+     every image appears as a whole card, fitted uncropped, with a code (A1, B3...) to point at. */
   :root {
-    --bg: #e9e6ee; --mat: #f7f5fa; --panel: #ffffff; --ink: #1d1628; --ink-2: #554c66; --ink-3: #857c96;
+    --bg: #e9e6ee; --panel: #ffffff; --ink: #1d1628; --ink-2: #554c66; --ink-3: #857c96;
     --line: #d6d0e0; --accent: #5b3fb0; --chip: #1d1628; --chip-ink: #f7f5fa; --warn: #a3501f;
     --display: 'EB Garamond', Georgia, serif; --label: 'Space Mono', ui-monospace, Menlo, monospace;
     --body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    /* card materials (the cards themselves look the same in both themes) */
+    --night: radial-gradient(120% 75% at 50% 32%, #3c1a8a 0%, #24104f 48%, #120828 100%);
+    --paper: #efe6d4; --cream: #ebe1cb; --card-ink: #f5eefc;
+    --pearl: linear-gradient(125deg, #c9b6ef 0%, #f1e3ff 10%, #ffd9ec 20%, #fff1df 30%, #d5e6ff 42%, #ffffff 50%, #e6d4ff 60%, #ffdcef 70%, #fff3e3 80%, #cfe0ff 90%, #c6b3ee 100%);
+    --gold: linear-gradient(120deg, #a87b26 0%, #e2b450 16%, #fff0bd 28%, #e8bd5a 40%, #b5862e 52%, #f6d784 66%, #fff7d6 75%, #d09e3c 88%, #a87b26 100%);
+    --gold-deep: linear-gradient(120deg, #4a300a 0%, #9a6e1e 18%, #e2b95a 30%, #8a611a 44%, #5a3c0e 56%, #c99a3e 70%, #f0d58e 78%, #8a611a 90%, #4a300a 100%);
+    --silver: linear-gradient(120deg, #8a919c 0%, #c9d0d9 16%, #ffffff 28%, #a3abb6 40%, #9aa2ad 52%, #e8edf3 66%, #ffffff 75%, #b8c0ca 88%, #8a919c 100%);
   }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-    --bg: #121019; --mat: #1c1926; --panel: #191623; --ink: #efe9f6; --ink-2: #b5abc6; --ink-3: #807696;
+    --bg: #121019; --panel: #191623; --ink: #efe9f6; --ink-2: #b5abc6; --ink-3: #807696;
     --line: #2d2840; --accent: #a58ef0; --chip: #efe9f6; --chip-ink: #121019; --warn: #f0a070; color-scheme: dark } }
   :root[data-theme="dark"] {
-    --bg: #121019; --mat: #1c1926; --panel: #191623; --ink: #efe9f6; --ink-2: #b5abc6; --ink-3: #807696;
+    --bg: #121019; --panel: #191623; --ink: #efe9f6; --ink-2: #b5abc6; --ink-3: #807696;
     --line: #2d2840; --accent: #a58ef0; --chip: #efe9f6; --chip-ink: #121019; --warn: #f0a070; color-scheme: dark }
   @font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400; src: url(fonts/eb-garamond-latin-400-italic.woff2) format('woff2'); }
   @font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 400; src: url(fonts/eb-garamond-latin-400-normal.woff2) format('woff2'); }
@@ -25,7 +32,10 @@
   header.top { padding-block: 32px 18px; }
   .eyebrow { font-family: var(--label); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
   h1 { font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(34px, 5.5vw, 52px); line-height: 1; margin: 6px 0 10px; text-wrap: balance; }
-  .lede { margin: 0; color: var(--ink-2); max-width: 70ch; }
+  .lede { margin: 0; color: var(--ink-2); max-width: 72ch; }
+  .ladder { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-family: var(--label); font-size: 11.5px; letter-spacing: 0.06em; color: var(--ink-2); }
+  .ladder b { font-weight: 400; color: var(--ink); }
+  .sw { display: inline-block; width: 22px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; border: 1px solid var(--line); }
 
   .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--panel); border-block: 1px solid var(--line); }
   .bar .wrap { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding-block: 10px; }
@@ -43,99 +53,102 @@
   h2 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 3.2vw, 30px); line-height: 1.1; margin: 0; }
   .meta { font-family: var(--label); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
   .snote { color: var(--ink-2); margin: 4px 0 14px; max-width: 80ch; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px; }
-  .grid.wide { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px 16px; }
+  @media (max-width: 460px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; } }
 
-  figure.t { margin: 0; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
-  .frame { position: relative; height: 230px; max-width: 100%; background: var(--mat); border-radius: 4px; overflow: hidden; display: grid; place-items: center; }
-  .wide .frame { height: 200px; }
-  .frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
-  body.crop .frame { height: auto; aspect-ratio: 1; }
-  body.crop .frame img { object-fit: cover; object-position: 50% 38%; }
-  body.full .frame { height: auto; aspect-ratio: 5 / 7; }
-  body.full .frame img { object-fit: cover; object-position: 50% 40%; }
-
-  .mockrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  @media (max-width: 760px) { .mockrow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .rowlab { font-family: var(--label); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin: 18px 0 8px; }
-  .mock { position: relative; aspect-ratio: 5 / 7; max-width: 100%; border-radius: 10px; padding: 6.5%; box-shadow: 0 10px 24px rgba(20, 10, 40, 0.25);
-    background: linear-gradient(125deg, #c9b6ef 0%, #f1e3ff 10%, #ffd9ec 20%, #fff1df 30%, #d5e6ff 42%, #ffffff 50%, #e6d4ff 60%, #ffdcef 70%, #fff3e3 80%, #cfe0ff 90%, #c6b3ee 100%); }
-  .mock .in { position: relative; height: 100%; border-radius: 5px; overflow: hidden; background: #241040; display: flex; flex-direction: column; color: #f5eefc; }
-  .mock .nm { font-family: var(--display); font-style: italic; font-size: clamp(15px, 2vw, 20px); line-height: 1; padding: 8% 8% 5%; }
-  .mock .sq { margin: 0 8%; aspect-ratio: 1; overflow: hidden; border-radius: 3px; background: #efe6d4; }
-  .mock .sq img, .mock .bleed img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; display: block; }
-  .mock .lines { padding: 6% 8%; display: flex; flex-direction: column; gap: 5px; }
-  .mock .lines i { display: block; height: 4px; border-radius: 2px; background: rgba(245, 238, 252, 0.28); }
-  .mock .lines i:nth-child(2) { width: 82%; } .mock .lines i:nth-child(3) { width: 64%; }
-  .mock .bleed { position: absolute; inset: 0; background: #efe6d4; }
-  .mock .band { position: absolute; inset: auto 0 0 0; padding: 30% 8% 7%; background: linear-gradient(to top, rgba(26, 10, 52, 0.96) 45%, rgba(26, 10, 52, 0)); }
-  .mock .band .nm { padding: 0 0 6px; }
-  .mock .rd { display: flex; gap: 8px; font-family: var(--label); font-size: 8.5px; letter-spacing: 0.1em; color: #f5eefc; opacity: 0.85; }
-  .mock .code { top: 4px; left: 4px; }
-  .verdict { color: var(--ink-2); margin: 14px 0 0; max-width: 80ch; }
-  body.grain .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.32; mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  body.vignette .frame::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; box-shadow: inset 0 0 38px rgba(20, 10, 40, 0.45); }
-  .code { position: absolute; top: 6px; left: 6px; z-index: 2; font-family: var(--label); font-size: 11px; background: var(--chip); color: var(--chip-ink); border-radius: 4px; padding: 1px 6px; }
-  .missing .frame { border: 1.5px dashed var(--line); background: transparent; color: var(--ink-3); font-family: var(--label); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; padding: 10px; }
+  figure.t { container-type: inline-size; margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   figcaption { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
   figcaption b { font-weight: 600; font-size: 14px; }
-  figcaption .sg { font-family: var(--label); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
   figcaption .nt { font-size: 12.5px; color: var(--ink-2); }
   figcaption .nt.w { color: var(--warn); }
+
+  /* ---------- the card ---------- */
+  .card { position: relative; aspect-ratio: 5 / 7; max-width: 100%; border-radius: 5cqw; padding: 5.5cqw;
+    background: var(--pearl); box-shadow: 0 10px 24px rgba(20, 10, 40, 0.28); --mx: 30%; --my: 25%; }
+  .in { position: relative; height: 100%; border-radius: 2.5cqw; overflow: hidden; background: var(--night); color: var(--card-ink);
+    display: flex; flex-direction: column; }
+  .in::after { content: ""; position: absolute; inset: 1.6cqw; border: 1px solid rgba(245, 238, 252, 0.22); border-radius: 1.6cqw; pointer-events: none; }
+  .hd { display: flex; align-items: baseline; justify-content: space-between; gap: 2cqw; padding: 6cqw 7cqw 3.5cqw; position: relative; z-index: 2; }
+  .hd .sg { font-family: var(--display); font-style: italic; font-size: 10.5cqw; line-height: 1; }
+  .hd .gd { font-family: var(--label); font-size: 3.6cqw; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; text-align: right; }
+  .art { position: relative; margin: 0 7cqw; aspect-ratio: 1; border-radius: 1.5cqw; overflow: hidden; }
+  .art img, .art .foil { position: absolute; inset: 4cqw; width: calc(100% - 8cqw); height: calc(100% - 8cqw); }
+  .art img { object-fit: contain; mix-blend-mode: multiply; }
+  .foil { -webkit-mask-size: contain; mask-size: contain; -webkit-mask-position: center; mask-position: center;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; background-size: 260% 260%; background-position: var(--mx) var(--my); }
+  .rd { display: flex; flex-direction: column; gap: 2.2cqw; padding: 5cqw 7cqw 0; position: relative; z-index: 2; }
+  .rd div { display: flex; justify-content: space-between; align-items: center; font-family: var(--label); font-size: 3.7cqw; letter-spacing: 0.14em; }
+  .rd i { display: inline-block; width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: currentColor; margin-left: 1.3cqw; opacity: 0.9; }
+  .rd i.o { background: transparent; box-shadow: inset 0 0 0 1px currentColor; opacity: 0.55; }
+  .ft { margin-top: auto; display: flex; justify-content: space-between; padding: 0 7cqw 5.5cqw; font-family: var(--label); font-size: 3.1cqw; letter-spacing: 0.14em; opacity: 0.7; position: relative; z-index: 2; }
+  .code { position: absolute; top: -2px; left: -2px; z-index: 4; font-family: var(--label); font-size: 11px; background: var(--chip); color: var(--chip-ink); border-radius: 5px; padding: 1px 6px; }
+
+  /* full-art layout: the image fills the panel above the text, still uncropped */
+  body.full .art { flex: 1 1 auto; min-height: 0; margin: 0; aspect-ratio: auto; border-radius: 0; }
+  body.full .art img, body.full .art .foil { inset: 6cqw 5cqw 2cqw; width: calc(100% - 10cqw); height: calc(100% - 8cqw); }
+  body.full .hd { order: 2; padding-top: 4cqw; background: rgba(18, 8, 40, 0.92); }
+  body.full .rd { order: 3; padding-top: 0; padding-bottom: 4cqw; background: rgba(18, 8, 40, 0.92); }
+  body.full .ft { order: 4; margin-top: 0; padding-top: 0; background: rgba(18, 8, 40, 0.92); }
+  body.full .rd { flex-direction: row; justify-content: space-between; }
+  body.full .rd div { flex-direction: column; align-items: flex-start; gap: 1.2cqw; }
+  body.full .rd i { margin: 0 1.3cqw 0 0; }
+
+  /* effects */
+  .fx-print .art { background: var(--paper); }
+  .fx-print .foil { display: none; }
+  body.full .fx-print .in { background: var(--paper); }
+  .card:not(.fx-print) .art img { display: none; }
+  .fx-silver .foil { background-image: var(--silver); }
+  .fx-gold .foil { background-image: var(--gold); }
+  .fx-pearl .foil { background-image: var(--pearl); }
+  .fx-goldpaper .art { background: var(--cream); }
+  body.full .fx-goldpaper .in { background: var(--cream); }
+  .fx-goldpaper .foil { background-image: var(--gold-deep); filter: drop-shadow(0 0.6px 0 rgba(255, 255, 255, 0.7)) drop-shadow(0 -0.4px 0 rgba(60, 35, 5, 0.5)); }
+  .fx-silver .art, .fx-gold .art, .fx-pearl .art { background: rgba(255, 255, 255, 0.03); }
+  /* foil catches light: a soft sheen that follows the pointer */
+  .card:not(.fx-print) .art::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+    background: radial-gradient(60% 45% at var(--mx) var(--my), rgba(255, 255, 255, 0.35), transparent 70%); }
+
+  .missing .card .art { border: 1px dashed rgba(245, 238, 252, 0.35); background: transparent !important; display: grid; place-items: center;
+    font-family: var(--label); font-size: 3.4cqw; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245, 238, 252, 0.6); }
   footer { padding-block: 34px 60px; color: var(--ink-3); font-size: 13px; }
   footer p { margin: 0 0 6px; max-width: 80ch; }
+  @media (prefers-reduced-motion: no-preference) { .foil { transition: background-position 0.25s ease-out; } }
 </style>
 
 <header class="top wrap">
   <div class="eyebrow">Align · Pantheon set · art library</div>
-  <h1>Every usable image, side by side</h1>
-  <p class="lede">All the public-domain art we can use for the Pantheon cards, grouped by series. Use the bar to try one look on everything at once, then tell me which treatment to standardise on, and point at any tile by its code (for example “make B4 match A2”, or “drop D7”).</p>
+  <h1>Every usable image, as a card</h1>
+  <p class="lede">Each image is fitted whole inside the card, so nothing is cropped off. Switch between the current square window and full art, and between print effects. The foil effects print the engraving’s own lines in metallic foil, the way a print shop foil-stamps line art. Move your pointer over a foil card to catch the light.</p>
+  <div class="ladder">
+    <span><span class="sw" style="background:var(--paper)"></span><b>Common</b> Star Charts · print</span>
+    <span><span class="sw" style="background:var(--silver)"></span><b>Uncommon</b> Myths · silver foil</span>
+    <span><span class="sw" style="background:var(--gold)"></span><b>Rare</b> Guardians · gold foil</span>
+    <span><span class="sw" style="background:var(--pearl)"></span><b>Ultra</b> Rulers · pearl foil</span>
+    <span><span class="sw" style="background:var(--gold-deep)"></span><b>Secret</b> Relics · gold stamped on cream</span>
+  </div>
 </header>
 
 <div class="bar"><div class="wrap">
-  <div class="grp"><span>Colour</span><div class="seg" id="tone">
-    <button data-v="orig">Original</button><button data-v="sepia">Ink &amp; paper</button><button data-v="violet">Align violet</button><button data-v="element">By element</button><button data-v="sign">By sign colour</button>
+  <div class="grp"><span>Layout</span><div class="seg" id="layout"><button data-v="sq">Square window</button><button data-v="full">Full art</button></div></div>
+  <div class="grp"><span>Effect</span><div class="seg" id="fx">
+    <button data-v="rarity">By rarity</button><button data-v="print">Print</button><button data-v="silver">Silver foil</button><button data-v="gold">Gold foil</button><button data-v="pearl">Pearl foil</button><button data-v="goldpaper">Gold on cream</button>
   </div></div>
-  <div class="grp"><span>Contrast</span><div class="seg" id="even"><button data-v="0">As scanned</button><button data-v="1">Evened out</button></div></div>
-  <div class="grp"><span>Crop</span><div class="seg" id="crop"><button data-v="0">Whole image</button><button data-v="1">Square window (now)</button><button data-v="2">Full card</button></div></div>
-  <div class="grp"><span>Relics</span><div class="seg" id="relic"><button data-v="eng">Engraved</button><button data-v="photo">Photo</button></div></div>
-  <div class="grp"><span>Finish</span><div class="seg" id="finish"><button data-v="none">Clean</button><button data-v="grain">Grain</button><button data-v="both">Grain + vignette</button></div></div>
 </div></div>
 
-<main class="wrap" id="board">
-  <section>
-    <div class="shead"><span class="letter">W</span><h2>Card window</h2><span class="meta">Same art, two layouts</span></div>
-    <p class="snote">The art comes in three shapes: the gods are tall (about 1 : 1.9), the planet plates are near card shape, the star charts are wide. A square box crops the tall gods hardest. Letting the art fill the whole card, with the name and readings on a dark band at the bottom, fits most of the set and gives the engravings room.</p>
-    <div class="rowlab">Now · square window</div>
-    <div class="mockrow" id="mock-sq"></div>
-    <div class="rowlab">Proposed · art fills the card</div>
-    <div class="mockrow" id="mock-full"></div>
-    <p class="verdict">My pick: art fills the card. It matches the card’s own shape (2.5 × 3.5 in), so the planet plates fit almost uncropped and the gods lose only the top of the arch and the plinth. Wide star charts and the engraved relics sit on their paper ground, which extends to fill any gap. Use “Full card” in the Crop bar to see every image cropped this way.</p>
-  </section>
-</main>
+<main class="wrap" id="board"></main>
 
 <footer class="wrap">
-  <p>Rights: every image is a pre-1930 work. The museum scans (The Met, Rijksmuseum, Library of Congress) are marked public domain or CC0 by the museum. The Jamieson and Dürer star maps are public-domain works too, but I still need to record which scan we use before print.</p>
-  <p>The colour options are previews made in the browser. Whatever you pick, I’ll bake it into the print files at full resolution.</p>
+  <p>Every image is a pre-1930 work. The museum scans (The Met, Rijksmuseum, Library of Congress) are marked public domain or CC0. I still need to record which scans of the Jamieson and Dürer star maps we use before print. Relics E1 to E6 are my engravings, drawn from the museum photos.</p>
+  <p>Foil on screen is a preview. In print, each foil card needs one extra file: the line art as a solid black layer that the shop uses to make the foil stamp. The script that makes these layers is already in the repo.</p>
 </footer>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="filters"></defs></svg>
 
 <script>
 const ELEMENT = { aries:'fire', leo:'fire', sagittarius:'fire', taurus:'earth', virgo:'earth', capricorn:'earth',
   gemini:'air', libra:'air', aquarius:'air', cancer:'water', scorpio:'water', pisces:'water' }
-// ink (lines) → paper (ground) for each look
-const TONES = {
-  sepia: ['#2b1d12', '#f1e7d3'], violet: ['#2a1260', '#efe8fb'],
-  fire: ['#5a140c', '#f7e2d5'], earth: ['#173d22', '#e6eedb'], air: ['#5a4508', '#f7efcd'], water: ['#0f2c52', '#dde8f5'],
-  // sign colours from the card palette (dark → light)
-  aries: ['#341209', '#fbc1b1'], taurus: ['#1e3409', '#d5fbb1'], gemini: ['#342309', '#fbdeb1'], cancer: ['#091c34', '#b1d1fb'],
-  leo: ['#341b09', '#fbd0b1'], virgo: ['#340914', '#fbb1c4'], libra: ['#2a0934', '#eab1fb'], scorpio: ['#340919', '#fbb1cc'],
-  sagittarius: ['#230934', '#deb1fb'], capricorn: ['#09342b', '#b1fbec'], aquarius: ['#092334', '#b1defb'], pisces: ['#150934', '#c5b1fb'],
-}
-
-// [code, file, name, signs, note, warn?]  signs: first one drives the tint
+const RARITY = { A: 'gold', B: 'pearl', C: 'print', D: 'silver', E: 'goldpaper' }
+const DOTS = { aries:[3,2,3], taurus:[3,2,2], gemini:[3,3,2], cancer:[2,2,3], leo:[3,2,3], virgo:[2,3,2],
+  libra:[3,2,3], scorpio:[3,3,2], sagittarius:[3,2,2], capricorn:[2,2,3], aquarius:[2,3,2], pisces:[3,2,3] }
 const SERIES = [
   { k:'A', title:'Guardians', meta:'Caraglio after Rosso Fiorentino · 1526 · The Met, CC0', wide:false,
     note:'One engraver, one frame: every god stands in the same arched niche. The most consistent set we have. A1 to A12 are the picks; A13 to A18 are spares from the same series.',
@@ -180,7 +193,7 @@ const SERIES = [
       ['met-436042','Venus and Cupid','taurus','Cranach · nude'],
     ]},
   { k:'E', title:'Relics', meta:'Coins, cameos and pottery · The Met, CC0', wide:true,
-    note:'Real ancient objects with the signs on them. The museum photos don’t match the prints, so I redrew each one as a line engraving from its photo: parallel hatching that follows the surface, cross-hatching in the shadows, ink on paper. Switch Relics to Photo in the bar to compare.',
+    note:'Real ancient objects with the signs on them. The museum photos don’t match the prints, so I redrew each one as a line engraving from its photo: parallel hatching that follows the surface, cross-hatching in the shadows, ink on paper. ',
     items:[
       ['engraved-248690|met-248690','Phrixus on the golden ram','aries','Greek terracotta, c. 450 BCE'], ['engraved-248032|met-248032','Coin of the Dioscuri','gemini','Roman silver, c. 96 BCE'],
       ['engraved-444860|met-444860','Gemini coin','gemini','Mughal gold, 1618'], ['engraved-444867|met-444867','Leo coin','leo','Mughal gold, 1624'],
@@ -189,57 +202,50 @@ const SERIES = [
 ]
 
 const cap = s => s[0].toUpperCase() + s.slice(1)
+const dots = n => [1, 2, 3].map(i => `<i${i > n ? ' class="o"' : ''}></i>`).join('')
 const board = document.getElementById('board')
 for (const s of SERIES) {
   const sec = document.createElement('section')
   sec.innerHTML = `<div class="shead"><span class="letter">${s.k}</span><h2>${s.title}</h2><span class="meta">${s.meta} · ${s.items.filter(i => i[0]).length} images</span></div><p class="snote">${s.note}</p>`
-  const grid = document.createElement('div'); grid.className = 'grid' + (s.wide ? ' wide' : '')
+  const grid = document.createElement('div'); grid.className = 'grid'
   s.items.forEach(([file, name, sign, note, warn], i) => {
     const code = s.k + (i + 1)
-    const [eng, photo] = (file || '').split('|')
+    const [eng] = (file || '').split('|')
+    const d = DOTS[sign]
     const f = document.createElement('figure'); f.className = 't' + (file ? '' : ' missing')
-    if (photo) { f.dataset.eng = eng; f.dataset.photo = photo }
-    f.dataset.sign = sign
-    f.innerHTML = `<div class="frame"><span class="code">${code}</span>${file ? `<img src="img/${eng}.jpg" alt="${name}" loading="lazy">` : 'Not scanned<br>yet'}</div>
-      <figcaption><b>${name}</b><span class="sg">${cap(sign)} · ${ELEMENT[sign]}</span>${note ? `<span class="nt${warn ? ' w' : ''}">${note}</span>` : ''}</figcaption>`
+    f.innerHTML = `<div class="card" data-series="${s.k}"><span class="code">${code}</span><div class="in">
+        <div class="hd"><span class="sg">${cap(sign)}</span><span class="gd">${name.length > 22 ? '' : name}</span></div>
+        <div class="art">${file ? `<img src="img/${eng}.jpg" alt="${name}" loading="lazy"><div class="foil" style="-webkit-mask-image:url(masks/${eng}.webp);mask-image:url(masks/${eng}.webp)"></div>` : 'Not scanned yet'}</div>
+        <div class="rd"><div>SPARK<span>${dots(d[0])}</span></div><div>CLASH<span>${dots(d[1])}</span></div><div>ALIGN<span>${dots(d[2])}</span></div></div>
+        <div class="ft"><span>ALIGN · PANTHEON</span><span>${code}</span></div>
+      </div></div>
+      <figcaption><b>${name}</b>${note ? `<span class="nt${warn ? ' w' : ''}">${note}</span>` : ''}</figcaption>`
     grid.appendChild(f)
   })
   sec.appendChild(grid); board.appendChild(sec)
 }
 
-const MOCKS = [['A1', 'met-368142', 'Aries', 'aries'], ['B1', 'solis-mars', 'Aries', 'aries'], ['C2', 'urania-taurus', 'Taurus', 'taurus'], ['E4', 'engraved-444867', 'Leo', 'leo']]
-const readings = '<div class="rd"><span>SPARK</span><span>CLASH</span><span>ALIGN</span></div>'
-document.getElementById('mock-sq').innerHTML = MOCKS.map(([c, f, n, sg]) => `<div class="mock" data-sign="${sg}"><div class="in"><span class="code">${c}</span><div class="nm">${n}</div><div class="sq"><img src="img/${f}.jpg" alt="${n}"></div><div class="lines"><i></i><i></i><i></i></div></div></div>`).join('')
-document.getElementById('mock-full').innerHTML = MOCKS.map(([c, f, n, sg]) => `<div class="mock" data-sign="${sg}"><div class="in"><div class="bleed"><img src="img/${f}.jpg" alt="${n}"></div><span class="code">${c}</span><div class="band"><div class="nm">${n}</div>${readings}</div></div></div>`).join('')
+// foil sheen follows the pointer
+board.addEventListener('pointermove', e => {
+  const c = e.target.closest('.card'); if (!c) return
+  const r = c.getBoundingClientRect()
+  c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%')
+  c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%')
+})
 
-// one duotone filter per look: luminance → table from ink to paper
-const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)
-document.getElementById('filters').innerHTML = Object.entries(TONES).map(([k, [ink, paper]]) => {
-  const a = hex(ink), b = hex(paper)
-  const fn = (c) => `<feFunc${c} type="table" tableValues="${a['RGB'.indexOf(c)].toFixed(3)} ${b['RGB'.indexOf(c)].toFixed(3)}"/>`
-  return `<filter id="t-${k}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0 0 0 1 0"/><feComponentTransfer>${fn('R')}${fn('G')}${fn('B')}</feComponentTransfer></filter>`
-}).join('')
-
-const state = { tone: 'orig', even: '0', crop: '0', finish: 'none', relic: 'eng' }
-try { Object.assign(state, JSON.parse(localStorage.getItem('pantheon-board') || '{}')) } catch {}
+const state = { layout: 'sq', fx: 'rarity' }
+try { Object.assign(state, JSON.parse(localStorage.getItem('pantheon-cards') || '{}')) } catch {}
 function apply() {
-  document.body.classList.toggle('crop', state.crop === '1')
-  document.body.classList.toggle('full', state.crop === '2')
-  document.querySelectorAll('figure[data-photo]').forEach(f => { f.querySelector('img').src = `img/${state.relic === 'photo' ? f.dataset.photo : f.dataset.eng}.jpg` })
-  document.body.classList.toggle('grain', state.finish !== 'none')
-  document.body.classList.toggle('vignette', state.finish === 'both')
-  const pre = state.even === '1' ? 'contrast(1.18) brightness(1.04) ' : ''
-  document.querySelectorAll('figure.t, .mock').forEach(f => {
-    const img = f.querySelector('img'); if (!img) return
-    const sign = f.dataset.sign
-    const key = state.tone === 'element' ? ELEMENT[sign] : state.tone === 'sign' ? sign : state.tone
-    img.style.filter = (pre + (key === 'orig' ? '' : `url(#t-${key})`)).trim() || 'none'
+  document.body.classList.toggle('full', state.layout === 'full')
+  document.querySelectorAll('.card').forEach(c => {
+    const fx = state.fx === 'rarity' ? RARITY[c.dataset.series] : state.fx
+    c.className = 'card fx-' + fx
   })
-  for (const id of ['tone', 'even', 'crop', 'finish', 'relic'])
+  for (const id of ['layout', 'fx'])
     document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state[id])))
-  try { localStorage.setItem('pantheon-board', JSON.stringify(state)) } catch {}
+  try { localStorage.setItem('pantheon-cards', JSON.stringify(state)) } catch {}
 }
-for (const id of ['tone', 'even', 'crop', 'finish', 'relic'])
+for (const id of ['layout', 'fx'])
   document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state[id] = b.dataset.v; apply() } })
 apply()
 </script>
