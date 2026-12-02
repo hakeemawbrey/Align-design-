@@ -334,7 +334,7 @@ function frontSimple(s, n) {
 const frontFor = Q.get('style') === 'simple' ? frontSimple : front
 
 /** Seed-of-life linework + the 7-chakra column, as on "Card back · Align". */
-function seedOfLife() {
+function seedOfLife(clean = false) {  // clean: just the logo, no outer ring of circles
   const C = 60, r = 25
   const ring = (off) => Array.from({ length: 6 }, (_, i) => {
     const a = (i * Math.PI) / 3 - Math.PI / 2 + off
@@ -361,10 +361,10 @@ function seedOfLife() {
     </defs>
     <g fill="none" stroke="url(#solStroke)" stroke-width="0.55" opacity="0.7">
       <circle cx="${C}" cy="${C}" r="${r * 2}" stroke-width="0.75"/>
-      <circle cx="${C}" cy="${C}" r="${r * 2 + 3}" stroke-width="0.3" opacity="0.6"/>
+      ${clean ? '' : `<circle cx="${C}" cy="${C}" r="${r * 2 + 3}" stroke-width="0.3" opacity="0.6"/>`}
       <circle cx="${C}" cy="${C}" r="${r}"/>
       ${ring(0).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}
-      ${ring(Math.PI / 6).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" opacity="0.3"/>`).join('')}
+      ${clean ? '' : ring(Math.PI / 6).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" opacity="0.3"/>`).join('')}
     </g>
     ${dots}
   </svg>`
@@ -385,7 +385,7 @@ function back() {
     </div>
     <div class="trim">
       <div class="abs b-mark">Align</div>
-      <div class="abs b-sol b-sol-sm">${seedOfLife()}</div>
+      <div class="abs b-sol b-sol-sm">${seedOfLife(true)}</div>
       <!-- the invite: no personal details, a QR code to comealign.com -->
       <div class="abs b-invite">You’ve been invited<br>to the Align beta</div>
       <div class="abs b-hair b-hair-inv"></div>
