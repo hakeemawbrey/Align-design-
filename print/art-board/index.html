@@ -1,0 +1,204 @@
+<title>Pantheon Art Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: a lightbox. A sticky treatment bar on top applies one look to every image at once;
+     below it, five series laid out as contact sheets, every tile with a code (A1, B3...) to point at. */
+  :root {
+    --bg: #e9e6ee; --mat: #f7f5fa; --panel: #ffffff; --ink: #1d1628; --ink-2: #554c66; --ink-3: #857c96;
+    --line: #d6d0e0; --accent: #5b3fb0; --chip: #1d1628; --chip-ink: #f7f5fa; --warn: #a3501f;
+    --display: 'EB Garamond', Georgia, serif; --label: 'Space Mono', ui-monospace, Menlo, monospace;
+    --body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #121019; --mat: #1c1926; --panel: #191623; --ink: #efe9f6; --ink-2: #b5abc6; --ink-3: #807696;
+    --line: #2d2840; --accent: #a58ef0; --chip: #efe9f6; --chip-ink: #121019; --warn: #f0a070; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #121019; --mat: #1c1926; --panel: #191623; --ink: #efe9f6; --ink-2: #b5abc6; --ink-3: #807696;
+    --line: #2d2840; --accent: #a58ef0; --chip: #efe9f6; --chip-ink: #121019; --warn: #f0a070; color-scheme: dark }
+  @font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400; src: url(fonts/eb-garamond-latin-400-italic.woff2) format('woff2'); }
+  @font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 400; src: url(fonts/eb-garamond-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 400; src: url(fonts/space-mono-latin-400-normal.woff2) format('woff2'); }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--panel); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  header.top { padding-block: 32px 18px; }
+  .eyebrow { font-family: var(--label); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+  h1 { font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(34px, 5.5vw, 52px); line-height: 1; margin: 6px 0 10px; text-wrap: balance; }
+  .lede { margin: 0; color: var(--ink-2); max-width: 70ch; }
+
+  .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--panel); border-block: 1px solid var(--line); }
+  .bar .wrap { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding-block: 10px; }
+  .grp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .grp > span { font-family: var(--label); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); margin-right: 2px; }
+  .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { font: 500 13px/1 var(--body); color: var(--ink-2); background: transparent; border: 0; padding: 8px 11px; cursor: pointer; border-right: 1px solid var(--line); }
+  .seg button:last-child { border-right: 0; }
+  .seg button[aria-pressed="true"] { background: var(--chip); color: var(--chip-ink); }
+  .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  section { padding-block: 30px 6px; }
+  .shead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 4px; }
+  .shead .letter { font-family: var(--label); font-size: 13px; background: var(--chip); color: var(--chip-ink); border-radius: 5px; padding: 2px 7px; }
+  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 3.2vw, 30px); line-height: 1.1; margin: 0; }
+  .meta { font-family: var(--label); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .snote { color: var(--ink-2); margin: 4px 0 14px; max-width: 80ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px; }
+  .grid.wide { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+
+  figure.t { margin: 0; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .frame { position: relative; height: 230px; max-width: 100%; background: var(--mat); border-radius: 4px; overflow: hidden; display: grid; place-items: center; }
+  .wide .frame { height: 200px; }
+  .frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  body.crop .frame { height: auto; aspect-ratio: 1; }
+  body.crop .frame img { object-fit: cover; }
+  body.grain .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.32; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  body.vignette .frame::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; box-shadow: inset 0 0 38px rgba(20, 10, 40, 0.45); }
+  .code { position: absolute; top: 6px; left: 6px; z-index: 2; font-family: var(--label); font-size: 11px; background: var(--chip); color: var(--chip-ink); border-radius: 4px; padding: 1px 6px; }
+  .missing .frame { border: 1.5px dashed var(--line); background: transparent; color: var(--ink-3); font-family: var(--label); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; padding: 10px; }
+  figcaption { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  figcaption b { font-weight: 600; font-size: 14px; }
+  figcaption .sg { font-family: var(--label); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  figcaption .nt { font-size: 12.5px; color: var(--ink-2); }
+  figcaption .nt.w { color: var(--warn); }
+  footer { padding-block: 34px 60px; color: var(--ink-3); font-size: 13px; }
+  footer p { margin: 0 0 6px; max-width: 80ch; }
+</style>
+
+<header class="top wrap">
+  <div class="eyebrow">Align · Pantheon set · art library</div>
+  <h1>Every usable image, side by side</h1>
+  <p class="lede">All the public-domain art we can use for the Pantheon cards, grouped by series. Use the bar to try one look on everything at once, then tell me which treatment to standardise on, and point at any tile by its code (for example “make B4 match A2”, or “drop D7”).</p>
+</header>
+
+<div class="bar"><div class="wrap">
+  <div class="grp"><span>Colour</span><div class="seg" id="tone">
+    <button data-v="orig">Original</button><button data-v="sepia">Ink &amp; paper</button><button data-v="violet">Align violet</button><button data-v="element">By element</button><button data-v="sign">By sign colour</button>
+  </div></div>
+  <div class="grp"><span>Contrast</span><div class="seg" id="even"><button data-v="0">As scanned</button><button data-v="1">Evened out</button></div></div>
+  <div class="grp"><span>Crop</span><div class="seg" id="crop"><button data-v="0">Whole image</button><button data-v="1">Card window</button></div></div>
+  <div class="grp"><span>Finish</span><div class="seg" id="finish"><button data-v="none">Clean</button><button data-v="grain">Grain</button><button data-v="both">Grain + vignette</button></div></div>
+</div></div>
+
+<main class="wrap" id="board"></main>
+
+<footer class="wrap">
+  <p>Rights: every image is a pre-1930 work. The museum scans (The Met, Rijksmuseum, Library of Congress) are marked public domain or CC0 by the museum. The Jamieson and Dürer star maps are public-domain works too, but I still need to record which scan we use before print.</p>
+  <p>The colour options are previews made in the browser. Whatever you pick, I’ll bake it into the print files at full resolution.</p>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="filters"></defs></svg>
+
+<script>
+const ELEMENT = { aries:'fire', leo:'fire', sagittarius:'fire', taurus:'earth', virgo:'earth', capricorn:'earth',
+  gemini:'air', libra:'air', aquarius:'air', cancer:'water', scorpio:'water', pisces:'water' }
+// ink (lines) → paper (ground) for each look
+const TONES = {
+  sepia: ['#2b1d12', '#f1e7d3'], violet: ['#2a1260', '#efe8fb'],
+  fire: ['#5a140c', '#f7e2d5'], earth: ['#173d22', '#e6eedb'], air: ['#5a4508', '#f7efcd'], water: ['#0f2c52', '#dde8f5'],
+  // sign colours from the card palette (dark → light)
+  aries: ['#341209', '#fbc1b1'], taurus: ['#1e3409', '#d5fbb1'], gemini: ['#342309', '#fbdeb1'], cancer: ['#091c34', '#b1d1fb'],
+  leo: ['#341b09', '#fbd0b1'], virgo: ['#340914', '#fbb1c4'], libra: ['#2a0934', '#eab1fb'], scorpio: ['#340919', '#fbb1cc'],
+  sagittarius: ['#230934', '#deb1fb'], capricorn: ['#09342b', '#b1fbec'], aquarius: ['#092334', '#b1defb'], pisces: ['#150934', '#c5b1fb'],
+}
+
+// [code, file, name, signs, note, warn?]  signs: first one drives the tint
+const SERIES = [
+  { k:'A', title:'Guardians', meta:'Caraglio after Rosso Fiorentino · 1526 · The Met, CC0', wide:false,
+    note:'One engraver, one frame: every god stands in the same arched niche. The most consistent set we have. A1 to A12 are the picks; A13 to A18 are spares from the same series.',
+    items:[
+      ['met-368142','Athena','aries'], ['met-368131','Aphrodite','taurus','Nude'], ['met-368132','Apollo','gemini'],
+      ['met-368135','Hermes','cancer'], ['met-368123','Zeus','leo'], ['met-368136','Demeter','virgo'],
+      ['met-368141','Hephaestus','libra'], ['met-368130','Ares','scorpio'], ['met-368134','Artemis','sagittarius'],
+      ['met-368122','Ops, Hestia’s mother','capricorn','Nude · goat at her feet'], ['met-368124','Hera','aquarius','Nude, from behind'], ['met-368125','Poseidon','pisces','Nude'],
+      ['met-368120','Saturn','capricorn','Spare · eating his son',1], ['met-368127','Thetis','pisces','Spare · Cancer or Pisces'],
+      ['met-368128','Pluto','scorpio','Spare'], ['met-368129','Proserpina','virgo','Spare'],
+      ['met-368137','Hercules','leo','Spare · nude, from behind'], ['met-397520','Hebe','gemini','Spare · second impression'],
+    ]},
+  { k:'B', title:'Rulers', meta:'Virgil Solis · The Seven Planets · 1524–62 · Rijksmuseum, CC0', wide:true,
+    note:'Each planet god rides a chariot with the signs it rules drawn in the wheels. Seven plates cover all twelve signs.',
+    items:[
+      ['solis-mars','Mars','aries','Aries, Scorpio'], ['solis-venus','Venus','taurus','Taurus, Libra'], ['solis-mercury','Mercury','gemini','Gemini, Virgo'],
+      ['solis-luna','Luna','cancer','Cancer'], ['solis-sol','Sol','leo','Leo'], ['solis-jupiter','Jupiter','sagittarius','Sagittarius, Pisces'],
+      ['solis-saturn','Saturn','capricorn','Capricorn, Aquarius'],
+    ]},
+  { k:'C', title:'Star Charts', meta:'Urania’s Mirror 1824 · Jamieson 1822 · Dürer 1515 · al-Sufi', wide:true,
+    note:'Constellation art. Urania’s Mirror is hand-coloured and has the most charm; the Library of Congress only has six of its zodiac cards scanned. Jamieson’s atlas, drawn from the same source, covers some of the gaps.',
+    items:[
+      ['urania-aries','Aries','aries','Urania’s Mirror'], ['urania-taurus','Taurus','taurus','Urania’s Mirror'], ['urania-gemini','Gemini','gemini','Urania’s Mirror'],
+      [null,'Cancer','cancer','Urania’s Mirror · not scanned yet'], [null,'Leo','leo','Urania’s Mirror · not scanned yet'],
+      ['urania-virgo','Virgo','virgo','Urania’s Mirror'], [null,'Libra','libra','Urania’s Mirror · not scanned yet'], [null,'Scorpio','scorpio','Urania’s Mirror · not scanned yet'],
+      ['urania-sagittarius','Sagittarius','sagittarius','Urania’s Mirror'], ['urania-capricorn','Capricorn','capricorn','Urania’s Mirror'],
+      [null,'Aquarius','aquarius','Urania’s Mirror · not scanned yet'], [null,'Pisces','pisces','Urania’s Mirror · not scanned yet'],
+      ['jamieson-libra-scorpio','Libra and Scorpio','libra','Jamieson atlas · scan source to confirm',1],
+      ['jamieson-sagittarius','Sagittarius','sagittarius','Jamieson atlas · scan source to confirm',1],
+      ['jamieson-aquarius-capricorn','Aquarius and Capricorn','aquarius','Jamieson atlas · scan source to confirm',1],
+      ['durer-north','Northern sky with the zodiac','leo','Dürer woodcut · scan source to confirm',1],
+      ['met-446297','al-Sufi folio','gemini','Book of the Fixed Stars · The Met'],
+    ]},
+  { k:'D', title:'Myths', meta:'16th–19th century prints and drawings · The Met and Rijksmuseum', wide:true,
+    note:'The story behind each sign. Mixed artists, so these need the most standardising.',
+    items:[
+      ['raimondi-aries','Aries with the ram','aries','Raimondi zodiac series'], ['met-397253','Jason and the dragon','aries','Boyvin · golden fleece'],
+      ['met-341884','Europa and the bull','taurus','Bolognese print'], ['met-663542','Hercules and the Hydra','cancer','Il Robetta · the crab’s myth'],
+      ['met-359451','Jupiter and Astraea','virgo','Giulio Campi'], ['met-342661','Women beneath Libra and Scorpio','libra','Raimondi zodiac series'],
+      ['met-369063','Diana and Orion','scorpio','Bellange'], ['met-336578','The education of Achilles','sagittarius','Delacroix · Chiron'],
+      ['met-372895','Zeus nursed by Amalthea','capricorn','Bonasone'], ['met-360017','Ganymede and the eagle','aquarius','Palumba'],
+      ['met-436042','Venus and Cupid','taurus','Cranach · nude'],
+    ]},
+  { k:'E', title:'Relics', meta:'Coins, cameos and pottery · The Met, CC0', wide:true,
+    note:'Real ancient objects with the signs on them. Photographed in 3D, so colour and lighting vary the most.',
+    items:[
+      ['met-248690','Phrixus on the golden ram','aries','Greek terracotta, c. 450 BCE'], ['met-248032','Coin of the Dioscuri','gemini','Roman silver, c. 96 BCE'],
+      ['met-444860','Gemini coin','gemini','Mughal gold, 1618'], ['met-444867','Leo coin','leo','Mughal gold, 1624'],
+      ['met-256598','Heracles and the lion','leo','Greek amphora, c. 500 BCE'], ['met-253042','Double capricorn cameo','capricorn','Roman sardonyx, Augustus'],
+    ]},
+]
+
+const cap = s => s[0].toUpperCase() + s.slice(1)
+const board = document.getElementById('board')
+for (const s of SERIES) {
+  const sec = document.createElement('section')
+  sec.innerHTML = `<div class="shead"><span class="letter">${s.k}</span><h2>${s.title}</h2><span class="meta">${s.meta} · ${s.items.filter(i => i[0]).length} images</span></div><p class="snote">${s.note}</p>`
+  const grid = document.createElement('div'); grid.className = 'grid' + (s.wide ? ' wide' : '')
+  s.items.forEach(([file, name, sign, note, warn], i) => {
+    const code = s.k + (i + 1)
+    const f = document.createElement('figure'); f.className = 't' + (file ? '' : ' missing')
+    f.dataset.sign = sign
+    f.innerHTML = `<div class="frame"><span class="code">${code}</span>${file ? `<img src="img/${file}.jpg" alt="${name}" loading="lazy">` : 'Not scanned<br>yet'}</div>
+      <figcaption><b>${name}</b><span class="sg">${cap(sign)} · ${ELEMENT[sign]}</span>${note ? `<span class="nt${warn ? ' w' : ''}">${note}</span>` : ''}</figcaption>`
+    grid.appendChild(f)
+  })
+  sec.appendChild(grid); board.appendChild(sec)
+}
+
+// one duotone filter per look: luminance → table from ink to paper
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)
+document.getElementById('filters').innerHTML = Object.entries(TONES).map(([k, [ink, paper]]) => {
+  const a = hex(ink), b = hex(paper)
+  const fn = (c) => `<feFunc${c} type="table" tableValues="${a['RGB'.indexOf(c)].toFixed(3)} ${b['RGB'.indexOf(c)].toFixed(3)}"/>`
+  return `<filter id="t-${k}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0 0 0 1 0"/><feComponentTransfer>${fn('R')}${fn('G')}${fn('B')}</feComponentTransfer></filter>`
+}).join('')
+
+const state = { tone: 'orig', even: '0', crop: '0', finish: 'none' }
+try { Object.assign(state, JSON.parse(localStorage.getItem('pantheon-board') || '{}')) } catch {}
+function apply() {
+  document.body.classList.toggle('crop', state.crop === '1')
+  document.body.classList.toggle('grain', state.finish !== 'none')
+  document.body.classList.toggle('vignette', state.finish === 'both')
+  const pre = state.even === '1' ? 'contrast(1.18) brightness(1.04) ' : ''
+  document.querySelectorAll('figure.t').forEach(f => {
+    const img = f.querySelector('img'); if (!img) return
+    const sign = f.dataset.sign
+    const key = state.tone === 'element' ? ELEMENT[sign] : state.tone === 'sign' ? sign : state.tone
+    img.style.filter = (pre + (key === 'orig' ? '' : `url(#t-${key})`)).trim() || 'none'
+  })
+  for (const id of ['tone', 'even', 'crop', 'finish'])
+    document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state[id])))
+  try { localStorage.setItem('pantheon-board', JSON.stringify(state)) } catch {}
+}
+for (const id of ['tone', 'even', 'crop', 'finish'])
+  document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state[id] = b.dataset.v; apply() } })
+apply()
+</script>
