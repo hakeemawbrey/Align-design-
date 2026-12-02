@@ -1,9 +1,11 @@
 # Guardian print PDFs: 12 gods x 50 numbered cards (№ 01/50 to 50/50), from the 600 dpi renders in cards/.
+# Rarity by number, the same for every god: 01–02 SR (gold on cream), 03–08 UR (pearl), 09–18 GR (gold),
+# 19–30 MR (silver), 31–50 C (print) — 2 / 6 / 10 / 12 / 20 of each god's 50.
 # Each card image is 2.75 x 3.75 in: the 2.5 x 3.5 in card plus 1/8 in bleed. Each god's front is embedded once
 # and the serial is stamped on top, so the PDFs stay small.
 #   Pantheon-Guardians-numbered.pdf       600 fronts, one per page at actual size with crop marks (god order, 01→50)
 #   Pantheon-Guardians-back.pdf           the shared back, one page, same size
-#   Pantheon-Guardians-1-each.pdf         proof: back + one of each front (№ 01/50)
+#   Pantheon-Guardians-1-each.pdf         proof: back + every god in every finish (first number of each rarity)
 #   Pantheon-Guardians-letter-sheets.pdf  letter landscape, 3 x 2 like the SF-01 sheets, fronts then backs (200 pages)
 import glob, os
 from PIL import Image
@@ -12,13 +14,18 @@ from reportlab.pdfgen import canvas
 IN = 72
 CW, CH, B = 2.5 * IN, 3.5 * IN, 0.125 * IN
 RUN = 50
-fronts = sorted(glob.glob('cards/[0-9]*.png'))
-assert len(fronts) == 12, fronts
+RAR = ['C', 'MR', 'GR', 'UR', 'SR']
+rarity = lambda n: 'SR' if n <= 2 else 'UR' if n <= 8 else 'GR' if n <= 18 else 'MR' if n <= 30 else 'C'
+FIRST = {'SR': 1, 'UR': 3, 'GR': 9, 'MR': 19, 'C': 31}
+gods = sorted({os.path.basename(f).rsplit('-', 1)[0] for f in glob.glob('cards/[0-9]*.png')})
+assert len(gods) == 12, gods
 
 def to_jpg(p):                        # one JPEG per card art; reportlab embeds a repeated image once
     q = 'cards/jpg/' + os.path.basename(p)[:-4] + '.jpg'
-    Image.open(p).convert('RGB').save(q, 'JPEG', quality=94, dpi=(600, 600)); return q
-FR = [to_jpg(p) for p in fronts]; BACK = to_jpg('cards/back.png')
+    im = Image.open(p).convert('RGB')               # 600 dpi renders → 400 dpi in the PDF (print shops need 300)
+    im = im.resize((round(im.width * 2 / 3), round(im.height * 2 / 3)), Image.LANCZOS)
+    im.save(q, 'JPEG', quality=88, dpi=(400, 400)); return q
+ART = {(g, r): to_jpg(f'cards/{g}-{r}.png') for g in gods for r in RAR}; BACK = to_jpg('cards/back.png')
 SER = [f'cards/serial/{n:02d}.png' for n in range(1, RUN + 1)]
 
 def marks(c, x, y, ln=0.25 * IN, gap=0.0625 * IN):
@@ -39,9 +46,9 @@ def single(name, items, title):
     for art, n in items: card(c, x, y, art, n); marks(c, x, y); c.showPage()
     c.save()
 
-single('Pantheon-Guardians-numbered.pdf', [(f, n) for f in FR for n in range(1, RUN + 1)], 'Align Pantheon · Guardians · 12 x 50 numbered fronts')
+single('Pantheon-Guardians-numbered.pdf', [(ART[g, rarity(n)], n) for g in gods for n in range(1, RUN + 1)], 'Align Pantheon · Guardians · 12 x 50 numbered fronts')
 single('Pantheon-Guardians-back.pdf', [(BACK, None)], 'Align Pantheon · card back')
-single('Pantheon-Guardians-1-each.pdf', [(BACK, None)] + [(f, 1) for f in FR], 'Align Pantheon · Guardians · proof, one of each')
+single('Pantheon-Guardians-1-each.pdf', [(BACK, None)] + [(ART[g, r], FIRST[r]) for g in gods for r in ['C', 'MR', 'GR', 'UR', 'SR']], 'Align Pantheon · Guardians · proof, every god in every finish')
 
 # letter sheets, laid out exactly like the SF-01 sheets (cards.html view=sheet): letter landscape, 3 x 2 cards packed
 # edge to edge (each 198 x 270 pt with its bleed), centred; crop marks only in the outer margins, lined up with every
@@ -72,8 +79,7 @@ def sheet_marks(c, L=18, GAP=5):
 def label(c, text):
     c.saveState(); c.setFont('Courier', 5.5); c.setFillColorRGB(0.533, 0.533, 0.533)
     c.translate(30, LH / 2); c.rotate(90); c.drawCentredString(0, -2, text); c.restoreState()
-NAMES = [os.path.basename(f)[:-4].split('-')[-1].capitalize() for f in FR]
-all_fronts = [(f, n, NAMES[i]) for i, f in enumerate(FR) for n in range(1, RUN + 1)]
+all_fronts = [(ART[g, rarity(n)], n, g.split('-')[-1].capitalize()) for g in gods for n in range(1, RUN + 1)]
 c = canvas.Canvas('Pantheon-Guardians-letter-sheets.pdf', pagesize=(LW, LH)); c.setTitle('Align Pantheon · Guardians · letter sheets'); c.setAuthor('Align')
 for s in range(0, len(all_fronts), COLS * ROWS):
     chunk = all_fronts[s:s + COLS * ROWS]
