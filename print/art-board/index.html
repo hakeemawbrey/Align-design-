@@ -13,6 +13,7 @@
     --paper: #efe6d4; --cream: #ebe1cb; --card-ink: #f5eefc;
     --pearl: linear-gradient(125deg, #c9b6ef 0%, #f1e3ff 10%, #ffd9ec 20%, #fff1df 30%, #d5e6ff 42%, #ffffff 50%, #e6d4ff 60%, #ffdcef 70%, #fff3e3 80%, #cfe0ff 90%, #c6b3ee 100%);
     --gold: linear-gradient(120deg, #a87b26 0%, #e2b450 16%, #fff0bd 28%, #e8bd5a 40%, #b5862e 52%, #f6d784 66%, #fff7d6 75%, #d09e3c 88%, #a87b26 100%);
+    --gold-rich: linear-gradient(118deg, #4a2e06 0%, #8a5a14 12%, #c08a2c 22%, #f2d27e 27%, #b07a22 33%, #74490e 44%, #5a3808 50%, #9c6a1c 60%, #d9aa4a 69%, #fbe6a6 73%, #b4802a 80%, #7a4e10 91%, #4a2e06 100%);
     --gold-deep: linear-gradient(120deg, #4a300a 0%, #9a6e1e 18%, #e2b95a 30%, #8a611a 44%, #5a3c0e 56%, #c99a3e 70%, #f0d58e 78%, #8a611a 90%, #4a300a 100%);
     --silver: linear-gradient(120deg, #8a919c 0%, #c9d0d9 16%, #ffffff 28%, #a3abb6 40%, #9aa2ad 52%, #e8edf3 66%, #ffffff 75%, #b8c0ca 88%, #8a919c 100%);
   }
@@ -78,6 +79,10 @@
   /* the gods are tall: a narrower box shows head to waist; the faded niche lets the sides fall away */
   .fi.tall { left: 12.5%; right: 12.5%; }
   .fi.tall { -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%); }
+  /* relics are round objects on paper: shown whole, the stock fills around them */
+  .fi.whole { inset: 9% 6%; }
+  .fi.whole img { object-fit: contain; }
+  .fi.whole .foil { -webkit-mask-size: contain !important; mask-size: contain !important; -webkit-mask-position: center !important; mask-position: center !important; }
   .fi .foil { -webkit-mask-size: cover; mask-size: cover; -webkit-mask-position: var(--fp, 50% 40%); mask-position: var(--fp, 50% 40%); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
   .fi .fade { position: absolute; top: 0; bottom: 0; width: 12%; max-width: 18px; }
   .fi .fade.l { left: -1px; background: linear-gradient(90deg, var(--win), transparent); }
@@ -90,7 +95,7 @@
     box-shadow: inset 0 0 0 1px var(--edge), inset 0 0 22px 8px rgba(var(--vig), 0.95);
     background: radial-gradient(ellipse 68% 74% at 50% 42%, transparent 30%, rgba(var(--vig), 0.6) 65%, rgba(var(--vig), 0.97) 100%); }
   .fx-silver .edge, .fx-gold .edge, .fx-pearl .edge { --vig: 14, 7, 34; }
-  .fx-goldpaper .edge { --vig: 70, 48, 14; opacity: 0.75; }
+  .fx-goldpaper .edge { --vig: 96, 66, 22; opacity: 0.45; box-shadow: inset 0 0 0 1px var(--edge); }
   .art::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: 0;
     background: radial-gradient(60% 60% at var(--mx) var(--my), rgba(255, 255, 255, 0.5), transparent 70%); }
   .code { position: absolute; top: -2px; left: -2px; z-index: 4; font-family: var(--label); font-size: 11px; background: var(--chip); color: var(--chip-ink); border-radius: 5px; padding: 1px 6px; }
@@ -106,9 +111,18 @@
   .fx-gold .foil { background-image: var(--gold); }
   .fx-pearl .foil { background-image: var(--pearl); }
   .fx-silver .art, .fx-gold .art, .fx-pearl .art { background: #170c36; }
-  .fx-goldpaper .art { background: var(--cream); }
-  .fx-goldpaper .foil { background-image: var(--gold-deep); filter: drop-shadow(0 0.6px 0 rgba(255, 255, 255, 0.7)) drop-shadow(0 -0.4px 0 rgba(60, 35, 5, 0.5)); }
-  .fx-goldpaper .grain { opacity: 0.35; }
+  /* gold on cream, the top tier: heavy cotton stock, a hot-foil stamp pressed into it, a foil double rule */
+  .fx-goldpaper .art {
+    background:
+      radial-gradient(ellipse 70% 60% at 45% 35%, rgba(255, 250, 236, 0.45), transparent 70%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.35' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.2 0 0 0 0.16 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>"),
+      linear-gradient(160deg, #f1e6cd 0%, #eadcbc 55%, #dfcda8 100%); }
+  .fx-goldpaper .foil { background-image: var(--gold-rich); background-size: 220% 220%;
+    filter: contrast(1.15) saturate(1.15) drop-shadow(0 0.8px 0 rgba(255, 251, 238, 0.95)) drop-shadow(0 -0.7px 0 rgba(84, 54, 10, 0.55)) drop-shadow(0 1.6px 1.4px rgba(92, 62, 14, 0.28)); }
+  .fx-goldpaper .grain { opacity: 0.18; }
+  .fx-goldpaper .art::before { content: ""; position: absolute; inset: 5.5%; inset-inline: 3.6%; z-index: 4; pointer-events: none; border-radius: 2px;
+    border: 1px solid rgba(150, 102, 26, 0.85); outline: 1px solid rgba(150, 102, 26, 0.55); outline-offset: 2px; }
+  .fx-goldpaper .art::after { opacity: 1; mix-blend-mode: soft-light; background: radial-gradient(35% 45% at var(--mx) var(--my), rgba(255, 248, 220, 0.5), transparent 70%); }
 
   .missing .card .art { align-items: center; font-family: var(--label); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245, 238, 252, 0.6); }
   footer { padding-block: 34px 60px; color: var(--ink-3); font-size: 13px; }
@@ -125,7 +139,7 @@
     <span><span class="sw" style="background:var(--silver)"></span><b>Uncommon</b> Myths · silver foil</span>
     <span><span class="sw" style="background:var(--gold)"></span><b>Rare</b> Guardians · gold foil</span>
     <span><span class="sw" style="background:var(--pearl)"></span><b>Ultra</b> Rulers · pearl foil</span>
-    <span><span class="sw" style="background:var(--gold-deep)"></span><b>Secret</b> Relics · gold stamped on cream</span>
+    <span><span class="sw" style="background:var(--gold-rich)"></span><b>Secret</b> Relics · gold stamped on cream</span>
   </div>
 </header>
 
@@ -220,7 +234,7 @@ for (const s of SERIES) {
     const d = DOTS[sign]
     const f = document.createElement('figure'); f.className = 't' + (file ? '' : ' missing')
     f.innerHTML = `<div class="cw"><span class="code">${code}</span><div class="card" data-series="${s.k}" style="background-image:url(base/${sign}.jpg);--edge:${EDGE[sign]}aa">
-        <div class="art">${file ? `<div class="fi${s.k === 'A' ? ' tall' : ''}" style="--fp:${FOCAL[code] || FOCAL[s.k]}"><img src="img/${eng}.jpg" alt="${name}" loading="lazy"><div class="foil" style="-webkit-mask-image:url(masks/${eng}.webp);mask-image:url(masks/${eng}.webp)"></div></div>` : 'Not scanned yet'}<div class="grain"></div><div class="edge"></div></div>
+        <div class="art">${file ? `<div class="fi${s.k === 'A' ? ' tall' : s.k === 'E' ? ' whole' : ''}" style="--fp:${FOCAL[code] || FOCAL[s.k]}"><img src="img/${eng}.jpg" alt="${name}" loading="lazy"><div class="foil" style="-webkit-mask-image:url(masks/${eng}.webp);mask-image:url(masks/${eng}.webp)"></div></div>` : 'Not scanned yet'}<div class="grain"></div><div class="edge"></div></div>
       </div></div>
       <figcaption><b>${name}</b>${note ? `<span class="nt${warn ? ' w' : ''}">${note}</span>` : ''}</figcaption>`
     grid.appendChild(f)
