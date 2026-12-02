@@ -169,6 +169,11 @@
       const sg = SIGNS.find((x) => x.id === q.get('sign')); if (sg) sg.animal = q.get('title')
       if (q.has('pantheon')) Object.assign(EDITION, PANTHEON_EDITION)
     }
+    const c = window.PANTHEON_CARDS?.[q.get('card')]
+    if (c) {
+      Object.assign(SIGNS.find((x) => x.id === c.sign), { animal: c.title, general: c.general, pull: c.pull, push: c.push, align: c.align })
+      Object.assign(EDITION, PANTHEON_EDITION)
+    }
     const p = window.PANTHEON?.[q.get('god')]
     if (!p) return
     Object.assign(SIGNS.find((x) => x.id === p.sign), { animal: p.god, general: p.general, pull: p.pull, push: p.push, align: p.align })
