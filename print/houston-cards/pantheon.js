@@ -7,7 +7,7 @@
 //   align = ALIGN, who you click with, and why (the same signs as the base set)
 // Load with cards.html?god=<id>; the card's top title becomes the god's name.
 
-window.PANTHEON_EDITION = { code: 'PANTHEON · I', run: 125 }
+window.PANTHEON_EDITION = { code: 'HOUSTON · PANTHEON I', run: 125 }
 
 window.PANTHEON = {
   // the twelve guardians
