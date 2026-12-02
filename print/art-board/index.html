@@ -129,6 +129,23 @@
   .fx-goldpaper .art::after { opacity: 1; mix-blend-mode: soft-light; background: radial-gradient(35% 45% at var(--mx) var(--my), rgba(255, 248, 220, 0.5), transparent 70%); }
 
   .missing .card .art { align-items: center; font-family: var(--label); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245, 238, 252, 0.6); }
+  /* matching review: shared sign-off table */
+  .review { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .review .sub { color: var(--ink-2); margin: 2px 0 12px; max-width: 80ch; }
+  .review .status { font-family: var(--label); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; }
+  .tscroll { overflow-x: auto; }
+  table.match { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px; }
+  table.match th { text-align: left; font-family: var(--label); font-size: 10.5px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); padding: 0 10px 8px; border-bottom: 1px solid var(--line); }
+  table.match td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.match tr.ok td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+  table.match .c { font-family: var(--label); font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+  table.match .g { font-weight: 600; white-space: nowrap; }
+  table.match .why { color: var(--ink-2); }
+  table.match label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
+  table.match input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
+  table.match textarea { width: 100%; min-width: 200px; min-height: 38px; resize: vertical; font: 14px/1.4 var(--body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; }
+  table.match textarea:focus-visible, table.match input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  table.match .by { font-size: 12px; color: var(--ink-3); margin-top: 4px; min-height: 1em; }
   footer { padding-block: 34px 60px; color: var(--ink-3); font-size: 13px; }
   footer p { margin: 0 0 6px; max-width: 80ch; }
   @media (prefers-reduced-motion: no-preference) { .foil { transition: background-position 0.25s ease-out; } }
@@ -250,6 +267,74 @@ for (const s of SERIES) {
   })
   sec.appendChild(grid); board.appendChild(sec)
 }
+
+// ---------- matching review: one shared row per guardian, saved in the artifact's db ----------
+const MATCH = [
+  ['A1','Aries','Ares','Mars rules Aries'], ['A2','Taurus','Aphrodite','Venus rules Taurus'], ['A3','Gemini','Hermes','Mercury rules Gemini'],
+  ['A4','Cancer','Artemis','The Moon rules Cancer; Artemis is the moon goddess'], ['A5','Leo','Apollo','The Sun rules Leo; Apollo is the sun god'],
+  ['A6','Virgo','Demeter','Virgo is the harvest maiden'], ['A7','Libra','Athena','Libra is the scales of justice; Athena held the first trial'],
+  ['A8','Scorpio','Hades','Pluto (Hades) is Scorpio’s modern ruler'], ['A9','Sagittarius','Zeus','Jupiter rules Sagittarius'],
+  ['A10','Capricorn','Kronos','Saturn rules Capricorn (plate shows him eating his son; Ops is the gentler spare)'],
+  ['A11','Aquarius','Hera','Aquarius’s ruler Uranus has no plate; Hera is its guardian in Manilius'], ['A12','Pisces','Poseidon','Neptune rules Pisces'],
+]
+const rev = document.createElement('section'); rev.dataset.tab = 'guardians'
+rev.innerHTML = `<div class="review"><div class="shead"><span class="letter">✓</span><h2>Check the matching</h2></div>
+  <p class="sub">One row per guardian card. Tick “Looks right” when the god fits the sign, or leave a note on what to change. Ticks and notes save for everyone who opens this page.</p>
+  <div class="status" id="rv-status" role="status">Loading saved checks…</div>
+  <div class="tscroll"><table class="match"><thead><tr><th>Card</th><th>Sign</th><th>God</th><th>Why they match</th><th>Check</th><th>Notes</th></tr></thead><tbody>${
+    MATCH.map(([c, sg, g, why]) => `<tr data-code="${c}"><td class="c">${c}</td><td>${sg}</td><td class="g">${g}</td><td class="why">${why}</td>
+      <td><label><input type="checkbox" id="ok-${c}" disabled> Looks right</label></td>
+      <td><textarea id="note-${c}" rows="1" placeholder="Feedback…" disabled></textarea><div class="by"></div></td></tr>`).join('')
+  }</tbody></table></div></div>`
+board.prepend(rev)
+
+;(async () => {
+  const status = document.getElementById('rv-status')
+  const [db, user] = await Promise.all([claude.use('db'), claude.use('user')])
+  if (!db) { status.textContent = 'Checks can’t be saved in this view. Open the page signed in to claude.ai to tick rows and leave notes.'; return }
+  const me = user ? await user.id() : null
+  const canWrite = user ? await user.can('data.write') : null
+  const col = db.collection('matching')
+  const rows = {}
+  for (const [c] of MATCH) rows[c] = { tr: rev.querySelector(`tr[data-code="${c}"]`), ok: document.getElementById('ok-' + c), note: document.getElementById('note-' + c) }
+  const editable = canWrite !== false
+  const readOnly = () => { for (const r of Object.values(rows)) { r.ok.disabled = true; r.note.disabled = true } status.textContent = 'You can read the checks. Ask for Contributor access to tick rows or add notes.' }
+  if (editable) for (const r of Object.values(rows)) { r.ok.disabled = false; r.note.disabled = false }
+  else readOnly()
+
+  let saving = Promise.resolve()
+  const save = (c) => { saving = saving.then(async () => {
+    const r = rows[c]
+    try { await col.doc(c).set({ ok: r.ok.checked, note: r.note.value.slice(0, 2000), by: me || '', at: new Date().toISOString() }) }
+    catch (e) { if (e?.code === 'invalid_argument') readOnly(); else status.textContent = 'Couldn’t save that change. Try again in a moment.' }
+  }) }
+  for (const [c] of MATCH) {
+    const r = rows[c]
+    r.ok.addEventListener('change', () => { r.tr.classList.toggle('ok', r.ok.checked); save(c) })
+    let t; r.note.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => save(c), 900) })
+    r.note.addEventListener('blur', () => { clearTimeout(t); save(c) })
+  }
+
+  const timer = setTimeout(() => { status.textContent = 'Can’t reach the saved checks yet. What you see may be out of date.' }, 10000)
+  col.onSnapshot(async (snap) => {
+    if (!snap.metadata.fromCache) clearTimeout(timer)
+    const ids = []
+    for (const d of snap.docs) { const by = d.data()?.by; if (typeof by === 'string' && by) ids.push(by) }
+    const ps = user && ids.length ? await user.profiles([...new Set(ids)]) : {}
+    let done = 0
+    for (const d of snap.docs) {
+      const r = rows[d.id]; if (!r) continue
+      const v = d.data() || {}
+      if (v.ok) done++
+      r.ok.checked = !!v.ok; r.tr.classList.toggle('ok', !!v.ok)
+      if (document.activeElement !== r.note) r.note.value = typeof v.note === 'string' ? v.note : ''
+      const who = v.by ? ((ps[v.by] && ps[v.by].name) || 'Someone') : ''
+      const when = v.at ? new Date(v.at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''
+      r.tr.querySelector('.by').textContent = who ? `${who} · ${when}` : ''
+    }
+    if (editable) status.textContent = `${done} of ${MATCH.length} checked`
+  }, () => { clearTimeout(timer); status.textContent = 'The saved checks stopped updating. Reload the page to see the latest.' })
+})()
 
 // tabs: Guardians first; everything else on its own tab
 function showTab() {
