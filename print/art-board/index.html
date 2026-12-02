@@ -73,9 +73,7 @@
   .fi img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--fp, 50% 40%); }
   /* the gods are tall: a narrower box shows head to waist; the faded niche lets the sides fall away */
   .fi.tall { left: 12.5%; right: 12.5%; }
-  .fx-print .fi.tall::before, .fx-print .fi.tall::after { content: ""; position: absolute; top: 0; bottom: 0; width: 14%; z-index: 1; }
-  .fx-print .fi.tall::before { left: -1px; background: linear-gradient(90deg, #07060a, transparent); }
-  .fx-print .fi.tall::after { right: -1px; background: linear-gradient(270deg, #07060a, transparent); }
+  .fi.tall { -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%); }
   .fi .foil { -webkit-mask-size: cover; mask-size: cover; -webkit-mask-position: var(--fp, 50% 40%); mask-position: var(--fp, 50% 40%); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
   .fi .fade { position: absolute; top: 0; bottom: 0; width: 12%; max-width: 18px; }
   .fi .fade.l { left: -1px; background: linear-gradient(90deg, var(--win), transparent); }
@@ -98,7 +96,7 @@
   .fx-silver .foil { background-image: var(--silver); }
   .fx-gold .foil { background-image: var(--gold); }
   .fx-pearl .foil { background-image: var(--pearl); }
-  .fx-silver .art, .fx-gold .art, .fx-pearl .art { background: radial-gradient(120% 90% at 50% 40%, #2a1660 0%, #120a2a 60%, #07060a 100%); }
+  .fx-silver .art, .fx-gold .art, .fx-pearl .art { background: #170c36; }
   .fx-goldpaper .art { background: var(--cream); }
   .fx-goldpaper .foil { background-image: var(--gold-deep); filter: drop-shadow(0 0.6px 0 rgba(255, 255, 255, 0.7)) drop-shadow(0 -0.4px 0 rgba(60, 35, 5, 0.5)); }
   .fx-goldpaper .grain { opacity: 0.35; }
@@ -146,7 +144,7 @@ const DOTS = { aries:[3,2,3], taurus:[3,2,2], gemini:[3,3,2], cancer:[2,2,3], le
   libra:[3,2,3], scorpio:[3,3,2], sagittarius:[3,2,2], capricorn:[2,2,3], aquarius:[2,3,2], pisces:[3,2,3] }
 const SERIES = [
   { k:'A', title:'Guardians', meta:'Caraglio after Rosso Fiorentino · 1526 · The Met, CC0', wide:false,
-    note:'One engraver, one frame: every god stands in the same arched niche. In the foil effects only the god is foil; the niche behind fades away. A1 to A12 are the picks; A13 to A18 are spares from the same series.',
+    note:'One engraver, one frame: every god stands in the same arched niche. The most consistent set we have. A1 to A12 are the picks; A13 to A18 are spares from the same series.',
     items:[
       ['met-368142','Athena','aries'], ['met-368131','Aphrodite','taurus','Nude'], ['met-368132','Apollo','gemini'],
       ['met-368135','Hermes','cancer'], ['met-368123','Zeus','leo'], ['met-368136','Demeter','virgo'],
