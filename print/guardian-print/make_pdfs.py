@@ -4,7 +4,7 @@
 #   Pantheon-Guardians-numbered.pdf       600 fronts, one per page at actual size with crop marks (god order, 01→50)
 #   Pantheon-Guardians-back.pdf           the shared back, one page, same size
 #   Pantheon-Guardians-1-each.pdf         proof: back + one of each front (№ 01/50)
-#   Pantheon-Guardians-letter-sheets.pdf  letter landscape, 3 x 2, fronts then backs for double-sided printing (200 pages)
+#   Pantheon-Guardians-letter-sheets.pdf  letter landscape, 3 x 2 like the SF-01 sheets, fronts then backs (200 pages)
 import glob, os
 from PIL import Image
 from reportlab.pdfgen import canvas
@@ -43,23 +43,43 @@ single('Pantheon-Guardians-numbered.pdf', [(f, n) for f in FR for n in range(1, 
 single('Pantheon-Guardians-back.pdf', [(BACK, None)], 'Align Pantheon · card back')
 single('Pantheon-Guardians-1-each.pdf', [(BACK, None)] + [(f, 1) for f in FR], 'Align Pantheon · Guardians · proof, one of each')
 
-# letter sheets: 3 x 2 per page, fronts then their backs (mirrored columns, so they line up double-sided)
-LW, LH = 11 * IN, 8.5 * IN
-cols, rows, gx, gy = 3, 2, 0.75 * IN, 0.5 * IN
-tw, th = cols * CW + (cols - 1) * gx, rows * CH + (rows - 1) * gy
-ox, oy = (LW - tw) / 2, (LH - th) / 2
-all_fronts = [(f, n) for f in FR for n in range(1, RUN + 1)]
+# letter sheets, laid out exactly like the SF-01 sheets (cards.html view=sheet): letter landscape, 3 x 2 cards packed
+# edge to edge (each 198 x 270 pt with its bleed), centred; crop marks only in the outer margins, lined up with every
+# trim edge (18 pt long, 5 pt from the grid, 0.5 pt); a grey label up the left edge. Backs mirror the columns.
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+LW, LH = 792, 612
+COLS, ROWS, CELLW, CELLH = 3, 2, CW + 2 * B, CH + 2 * B
+X0, Y0 = (LW - COLS * CELLW) / 2, (LH - ROWS * CELLH) / 2          # from the top-left, as in cards.html
+def top(y): return LH - y                                           # cards.html measures from the top; PDF from the bottom
+def sheet_marks(c, L=18, GAP=5):
+    c.setLineWidth(0.5); c.setStrokeColorRGB(0, 0, 0)
+    for col in range(COLS):
+        for x in (X0 + col * CELLW + B, X0 + col * CELLW + CELLW - B):
+            c.line(x, top(Y0 - GAP - L), x, top(Y0 - GAP))
+            c.line(x, top(Y0 + ROWS * CELLH + GAP), x, top(Y0 + ROWS * CELLH + GAP + L))
+    for row in range(ROWS):
+        for y in (Y0 + row * CELLH + B, Y0 + row * CELLH + CELLH - B):
+            c.line(X0 - GAP - L, top(y), X0 - GAP, top(y))
+            c.line(X0 + COLS * CELLW + GAP, top(y), X0 + COLS * CELLW + GAP + L, top(y))
+def label(c, text):
+    c.saveState(); c.setFont('Courier', 5.5); c.setFillColorRGB(0.533, 0.533, 0.533)
+    c.translate(30, LH / 2); c.rotate(90); c.drawCentredString(0, -2, text); c.restoreState()
+NAMES = [os.path.basename(f)[:-4].split('-')[-1].capitalize() for f in FR]
+all_fronts = [(f, n, NAMES[i]) for i, f in enumerate(FR) for n in range(1, RUN + 1)]
 c = canvas.Canvas('Pantheon-Guardians-letter-sheets.pdf', pagesize=(LW, LH)); c.setTitle('Align Pantheon · Guardians · letter sheets'); c.setAuthor('Align')
-for s in range(0, len(all_fronts), cols * rows):
-    chunk = all_fronts[s:s + cols * rows]
+for s in range(0, len(all_fronts), COLS * ROWS):
+    chunk = all_fronts[s:s + COLS * ROWS]
     for side in ('fronts', 'backs'):
-        for i, (art, n) in enumerate(chunk):
-            col, row = i % cols, i // cols
-            if side == 'backs': col = cols - 1 - col
-            x, y = ox + col * (CW + gx), oy + th - CH - row * (CH + gy)
-            card(c, x, y, art if side == 'fronts' else BACK, n if side == 'fronts' else None); marks(c, x, y, ln=0.15 * IN)
-        c.setFont('Helvetica', 7); c.setFillColorRGB(0.4, 0.4, 0.4)
-        c.drawString(0.4 * IN, 0.3 * IN, f'Align Pantheon · Guardians · sheet {s // 6 + 1} of {len(all_fronts) // 6} · {side}' + (' (print double-sided, flip on long edge)' if side == 'backs' else ''))
+        for i, (art, n, _) in enumerate(chunk):
+            col, row = i % COLS, i // COLS
+            if side == 'backs': col = COLS - 1 - col                 # the grid is centred, so backs line up on either flip
+            x, y = X0 + col * CELLW + B, top(Y0 + row * CELLH + CELLH - B)   # bottom-left of the trim
+            card(c, x, y, art if side == 'fronts' else BACK, n if side == 'fronts' else None)
+        sheet_marks(c)
+        f0, fl = chunk[0], chunk[-1]
+        label(c, f'ALIGN HOUSTON · PANTHEON · FRONTS · {f0[2]} {f0[1]:02d} → {fl[2]} {fl[1]:02d}' if side == 'fronts'
+                 else 'ALIGN HOUSTON · PANTHEON · BACKS (print double-sided)')
         c.showPage()
 c.save()
 for f in sorted(glob.glob('Pantheon-Guardians-*.pdf')): print(f, round(os.path.getsize(f) / 1e6, 1), 'MB')
