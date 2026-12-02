@@ -68,8 +68,10 @@
   /* art window: 14pt in, 37.5pt down, 152 × 95pt, radius 5pt (same numbers as cards.html) */
   .art { position: absolute; left: 7.778%; top: 14.881%; width: 84.444%; height: 37.698%; border-radius: 3.29% / 5.26%; overflow: hidden;
     background: #07060a; display: flex; justify-content: center; }
-  .fi { position: relative; height: 100%; flex: none; }
-  .fi img { display: block; height: 100%; width: auto; }
+  /* zoomed to fill the window; --fp is the point of each image kept in view */
+  .fi { position: absolute; inset: 0; }
+  .fi img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--fp, 50% 40%); }
+  .fi .foil { -webkit-mask-size: cover; mask-size: cover; -webkit-mask-position: var(--fp, 50% 40%); mask-position: var(--fp, 50% 40%); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
   .fi .fade { position: absolute; top: 0; bottom: 0; width: 12%; max-width: 18px; }
   .fi .fade.l { left: -1px; background: linear-gradient(90deg, var(--win), transparent); }
   .fi .fade.r { right: -1px; background: linear-gradient(270deg, var(--win), transparent); }
@@ -105,7 +107,7 @@
 <header class="top wrap">
   <div class="eyebrow">Align · Pantheon set · art library</div>
   <h1>Every usable image, on our card</h1>
-  <p class="lede">Every image placed in our Houston card’s own art window, the same rectangle and layout as the printed cards. Each image shows whole: it fills the window’s height, stays centred and fades into the window at the sides, exactly as the card template does. The effect bar changes how the art prints. The foil effects print the engraving’s own lines in metallic foil; move your pointer over a foil card to catch the light.</p>
+  <p class="lede">Every image placed in our Houston card’s own art window, the same rectangle and layout as the printed cards. Each image is zoomed to fill the window edge to edge, framed on its main figure. The effect bar changes how the art prints. The foil effects print the engraving’s own lines in metallic foil; move your pointer over a foil card to catch the light.</p>
   <div class="ladder">
     <span><span class="sw" style="background:var(--paper)"></span><b>Common</b> Star Charts · print</span>
     <span><span class="sw" style="background:var(--silver)"></span><b>Uncommon</b> Myths · silver foil</span>
@@ -131,6 +133,8 @@
 <script>
 const ELEMENT = { aries:'fire', leo:'fire', sagittarius:'fire', taurus:'earth', virgo:'earth', capricorn:'earth',
   gemini:'air', libra:'air', aquarius:'air', cancer:'water', scorpio:'water', pisces:'water' }
+// the part of each image kept in the window when zoomed: series default, then per-image tweaks
+const FOCAL = { A: '50% 12%', B: '50% 45%', C: '50% 50%', D: '50% 35%', E: '50% 50%' }
 const RARITY = { A: 'gold', B: 'pearl', C: 'print', D: 'silver', E: 'goldpaper' }
 const EDGE = { aries:'#fbc1b1', taurus:'#d5fbb1', gemini:'#fbdeb1', cancer:'#b1d1fb', leo:'#fbd0b1', virgo:'#fbb1c4', libra:'#eab1fb', scorpio:'#fbb1cc', sagittarius:'#deb1fb', capricorn:'#b1fbec', aquarius:'#b1defb', pisces:'#c5b1fb' }
 const DOTS = { aries:[3,2,3], taurus:[3,2,2], gemini:[3,3,2], cancer:[2,2,3], leo:[3,2,3], virgo:[2,3,2],
@@ -200,7 +204,7 @@ for (const s of SERIES) {
     const d = DOTS[sign]
     const f = document.createElement('figure'); f.className = 't' + (file ? '' : ' missing')
     f.innerHTML = `<div class="cw"><span class="code">${code}</span><div class="card" data-series="${s.k}" style="background-image:url(base/${sign}.jpg);--edge:${EDGE[sign]}aa">
-        <div class="art">${file ? `<div class="fi"><img src="img/${eng}.jpg" alt="${name}" loading="lazy"><span class="fade l"></span><span class="fade r"></span><div class="foil" style="-webkit-mask-image:url(masks/${eng}.webp);mask-image:url(masks/${eng}.webp)"></div></div>` : 'Not scanned yet'}<div class="grain"></div><div class="edge"></div></div>
+        <div class="art">${file ? `<div class="fi" style="--fp:${FOCAL[code] || FOCAL[s.k]}"><img src="img/${eng}.jpg" alt="${name}" loading="lazy"><div class="foil" style="-webkit-mask-image:url(masks/${eng}.webp);mask-image:url(masks/${eng}.webp)"></div></div>` : 'Not scanned yet'}<div class="grain"></div><div class="edge"></div></div>
       </div></div>
       <figcaption><b>${name}</b>${note ? `<span class="nt${warn ? ' w' : ''}">${note}</span>` : ''}</figcaption>`
     grid.appendChild(f)
