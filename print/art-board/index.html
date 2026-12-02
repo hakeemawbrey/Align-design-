@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Pantheon Art Board</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -26,6 +27,7 @@
   @font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400; src: url(fonts/eb-garamond-latin-400-italic.woff2) format('woff2'); }
   @font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 400; src: url(fonts/eb-garamond-latin-400-normal.woff2) format('woff2'); }
   @font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 400; src: url(fonts/space-mono-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 700; src: url(fonts/space-mono-latin-700-normal.woff2) format('woff2'); }
   * { box-sizing: border-box; }
   body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
   body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--panel); }
@@ -104,6 +106,12 @@
   .fx-goldpaper .fi { z-index: 1; }
   .art::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: 0;
     background: radial-gradient(60% 60% at var(--mx) var(--my), rgba(255, 255, 255, 0.5), transparent 70%); }
+  /* rarity code, written before the serial: it follows the finish (Print C, Silver MR, Gold GR, Pearl UR, Gold on cream SR).
+     Measured from cards.html: the serial starts 179.94 of 240 px in, its text box at 309.67–318.67 of 336 px. */
+  .rar { position: absolute; right: 25.03%; top: 92.16%; height: 2.68%; display: flex; align-items: center; white-space: nowrap; pointer-events: none;
+    font-family: var(--label); font-size: 2.5556cqw; color: #f2c75c; }
+  .rar b { font-weight: 700; letter-spacing: 0.12em; }
+  .rar span { letter-spacing: 0.14em; }
   .code { position: absolute; top: -2px; left: -2px; z-index: 4; font-family: var(--label); font-size: 11px; background: var(--chip); color: var(--chip-ink); border-radius: 5px; padding: 1px 6px; }
   .t .cw { position: relative; }
 
@@ -176,6 +184,7 @@ const GODCARD = { 'met-368130':'ares', 'met-368131':'aphrodite', 'met-368135':'h
   'met-368136':'demeter', 'met-368142':'athena', 'met-368128':'hades', 'met-368123':'zeus', 'met-368120':'kronos', 'met-368124':'hera',
   'met-368125':'poseidon', 'met-368141':'hephaestus', 'met-368122':'ops', 'met-368127':'thetis', 'met-368129':'proserpina',
   'met-368137':'hercules', 'met-397520':'hebe' }
+const CODE = { print: 'C', silver: 'MR', gold: 'GR', pearl: 'UR', goldpaper: 'SR' }
 const RARITY = { A: 'gold', B: 'pearl', C: 'print', D: 'silver', E: 'goldpaper' }
 const EDGE = { aries:'#fbc1b1', taurus:'#d5fbb1', gemini:'#fbdeb1', cancer:'#b1d1fb', leo:'#fbd0b1', virgo:'#fbb1c4', libra:'#eab1fb', scorpio:'#fbb1cc', sagittarius:'#deb1fb', capricorn:'#b1fbec', aquarius:'#b1defb', pisces:'#c5b1fb' }
 const DOTS = { aries:[3,2,3], taurus:[3,2,2], gemini:[3,3,2], cancer:[2,2,3], leo:[3,2,3], virgo:[2,3,2],
@@ -247,7 +256,7 @@ for (const s of SERIES) {
     const f = document.createElement('figure'); f.className = 't' + (file ? '' : ' missing')
     f.innerHTML = `<div class="cw"><span class="code">${code}</span><div class="card" data-series="${s.k}" style="background-image:url(base/${GODCARD[eng] ? 'god-' + GODCARD[eng] : 'x-' + code}.jpg);--edge:${EDGE[sign]}aa">
         <div class="art">${file ? `<div class="fi${s.k === 'A' ? ' tall' : s.k === 'E' ? ' whole' : ''}" style="--fp:${FOCAL[code] || FOCAL[s.k]}"><img src="img/${eng}.jpg" alt="${name}" loading="lazy"><div class="foil" style="-webkit-mask-image:url(masks/${eng}.webp);mask-image:url(masks/${eng}.webp)"></div></div>` : 'Not scanned yet'}<div class="grain"></div><div class="edge"></div></div>
-      </div></div>
+      <div class="rar"><b></b><span>&nbsp;·&nbsp;</span></div></div></div>
       <figcaption><b>${name}</b>${note ? `<span class="nt${warn ? ' w' : ''}">${note}</span>` : ''}</figcaption>`
     grid.appendChild(f)
   })
@@ -288,6 +297,7 @@ function apply() {
   document.querySelectorAll('.grid .card').forEach(c => {
     const fx = state.fx === 'rarity' ? RARITY[c.dataset.series] : state.fx
     c.className = 'card fx-' + fx
+    const r = c.querySelector('.rar b'); if (r) r.textContent = CODE[fx]
   })
   for (const id of ['fx'])
     document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state[id])))
