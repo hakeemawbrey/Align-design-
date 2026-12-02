@@ -151,7 +151,13 @@
 <script>
   // ?god=<id>: a Pantheon card. The guardian's name and copy replace the sign's, under the Pantheon edition.
   ;(() => {
-    const p = window.PANTHEON?.[new URLSearchParams(location.search).get('god')]
+    const q = new URLSearchParams(location.search)
+    // ?title=<name>&pantheon=1: any other Pantheon card, titled with the figure in its art
+    if (q.has('title')) {
+      const sg = SIGNS.find((x) => x.id === q.get('sign')); if (sg) sg.animal = q.get('title')
+      if (q.has('pantheon')) Object.assign(EDITION, PANTHEON_EDITION)
+    }
+    const p = window.PANTHEON?.[q.get('god')]
     if (!p) return
     Object.assign(SIGNS.find((x) => x.id === p.sign), { animal: p.god, general: p.general, pull: p.pull, push: p.push, align: p.align })
     Object.assign(EDITION, PANTHEON_EDITION)

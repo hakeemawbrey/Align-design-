@@ -242,7 +242,7 @@ for (const s of SERIES) {
     const [eng] = (file || '').split('|')
     const d = DOTS[sign]
     const f = document.createElement('figure'); f.className = 't' + (file ? '' : ' missing')
-    f.innerHTML = `<div class="cw"><span class="code">${code}</span><div class="card" data-series="${s.k}" style="background-image:url(base/${GODCARD[eng] ? 'god-' + GODCARD[eng] : sign}.jpg);--edge:${EDGE[sign]}aa">
+    f.innerHTML = `<div class="cw"><span class="code">${code}</span><div class="card" data-series="${s.k}" style="background-image:url(base/${GODCARD[eng] ? 'god-' + GODCARD[eng] : 'x-' + code}.jpg);--edge:${EDGE[sign]}aa">
         <div class="art">${file ? `<div class="fi${s.k === 'A' ? ' tall' : s.k === 'E' ? ' whole' : ''}" style="--fp:${FOCAL[code] || FOCAL[s.k]}"><img src="img/${eng}.jpg" alt="${name}" loading="lazy"><div class="foil" style="-webkit-mask-image:url(masks/${eng}.webp);mask-image:url(masks/${eng}.webp)"></div></div>` : 'Not scanned yet'}<div class="grain"></div><div class="edge"></div></div>
       </div></div>
       <figcaption><b>${name}</b>${note ? `<span class="nt${warn ? ' w' : ''}">${note}</span>` : ''}</figcaption>`
