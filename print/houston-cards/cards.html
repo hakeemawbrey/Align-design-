@@ -153,7 +153,7 @@
 const Q = new URLSearchParams(location.search)
 const VIEW = Q.get('view') || 'proof'
 // art sets: figure (Kit · Figures, default), aura (Kit · Aura photos), cute and glow (the SF art sheets)
-const ART = ['aura', 'cute', 'glow'].includes(Q.get('art')) ? Q.get('art') : 'figure'
+const ART = ['aura', 'cute', 'glow', 'pantheon'].includes(Q.get('art')) ? Q.get('art') : 'figure'
 const ONLY = Q.get('sign')
 const pad = (n) => String(n).padStart(Math.max(2, String(EDITION.run).length), '0')
 // figure art: the Figma originals (Kit · Figures), trimmed of grid gutters; aura art: the app's copies
