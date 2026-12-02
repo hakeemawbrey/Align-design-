@@ -71,6 +71,11 @@
   /* zoomed to fill the window; --fp is the point of each image kept in view */
   .fi { position: absolute; inset: 0; }
   .fi img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--fp, 50% 40%); }
+  /* the gods are tall: a narrower box shows head to waist; the faded niche lets the sides fall away */
+  .fi.tall { left: 12.5%; right: 12.5%; }
+  .fx-print .fi.tall::before, .fx-print .fi.tall::after { content: ""; position: absolute; top: 0; bottom: 0; width: 14%; z-index: 1; }
+  .fx-print .fi.tall::before { left: -1px; background: linear-gradient(90deg, #07060a, transparent); }
+  .fx-print .fi.tall::after { right: -1px; background: linear-gradient(270deg, #07060a, transparent); }
   .fi .foil { -webkit-mask-size: cover; mask-size: cover; -webkit-mask-position: var(--fp, 50% 40%); mask-position: var(--fp, 50% 40%); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
   .fi .fade { position: absolute; top: 0; bottom: 0; width: 12%; max-width: 18px; }
   .fi .fade.l { left: -1px; background: linear-gradient(90deg, var(--win), transparent); }
@@ -134,14 +139,14 @@
 const ELEMENT = { aries:'fire', leo:'fire', sagittarius:'fire', taurus:'earth', virgo:'earth', capricorn:'earth',
   gemini:'air', libra:'air', aquarius:'air', cancer:'water', scorpio:'water', pisces:'water' }
 // the part of each image kept in the window when zoomed: series default, then per-image tweaks
-const FOCAL = { A: '50% 2%', B: '50% 45%', C: '50% 50%', D: '50% 35%', E: '50% 50%' }
+const FOCAL = { A: '50% 1%', B: '50% 45%', C: '50% 50%', D: '50% 35%', E: '50% 50%' }
 const RARITY = { A: 'gold', B: 'pearl', C: 'print', D: 'silver', E: 'goldpaper' }
 const EDGE = { aries:'#fbc1b1', taurus:'#d5fbb1', gemini:'#fbdeb1', cancer:'#b1d1fb', leo:'#fbd0b1', virgo:'#fbb1c4', libra:'#eab1fb', scorpio:'#fbb1cc', sagittarius:'#deb1fb', capricorn:'#b1fbec', aquarius:'#b1defb', pisces:'#c5b1fb' }
 const DOTS = { aries:[3,2,3], taurus:[3,2,2], gemini:[3,3,2], cancer:[2,2,3], leo:[3,2,3], virgo:[2,3,2],
   libra:[3,2,3], scorpio:[3,3,2], sagittarius:[3,2,2], capricorn:[2,2,3], aquarius:[2,3,2], pisces:[3,2,3] }
 const SERIES = [
   { k:'A', title:'Guardians', meta:'Caraglio after Rosso Fiorentino · 1526 · The Met, CC0', wide:false,
-    note:'One engraver, one frame: every god stands in the same arched niche. The most consistent set we have. A1 to A12 are the picks; A13 to A18 are spares from the same series.',
+    note:'One engraver, one frame: every god stands in the same arched niche. In the foil effects only the god is foil; the niche behind fades away. A1 to A12 are the picks; A13 to A18 are spares from the same series.',
     items:[
       ['met-368142','Athena','aries'], ['met-368131','Aphrodite','taurus','Nude'], ['met-368132','Apollo','gemini'],
       ['met-368135','Hermes','cancer'], ['met-368123','Zeus','leo'], ['met-368136','Demeter','virgo'],
@@ -204,7 +209,7 @@ for (const s of SERIES) {
     const d = DOTS[sign]
     const f = document.createElement('figure'); f.className = 't' + (file ? '' : ' missing')
     f.innerHTML = `<div class="cw"><span class="code">${code}</span><div class="card" data-series="${s.k}" style="background-image:url(base/${sign}.jpg);--edge:${EDGE[sign]}aa">
-        <div class="art">${file ? `<div class="fi" style="--fp:${FOCAL[code] || FOCAL[s.k]}"><img src="img/${eng}.jpg" alt="${name}" loading="lazy"><div class="foil" style="-webkit-mask-image:url(masks/${eng}.webp);mask-image:url(masks/${eng}.webp)"></div></div>` : 'Not scanned yet'}<div class="grain"></div><div class="edge"></div></div>
+        <div class="art">${file ? `<div class="fi${s.k === 'A' ? ' tall' : ''}" style="--fp:${FOCAL[code] || FOCAL[s.k]}"><img src="img/${eng}.jpg" alt="${name}" loading="lazy"><div class="foil" style="-webkit-mask-image:url(masks/${eng}.webp);mask-image:url(masks/${eng}.webp)"></div></div>` : 'Not scanned yet'}<div class="grain"></div><div class="edge"></div></div>
       </div></div>
       <figcaption><b>${name}</b>${note ? `<span class="nt${warn ? ' w' : ''}">${note}</span>` : ''}</figcaption>`
     grid.appendChild(f)
