@@ -435,6 +435,8 @@ function back() {
 }
 
 const signs = ONLY ? SIGNS.filter((s) => s.id === ONLY) : SIGNS
+// ?serialonly=1: only the serial (and rarity code) is drawn, on a transparent card, to stamp numbers onto a shared render
+if (Q.has('serialonly')) document.head.appendChild(el(`<style>.card, .card * { visibility: hidden !important; } .serial, .serial * { visibility: visible !important; } html, body { background: transparent !important; }</style>`))
 
 if (VIEW === 'ground') {
   // one sign's background at panel size (render.mjs saves it to grounds/<sign>.jpg)
