@@ -129,6 +129,9 @@
   .fx-goldpaper .art::after { opacity: 1; mix-blend-mode: soft-light; background: radial-gradient(35% 45% at var(--mx) var(--my), rgba(255, 248, 220, 0.5), transparent 70%); }
 
   .missing .card .art { align-items: center; font-family: var(--label); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245, 238, 252, 0.6); }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: 28px; }
+  @media (max-width: 560px) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+  .pair .card { --win: #07060a; --edge: #fbc1b1aa; }
   footer { padding-block: 34px 60px; color: var(--ink-3); font-size: 13px; }
   footer p { margin: 0 0 6px; max-width: 80ch; }
   @media (prefers-reduced-motion: no-preference) { .foil { transition: background-position 0.25s ease-out; } }
@@ -149,7 +152,7 @@
 
 <div class="bar"><div class="wrap">
   <div class="tabs" role="tablist">
-    <a href="#guardians" role="tab" data-tab="guardians">Guardians</a><a href="#other-art" role="tab" data-tab="other-art">Everything else</a>
+    <a href="#guardians" role="tab" data-tab="guardians">Guardians</a><a href="#other-art" role="tab" data-tab="other-art">Everything else</a><a href="#card-back" role="tab" data-tab="card-back">Card back</a>
   </div>
   <div class="grp"><span>Effect</span><div class="seg" id="fx">
     <button data-v="rarity">By rarity</button><button data-v="print">Print</button><button data-v="silver">Silver foil</button><button data-v="gold">Gold foil</button><button data-v="pearl">Pearl foil</button><button data-v="goldpaper">Gold on cream</button>
@@ -251,9 +254,20 @@ for (const s of SERIES) {
   sec.appendChild(grid); board.appendChild(sec)
 }
 
+// card back: the same back for every card, shown beside a front
+const backSec = document.createElement('section'); backSec.dataset.tab = 'card-back'
+backSec.innerHTML = `<div class="shead"><span class="letter">B</span><h2>Card back</h2><span class="meta">Same back on every card · 2.5 × 3.5 in</span></div>
+  <p class="snote">Every card shares this back: the Align logo, the beta invite and a QR code to comealign.com, inside the same pearl border as the fronts. Shown here beside a front so you can see the pair.</p>
+  <div class="pair">
+    <figure class="t"><div class="card" style="background-image:url(base/back.jpg)"></div><figcaption><b>Back</b><span class="nt">QR code opens comealign.com</span></figcaption></figure>
+    <figure class="t"><div class="card fx-print" style="background-image:url(base/god-ares.jpg)"><div class="art"><div class="fi tall" style="--fp:50% 1%"><img src="img/met-368130.jpg" alt="Ares"></div><div class="grain"></div><div class="edge"></div></div></div><figcaption><b>Front</b><span class="nt">A1 · Ares, printed</span></figcaption></figure>
+  </div>`
+board.appendChild(backSec)
+
 // tabs: Guardians first; everything else on its own tab
 function showTab() {
-  const t = location.hash === '#other-art' ? 'other-art' : 'guardians'
+  const t = ['#other-art', '#card-back'].includes(location.hash) ? location.hash.slice(1) : 'guardians'
+  document.querySelector('.bar .grp').hidden = t === 'card-back'
   document.querySelectorAll('#board section').forEach(sec => { sec.hidden = sec.dataset.tab !== t })
   document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-selected', String(a.dataset.tab === t)))
 }
@@ -271,7 +285,7 @@ board.addEventListener('pointermove', e => {
 const state = { fx: 'rarity' }
 try { Object.assign(state, JSON.parse(localStorage.getItem('pantheon-cards-2') || '{}')) } catch {}
 function apply() {
-  document.querySelectorAll('.card').forEach(c => {
+  document.querySelectorAll('.grid .card').forEach(c => {
     const fx = state.fx === 'rarity' ? RARITY[c.dataset.series] : state.fx
     c.className = 'card fx-' + fx
   })
