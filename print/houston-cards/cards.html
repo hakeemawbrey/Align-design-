@@ -147,6 +147,16 @@
   .page-lbl { position: absolute; left: 30pt; top: 306pt; transform: translate(-50%, -50%) rotate(-90deg); white-space: nowrap; font: 5.5pt var(--mono); color: #888; letter-spacing: 0.1em; }
 </style>
 <script src="signs.js"></script>
+<script src="pantheon.js"></script>
+<script>
+  // ?god=<id>: a Pantheon card. The guardian's name and copy replace the sign's, under the Pantheon edition.
+  ;(() => {
+    const p = window.PANTHEON?.[new URLSearchParams(location.search).get('god')]
+    if (!p) return
+    Object.assign(SIGNS.find((x) => x.id === p.sign), { animal: p.god, general: p.general, pull: p.pull, push: p.push, align: p.align })
+    Object.assign(EDITION, PANTHEON_EDITION)
+  })()
+</script>
 </head>
 <body>
 <script>

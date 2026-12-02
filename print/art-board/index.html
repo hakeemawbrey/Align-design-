@@ -168,6 +168,11 @@ const ELEMENT = { aries:'fire', leo:'fire', sagittarius:'fire', taurus:'earth', 
   gemini:'air', libra:'air', aquarius:'air', cancer:'water', scorpio:'water', pisces:'water' }
 // the part of each image kept in the window when zoomed: series default, then per-image tweaks
 const FOCAL = { A: '50% 1%', B: '50% 45%', C: '50% 50%', D: '50% 35%', E: '50% 50%' }
+// Guardians use their own Pantheon card (name and copy written for the god); see houston-cards/pantheon.js
+const GODCARD = { 'met-368142':'athena', 'met-368131':'aphrodite', 'met-368132':'apollo', 'met-368135':'hermes', 'met-368123':'zeus',
+  'met-368136':'demeter', 'met-368141':'hephaestus', 'met-368130':'ares', 'met-368134':'artemis', 'met-368122':'ops', 'met-368124':'hera',
+  'met-368125':'poseidon', 'met-368120':'saturn', 'met-368127':'thetis', 'met-368128':'pluto', 'met-368129':'proserpina',
+  'met-368137':'hercules', 'met-397520':'hebe' }
 const RARITY = { A: 'gold', B: 'pearl', C: 'print', D: 'silver', E: 'goldpaper' }
 const EDGE = { aries:'#fbc1b1', taurus:'#d5fbb1', gemini:'#fbdeb1', cancer:'#b1d1fb', leo:'#fbd0b1', virgo:'#fbb1c4', libra:'#eab1fb', scorpio:'#fbb1cc', sagittarius:'#deb1fb', capricorn:'#b1fbec', aquarius:'#b1defb', pisces:'#c5b1fb' }
 const DOTS = { aries:[3,2,3], taurus:[3,2,2], gemini:[3,3,2], cancer:[2,2,3], leo:[3,2,3], virgo:[2,3,2],
@@ -237,7 +242,7 @@ for (const s of SERIES) {
     const [eng] = (file || '').split('|')
     const d = DOTS[sign]
     const f = document.createElement('figure'); f.className = 't' + (file ? '' : ' missing')
-    f.innerHTML = `<div class="cw"><span class="code">${code}</span><div class="card" data-series="${s.k}" style="background-image:url(base/${sign}.jpg);--edge:${EDGE[sign]}aa">
+    f.innerHTML = `<div class="cw"><span class="code">${code}</span><div class="card" data-series="${s.k}" style="background-image:url(base/${GODCARD[eng] ? 'god-' + GODCARD[eng] : sign}.jpg);--edge:${EDGE[sign]}aa">
         <div class="art">${file ? `<div class="fi${s.k === 'A' ? ' tall' : s.k === 'E' ? ' whole' : ''}" style="--fp:${FOCAL[code] || FOCAL[s.k]}"><img src="img/${eng}.jpg" alt="${name}" loading="lazy"><div class="foil" style="-webkit-mask-image:url(masks/${eng}.webp);mask-image:url(masks/${eng}.webp)"></div></div>` : 'Not scanned yet'}<div class="grain"></div><div class="edge"></div></div>
       </div></div>
       <figcaption><b>${name}</b>${note ? `<span class="nt${warn ? ' w' : ''}">${note}</span>` : ''}</figcaption>`
