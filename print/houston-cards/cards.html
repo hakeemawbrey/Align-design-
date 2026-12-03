@@ -178,6 +178,7 @@
     if (!p) return
     Object.assign(SIGNS.find((x) => x.id === p.sign), { animal: p.god, general: p.general, pull: p.pull, push: p.push, align: p.align })
     Object.assign(EDITION, PANTHEON_EDITION)
+    if (/^\d{1,3}$/.test(q.get('run') || '')) EDITION.run = Number(q.get('run'))   // ?run=15: a smaller print run, e.g. the reverse set
   })()
 </script>
 </head>
