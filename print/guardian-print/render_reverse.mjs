@@ -13,8 +13,8 @@ async function shot(q, file, transparent = false) {
   await p.goto(`${T}&${q}`); await p.waitForSelector('body[data-ready="1"]'); await p.waitForLoadState('networkidle')
   await p.screenshot({ path: `${out}/${file}`, type: 'png', omitBackground: transparent, clip: await p.locator('.card').boundingBox() })
 }
-for (const [i, [g, sign]] of GODS.entries())
-  await shot(`side=front&sign=${sign}&god=${g}&noserial=1&artimg=../guardian-print/art/${g}-RHART.jpg`, `${String(i + 1).padStart(2, '0')}-${sign}-${g}-RHBASE.png`)
+
+// 01–05 are the reverse holo (RH); 06–15 are plain mirrored cards (M)
 for (let n = 1; n <= RUN; n++)
-  await shot(`side=front&sign=aries&god=ares&rarity=RH&run=${RUN}&n=${n}&serialonly=1`, `serial-rh/${String(n).padStart(2, '0')}.png`, true)
+  await shot(`side=front&sign=aries&god=ares&rarity=${n <= 5 ? 'RH' : 'M'}&run=${RUN}&n=${n}&serialonly=1`, `serial-rh/${String(n).padStart(2, '0')}.png`, true)
 await b.close(); console.log('done')

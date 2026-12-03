@@ -1,4 +1,5 @@
-# Reverse set: 12 gods x 15 cards, № 01/15–15/15, each with mirrored ink art and reverse-holo foil (rarity code RH).
+# Reverse set: 12 gods x 15 cards, № 01/15–15/15, all with mirrored ink art.
+# 01–05 are reverse holo (foil on the card body, code RH); 06–15 are plain mirrored cards (code M).
 #   Pantheon-Reverse-numbered.pdf       180 fronts, one per page at actual size with crop marks
 #   Pantheon-Reverse-letter-sheets.pdf  letter, 8 per page (4 x 2), fronts then backs, margin crop marks (46 pages)
 # The back is the same Pantheon back (Pantheon-Guardians-back.pdf).
@@ -12,7 +13,8 @@ def to_jpg(p):
     im = Image.open(p).convert('RGB'); im = im.resize((round(im.width * 2 / 3), round(im.height * 2 / 3)), Image.LANCZOS)
     im.save(q, 'JPEG', quality=88, dpi=(400, 400)); return q
 gods = sorted(os.path.basename(f)[:-7] for f in glob.glob('cards/[0-9]*-RH.png')); assert len(gods) == 12, gods
-ART = {g: to_jpg(f'cards/{g}-RH.png') for g in gods}; BACK = to_jpg('cards/back.png')
+ART = {g: to_jpg(f'cards/{g}-RH.png') for g in gods}; PLAIN = {g: to_jpg(f'cards/{g}-RHBASE.png') for g in gods}; BACK = to_jpg('cards/back.png')
+art = lambda g, n: ART[g] if n <= 5 else PLAIN[g]
 SER = [f'cards/serial-rh/{n:02d}.png' for n in range(1, RUN + 1)]
 def card(c, x, y, art, n=None):
     c.drawImage(art, x - B, y - B, CW + 2 * B, CH + 2 * B)
@@ -27,7 +29,7 @@ PW, PH = 3.25 * IN, 4.25 * IN
 c = canvas.Canvas('Pantheon-Reverse-numbered.pdf', pagesize=(PW, PH)); c.setTitle('Align Pantheon · Reverse holo · 12 x 15 numbered fronts'); c.setAuthor('Align')
 for g in gods:
     for n in range(1, RUN + 1):
-        x, y = (PW - CW) / 2, (PH - CH) / 2; card(c, x, y, ART[g], n); marks(c, x, y); c.showPage()
+        x, y = (PW - CW) / 2, (PH - CH) / 2; card(c, x, y, art(g, n), n); marks(c, x, y); c.showPage()
 c.save()
 # letter sheets: same layout as the guardian sheets (8 per page, cards butted, margin marks only)
 LW, LH = 792, 612; COLS, ROWS = 4, 2; GW, GH = COLS * CW, ROWS * CH; X0, Y0 = (LW - GW) / 2, (LH - GH) / 2
@@ -41,7 +43,7 @@ def tile(c, x, y, col, row, art, n):
     l = B if col == 0 else 0; r = B if col == COLS - 1 else 0; btm = B if row == ROWS - 1 else 0; tp = B if row == 0 else 0
     c.saveState(); pth = c.beginPath(); pth.rect(x - l, y - btm, CW + l + r, CH + btm + tp); c.clipPath(pth, stroke=0, fill=0)
     card(c, x, y, art, n); c.restoreState()
-fronts = [(ART[g], n, g.split('-')[-1].capitalize()) for g in gods for n in range(1, RUN + 1)]
+fronts = [(art(g, n), n, g.split('-')[-1].capitalize()) for g in gods for n in range(1, RUN + 1)]
 PER = COLS * ROWS; pages = (len(fronts) + PER - 1) // PER
 c = canvas.Canvas('Pantheon-Reverse-letter-sheets.pdf', pagesize=(LW, LH)); c.setTitle('Align Pantheon · Reverse holo · letter sheets, 8 per page'); c.setAuthor('Align')
 for s in range(0, len(fronts), PER):
