@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Officiant Script</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE tender, calm, readable at arm's length
+   IDEA the officiant's folded booklet, one page per part of the ceremony
+   PICTURE the cover: names set large inside a fine double frame
+   COLOUR white paper, deep sage ink accent, soft gray for other people's lines
+   TYPE Cormorant Garamond for names and headings, Lora for reading; LAYOUT one centred column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141715);--ink:light-dark(#1b1d1c,#ecefec);--acc:light-dark(#3f5a4a,#9fc2ac);--soft:light-dark(#6b6f6d,#9aa19d);--line:light-dark(#d9e0db,#2e3531);--card:light-dark(#f6f8f6,#1b1f1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Lora,Georgia,serif;overflow-x:clip}
+.cover{padding:clamp(28px,6vw,72px) 16px;display:grid;place-items:center}
+.frame{width:min(520px,100%);border:1px solid var(--acc);outline:1px solid var(--acc);outline-offset:6px;padding:clamp(28px,6vw,56px) 20px;text-align:center}
+.frame .k{font-size:15px;color:var(--soft);font-style:italic}
+.frame h1{font:500 clamp(44px,9vw,72px)/1.02 'Cormorant Garamond',serif;margin:.25em 0;text-wrap:balance}
+.frame h1 i{display:block;color:var(--acc);font-size:.6em}
+.frame p{margin:.2em 0;font-size:16px}.frame .cast{color:var(--soft);font-size:15px;margin-top:1em}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-block:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(4vw,12px)}
+nav a{flex:none;color:var(--acc);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:20px;min-height:44px}nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
+main{max-width:680px;margin:0 auto;padding:8px 18px 64px}
+section{padding-top:28px}
+h2{font:500 30px/1.1 'Cormorant Garamond',serif;color:var(--acc);display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 16px}
+h2 .n{font-size:20px;width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid var(--acc);border-radius:50%;align-self:center}
+h2 .t{margin-left:auto;font:14px Lora,serif;color:var(--soft);white-space:nowrap}
+p{margin:0 0 .9em}.cue{color:var(--soft);font-style:italic;font-size:16px}.cue::before{content:"→ "}
+blockquote{margin:0 0 1em;padding-left:18px;border-left:2px solid var(--acc);font-style:italic}
+.other{background:var(--card);color:var(--soft);font-size:16px;padding:12px 14px;border-radius:8px;margin:0 0 1em}
+.other .who{display:block;font-weight:600;color:var(--ink);font-size:14px;margin-bottom:2px}
+.repeat{padding-left:22px;font-style:italic;line-height:1.85}.big{font-weight:600;font-size:20px}
+.end{text-align:center;color:var(--acc);font-size:28px;margin-top:16px}
+.print{max-width:680px;margin:0 auto 48px;padding:16px 18px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+</style></head><body>
+<header class="cover"><div class="frame"><div class="k">Officiant's script</div><h1>Shelby <i>&amp;</i> Logan</h1>
+<p>December 5 · Hudson Bend Ranch</p><p>About 21 minutes</p><p class="cast">Officiant Alyssa · Bridesmaid Ainsley · Groomsmen Alex &amp; Ryan</p></div></header>
+<nav><a href="#s1">1. Processional</a><a href="#s2">2. Welcome</a><a href="#s3">3. Our Story</a><a href="#s4">4. Time Capsule</a><a href="#s5">5. Promises</a><a href="#s6">6. Rings</a><a href="#s7">7. Pronouncement</a><a href="#s8">8. Recessional</a></nav>
+<main>
+
+<section id="s1"><h2><span class="n">1</span> Processional <span class="t">~3 min</span></h2>
+  <p class="cue">Music.</p>
+</section>
+
+<section id="s2"><h2><span class="n">2</span> Welcome <span class="t">~2 min</span></h2>
+  <p>Hello, everyone, and welcome. We're so glad everyone was able to make it out here for this very special day.</p>
+  <p>Shelby and Logan are about to make a promise to each other, and they're so happy you're here to witness it. Thank you all for being here to share this day with them.</p>
+</section>
+
+<section id="s3"><h2><span class="n">3</span> Our Story <span class="t">~3 min</span></h2>
+  <p>As an older sister, it's a bit surreal to see your younger sibling get older, fall in love, and marry their person.</p>
+  <p>In my head, she's still the 14-year-old girl who <em>DID</em> donkey-kick me in the chest when I tried to wake her up for school. Logan, I hope she's never done that to you.</p>
+  <p>But Shelby, as you stand here before me, you're not 14 anymore. You're a bright, creative, beautiful young woman who found Logan — a funny, reliable, and overall amazing man to be the person you spend your life with.</p>
+  <p>Both of you made a lot of choices to be here today — to choose one another every morning, to choose love each day, and to choose to make compromises for the happiness and well-being of your partner.</p>
+  <p>Love and marriage are decisions you have to make every day. But I've seen you choose each other over and over. You love, support, and cherish each other.</p>
+  <p>As counter-intuitive as it sounds, marriage isn't just about love — it's about weathering every emotion, storm, and happiness with your partner. Laughter comes with sorrow; excitement comes with apathy; health comes with times of sickness; and prosperity comes with hard times.</p>
+  <p>What both of you are doing today is choosing the person you want to stand by your side through all of these things.</p>
+  <p class="quote-intro">As Louis de Bernières wrote,</p>
+  <blockquote>
+  <p>“Love is a temporary madness, it erupts like volcanoes and then subsides. And when it subsides you have to make a decision. You have to work out whether your roots have so entwined together that it is inconceivable that you should ever part. Because this is what love is.</p>
+  <p>Love is not breathlessness, it is not excitement, it is not the promulgation of promises of eternal passion. That is just being in love, which any fool can do.</p>
+  <p>Love itself is what is left over when being in love has burned away, and this is both an art and a fortunate accident.</p>
+  <p>Those that truly love have roots that grow towards each other underground, and, when all the pretty blossoms have fallen from their branches, they find that they are one tree and not two.”</p>
+  </blockquote>
+  <p>We will now move to the part of the ceremony that includes all of you — the time capsule!</p>
+</section>
+
+<section id="s4"><h2><span class="n">4</span> Time Capsule &amp; Private Vows <span class="t">~5 min</span></h2>
+  <div class="other"><span class="who">Alex</span> Shelby and Logan are sealing a time capsule to open on their first anniversary, and they'd love a note from each of you. You'll find a card and a pen with you. Write whatever feels right: advice, a memory, a wish for their first year.</div>
+  <div class="other"><span class="who">Ryan</span> While you write, they'll say their vows to each other. Those are just for them, so you'll hear music instead of words. Take your time. When the music fades, we'll come down each aisle to collect your cards.</div>
+  <p class="cue">Private vows with music. Wait for the music to fade.</p>
+</section>
+
+<section id="s5"><h2><span class="n">5</span> Public Promises <span class="t">~2 min</span></h2>
+  <p>You guys said your vows in private, and now you will affirm them in front of all the witnesses you chose to be here today.</p>
+  <p>Please take each other's hands.</p>
+  <p>Shelby, do you take Logan as your lawfully wedded husband, your partner in life, to love, to laugh with, and to choose, every day?</p>
+  <div class="other short"><span class="who">Shelby</span> I do.</div>
+  <p>Logan, do you take Shelby as your lawfully wedded wife, as your partner in life, to love, to laugh with, and to choose, every day?</p>
+  <div class="other short"><span class="who">Logan</span> I do.</div>
+</section>
+
+<section id="s6"><h2><span class="n">6</span> Rings <span class="t">~2 min</span></h2>
+  <p>Can I please have the rings.</p>
+  <p>Shelby and Logan, the ring is an unbroken circle, symbolizing a love that has no beginning and no end. As you wear these rings, let them be a daily reminder of the promises you make to each other today.</p>
+  <div class="ring">
+    <p>Shelby, please take this ring and repeat after me:</p>
+    <p class="repeat">I give you this ring<br>as a sign of my love,<br>faithfulness, and commitment,<br>for today, tomorrow,<br>and all the days to come.</p>
+  </div>
+  <div class="ring">
+    <p>Logan, please take this ring and repeat after me:</p>
+    <p class="repeat">I give you this ring<br>as a sign of my love,<br>faithfulness, and commitment,<br>for today, tomorrow,<br>and all the days to come.</p>
+  </div>
+</section>
+
+<section id="s7"><h2><span class="n">7</span> Pronouncement &amp; Kiss <span class="t">~1 min</span></h2>
+  <p>By the power vested in me by the State of Texas and 30 seconds on the Universal Life Church website, I'm delighted to say that you are married.</p>
+  <p class="big">Logan, you may now kiss your bride!</p>
+  <p class="cue">After the kiss:</p>
+  <p class="big">Friends and family, I present to you for the first time as a married couple, Shelby and Logan!</p>
+</section>
+
+<section id="s8"><h2><span class="n">8</span> Recessional <span class="t">~1 min</span></h2>
+  <p class="cue">Music.</p>
+  <div class="end">❦</div>
+</section>
+</main>
+<p class="print">Her lines are in full black; others' lines are in the gray boxes. For printing, use the PDF cards or booklets from the chat.</p>
+</body></html>
