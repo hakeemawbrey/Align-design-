@@ -21,7 +21,7 @@
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--page); }
   .post { position: relative; width: 1080px; height: 1350px; padding: 36px; color: var(--ink);
-    display: grid; gap: 14px; grid-template-columns: repeat(12, 1fr); grid-template-rows: 470px 320px 236px 210px; }
+    display: grid; gap: 14px; grid-template-columns: repeat(12, 1fr); grid-template-rows: 404px 312px 306px 216px; }
   .tile { position: relative; overflow: hidden; border-radius: 26px; background: var(--night); }
   .grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
@@ -32,20 +32,21 @@
   .rays { position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% 92%, rgba(236,214,255,.10) 0deg .55deg, transparent .55deg 3.3deg);
     -webkit-mask-image: radial-gradient(70% 90% at 50% 92%, #000 0%, rgba(0,0,0,.5) 55%, transparent 90%); }
   .stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff4d8; }
-  .hero header { position: absolute; top: 40px; left: 0; right: 0; text-align: center; }
+  .hero header { position: absolute; top: 32px; left: 0; right: 0; text-align: center; }
   .hero .label { color: var(--lav); padding-left: .26em; }
-  .hero h1 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 64px; line-height: 1.02; margin-top: 12px;
+  .hero h1 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 58px; line-height: 1.02; margin-top: 12px;
     background: linear-gradient(118deg, #c99a4a 0%, #f3d996 30%, #fff1cc 45%, #dcb060 62%, #f2d894 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .fan { position: absolute; left: 50%; top: 200px; width: 0; height: 0; }
-  .fan img { position: absolute; width: 128px; left: -64px; top: 0; border-radius: 8px; transform-origin: 50% 760px;
+  .fan { position: absolute; left: 50%; top: 178px; width: 0; height: 0; }
+  .fan img { position: absolute; width: 116px; left: -58px; top: 0; border-radius: 8px; transform-origin: 50% 700px;
     box-shadow: 0 14px 26px rgba(4,0,16,.6); }
 
+  .corner { position: absolute; top: 36px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--lav); opacity: .7; }
   /* SR: cream stock, the card large, gold-ink type */
   .sr { grid-column: 1 / 8; background: radial-gradient(90% 120% at 22% 50%, #f7efdc 0%, var(--cream) 55%, #e2d2ad 100%); color: var(--sepia); }
   .sr .burst { position: absolute; left: 160px; top: 50%; width: 900px; height: 900px; transform: translate(-50%, -50%);
     background: repeating-conic-gradient(from 0deg, rgba(122,82,34,.10) 0deg .6deg, transparent .6deg 3.6deg);
     -webkit-mask-image: radial-gradient(closest-side, #000 10%, rgba(0,0,0,.4) 45%, transparent 75%); }
-  .sr img.card { position: absolute; left: 52px; top: 26px; width: 192px; border-radius: 11px; transform: rotate(-4deg);
+  .sr img.card { position: absolute; left: 54px; top: 24px; width: 186px; border-radius: 11px; transform: rotate(-4deg);
     box-shadow: 0 2px 3px rgba(60,38,8,.25), 0 26px 40px rgba(60,38,8,.32); }
   .sr .copy { position: absolute; left: 300px; right: 30px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; }
   .sr .label { color: var(--brown); }
@@ -62,8 +63,21 @@
   .macro .cap .label { color: var(--brown); display: block; margin-bottom: 4px; }
   .macro .cap .t { font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.1; }
 
+  /* the twelve guardians */
+  .gods { grid-column: 1 / -1; background: var(--night-2); display: flex; flex-direction: column; padding: 16px 16px 16px; gap: 12px; }
+  .gods .head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 6px; }
+  .gods .head .label { color: var(--lav); }
+  .gods .head .t { font-family: var(--serif); font-style: italic; font-size: 22px; }
+  .gods .grid { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 1fr 1fr; gap: 8px; }
+  .god { position: relative; overflow: hidden; border-radius: 12px; background: #0e0624; }
+  .god img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+  .god .nm { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px; display: flex; justify-content: space-between; align-items: baseline;
+    background: linear-gradient(to top, rgba(10,4,26,.92) 40%, rgba(10,4,26,0)); }
+  .god .nm b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 17px; color: var(--ink); }
+  .god .nm span { font-family: var(--mono); font-size: 8.5px; letter-spacing: .14em; color: var(--lav); text-transform: uppercase; }
+
   /* readings */
-  .read { grid-column: 1 / 7; background: #2a1257; display: flex; flex-direction: column; }
+  .read { grid-column: 8 / -1; background: #2a1257; display: flex; flex-direction: column; }
   .read .head { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 24px 10px; background: var(--night-2); }
   .read .head .label { color: var(--lav); }
   .read .head .t { font-family: var(--serif); font-style: italic; font-size: 19px; }
@@ -78,13 +92,16 @@
   .serial img { width: 100%; border-radius: 10px; display: block; }
 
   /* ladder */
-  .ladder { grid-column: 1 / -1; background: var(--night); display: flex; align-items: center; gap: 30px; padding: 0 30px; }
+  .ladder { grid-column: 1 / 8; background: var(--night); display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 0 22px; }
+  .ladder .head { display: flex; justify-content: space-between; align-items: baseline; }
+  .ladder .head .t { font-family: var(--serif); font-style: italic; font-size: 22px; }
+  .ladder .head .label { color: var(--lav); }
   .ladder .intro { width: 240px; flex: none; display: flex; flex-direction: column; gap: 8px; }
   .ladder .intro .t { font-family: var(--serif); font-style: italic; font-size: 34px; line-height: 1; }
   .ladder .intro .label { color: var(--lav); line-height: 1.7; }
   .ladder .intro .credit { font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em; color: var(--lav); opacity: .6; text-transform: uppercase; margin-top: 10px; line-height: 1.6; }
-  .tiers { flex: 1; display: flex; justify-content: space-between; align-items: flex-end; }
-  .tier { width: 100px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .tiers { display: flex; justify-content: space-between; align-items: flex-end; }
+  .tier { width: 88px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
   .tier img { width: 100%; border-radius: 7px; box-shadow: 0 10px 18px rgba(4,0,16,.55); }
   .tier .code { font-family: var(--mono); font-weight: 700; font-size: 17px; letter-spacing: .1em; color: var(--gold); line-height: 1; margin-top: 4px; }
   .tier .n { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; color: var(--lav); }
@@ -96,6 +113,7 @@
     <div class="rays"></div><div class="stars" id="stars"></div>
     <header><div class="label">Align · Houston · Pantheon</div><h1>The stars have aligned<br>in the Pantheon</h1></header>
     <div class="fan" id="fan"></div>
+    <div class="corner" style="left:28px">After Caraglio, 1526</div><div class="corner" style="right:28px">comealign.com</div>
   </section>
 
   <section class="tile sr grain">
@@ -114,23 +132,15 @@
     <div class="cap"><span class="label">Up close</span><span class="t">Engraved in 1526, stamped in gold</span></div>
   </section>
 
-  <section class="tile read">
-    <div class="head"><span class="label">Spark · Clash · Align</span><span class="t">Written for every god</span></div>
-    <div class="pic"><img src="img/d-read.jpg" alt=""></div>
-  </section>
 
-  <section class="tile serial grain">
-    <div class="label">Numbered</div>
-    <div class="num">01–50<small>× 12 GODS</small></div>
-    <img src="img/d-serial.jpg" alt="">
+
+  <section class="tile gods grain">
+    <div class="head"><span class="label">The twelve guardians</span><span class="t">One god for every sign</span></div>
+    <div class="grid"><div class="god"><img src="img/p-ares.jpg" alt=""><div class="nm"><b>Ares</b><span>Aries</span></div></div><div class="god"><img src="img/p-aphrodite.jpg" alt=""><div class="nm"><b>Aphrodite</b><span>Taurus</span></div></div><div class="god"><img src="img/p-hermes.jpg" alt=""><div class="nm"><b>Hermes</b><span>Gemini</span></div></div><div class="god"><img src="img/p-artemis.jpg" alt=""><div class="nm"><b>Artemis</b><span>Cancer</span></div></div><div class="god"><img src="img/p-apollo.jpg" alt=""><div class="nm"><b>Apollo</b><span>Leo</span></div></div><div class="god"><img src="img/p-demeter.jpg" alt=""><div class="nm"><b>Demeter</b><span>Virgo</span></div></div><div class="god"><img src="img/p-athena.jpg" alt=""><div class="nm"><b>Athena</b><span>Libra</span></div></div><div class="god"><img src="img/p-hades.jpg" alt=""><div class="nm"><b>Hades</b><span>Scorpio</span></div></div><div class="god"><img src="img/p-zeus.jpg" alt=""><div class="nm"><b>Zeus</b><span>Sagittarius</span></div></div><div class="god"><img src="img/p-kronos.jpg" alt=""><div class="nm"><b>Kronos</b><span>Capricorn</span></div></div><div class="god"><img src="img/p-hera.jpg" alt=""><div class="nm"><b>Hera</b><span>Aquarius</span></div></div><div class="god"><img src="img/p-poseidon.jpg" alt=""><div class="nm"><b>Poseidon</b><span>Pisces</span></div></div></div>
   </section>
 
   <section class="tile ladder grain">
-    <div class="intro">
-      <div class="t">Five finishes</div>
-      <div class="label">One god, five ways<br>to pull him</div>
-      <div class="credit">Engravings after Caraglio, 1526<br>comealign.com</div>
-    </div>
+    <div class="head"><span class="t">Five finishes</span><span class="label">Numbered 01–50 · 600 cards</span></div>
     <div class="tiers">
       <div class="tier"><img src="img/zeus-C.jpg" alt=""><span class="code">C</span><span class="n">20 of 50</span></div>
       <div class="tier"><img src="img/zeus-MR.jpg" alt=""><span class="code">MR</span><span class="n">12 of 50</span></div>
@@ -139,12 +149,17 @@
       <div class="tier sr2"><img src="img/zeus-SR.jpg" alt=""><span class="code">SR</span><span class="n">2 of 50</span></div>
     </div>
   </section>
+
+  <section class="tile read">
+    <div class="head"><span class="label">Spark · Clash · Align</span><span class="t">Written for every god</span></div>
+    <div class="pic"><img src="img/d-read.jpg" alt=""></div>
+  </section>
 </div>
 <script>
   const gods = ['ares','aphrodite','hermes','artemis','apollo','demeter','athena','hades','zeus','kronos','hera','poseidon']
   const fan = document.getElementById('fan')
   gods.forEach((g, i) => {
-    const a = -27 + i * (54 / 11)
+    const a = -25 + i * (50 / 11)
     const img = document.createElement('img'); img.src = `img/g-${g}.jpg`; img.alt = g
     img.style.transform = `rotate(${a}deg)`; img.style.zIndex = 20 - Math.abs(i - 5.5) * 2 | 0
     fan.appendChild(img)
