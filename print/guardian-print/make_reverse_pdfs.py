@@ -1,12 +1,12 @@
-# Reverse set: 12 gods x 15 cards, № 01/15–15/15, all with mirrored ink art.
-# 01–05 are reverse holo (foil on the card body, code RH); 06–15 are plain mirrored cards (code M).
+# Reverse set: 12 gods x 10 cards, № 01/10–10/10, all with mirrored ink art.
+# 01–03 are reverse holo (foil on the card body, code RH); 04–10 are plain mirrored cards (code M).
 #   Pantheon-Reverse-numbered.pdf       180 fronts, one per page at actual size with crop marks
 #   Pantheon-Reverse-letter-sheets.pdf  letter, 8 per page (4 x 2), fronts then backs, margin crop marks (46 pages)
 # The back is the same Pantheon back (Pantheon-Guardians-back.pdf).
 import glob, os, importlib.util, sys
 from PIL import Image
 from reportlab.pdfgen import canvas
-IN = 72; CW, CH, B = 2.5 * IN, 3.5 * IN, 0.125 * IN; RUN = 15
+IN = 72; CW, CH, B = 2.5 * IN, 3.5 * IN, 0.125 * IN; RUN = 10
 os.makedirs('cards/jpg', exist_ok=True)
 def to_jpg(p):
     q = 'cards/jpg/' + os.path.basename(p)[:-4] + '.jpg'
@@ -14,7 +14,7 @@ def to_jpg(p):
     im.save(q, 'JPEG', quality=88, dpi=(400, 400)); return q
 gods = sorted(os.path.basename(f)[:-7] for f in glob.glob('cards/[0-9]*-RH.png')); assert len(gods) == 12, gods
 ART = {g: to_jpg(f'cards/{g}-RH.png') for g in gods}; PLAIN = {g: to_jpg(f'cards/{g}-RHBASE.png') for g in gods}; BACK = to_jpg('cards/back.png')
-art = lambda g, n: ART[g] if n <= 5 else PLAIN[g]
+art = lambda g, n: ART[g] if n <= 3 else PLAIN[g]
 SER = [f'cards/serial-rh/{n:02d}.png' for n in range(1, RUN + 1)]
 def card(c, x, y, art, n=None):
     c.drawImage(art, x - B, y - B, CW + 2 * B, CH + 2 * B)
@@ -26,7 +26,7 @@ def marks(c, x, y, ln=0.25 * IN, gap=0.0625 * IN):
     for ty in (y, y + CH):
         for tx, d in ((x, -1), (x + CW, 1)): c.line(tx + d * (B + gap), ty, tx + d * (B + gap + ln), ty)
 PW, PH = 3.25 * IN, 4.25 * IN
-c = canvas.Canvas('Pantheon-Reverse-numbered.pdf', pagesize=(PW, PH)); c.setTitle('Align Pantheon · Reverse holo · 12 x 15 numbered fronts'); c.setAuthor('Align')
+c = canvas.Canvas('Pantheon-Reverse-numbered.pdf', pagesize=(PW, PH)); c.setTitle('Align Pantheon · Reverse holo · 12 x 10 numbered fronts'); c.setAuthor('Align')
 for g in gods:
     for n in range(1, RUN + 1):
         x, y = (PW - CW) / 2, (PH - CH) / 2; card(c, x, y, art(g, n), n); marks(c, x, y); c.showPage()
