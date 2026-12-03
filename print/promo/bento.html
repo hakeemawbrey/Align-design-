@@ -1,0 +1,156 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Align Pantheon bento</title>
+<style>
+  /* 1080 x 1350 (4:5). A bento of borderless tiles on a deep night ground:
+       hero    the headline over the 12 guardians fanned on a sunburst
+       SR      the Secret Rare as the hero card, on its own cream stock with oversized gold-ink type (epic by scale
+               and material, no glow)
+       macro   the gold stamping up close, from the 600 dpi print file
+       read    Spark / Clash / Align up close        serial   the numbering up close
+       ladder  one god in all five finishes, with how many of each 50 exist */
+  @font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400; src: url(fonts/eb-garamond-latin-400-italic.woff2) format('woff2'); }
+  @font-face { font-family: 'Space Mono'; font-weight: 400; src: url(fonts/space-mono-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Space Mono'; font-weight: 700; src: url(fonts/space-mono-latin-700-normal.woff2) format('woff2'); }
+  :root {
+    --page: #0b0519; --night: #190c3a; --night-2: #120830; --ink: #f4ecdf; --lav: #c9b6f5; --gold: #e9bd5c;
+    --cream: #efe4ca; --sepia: #3a2508; --brown: #7a5222;
+    --gold-ink: linear-gradient(118deg, #6e4510 0%, #b17c27 22%, #e4b85a 40%, #8f5e17 58%, #c9973d 78%, #6e4510 100%);
+    --serif: 'EB Garamond', Georgia, serif; --mono: 'Space Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--page); }
+  .post { position: relative; width: 1080px; height: 1350px; padding: 36px; color: var(--ink);
+    display: grid; gap: 14px; grid-template-columns: repeat(12, 1fr); grid-template-rows: 470px 320px 236px 210px; }
+  .tile { position: relative; overflow: hidden; border-radius: 26px; background: var(--night); }
+  .grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .label { font-family: var(--mono); font-size: 11px; letter-spacing: .26em; text-transform: uppercase; }
+
+  /* hero */
+  .hero { grid-column: 1 / -1; background: radial-gradient(75% 85% at 50% 92%, #4b20a3 0%, #2a1166 40%, #160934 75%, #100626 100%); }
+  .rays { position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% 92%, rgba(236,214,255,.10) 0deg .55deg, transparent .55deg 3.3deg);
+    -webkit-mask-image: radial-gradient(70% 90% at 50% 92%, #000 0%, rgba(0,0,0,.5) 55%, transparent 90%); }
+  .stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff4d8; }
+  .hero header { position: absolute; top: 40px; left: 0; right: 0; text-align: center; }
+  .hero .label { color: var(--lav); padding-left: .26em; }
+  .hero h1 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 64px; line-height: 1.02; margin-top: 12px;
+    background: linear-gradient(118deg, #c99a4a 0%, #f3d996 30%, #fff1cc 45%, #dcb060 62%, #f2d894 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .fan { position: absolute; left: 50%; top: 200px; width: 0; height: 0; }
+  .fan img { position: absolute; width: 128px; left: -64px; top: 0; border-radius: 8px; transform-origin: 50% 760px;
+    box-shadow: 0 14px 26px rgba(4,0,16,.6); }
+
+  /* SR: cream stock, the card large, gold-ink type */
+  .sr { grid-column: 1 / 8; background: radial-gradient(90% 120% at 22% 50%, #f7efdc 0%, var(--cream) 55%, #e2d2ad 100%); color: var(--sepia); }
+  .sr .burst { position: absolute; left: 160px; top: 50%; width: 900px; height: 900px; transform: translate(-50%, -50%);
+    background: repeating-conic-gradient(from 0deg, rgba(122,82,34,.10) 0deg .6deg, transparent .6deg 3.6deg);
+    -webkit-mask-image: radial-gradient(closest-side, #000 10%, rgba(0,0,0,.4) 45%, transparent 75%); }
+  .sr img.card { position: absolute; left: 52px; top: 26px; width: 192px; border-radius: 11px; transform: rotate(-4deg);
+    box-shadow: 0 2px 3px rgba(60,38,8,.25), 0 26px 40px rgba(60,38,8,.32); }
+  .sr .copy { position: absolute; left: 300px; right: 30px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; }
+  .sr .label { color: var(--brown); }
+  .sr .big { font-family: var(--mono); font-weight: 700; font-size: 118px; line-height: .86; letter-spacing: .02em; margin-left: -6px;
+    background: var(--gold-ink); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sr .line { font-family: var(--serif); font-style: italic; font-size: 31px; line-height: 1.08; }
+  .sr .fine { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--brown); line-height: 1.6; }
+
+  /* macro */
+  .macro { grid-column: 8 / -1; background: var(--cream); }
+  .macro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+  .macro .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 22px 20px; color: var(--sepia);
+    background: linear-gradient(to top, rgba(239,228,202,.97) 35%, rgba(239,228,202,0)); }
+  .macro .cap .label { color: var(--brown); display: block; margin-bottom: 4px; }
+  .macro .cap .t { font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.1; }
+
+  /* readings */
+  .read { grid-column: 1 / 7; background: #2a1257; display: flex; flex-direction: column; }
+  .read .head { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 24px 10px; background: var(--night-2); }
+  .read .head .label { color: var(--lav); }
+  .read .head .t { font-family: var(--serif); font-style: italic; font-size: 19px; }
+  .read .pic { position: relative; flex: 1; overflow: hidden; }
+  .read .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 0 50%; }
+
+  /* serial */
+  .serial { grid-column: 7 / -1; background: var(--night-2); display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 0 26px; }
+  .serial .label { color: var(--lav); }
+  .serial .num { font-family: var(--serif); font-style: italic; font-size: 58px; line-height: .95; }
+  .serial .num small { font-family: var(--mono); font-style: normal; font-size: 14px; letter-spacing: .14em; color: var(--lav); margin-left: 6px; }
+  .serial img { width: 100%; border-radius: 10px; display: block; }
+
+  /* ladder */
+  .ladder { grid-column: 1 / -1; background: var(--night); display: flex; align-items: center; gap: 30px; padding: 0 30px; }
+  .ladder .intro { width: 240px; flex: none; display: flex; flex-direction: column; gap: 8px; }
+  .ladder .intro .t { font-family: var(--serif); font-style: italic; font-size: 34px; line-height: 1; }
+  .ladder .intro .label { color: var(--lav); line-height: 1.7; }
+  .ladder .intro .credit { font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em; color: var(--lav); opacity: .6; text-transform: uppercase; margin-top: 10px; line-height: 1.6; }
+  .tiers { flex: 1; display: flex; justify-content: space-between; align-items: flex-end; }
+  .tier { width: 100px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .tier img { width: 100%; border-radius: 7px; box-shadow: 0 10px 18px rgba(4,0,16,.55); }
+  .tier .code { font-family: var(--mono); font-weight: 700; font-size: 17px; letter-spacing: .1em; color: var(--gold); line-height: 1; margin-top: 4px; }
+  .tier .n { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; color: var(--lav); }
+  .tier.sr2 .code { background: linear-gradient(118deg, #c99a4a, #f6dc95 45%, #d6a64c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tier.sr2 .n { color: var(--gold); }
+</style>
+<div class="post">
+  <section class="tile hero grain">
+    <div class="rays"></div><div class="stars" id="stars"></div>
+    <header><div class="label">Align · Houston · Pantheon</div><h1>The stars have aligned<br>in the Pantheon</h1></header>
+    <div class="fan" id="fan"></div>
+  </section>
+
+  <section class="tile sr grain">
+    <div class="burst"></div>
+    <img class="card" src="img/zeus-SR.jpg" alt="Zeus, Secret Rare">
+    <div class="copy">
+      <div class="label">Secret Rare</div>
+      <div class="big">SR</div>
+      <div class="line">Only two of each god.</div>
+      <div class="fine">№ 01 &amp; 02 of 50<br>Gold stamped on cream stock</div>
+    </div>
+  </section>
+
+  <section class="tile macro">
+    <img src="img/d-macro.jpg" alt="">
+    <div class="cap"><span class="label">Up close</span><span class="t">Engraved in 1526, stamped in gold</span></div>
+  </section>
+
+  <section class="tile read">
+    <div class="head"><span class="label">Spark · Clash · Align</span><span class="t">Written for every god</span></div>
+    <div class="pic"><img src="img/d-read.jpg" alt=""></div>
+  </section>
+
+  <section class="tile serial grain">
+    <div class="label">Numbered</div>
+    <div class="num">01–50<small>× 12 GODS</small></div>
+    <img src="img/d-serial.jpg" alt="">
+  </section>
+
+  <section class="tile ladder grain">
+    <div class="intro">
+      <div class="t">Five finishes</div>
+      <div class="label">One god, five ways<br>to pull him</div>
+      <div class="credit">Engravings after Caraglio, 1526<br>comealign.com</div>
+    </div>
+    <div class="tiers">
+      <div class="tier"><img src="img/zeus-C.jpg" alt=""><span class="code">C</span><span class="n">20 of 50</span></div>
+      <div class="tier"><img src="img/zeus-MR.jpg" alt=""><span class="code">MR</span><span class="n">12 of 50</span></div>
+      <div class="tier"><img src="img/zeus-GR.jpg" alt=""><span class="code">GR</span><span class="n">10 of 50</span></div>
+      <div class="tier"><img src="img/zeus-UR.jpg" alt=""><span class="code">UR</span><span class="n">6 of 50</span></div>
+      <div class="tier sr2"><img src="img/zeus-SR.jpg" alt=""><span class="code">SR</span><span class="n">2 of 50</span></div>
+    </div>
+  </section>
+</div>
+<script>
+  const gods = ['ares','aphrodite','hermes','artemis','apollo','demeter','athena','hades','zeus','kronos','hera','poseidon']
+  const fan = document.getElementById('fan')
+  gods.forEach((g, i) => {
+    const a = -27 + i * (54 / 11)
+    const img = document.createElement('img'); img.src = `img/g-${g}.jpg`; img.alt = g
+    img.style.transform = `rotate(${a}deg)`; img.style.zIndex = 20 - Math.abs(i - 5.5) * 2 | 0
+    fan.appendChild(img)
+  })
+  const st = document.getElementById('stars'); let s = 5
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280
+  for (let i = 0; i < 60; i++) { const e = document.createElement('i'); e.style.left = rnd() * 1008 + 'px'; e.style.top = rnd() * 300 + 'px'; e.style.opacity = .15 + rnd() * .55; st.appendChild(e) }
+  document.fonts.ready.then(() => document.body.dataset.ready = 1)
+</script>
