@@ -1,0 +1,272 @@
+<title>Align Pantheon Set</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: a set bible. The idea and the five-card ladder up top, sample cards, then a sign-by-sign
+     matrix, how the art becomes one set, myth notes, rights, and the decisions to make. */
+  :root {
+    --bg: #f4f1ea; --paper: #fffdf8; --ink: #1d1626; --ink-2: #554c62; --ink-3: #8b8297; --line: #ddd5c8;
+    --night: #1b1230; --gold: #9a7420; --accent: #5b3fb0; --c1: #6f6a78; --c2: #2f7a62; --c3: #5b3fb0; --c4: #b0502f; --c5: #9a7420;
+    --display: 'EB Garamond', Georgia, serif; --label: 'Space Mono', ui-monospace, Menlo, monospace;
+    --body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #0f0b18; --paper: #17121f; --ink: #efe6d6; --ink-2: #b9aec6; --ink-3: #8a7f99; --line: #2c2440;
+    --night: #e9dcff; --gold: #f2c75c; --accent: #a58ef0; --c1: #b3abbd; --c2: #7fd8b0; --c3: #a58ef0; --c4: #f39a7a; --c5: #f2c75c; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #0f0b18; --paper: #17121f; --ink: #efe6d6; --ink-2: #b9aec6; --ink-3: #8a7f99; --line: #2c2440;
+    --night: #e9dcff; --gold: #f2c75c; --accent: #a58ef0; --c1: #b3abbd; --c2: #7fd8b0; --c3: #a58ef0; --c4: #f39a7a; --c5: #f2c75c; color-scheme: dark }
+  @font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400; src: url(fonts/eb-garamond-latin-400-italic.woff2) format('woff2'); }
+  @font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 400; src: url(fonts/eb-garamond-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 400; src: url(fonts/space-mono-latin-400-normal.woff2) format('woff2'); }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-block: 40px 80px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .eyebrow { font-family: var(--label); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
+  h1 { font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(40px, 7vw, 68px); line-height: 1; margin: 8px 0 14px; text-wrap: balance; }
+  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 3.6vw, 34px); line-height: 1.1; margin: 0 0 8px; text-wrap: balance; }
+  h3 { font-family: var(--display); font-style: italic; font-weight: 400; font-size: 22px; margin: 0; }
+  p { margin: 0; }
+  .lede { font-size: 18px; color: var(--ink-2); max-width: 62ch; }
+  .sub { color: var(--ink-2); max-width: 68ch; margin-bottom: 20px; }
+  section { margin-top: 64px; }
+  .tag { font-family: var(--label); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 22px; font-family: var(--label); font-size: 12px; letter-spacing: 0.06em; color: var(--ink-2); }
+  .facts b { color: var(--ink); font-weight: 400; font-size: 20px; font-family: var(--display); font-style: italic; letter-spacing: 0; margin-right: 6px; }
+
+  /* the ladder: five variants per sign */
+  .ladder { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 960px) { .ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .ladder { grid-template-columns: minmax(0, 1fr); } }
+  .rung { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+  .rung .art { aspect-ratio: 4 / 5; background: #0d0a14; display: grid; place-items: center; overflow: hidden; }
+  .rung .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rung .art.contain img { object-fit: contain; }
+  .rung .body { padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 7px; }
+  .rung .tier { display: flex; align-items: center; gap: 7px; }
+  .pip { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .rung p { font-size: 14px; color: var(--ink-2); }
+  .rung .src { font-size: 12px; color: var(--ink-3); }
+
+  /* sample cards */
+  .mocks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 860px) { .mocks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  figure { margin: 0; min-width: 0; }
+  .mocks img { width: 100%; height: auto; display: block; border-radius: 6px; box-shadow: 0 14px 28px rgba(20, 10, 40, 0.25); }
+  figcaption { font-size: 12.5px; color: var(--ink-3); margin-top: 8px; }
+  .note { margin-top: 14px; font-size: 14px; color: var(--ink-2); max-width: 75ch; }
+
+  /* matrix */
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+  table { border-collapse: collapse; width: 100%; min-width: 900px; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 11px 12px; border-bottom: 1px solid var(--line); }
+  th { font-family: var(--label); font-weight: 400; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); background: var(--bg); position: sticky; top: 0; }
+  td.sign { font-family: var(--display); font-size: 19px; white-space: nowrap; }
+  td.sign span { display: block; font-family: var(--label); font-size: 10px; letter-spacing: 0.1em; color: var(--ink-3); text-transform: uppercase; }
+  td small { display: block; color: var(--ink-3); font-size: 12px; margin-top: 3px; }
+  tr:last-child td { border-bottom: 0; }
+  .flag { color: var(--c4); }
+
+  /* galleries */
+  .strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 860px) { .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .strip img { width: 100%; aspect-ratio: 1 / 1.9; object-fit: cover; display: block; border-radius: 4px; background: #ece6da; }
+  .strip.wide img { aspect-ratio: 3 / 2; }
+  .strip.planets img { aspect-ratio: 3 / 4; }
+  .twoup { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 760px) { .twoup { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .twoup img { width: 100%; aspect-ratio: 1 / 1.9; object-fit: cover; display: block; border-radius: 4px; }
+
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+  .card ul, .card ol { margin: 10px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; color: var(--ink-2); font-size: 15px; }
+  .card b { color: var(--ink); font-weight: 600; }
+  .decide ol { gap: 12px; }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Align · trading cards · concept</div>
+  <h1>Pantheon</h1>
+  <p class="lede">The zodiac as the Greeks drew it. Every sign gets five cards, each one a different way the ancient world pictured that sign: its star figure, its myth, its guardian god, its ruling planet, and a relic. All the art is 400 to 2,500 years old and released by museums for free commercial use, so there is no illustrator to hire and nothing to license.</p>
+  <div class="facts">
+    <span><b>12</b>signs</span><span><b>5</b>variants each</span><span><b>60</b>card designs</span><span><b>1524–1824</b>most of the art</span><span><b>CC0</b>museum images</span>
+  </div>
+
+  <section>
+    <h2>Five cards for every sign</h2>
+    <p class="sub">Each variant has its own rarity, so a pack feels like a real TCG pull. The common is the friendly star map; the chase card is a gold coin or gem from antiquity. These are real pieces from the sources below.</p>
+    <div class="ladder">
+      <div class="rung"><div class="art"><img src="img/urania-taurus.jpg" alt="Taurus from Urania's Mirror, 1824: a hand-coloured bull among stars"></div><div class="body">
+        <div class="tier"><span class="pip" style="background:var(--c1)"></span><span class="tag">Common</span></div><h3>The Star Chart</h3>
+        <p>The sign's constellation figure, stars and all. The easy, friendly card everyone gets.</p><p class="src">Urania’s Mirror, 1824, a boxed set of constellation cards. Library of Congress.</p></div></div>
+      <div class="rung"><div class="art"><img src="img/met-663542.jpg" alt="Hercules fighting the Hydra, engraving by Il Robetta"></div><div class="body">
+        <div class="tier"><span class="pip" style="background:var(--c2)"></span><span class="tag">Uncommon</span></div><h3>The Myth</h3>
+        <p>The story that put the sign in the sky: the golden ram, the crab that bit Heracles, the twins who shared one immortality.</p><p class="src">Renaissance engravings and Greek vases. Met, Cleveland, Art Institute.</p></div></div>
+      <div class="rung"><div class="art"><img src="img/met-368142.jpg" alt="Pallas Athena in a niche, engraving by Caraglio, 1526"></div><div class="body">
+        <div class="tier"><span class="pip" style="background:var(--c3)"></span><span class="tag">Rare</span></div><h3>The Guardian</h3>
+        <p>The Olympian the Roman poet Manilius assigned to each sign. One engraved series covers 11 of the 12.</p><p class="src">Caraglio, Gods in Niches, 1526. The Met.</p></div></div>
+      <div class="rung"><div class="art"><img src="img/solis-mars.jpg" alt="Mars with Aries and Scorpio, from Virgil Solis's Seven Planets"></div><div class="body">
+        <div class="tier"><span class="pip" style="background:var(--c4)"></span><span class="tag">Ultra rare</span></div><h3>The Ruler</h3>
+        <p>The planet god that rules the sign, standing over its signs. Seven plates cover all twelve.</p><p class="src">Virgil Solis, The Seven Planets, 1524–62. Rijksmuseum.</p></div></div>
+      <div class="rung"><div class="art contain" style="background:#fff"><img src="img/met-253042.jpg" alt="Roman sardonyx cameo with a double capricorn"></div><div class="body">
+        <div class="tier"><span class="pip" style="background:var(--c5)"></span><span class="tag">Secret rare</span></div><h3>The Relic</h3>
+        <p>A real object from the ancient world: a coin, a cameo, a vase. Printed full-art with gold foil, numbered low.</p><p class="src">Roman cameos, Greek coins and vases. The Met.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>On the card</h2>
+    <p class="sub">Four Guardian cards in the Houston Beta frame, with Caraglio’s engravings tinted to each sign’s colour. Same layout, copy, element badge and serials as the current set.</p>
+    <div class="mocks">
+      <figure><img src="img/mock-aries.jpg" alt="Aries card with Athena"><figcaption>Aries · Athena, the guardian</figcaption></figure>
+      <figure><img src="img/mock-leo.jpg" alt="Leo card with Zeus"><figcaption>Leo · Zeus, the guardian</figcaption></figure>
+      <figure><img src="img/mock-scorpio.jpg" alt="Scorpio card with Ares"><figcaption>Scorpio · Ares, guardian and ruler</figcaption></figure>
+      <figure><img src="img/mock-pisces.jpg" alt="Pisces card with Poseidon"><figcaption>Pisces · Poseidon, the guardian</figcaption></figure>
+    </div>
+    <p class="note">These are quick crops from the museum files. A finished set would crop each figure to fill the window, swap the animal name for the god’s (“Athena · Guardian of Aries”), and use a variant badge in place of the sign title.</p>
+  </section>
+
+  <section>
+    <h2>Sign by sign</h2>
+    <p class="sub">The myth and gods behind each sign, checked against the ancient sources (Manilius, Hyginus, Ptolemy), with the art already found for it. Red notes mark a myth to handle with care.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Sign</th><th>The Myth</th><th>Guardian (Manilius)</th><th>Ruler</th><th>Relic idea</th><th>Art found</th></tr></thead>
+      <tbody>
+        <tr><td class="sign">Aries<span>fire</span></td><td>The golden ram that carried Phrixus to safety and left him its fleece<small>Frame as a rescue; show the flight, not Helle’s fall</small></td><td>Athena</td><td>Ares</td><td>The Golden Fleece</td><td>Boyvin, Jason and the dragon, 1563; Raimondi, Mars with the ram; Urania’s Mirror</td></tr>
+        <tr><td class="sign">Taurus<span>earth</span></td><td>The white bull that carried Europa to Crete<small class="flag">An abduction myth: lead with “carried safely”, or with the Pleiades sisters</small></td><td>Aphrodite</td><td>Aphrodite</td><td>Europa’s flower garland</td><td>Greek black-figure jug with Europa (Cleveland); Claude Lorrain’s etching; Urania’s Mirror</td></tr>
+        <tr><td class="sign">Gemini<span>air</span></td><td>Castor (mortal) and Pollux (immortal): Pollux gave his brother half his forever<small>The strongest pair card in the set: two halves that fit together</small></td><td>Apollo</td><td>Hermes</td><td>Twin stars on their caps</td><td>Roman silver coin of the Dioscuri; Caraglio’s Apollo; Urania’s Mirror</td></tr>
+        <tr><td class="sign">Cancer<span>water</span></td><td>Karkinos, the small crab that stood up to Heracles for Hera</td><td>Hermes</td><td>Selene (Moon)</td><td>The shell</td><td>Il Robetta, Hercules and the Hydra; Solis, Luna with Cancer</td></tr>
+        <tr><td class="sign">Leo<span>fire</span></td><td>The Nemean lion, Heracles’ first labour; beside it, Queen Berenice’s lock of hair, vowed for her husband’s safe return</td><td>Zeus (with Cybele’s lions)</td><td>Helios (Sun)</td><td>The Nemean pelt</td><td>Greek amphora, Heracles and the lion (Met); Caraglio’s Jupiter and Hercules; Mughal gold Leo coin</td></tr>
+        <tr><td class="sign">Virgo<span>earth</span></td><td>Astraea, the last immortal to give up on humanity, holding an ear of wheat<small class="flag">Avoid Persephone’s abduction and Erigone</small></td><td>Demeter</td><td>Hermes</td><td>The ear of wheat</td><td>Campi, Jupiter and Astraea; Caraglio’s Ceres; Urania’s Mirror</td></tr>
+        <tr><td class="sign">Libra<span>air</span></td><td>First the Scorpion’s claws, then the scales of the equinox, when day and night are equal</td><td>Hephaestus, who forged the scales</td><td>Aphrodite (his wife)</td><td>The forged balance</td><td>Raimondi, two women beneath Libra and Scorpio; Caraglio’s Vulcan; Burgkmair’s Venus with Libra</td></tr>
+        <tr><td class="sign">Scorpio<span>water</span></td><td>The scorpion that stopped Orion; the two were set so they never share the sky<small class="flag">Use the boastful-hunter version, not the assault version</small></td><td>Ares</td><td>Ares</td><td>The stinger, the red star Antares</td><td>Bellange, Diana and Orion; Poussin, Blind Orion; Caraglio’s Mars</td></tr>
+        <tr><td class="sign">Sagittarius<span>fire</span></td><td>Crotus, the Muses’ companion who invented archery and applause<small>Chiron teaching Achilles is the popular version; label it as later tradition</small></td><td>Artemis</td><td>Zeus</td><td>The bow</td><td>Delacroix, The Education of Achilles; Caraglio’s Diana; Urania’s Mirror</td></tr>
+        <tr><td class="sign">Capricorn<span>earth</span></td><td>Aegipan, who blew the conch that panicked the Titans and leapt into the Nile, half goat and half fish</td><td>Hestia, the hearth (card art: her mother Ops, Caraglio plate 2)</td><td>Kronos (Saturn)</td><td>The conch</td><td>Roman double-capricorn cameo; Bonasone, Zeus nursed by Amalthea; Urania’s Mirror</td></tr>
+        <tr><td class="sign">Aquarius<span>air</span></td><td>Deucalion and Pyrrha, the couple who rebuilt the world after the flood<small class="flag">Ganymede is the usual myth but a youth taken from his family: keep him as cupbearer only, or skip</small></td><td>Hera</td><td>Kronos (Saturn)</td><td>The urn</td><td>Caraglio’s Juno and Hebe; Palumba, Ganymede (use with care)</td></tr>
+        <tr><td class="sign">Pisces<span>water</span></td><td>Aphrodite and Eros, tied together so they would not lose each other, escaping Typhon as two fish</td><td>Poseidon</td><td>Zeus</td><td>The cord that joins the fish</td><td>Cranach, Venus and Cupid; Caraglio’s Neptune; Solis, Jupiter with Pisces</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>The source series</h2>
+    <p class="sub">Three sets do most of the work, and each one is a single consistent style, which is what makes a card set feel designed instead of collaged.</p>
+    <h3>Gods in Niches · Caraglio after Rosso Fiorentino, 1526 · The Met, CC0</h3>
+    <div class="strip" style="margin-top:12px">
+      <figure><img src="img/met-368142.jpg" alt="Athena"><figcaption>Athena · Aries</figcaption></figure>
+      <figure><img src="img/met-368131.jpg" alt="Venus"><figcaption>Aphrodite · Taurus</figcaption></figure>
+      <figure><img src="img/met-368132.jpg" alt="Apollo"><figcaption>Apollo · Gemini</figcaption></figure>
+      <figure><img src="img/met-368135.jpg" alt="Mercury"><figcaption>Hermes · Cancer</figcaption></figure>
+      <figure><img src="img/met-368123.jpg" alt="Jupiter"><figcaption>Zeus · Leo</figcaption></figure>
+      <figure><img src="img/met-368136.jpg" alt="Ceres"><figcaption>Demeter · Virgo</figcaption></figure>
+      <figure><img src="img/met-368141.jpg" alt="Vulcan"><figcaption>Hephaestus · Libra</figcaption></figure>
+      <figure><img src="img/met-368130.jpg" alt="Mars"><figcaption>Ares · Scorpio</figcaption></figure>
+      <figure><img src="img/met-368134.jpg" alt="Diana"><figcaption>Artemis · Sagittarius</figcaption></figure>
+      <figure><img src="img/met-368124.jpg" alt="Juno"><figcaption>Hera · Aquarius</figcaption></figure>
+      <figure><img src="img/met-368125.jpg" alt="Neptune"><figcaption>Poseidon · Pisces</figcaption></figure>
+      <figure><img src="img/met-368122.jpg" alt="Ops, with a goat at her feet"><figcaption>Ops, Hestia’s mother · Capricorn</figcaption></figure>
+    </div>
+
+    <h3 style="margin-top:28px">The Seven Planets with their signs · Virgil Solis, 1524–62 · Rijksmuseum, CC0</h3>
+    <div class="strip planets" style="margin-top:12px">
+      <figure><img src="img/solis-mars.jpg" alt="Mars with Aries and Scorpio"><figcaption>Mars · Aries, Scorpio</figcaption></figure>
+      <figure><img src="img/solis-venus.jpg" alt="Venus with Taurus and Libra"><figcaption>Venus · Taurus, Libra</figcaption></figure>
+      <figure><img src="img/solis-mercury.jpg" alt="Mercury with Gemini and Virgo"><figcaption>Mercury · Gemini, Virgo</figcaption></figure>
+      <figure><img src="img/solis-luna.jpg" alt="Luna with Cancer"><figcaption>Luna · Cancer</figcaption></figure>
+      <figure><img src="img/solis-sol.jpg" alt="Sol with Leo"><figcaption>Sol · Leo</figcaption></figure>
+      <figure><img src="img/solis-jupiter.jpg" alt="Jupiter with Sagittarius and Pisces"><figcaption>Jupiter · Sagittarius, Pisces · Saturn plate covers Capricorn, Aquarius</figcaption></figure>
+    </div>
+
+    <h3 style="margin-top:28px">Urania’s Mirror · Sidney Hall, 1824 · Library of Congress</h3>
+    <div class="strip wide" style="margin-top:12px">
+      <figure><img src="img/urania-aries.jpg" alt="Aries"><figcaption>Aries</figcaption></figure>
+      <figure><img src="img/urania-taurus.jpg" alt="Taurus"><figcaption>Taurus</figcaption></figure>
+      <figure><img src="img/urania-gemini.jpg" alt="Gemini"><figcaption>Gemini</figcaption></figure>
+      <figure><img src="img/urania-virgo.jpg" alt="Virgo"><figcaption>Virgo</figcaption></figure>
+      <figure><img src="img/urania-sagittarius.jpg" alt="Sagittarius"><figcaption>Sagittarius</figcaption></figure>
+      <figure><img src="img/urania-capricorn.jpg" alt="Capricorn"><figcaption>Capricorn</figcaption></figure>
+    </div>
+    <p class="note">Urania’s Mirror was sold in 1824 as 32 hand-coloured constellation cards, so the zodiac figures are already card-shaped and coloured at the time of printing, which keeps the rights clean. All 12 signs are in the set (Aries, Leo, Sagittarius and Aquarius share their card with a smaller constellation). These previews are Library of Congress thumbnails; full scans of about 3,600 × 2,500 px, from the Library of Congress, are on Wikimedia Commons.</p>
+
+    <h3 style="margin-top:28px">Optional sixth variant · al-Sufi, Book of the Fixed Stars, late 15th century · The Met, CC0</h3>
+    <div class="cols" style="margin-top:12px; align-items:start">
+      <figure><img src="img/met-446297.jpg" alt="A folio of al-Sufi's Book of the Fixed Stars: a constellation drawn twice, with stars as red dots" style="width:100%; max-width:340px; height:auto; display:block; border-radius:4px"><figcaption>Style example: the Little Bear folio. The zodiac figures are in the same manuscript.</figcaption></figure>
+      <div class="card"><h3>The Persian star book</h3><ul>
+        <li>The astronomer al-Sufi’s 10th-century catalogue of the constellations, in a hand-painted copy with ink, colour and gold. 137 pages at about 2,700 × 4,000 px, all CC0 at the Met.</li>
+        <li>Every constellation is one isolated figure with its stars as red dots and no grid, which suits a card window.</li>
+        <li>Each figure is drawn twice, as seen in the sky and as seen on a globe, which gives two ready-made versions.</li>
+        <li>It would make a distinctive extra variant (“The Star Book”) or a regional parallel set.</li>
+      </ul></div>
+    </div>
+
+    <h3 style="margin-top:28px">Myths and relics, one example each</h3>
+    <div class="strip wide" style="margin-top:12px">
+      <figure><img src="img/met-397253.jpg" alt="Jason and the dragon"><figcaption>Aries · Boyvin, Jason, 1563</figcaption></figure>
+      <figure><img src="img/met-256598.jpg" alt="Amphora with Heracles and the lion" style="object-fit:contain;background:#eee"><figcaption>Leo · Greek amphora, c. 500 BCE</figcaption></figure>
+      <figure><img src="img/met-342661.jpg" alt="Women beneath Libra and Scorpio" style="object-fit:contain;background:#ece6da"><figcaption>Libra · Raimondi, c. 1517</figcaption></figure>
+      <figure><img src="img/met-336578.jpg" alt="The Education of Achilles"><figcaption>Sagittarius · Delacroix, c. 1844</figcaption></figure>
+      <figure><img src="img/met-248032.jpg" alt="Roman coin of the Dioscuri" style="object-fit:contain"><figcaption>Gemini · Roman coin, c. 96 BCE</figcaption></figure>
+      <figure><img src="img/met-444867.jpg" alt="Mughal gold Leo coin" style="object-fit:contain;background:#000"><figcaption>Leo · gold coin, 1618</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>One look across four centuries</h2>
+    <p class="sub">Engravings, paintings and vase photos only feel like one set if every image gets the same treatment. The rule: every artwork becomes a two-colour print, night ink plus the sign’s colour, with the same grain and frame. Left is the museum file, right is the card version.</p>
+    <div class="twoup">
+      <figure><img src="img/met-368142.jpg" alt="Athena, original"><figcaption>Original</figcaption></figure>
+      <figure><img src="img/treated-368142.jpg" alt="Athena, tinted for Aries"><figcaption>Aries tint</figcaption></figure>
+      <figure><img src="img/met-368125.jpg" alt="Neptune, original"><figcaption>Original</figcaption></figure>
+      <figure><img src="img/treated-368125.jpg" alt="Neptune, tinted for Pisces"><figcaption>Pisces tint</figcaption></figure>
+    </div>
+    <div class="cols" style="margin-top:18px">
+      <div class="card"><h3>The system</h3><ul>
+        <li><b>Two-colour print:</b> every image mapped to night ink plus the sign’s colour, so a 1526 engraving and a 500 BCE vase sit together.</li>
+        <li><b>Cut-outs on a starfield:</b> vases and coins lifted off their museum backdrops and set on the same night sky.</li>
+        <li><b>Real constellation lines:</b> a thin overlay of the sign’s actual star pattern on every card, at the same weight.</li>
+        <li><b>Same grain, frame and type</b> as the current cards, so Pantheon reads as Align.</li>
+        <li><b>Rarity in the finish:</b> matte commons, gloss on the stars for uncommons, gold foil on rares and up, full-art relics.</li>
+      </ul></div>
+      <div class="card"><h3>Print notes</h3><ul>
+        <li><b>Crop, don’t shrink:</b> a whole engraved plate squeezed into a 2-inch window loses its fine lines. Crop to the figure.</li>
+        <li><b>Resolution:</b> the art window needs about 700 × 450 px at 300 dpi, and double for line art. The Met and Rijksmuseum files clear that.</li>
+        <li><b>Nudity:</b> many Renaissance gods are nude. For a dating brand, crop to head and shoulders, choose draped figures, or let the tint and grain soften it. Your call per card.</li>
+        <li><b>Order a physical proof</b> before the run; thin hatching and moiré only show up on paper.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Rights, in short</h2>
+    <div class="cols">
+      <div class="card"><h3>Why this is safe</h3><ul>
+        <li>In the US everything published in <b>1930 or earlier</b> is public domain (1931 joins on Jan 1, 2027). All of this art is far older.</li>
+        <li>Faithful scans of flat art (prints, paintings, star charts) carry no new copyright in the US (<i>Bridgeman v. Corel</i>).</li>
+        <li>Photos of objects (vases, coins, sculpture) can belong to the photographer, so those must come from a museum’s <b>CC0</b> release. Every Met, Cleveland, Art Institute and Rijksmuseum item here is flagged public domain in the museum’s own data.</li>
+        <li>Cropping, tinting and combining is allowed. Our frame, copy and layout are ours; the old art stays free for anyone.</li>
+      </ul></div>
+      <div class="card"><h3>Rules for the build</h3><ul>
+        <li><b>Never use a museum’s name or logo</b> or imply endorsement. A small “Image: The Met, CC0” credit on the back is fine.</li>
+        <li><b>Keep a provenance log</b> per image: source link, accession number, rights statement, download date and a screenshot of the page.</li>
+        <li><b>Re-check each Met page by hand</b> before printing; the Met site rate-limited our automated checks.</li>
+        <li><b>Avoid</b> modern recolourings, Wikimedia photos of 3D objects, and art held by Italian or Greek state museums, which control commercial reproduction.</li>
+        <li><b>Non-commercial collections to skip</b> even though they hold great star atlases: the David Rumsey Map Collection, Oxford’s Digital Bodleian, and France’s Gallica (BnF). Take Urania’s Mirror from the Library of Congress scans, not the Bodleian copies.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="decide">
+    <h2>Decisions for you</h2>
+    <div class="card"><ol>
+      <li><b>Five variants or fewer?</b> Five per sign is 60 designs. A lighter first drop could ship three (Star Chart, Guardian, Relic) and add the rest later.</li>
+      <li><b>The Myth cards for Taurus, Virgo and Aquarius.</b> Their best-known myths involve abduction. The table suggests gentler stories (the Pleiades, Astraea, Deucalion and Pyrrha). Agree before we pick art.</li>
+      <li><b>Nudity policy.</b> Crop to head and shoulders on every god, or allow classical nudes on rarer cards.</li>
+      <li><b>Card front copy.</b> Keep the dating reads (Spark, Clash, Align) on every variant, or give the rare cards a short myth line instead.</li>
+      <li><b>A sixth variant?</b> al-Sufi’s Persian star book could add a sixth card per sign, or a separate parallel set.</li>
+      <li><b>Capricorn’s guardian, filled from the same series:</b> Caraglio has no Hestia, but plate 2 is Ops (Rhea to the Greeks), Hestia’s mother: the Roman earth mother, an earth goddess for an earth sign, with a long-horned goat at her feet. Her feast, the Opalia (Dec 19), falls just before Capricorn season. Plate 1, Saturn, is the backup: Capricorn’s ruling planet, but he is shown eating his son, so it is darker for a dating card. Both are Met CC0, 1526. Ops is nude like most of the series, so she falls under the same nudity decision.</li>
+    </ol></div>
+    <p class="note">Every image on this page is from a museum or library open-access release (The Met, Rijksmuseum, Library of Congress). Shown here for review only. Wider star-atlas options checked: Hevelius (1690) and Bayer (1603) engravings and Jamieson’s 1822 atlas (US Naval Observatory scans) are all public domain on Wikimedia Commons as alternates.</p>
+  </section>
+</div>
