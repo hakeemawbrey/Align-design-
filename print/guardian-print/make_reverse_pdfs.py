@@ -6,7 +6,11 @@
 import glob, os, importlib.util, sys
 from PIL import Image
 from reportlab.pdfgen import canvas
-IN = 72; CW, CH, B = 2.5 * IN, 3.5 * IN, 0.125 * IN; RUN = 10
+IN = 72; CW, CH, B = 2.5 * IN, 3.5 * IN, 0.125 * IN
+# RUN and HOLO come from the environment (default 10 and 3); other runs get their own file names
+RUN, HOLO = int(os.environ.get('RUN', 10)), int(os.environ.get('HOLO', 3))
+TAG = 'Reverse' if RUN == 10 else f'Reverse-{RUN}-per-god'
+SERDIR = 'serial-rh' if RUN == 10 else f'serial-rh{RUN}'
 os.makedirs('cards/jpg', exist_ok=True)
 def to_jpg(p):
     q = 'cards/jpg/' + os.path.basename(p)[:-4] + '.jpg'
@@ -14,8 +18,8 @@ def to_jpg(p):
     im.save(q, 'JPEG', quality=88, dpi=(400, 400)); return q
 gods = sorted(os.path.basename(f)[:-7] for f in glob.glob('cards/[0-9]*-RH.png')); assert len(gods) == 12, gods
 ART = {g: to_jpg(f'cards/{g}-RH.png') for g in gods}; PLAIN = {g: to_jpg(f'cards/{g}-RHBASE.png') for g in gods}; BACK = to_jpg('cards/back.png')
-art = lambda g, n: ART[g] if n <= 3 else PLAIN[g]
-SER = [f'cards/serial-rh/{n:02d}.png' for n in range(1, RUN + 1)]
+art = lambda g, n: ART[g] if n <= HOLO else PLAIN[g]
+SER = [f'cards/{SERDIR}/{n:02d}.png' for n in range(1, RUN + 1)]
 def card(c, x, y, art, n=None):
     c.drawImage(art, x - B, y - B, CW + 2 * B, CH + 2 * B)
     if n: c.drawImage(SER[n - 1], x - B, y - B, CW + 2 * B, CH + 2 * B, mask='auto')
@@ -26,7 +30,7 @@ def marks(c, x, y, ln=0.25 * IN, gap=0.0625 * IN):
     for ty in (y, y + CH):
         for tx, d in ((x, -1), (x + CW, 1)): c.line(tx + d * (B + gap), ty, tx + d * (B + gap + ln), ty)
 PW, PH = 3.25 * IN, 4.25 * IN
-c = canvas.Canvas('Pantheon-Reverse-numbered.pdf', pagesize=(PW, PH)); c.setTitle('Align Pantheon · Reverse holo · 12 x 10 numbered fronts'); c.setAuthor('Align')
+c = canvas.Canvas(f'Pantheon-{TAG}-numbered.pdf', pagesize=(PW, PH)); c.setTitle(f'Align Pantheon · Reverse holo · 12 x {RUN} numbered fronts'); c.setAuthor('Align')
 for g in gods:
     for n in range(1, RUN + 1):
         x, y = (PW - CW) / 2, (PH - CH) / 2; card(c, x, y, art(g, n), n); marks(c, x, y); c.showPage()
@@ -45,7 +49,7 @@ def tile(c, x, y, col, row, art, n):
     card(c, x, y, art, n); c.restoreState()
 fronts = [(art(g, n), n, g.split('-')[-1].capitalize()) for g in gods for n in range(1, RUN + 1)]
 PER = COLS * ROWS; pages = (len(fronts) + PER - 1) // PER
-c = canvas.Canvas('Pantheon-Reverse-letter-sheets.pdf', pagesize=(LW, LH)); c.setTitle('Align Pantheon · Reverse holo · letter sheets, 8 per page'); c.setAuthor('Align')
+c = canvas.Canvas(f'Pantheon-{TAG}-letter-sheets.pdf', pagesize=(LW, LH)); c.setTitle('Align Pantheon · Reverse holo · letter sheets, 8 per page'); c.setAuthor('Align')
 for s in range(0, len(fronts), PER):
     chunk = fronts[s:s + PER]
     for side in ('fronts', 'backs'):
@@ -60,4 +64,4 @@ for s in range(0, len(fronts), PER):
                             (f'FRONTS · {f0[2]} {f0[1]:02d} → {fl[2]} {fl[1]:02d}' if side == 'fronts' else 'BACKS (print double-sided, flip on long edge)'))
         c.showPage()
 c.save()
-for f in sorted(glob.glob('Pantheon-Reverse-*.pdf')): print(f, round(os.path.getsize(f) / 1e6, 1), 'MB')
+for f in sorted(glob.glob(f'Pantheon-{TAG}-*.pdf')): print(f, round(os.path.getsize(f) / 1e6, 1), 'MB')

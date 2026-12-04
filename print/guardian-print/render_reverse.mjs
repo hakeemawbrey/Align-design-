@@ -6,7 +6,10 @@ const GODS = [['ares','aries'],['aphrodite','taurus'],['hermes','gemini'],['arte
   ['athena','libra'],['hades','scorpio'],['zeus','sagittarius'],['kronos','capricorn'],['hera','aquarius'],['poseidon','pisces']]
 const T = 'file:///home/user/Align-design-/print/houston-cards/cards.html?view=card'
 const out = '/home/user/Align-design-/print/guardian-print/cards'
-const RUN = 10
+// RUN and HOLO come from the environment (default 10 and 3): numbers 01..HOLO are RH, the rest M
+const RUN = Number(process.env.RUN || 10), HOLO = Number(process.env.HOLO || 3)
+const SERDIR = RUN === 10 ? 'serial-rh' : `serial-rh${RUN}`
+await (await import('node:fs/promises')).mkdir(`${out}/${SERDIR}`, { recursive: true })
 const b = await chromium.launch()
 const p = await b.newPage({ viewport: { width: 264, height: 360 }, deviceScaleFactor: 600 / 96 })
 async function shot(q, file, transparent = false) {
@@ -16,5 +19,5 @@ async function shot(q, file, transparent = false) {
 
 // 01–03 are the reverse holo (RH); 04–10 are plain mirrored cards (M)
 for (let n = 1; n <= RUN; n++)
-  await shot(`side=front&sign=aries&god=ares&rarity=${n <= 3 ? 'RH' : 'M'}&run=${RUN}&n=${n}&serialonly=1`, `serial-rh/${String(n).padStart(2, '0')}.png`, true)
+  await shot(`side=front&sign=aries&god=ares&rarity=${n <= HOLO ? 'RH' : 'M'}&run=${RUN}&n=${n}&serialonly=1`, `${SERDIR}/${String(n).padStart(2, '0')}.png`, true)
 await b.close(); console.log('done')
