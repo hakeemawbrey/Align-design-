@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-41 -41 82 82" width="1024" height="1024">
+  <title>Seed of Life</title>
+  <g fill="none" stroke="#ffffff" stroke-width="1.2">
+    <circle cx="0" cy="0" r="20"/>
+    <circle cx="0" cy="-20" r="20"/>
+    <circle cx="17.3205" cy="-10" r="20"/>
+    <circle cx="17.3205" cy="10" r="20"/>
+    <circle cx="0" cy="20" r="20"/>
+    <circle cx="-17.3205" cy="10" r="20"/>
+    <circle cx="-17.3205" cy="-10" r="20"/>
+  </g>
+</svg>
