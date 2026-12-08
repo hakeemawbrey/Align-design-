@@ -245,6 +245,7 @@ export function buildReport({ handle, profile, recs, tz = 'America/Chicago', now
   L.push(`- Mix: ${['reel', 'carousel', 'photo'].map((t) => `${pct(by(t).length, n)} ${t}s`).join(', ')}.`)
   if (reels.length) L.push(`- Typical reel: ${fmt(median(reels.map((r) => r.duration)))}s long, ${fmt(median(withViews.map((r) => r.views)))} views, ${fmt(median(reels.map((r) => r.likes)))} likes, ${fmt(median(reels.map((r) => r.comments)))} comments.`)
   if (by('carousel').length) L.push(`- Typical carousel: ${fmt(median(by('carousel').map((r) => r.slides)))} slides, ${fmt(median(by('carousel').map((r) => r.likes)))} likes, ${fmt(median(by('carousel').map((r) => r.comments)))} comments.`)
+  if (by('photo').length) L.push(`- Typical photo: ${fmt(median(by('photo').map((r) => r.likes)))} likes, ${fmt(median(by('photo').map((r) => r.comments)))} comments.`)
   if (newest) L.push(`- Posting: ${(recent / weeks).toFixed(1)} a week over the last ${weeks} week${weeks > 1 ? 's' : ''} of posts; ${n} posts from ${oldest.slice(0, 10)} to ${newest.slice(0, 10)}.`)
   if (withSpeech.length) L.push(`- ${pct(withSpeech.filter((r) => r.speech).length, withSpeech.length)} of reels have someone talking.`)
   L.push(withOcr.length ? `- ${pct(withOcr.filter((r) => r.hook.screen).length, withOcr.length)} of posts put words on screen from the first second.` : '- On-screen text wasn\'t read (that needs a Mac), so the "words on screen" numbers below are empty.')
