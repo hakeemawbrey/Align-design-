@@ -60,6 +60,7 @@ function resolver(scriptId) {
     const name = poolName === 'clip' ? 'motion' : poolName
     let cands = pools[name] || []
     if (id) cands = cands.filter((c) => c.id === id)
+    else if (!(tags || '').includes('nude')) cands = cands.filter((c) => !(c.tags || []).includes('nude'))
     if (tags) {
       const want = tags.split('+')
       const all = cands.filter((c) => want.every((t) => (c.tags || []).includes(t)))

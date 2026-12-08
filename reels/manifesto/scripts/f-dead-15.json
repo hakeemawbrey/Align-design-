@@ -76,9 +76,9 @@
   {
    "k": "image",
    "b": 3,
-   "img": "@rose-fire#rose",
+   "img": "@sky-red/ov-ffe6ab5e-e943-431f-85e8-5928d6c5bf84",
    "grade": "red",
-   "gradeA": 0.5,
+   "gradeA": 0.25,
    "big": {
     "text": "FACES",
     "color": "lilac",
@@ -94,10 +94,17 @@
      "v": 2
     }
    ],
-   "over": "@clip/fire-flames-black",
-   "overAt": 0.5,
-   "overIn": 2,
-   "overBlend": "screen"
+   "over": "@clip/rose-bloom-timelapse",
+   "overAt": 0,
+   "overIn": 0.01,
+   "overBlend": "screen",
+   "overKey": true,
+   "overZoom": 0.78,
+   "overY": 0.58,
+   "z0": 1.12,
+   "z1": 1.0,
+   "overClipStart": 2.5,
+   "overFilter": "hue-rotate(22deg) saturate(1.6) contrast(1.1)"
   },
   {
    "k": "words",

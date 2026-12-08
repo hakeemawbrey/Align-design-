@@ -103,16 +103,28 @@
   {
    "k": "image",
    "b": 3,
-   "img": "@clip/rose-bloom-timelapse",
+   "img": "@sky-red/ov-ffe6ab5e-e943-431f-85e8-5928d6c5bf84",
    "grade": "red",
-   "gradeA": 0.35,
+   "gradeA": 0.25,
    "words": [
     "love"
    ],
    "at": [
     0
    ],
-   "size": 64
+   "size": 70,
+   "over": "@clip/rose-bloom-timelapse",
+   "overKey": true,
+   "overAt": 0,
+   "overIn": 0.01,
+   "overZoom": 0.78,
+   "overY": 0.58,
+   "z0": 1.12,
+   "z1": 1.0,
+   "overFilter": "hue-rotate(22deg) saturate(1.6) contrast(1.1)",
+   "y": 0.2,
+   "color": "bone",
+   "glow": "pink"
   },
   {
    "k": "words",
@@ -157,9 +169,9 @@
   {
    "k": "image",
    "b": 4,
-   "img": "@clip/rose-bloom-timelapse",
+   "img": "@sky-red/ov-ffe6ab5e-e943-431f-85e8-5928d6c5bf84",
    "grade": "red",
-   "gradeA": 0.35,
+   "gradeA": 0.25,
    "big": {
     "text": "SWIPE",
     "color": "lilac",
@@ -175,11 +187,17 @@
      "v": 3
     }
    ],
-   "over": "@clip/fire-flames-black",
-   "overAt": 1.2,
-   "overIn": 2,
+   "over": "@clip/rose-bloom-timelapse",
+   "overAt": 0,
+   "overIn": 0.01,
    "overBlend": "screen",
-   "clipStart": 1.43
+   "overKey": true,
+   "overZoom": 0.78,
+   "overY": 0.58,
+   "z0": 1.12,
+   "z1": 1.0,
+   "overClipStart": 1.43,
+   "overFilter": "hue-rotate(22deg) saturate(1.6) contrast(1.1)"
   },
   {
    "k": "fontcycle",

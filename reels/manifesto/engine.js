@@ -329,9 +329,33 @@ async function layerImage(s, u, ub) {
   ctx.restore()
   grade(s.grade, s.gradeA ?? 1)
   if (s.over) {
-    const oim = s.over.startsWith('@clip') ? await clipFrame(s.over, u) : picture(s.over)
+    const oim = s.over.startsWith('@clip') ? await clipFrame(s.over, u + (s.overClipStart || 0)) : picture(s.over)
     const a = clamp((ub - (s.overAt || 0)) / (s.overIn || 1))
-    if (a > 0) {
+    if (a > 0 && s.overKey) {
+      // luminance key: the clip's black background drops out, so a rose shot on black stands on this sky
+      if (!keyCv) { keyCv = document.createElement('canvas'); keyCv.width = W; keyCv.height = H; keyX = keyCv.getContext('2d', { willReadFrequently: true }) }
+      keyX.clearRect(0, 0, W, H)
+      const z = s.overZoom || 1
+      const sx = Math.max(W / oim.width, H / oim.height) * z
+      keyX.filter = s.overFilter || 'none'
+      const rw = oim.width * sx, rh = oim.height * sx, rx = W / 2 - rw / 2, ry = H * (s.overY ?? 0.5) - rh / 2
+      keyX.drawImage(oim, rx, ry, rw, rh)
+      const d = keyX.getImageData(0, 0, W, H), px = d.data
+      const lo = s.keyLo ?? 18, hi = s.keyHi ?? 60
+      const fe = (s.feather ?? 0.18) * rw
+      for (let q = 0, p = 0; q < px.length; q += 4, p++) {
+        const m = Math.max(px[q], px[q + 1], px[q + 2])
+        let al = m <= lo ? 0 : m >= hi ? 1 : (m - lo) / (hi - lo)
+        if (al > 0 && fe > 0) {
+          const x = p % W, y = (p / W) | 0
+          const ed = Math.min(x - rx, rx + rw - x, y - ry, ry + rh - y)
+          if (ed < fe) al *= Math.max(0, ed / fe)
+        }
+        px[q + 3] = al * 255
+      }
+      keyX.putImageData(d, 0, 0)
+      ctx.save(); ctx.globalAlpha = a; ctx.drawImage(keyCv, 0, 0); ctx.restore()
+    } else if (a > 0) {
       ctx.save(); ctx.globalCompositeOperation = s.overBlend || 'screen'; ctx.globalAlpha = a
       drawCover(oim, { focus: [0.5, 0.6], zoom: 1.0 }); ctx.restore()
     }
@@ -717,6 +741,7 @@ KIND.cta = async (s, u, ub, fr) => {
 
 // ---------- frame ----------
 let lastShot = -1
+let keyCv = null, keyX = null
 window.frame = async (t, o = {}) => {
   const fps = S.fps || 30
   const fr = Math.round(t * fps)
