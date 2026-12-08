@@ -70,9 +70,9 @@
   },
   {
    "k": "giant",
-   "b": 3,
+   "b": 2,
    "text": "DEAD",
-   "step": 0.5,
+   "step": 0.275,
    "stages": [
     {
      "b": 0,
@@ -80,7 +80,7 @@
      "fg": "black"
     },
     {
-     "b": 2,
+     "b": 1.3,
      "bg": "red",
      "fg": "lilac"
     }
@@ -89,7 +89,7 @@
   },
   {
    "k": "words",
-   "b": 3,
+   "b": 2,
    "words": [
     "they",
     "promised"
@@ -121,7 +121,7 @@
    "overY": 0.58,
    "z0": 1.12,
    "z1": 1.0,
-   "overFilter": "hue-rotate(22deg) saturate(1.6) contrast(1.1)",
+   "overFilter": "hue-rotate(16deg) saturate(1.2) contrast(1.08)",
    "y": 0.2,
    "color": "bone",
    "glow": "pink"
@@ -143,7 +143,7 @@
   },
   {
    "k": "wall",
-   "b": 3,
+   "b": 2,
    "text": "SWIPE",
    "rows": 5,
    "every": 0.75,
@@ -197,7 +197,7 @@
    "z0": 1.12,
    "z1": 1.0,
    "overClipStart": 1.43,
-   "overFilter": "hue-rotate(22deg) saturate(1.6) contrast(1.1)"
+   "overFilter": "hue-rotate(16deg) saturate(1.2) contrast(1.08)"
   },
   {
    "k": "fontcycle",
@@ -246,7 +246,7 @@
   },
   {
    "k": "wall",
-   "b": 4,
+   "b": 3,
    "text": "FACES",
    "rows": 5,
    "every": 1,
@@ -266,16 +266,16 @@
    ],
    "cut": {
     "img": "@hands-eyes#eye",
-    "at": 1.5,
+    "at": 0.8,
     "w": 0.86,
     "ratio": 0.4
    }
   },
   {
    "k": "giant",
-   "b": 2,
+   "b": 1.5,
    "text": "FAKE",
-   "step": 0.25,
+   "step": 0.206,
    "stages": [
     {
      "b": 0,
@@ -288,7 +288,7 @@
   },
   {
    "k": "words",
-   "b": 5,
+   "b": 3,
    "words": [
     "endless",
     "swiping",
@@ -298,13 +298,14 @@
    ],
    "at": [
     0,
-    1,
-    2,
-    3,
-    4
+    0.6,
+    1.2,
+    1.8,
+    2.4
    ],
    "img": "@clip/vhs-static",
-   "filter": "brightness(0.35) contrast(1.3)"
+   "filter": "brightness(0.35) contrast(1.3)",
+   "size": 64
   },
   {
    "k": "crack",
@@ -358,9 +359,10 @@
     1
    ],
    "xs": [
-    -0.38,
-    0.38
-   ]
+    -0.15,
+    0.15
+   ],
+   "size": 80
   },
   {
    "k": "montage",
@@ -374,17 +376,17 @@
     "@nebula#heart",
     "@lovers/wc-38827275",
     "@atlas#sign:gemini",
-    "@clip/horses-run-pink-dusk",
-    "@hands-eyes#eye~2",
+    "@wild#horses",
+    "@hands-eyes/met-16606",
     "@clip/eclipse-diamond-ring",
     "@souls",
     "@galaxy#two",
     "@clip/aurora-magenta",
-    "@angels-light#rose",
+    "@nebula#rose",
     "@hands-eyes/wc-836238",
     "@mystic#tarot",
     "@cosmos-paint",
-    "@clip/fireworks-pink-pines",
+    "@clip/fireworks-red-peony",
     "@zodiac-art",
     "@clip/murmuration-dusk"
    ]

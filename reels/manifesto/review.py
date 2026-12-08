@@ -55,7 +55,7 @@ def main():
     rdir = os.path.join(OUT, "review")
     os.makedirs(rdir, exist_ok=True)
     cards = []
-    metas = sorted(f for f in os.listdir(OUT) if f.endswith(".json"))
+    metas = sorted((f for f in os.listdir(OUT) if f.endswith(".json")), key=lambda f: f.replace(".json", "").replace("-s", "~"))
     for f in metas:
         m = json.load(open(os.path.join(OUT, f)))
         rid = m["id"]
@@ -79,7 +79,7 @@ def main():
 <p class="cap"><span>Caption</span>{html.escape(script.get('caption', ''))}</p><code>{html.escape(rid)}</code></div></article>""")
     lib = f'<p>Every picture comes from the <a href="{html.escape(a.library)}">Align image library</a>.</p>' if a.library else ""
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Align manifesto reels · options</title><style>
+<title>Align manifesto reels</title><meta name="claude:search" content="A review page of vertical promo reel options for Align, an astrology dating app: kinetic-type manifestos with grainy cosmic and fine-art imagery, each with its video, concept, beat-by-beat copy and caption. Dark indigo page with video players side by side with notes."><style>
 :root{{color-scheme:dark;--bg:#0b0620;--raised:#1a1038;--bone:#efe6d6;--muted:#b3a6c4;--gold:#f2c75c;--pink:#ff6ad5}}
 *{{box-sizing:border-box}} body{{margin:0;background:var(--bg);color:var(--bone);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}}
 header,main{{max-width:1180px;margin:auto;padding:0 24px}} header{{padding-top:44px}} h1{{font:italic 500 46px/1.1 Georgia,serif;margin:0 0 10px}}
@@ -93,6 +93,7 @@ video{{width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;display:b
 code{{font-size:12px;color:var(--muted)}}
 </style></head><body><header><h1>Align manifesto reels</h1>
 <p>Options made from the reference video's format: a silent hook, kinetic type that hits on the beat, grainy cinematic pictures, a quiet turn, a montage on the drop and the big stacked-type finale, then an end card. Every one is about Align's core idea: chart first, face last.</p>
+<p><b>Start with A and E.</b> Two independent reviews picked A as the closest to the reference and the most cinematic (the burning rose, the eye in the FACES wall), and E as the clearest product story (the mystery card dealt and flipped). The "alt pictures" versions are the same reels with other picks from the library.</p>
 <p>The music is original (synthesised for each reel), the type is open-licence, and every picture is public domain or Creative Commons with credits saved next to each video.</p>{lib}</header>
 <main>{"".join(cards)}</main></body></html>"""
     open(os.path.join(rdir, "index.html"), "w").write(page)

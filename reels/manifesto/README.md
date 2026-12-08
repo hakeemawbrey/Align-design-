@@ -6,6 +6,8 @@ huge stretched condensed type (giant letters, repeated word walls), grainy cinem
 burns, eyes cut out like collage), a quiet turn with the Align mark lighting its chakra column, a montage on
 the drop, the stacked-type finale on a flat colour, then the end card.
 
+The published pages: the options https://claude.ai/artifact/EfAsxDacyUqzuZbmGNhSaA · the image library https://claude.ai/artifact/78MBTT4X1ex7HgrME4Fy5M
+
 Everything is original or open: the score is synthesised per reel (`score.py`), the fonts are OFL
 (`fonts/`), and every picture comes from the **image library** (`library/`), all public domain, CC0,
 CC BY or CC BY-SA, with credits written next to each video.

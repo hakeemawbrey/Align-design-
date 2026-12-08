@@ -13,9 +13,23 @@
  "cover": 1.4,
  "shots": [
   {
+   "k": "words",
+   "b": 1.5,
+   "words": [
+    "dating",
+    "apps"
+   ],
+   "at": [
+    0,
+    0.5
+   ],
+   "mode": "build",
+   "size": 60,
+   "m": "build"
+  },
+  {
    "k": "giant",
    "b": 3,
-   "m": "build",
    "text": "DEAD",
    "step": 0.4,
    "stages": [
@@ -31,22 +45,8 @@
     }
    ],
    "shake": 30,
-   "punch": false,
+   "punch": true,
    "sfx": "hit"
-  },
-  {
-   "k": "words",
-   "b": 2,
-   "words": [
-    "dating",
-    "apps"
-   ],
-   "at": [
-    0,
-    0.5
-   ],
-   "mode": "build",
-   "size": 60
   },
   {
    "k": "wall",
@@ -104,11 +104,11 @@
    "z0": 1.12,
    "z1": 1.0,
    "overClipStart": 2.5,
-   "overFilter": "hue-rotate(22deg) saturate(1.6) contrast(1.1)"
+   "overFilter": "hue-rotate(16deg) saturate(1.2) contrast(1.08)"
   },
   {
    "k": "words",
-   "b": 2,
+   "b": 1,
    "m": "riser",
    "words": [
     "meet",
@@ -116,12 +116,13 @@
    ],
    "at": [
     0,
-    1
+    0.5
    ],
    "xs": [
-    -0.3,
-    0.3
-   ]
+    -0.15,
+    0.15
+   ],
+   "size": 80
   },
   {
    "k": "montage",
@@ -168,13 +169,13 @@
       "NOT",
       "SWIPES"
      ],
-     "hold": 1
+     "hold": 0.5
     }
    ]
   },
   {
    "k": "cta",
-   "s": 2.6,
+   "s": 3.2,
    "m": "outro",
    "line": "Chart first. Face last.",
    "foot": "JOIN THE BETA",

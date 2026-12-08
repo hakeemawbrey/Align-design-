@@ -92,7 +92,7 @@
   },
   {
    "k": "wall",
-   "b": 3,
+   "b": 2,
    "text": "NEXT",
    "font": "shoulders",
    "rows": 6,
@@ -138,10 +138,10 @@
   },
   {
    "k": "giant",
-   "b": 3,
+   "b": 2,
    "text": "PROFILE",
    "font": "shoulders",
-   "step": 0.25,
+   "step": 0.157,
    "gap": 8,
    "stages": [
     {
@@ -150,7 +150,7 @@
      "fg": "void"
     },
     {
-     "b": 2,
+     "b": 1.3,
      "bg": "void",
      "fg": "gold"
     }
@@ -161,9 +161,8 @@
    "k": "fontcycle",
    "b": 4,
    "bg": "void",
-   "pre": "you are",
+   "pre": "you are made of",
    "word": "Stardust",
-   "post": "literally",
    "color": "gold",
    "glow": "gold",
    "core": "goldl",
@@ -201,8 +200,8 @@
    ],
    "mode": "build",
    "color": "goldl",
-   "glow": "gold",
-   "size": 60
+   "glow": "rgba(0,0,0,0.85)",
+   "size": 72
   },
   {
    "k": "image",
@@ -223,9 +222,10 @@
     1.5
    ],
    "mode": "build",
-   "color": "goldl",
-   "glow": "gold",
-   "size": 60
+   "color": "bone",
+   "glow": "rgba(0,0,0,0.85)",
+   "size": 72,
+   "y": 0.7
   },
   {
    "k": "wall",
@@ -333,19 +333,21 @@
     "@nebula#heart",
     "@clip/milkyway-violet-aurora",
     "@galaxy",
-    "@zodiac-art~2",
+    "@atlas~4",
     "@moon",
-    "@mystic#star",
+    "@mystic#moon",
     "@clip/star-trails-desert",
     "@atlas~3",
-    "@planets#venus",
-    "@souls#star",
+    "@planets#two",
+    "@galaxy~2",
     "@clip/nebula-horsehead-zoom",
-    "@mystic~2",
+    "@nebula#heart~2",
     "@starfield~2",
     "@clip/sun-loops-gold",
     "@nebula~3"
-   ]
+   ],
+   "grade": "dark",
+   "gradeA": 0.5
   },
   {
    "k": "stack",
@@ -391,7 +393,8 @@
       "WHOLE",
       "SKY"
      ],
-     "hold": 1.5
+     "hold": 1.5,
+     "w": 0.9
     }
    ]
   },

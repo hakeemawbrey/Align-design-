@@ -467,11 +467,11 @@ KIND.wall = async (s, u, ub) => {
   if (s.under) await layerImage({ ...s, img: s.under, grade: s.underGrade }, u, ub)
   const rows = s.rows || 5
   const word = s.text
-  const typed = s.type === false ? word.length : Math.min(word.length, Math.floor(ub / (s.typeB ?? 0.6) * word.length) + 1)
+  const typed = s.type === false ? word.length : Math.min(word.length, Math.floor(ub / (s.typeB ?? 0.25) * word.length) + 1)
   const gap = s.gap ?? 10
   const rh = (H + (s.bleed ?? 80) * 2 - gap * (rows - 1)) / rows
   const y0 = -(s.bleed ?? 80) + (s.drift ? -((u * s.drift) % (rh + gap)) : 0)
-  const reveal = s.rowB ?? 0.15
+  const reveal = s.rowB ?? 0.08
   for (let r = 0; r < rows + (s.drift ? 1 : 0); r++) {
     if (ub < r * reveal) continue
     const txt = word.slice(0, typed)
@@ -644,6 +644,8 @@ KIND.flash = async (s, u, ub, fr) => {
   const k = Math.floor(u * 30 / (s.hold || 2))
   const ref = imgs[k % Math.max(1, imgs.length)]
   bg(['#e8231f', '#0b0710', '#efe9e1', '#ff4fb8', '#150b35'][Math.floor(hash(k, s.i) * 5)])
+  const full = imgs[(k + 1) % Math.max(1, imgs.length)]
+  if (full && picture(full)) { drawCover(picture(full), { zoom: 1.3, focus: [hash(k, 21), hash(k, 22)] }); grade(['red', 'pink', 'violet', 'dark'][k % 4], 0.8) }
   if (ref) {
     const im = picture(ref)
     if (im) {
@@ -675,12 +677,13 @@ KIND.card = async (s, u, ub, fr) => {
   if (s.under) await layerImage({ ...s, img: s.under }, u, ub)
   const cw = 760, ch = 1140
   const cx = W / 2, cy = (s.y ?? 0.47) * H
-  const deal = ease.out(ub / 0.8)
-  const flip = clamp((ub - (s.flipAt ?? 2.5)) / 0.6)
+  const deal = ease.out(ub / 1.2)
+  const flip = ease.inOut((ub - (s.flipAt ?? 2.5)) / 0.9)
   const sx = Math.cos(flip * Math.PI)
+  const push = 1 + 0.05 * clamp(ub / 6)
   ctx.save()
-  ctx.translate(cx, cy + (1 - deal) * 900); ctx.rotate((1 - deal) * 0.3 + (s.rot || -0.03))
-  ctx.scale(Math.abs(sx) || 0.001, 1)
+  ctx.translate(cx + (1 - deal) * 500, cy + (1 - deal) * 1100); ctx.rotate((1 - deal) * 1.1 + (s.rot || -0.03))
+  ctx.scale((Math.abs(sx) || 0.001) * push, push * (1 + 0.06 * Math.sin(flip * Math.PI)))
   ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 60
   const r = 40
   const path = () => { ctx.beginPath(); ctx.roundRect(-cw / 2, -ch / 2, cw, ch, r) }
@@ -692,7 +695,7 @@ KIND.card = async (s, u, ub, fr) => {
     ctx.strokeStyle = 'rgba(242,199,92,0.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(-cw / 2 + 26, -ch / 2 + 26, cw - 52, ch - 52, 26); ctx.stroke()
     alignMark(0, -80, 380, 1, { stroke: 0.8 })
     glowText(s.sign || "Scorpio", font("garamond", 88), 0, 250, '#efe6d6', null)
-    glowText(s.signLine || 'SUN · MOON IN PISCES · LEO RISING', font('mono', 22), 0, 340, "rgba(239,230,214,0.7)", null, { ls: 3 })
+    glowText(s.signLine || 'SUN · MOON IN PISCES · LEO RISING', font('mono', 30), 0, 340, "rgba(239,230,214,0.7)", null, { ls: 3 })
     for (let k = 0; k < 4; k++) sparkle((k % 2 ? 1 : -1) * (cw / 2 - 60), (k < 2 ? -1 : 1) * (ch / 2 - 60), 16, '#f2c75c', 0, false)
   } else {
     ctx.save(); path(); ctx.clip()
@@ -716,17 +719,17 @@ KIND.cta = async (s, u, ub, fr) => {
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill()
     }
   }
-  const p = clamp(u / 1.4)
+  const p = clamp(u / 0.8)
   alignMark(W / 2, H * 0.36, 360, p, { stroke: 0.8, lineGlow: 'rgba(217,205,240,0.6)' })
-  const wa = clamp((u - 0.9) / 0.6)
+  const wa = clamp((u - 0.35) / 0.4)
   ctx.save(); ctx.globalAlpha = wa
   glowText('Align', font('garamond', 150), W / 2, H * 0.53, '#efe6d6', 'rgba(239,230,214,0.35)', { blurs: [40] })
   ctx.restore()
-  const la = clamp((u - 1.4) / 0.5)
+  const la = clamp((u - 0.6) / 0.4)
   ctx.save(); ctx.globalAlpha = la
   glowText(s.line || 'Chart first. Face last.', font('garamond', 64, 400), W / 2, H * 0.61, '#efe6d6', null)
   ctx.restore()
-  const pa = clamp((u - 1.9) / 0.5)
+  const pa = clamp((u - 0.9) / 0.4)
   if (pa > 0) {
     ctx.save(); ctx.globalAlpha = pa
     const pw = 560, ph = 110, px = (W - pw) / 2, py = H * 0.7

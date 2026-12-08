@@ -376,17 +376,17 @@ def main():
                     note = ch[idx] + 24
                     M.add(t, lead(hz(note), beat * ln), 0.13, pan=0.1, verb=0.35)
             else:  # build: half-time trap
-                if pos in (0, 6, 10):
-                    M.add(t, kick(), 0.85)
+                if pos == 0:
+                    M.add(t, kick(), 0.5)
                     i = int(t * SR)
                     d = int(0.3 * SR)
                     M.duck[i:i + d] = np.minimum(M.duck[i:i + d], 0.35 + 0.65 * (np.arange(min(d, M.n - i)) / d) ** 0.7)
                 if pos == 8:
-                    M.add(t, snare(), 0.5, verb=0.2)
+                    M.add(t, clap(), 0.35, verb=0.3)
                 if pos % 2 == 0:
                     M.add(t, hat(), 0.11 if pos % 4 else 0.14, pan=0.3)
-                if pos in (0, 10):
-                    M.add(t, bass808(hz(root - 24), beat * (2.4 if pos == 0 else 1.4)), 0.6, bus="bass")
+                if pos == 0:
+                    M.add(t, fft_filter(bass808(hz(root - 12), beat * 2.4), hi=400), 0.25, bus="bass")
                 if pos == 0:
                     M.add(t, pad([hz(x) for x in ch], bar, bright=1300, seed=k, attack=0.2), 0.22, bus="pad")
                 if pos in (3, 11) and k % 32 >= 16:
@@ -452,10 +452,14 @@ def main():
                 ch[i + fade:j] = 0
 
     # section dynamics: the build sits back so the drop lands
-    SG = {"intro": 0.55, "build": 0.6, "break": 0.5, "riser": 0.8, "drop": 1.0, "outro": 0.6, "silent": 1.0}
+    SG = {"intro": 0.55, "build": 0.55, "break": 0.5, "riser": 0.8, "drop": 1.0, "outro": 0.6, "silent": 1.0}
     g = np.ones(M.n)
     for (a, b, m) in bounds:
-        g[int(a * SR):int(b * SR)] = SG.get(m, 1.0)
+        i0, i1 = int(a * SR), int(b * SR)
+        if m == "build":  # ramp up through the build so the drop lands
+            g[i0:i1] = np.linspace(0.42, 0.72, max(0, min(i1, M.n) - i0))
+        else:
+            g[i0:i1] = SG.get(m, 1.0)
     k = int(0.03 * SR)
     g = np.convolve(g, np.ones(k) / k, mode="same")
     M.L *= g
