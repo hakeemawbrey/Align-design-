@@ -116,9 +116,9 @@
   {
    "k": "image",
    "b": 4,
-   "img": "@hands-eyes#eye",
+   "img": "@hands-eyes/wc-66749937",
    "grade": "red",
-   "gradeA": 0.4,
+   "gradeA": 0.3,
    "z0": 1.3,
    "z1": 1.05,
    "big": {
@@ -297,7 +297,7 @@
   {
    "k": "veil",
    "b": 6,
-   "img": "@lovers",
+   "img": "@lovers/wc-125946464",
    "liftAt": 2,
    "liftB": 3,
    "blur": 70,
