@@ -1,0 +1,140 @@
+{
+ "pool": "motion",
+ "clips": [
+  {
+   "source": "commons",
+   "title": "Fireworks closer view",
+   "creator": "Orgio89",
+   "license": "CC BY-SA 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Fireworks_closer_view.ogv",
+   "id": "fireworks-gold-burst",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/78/Fireworks_closer_view.ogv/Fireworks_closer_view.ogv.480p.vp9.webm",
+   "file": "fireworks-gold-burst.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 720,
+   "src_h": 480,
+   "start": 92.0,
+   "dur": 7.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "burst",
+    "dark",
+    "fireworks",
+    "gold"
+   ],
+   "note": "dense gold fireworks bursts, SD grainy"
+  },
+  {
+   "source": "commons",
+   "title": "Mount Rushmore Fireworks, Fourth of July 2007",
+   "creator": "Runner1928",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Mount_Rushmore_Fireworks,_Fourth_of_July_2007.webm",
+   "id": "fireworks-pink-pines",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bf/Mount_Rushmore_Fireworks%2C_Fourth_of_July_2007.webm/Mount_Rushmore_Fireworks%2C_Fourth_of_July_2007.webm.480p.vp9.webm",
+   "file": "fireworks-pink-pines.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 640,
+   "src_h": 480,
+   "start": 7.0,
+   "dur": 7.0,
+   "crop": [
+    0.55,
+    0.5
+   ],
+   "tags": [
+    "burst",
+    "fireworks",
+    "pink",
+    "red"
+   ],
+   "note": "pink-red fireworks behind pine silhouettes, SD grainy"
+  },
+  {
+   "source": "commons",
+   "title": "Shanghai Bund fireworks show (20250502 ~ Video 2)",
+   "creator": "Fumikas Sagisavas",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Shanghai_Bund_fireworks_show_(20250502_~_Video_2).webm",
+   "id": "fireworks-gold-wall",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/37/Shanghai_Bund_fireworks_show_%2820250502_~_Video_2%29.webm/Shanghai_Bund_fireworks_show_%2820250502_~_Video_2%29.webm.1080p.vp9.webm",
+   "file": "fireworks-gold-wall.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 48.0,
+   "dur": 7.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "burst",
+    "dark",
+    "fireworks",
+    "gold"
+   ],
+   "note": "wall of gold fireworks over skyline"
+  },
+  {
+   "source": "commons",
+   "title": "Valdosta Fireworks 2026 July 4",
+   "creator": "Michael Rivera",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Valdosta_Fireworks_2026_July_4.webm",
+   "id": "fireworks-red-peony",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0c/Valdosta_Fireworks_2026_July_4.webm/Valdosta_Fireworks_2026_July_4.webm.1080p.vp9.webm",
+   "file": "fireworks-red-peony.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 22.0,
+   "dur": 6.0,
+   "crop": [
+    0.3,
+    0.5
+   ],
+   "tags": [
+    "burst",
+    "dark",
+    "fireworks",
+    "red"
+   ],
+   "note": "red/green peony burst"
+  },
+  {
+   "source": "commons",
+   "title": "Fire burning",
+   "creator": "Zouavman Le Zouave",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Fire_burning.ogv",
+   "id": "fire-flames-black",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e8/Fire_burning.ogv/Fire_burning.ogv.480p.vp9.webm",
+   "file": "fire-flames-black.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 640,
+   "src_h": 480,
+   "start": 1.0,
+   "dur": 8.0,
+   "crop": [
+    0.6,
+    0.5
+   ],
+   "tags": [
+    "dark",
+    "fire",
+    "flames",
+    "gold"
+   ],
+   "note": "campfire flames on black, SD"
+  }
+ ]
+}

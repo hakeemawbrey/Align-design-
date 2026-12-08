@@ -320,7 +320,15 @@ def cmd_grab(a):
                 url = pick_url(c)
                 ext = os.path.splitext(urllib.parse.urlparse(url).path)[1] or ".mp4"
                 p = os.path.join(CACHE, "raw", c["id"] + ext)
-                download(url, p)
+                try:
+                    download(url, p)
+                except urllib.error.HTTPError as e:
+                    der = sorted(c.get("derivatives", []), key=lambda x: -(x["h"] or 0))
+                    if e.code != 429 or not der or url == der[0]["src"]:
+                        raise
+                    url = der[0]["src"]  # original still rate-limited: settle for the best transcode
+                    p = os.path.join(CACHE, "raw", c["id"] + ".webm")
+                    download(url, p)
                 c["src_url"] = url
             w, h, dur = probe(p)
             c["w"], c["h"], c["duration"] = w, h, round(dur, 2)
