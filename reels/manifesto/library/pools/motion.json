@@ -135,6 +135,754 @@
     "gold"
    ],
    "note": "campfire flames on black, SD"
+  },
+  {
+   "source": "commons",
+   "title": "Fire آتش 10",
+   "creator": "Mostafameraji",
+   "license": "CC0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Fire_%D8%A2%D8%AA%D8%B4_10.ogv",
+   "id": "fire-closeup-red",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/71/Fire_%D8%A2%D8%AA%D8%B4_10.ogv/Fire_%D8%A2%D8%AA%D8%B4_10.ogv.1080p.vp9.webm",
+   "file": "fire-closeup-red.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 2.0,
+   "dur": 7.0,
+   "crop": [
+    0.7,
+    0.5
+   ],
+   "tags": [
+    "fire",
+    "flames",
+    "gold",
+    "red"
+   ],
+   "note": "close-up roaring flames"
+  },
+  {
+   "source": "commons",
+   "title": "Fire آتش 08",
+   "creator": "Mostafameraji",
+   "license": "CC0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Fire_%D8%A2%D8%AA%D8%B4_08.ogv",
+   "id": "fire-tongue",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cf/Fire_%D8%A2%D8%AA%D8%B4_08.ogv/Fire_%D8%A2%D8%AA%D8%B4_08.ogv.1080p.vp9.webm",
+   "file": "fire-tongue.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 3.0,
+   "dur": 7.0,
+   "crop": [
+    0.6,
+    0.5
+   ],
+   "tags": [
+    "fire",
+    "flame",
+    "red"
+   ],
+   "note": "single tongue of flame on dark green bokeh"
+  },
+  {
+   "source": "commons",
+   "title": "Synchronization-in-flickering-of-three-coupled-candle-flames-srep36145-s4",
+   "creator": "Okamoto K, Kijima A, Umeno Y, Shima H",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Synchronization-in-flickering-of-three-coupled-candle-flames-srep36145-s4.ogv",
+   "id": "candle-flames-black",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/Synchronization-in-flickering-of-three-coupled-candle-flames-srep36145-s4.ogv/Synchronization-in-flickering-of-three-coupled-candle-flames-srep36145-s4.ogv.1080p.vp9.webm",
+   "file": "candle-flames-black.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 0.0,
+   "dur": 5.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "candle",
+    "dark",
+    "flame",
+    "glow",
+    "two"
+   ],
+   "note": "three candle flames flickering on pure black (B/W, high-speed)"
+  },
+  {
+   "source": "commons",
+   "title": "Wild horses at Assateague Island National Seashore",
+   "creator": "Mrs. Gemstone",
+   "license": "CC BY-SA 2.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Wild_horses_at_Assateague_Island_National_Seashore.webm",
+   "id": "horses-run-pink-dusk",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/af/Wild_horses_at_Assateague_Island_National_Seashore.webm/Wild_horses_at_Assateague_Island_National_Seashore.webm.1080p.vp9.webm",
+   "file": "horses-run-pink-dusk.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 3.5,
+   "dur": 7.0,
+   "crop": [
+    0.62,
+    0.5
+   ],
+   "tags": [
+    "dusk",
+    "horses",
+    "pink",
+    "run",
+    "wild"
+   ],
+   "note": "wild horses gallop across beach under pink dusk sky (Assateague)"
+  },
+  {
+   "source": "commons",
+   "title": "Aurora borealis from Slovenia on 2025 November 11-12 - Polarni sij iz Slovenije 2025-11-11-12",
+   "creator": "Skies of Slovenia",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_from_Slovenia_on_2025_November_11-12_-_Polarni_sij_iz_Slovenije_2025-11-11-12.webm",
+   "id": "aurora-red-timelapse",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/10/Aurora_borealis_from_Slovenia_on_2025_November_11-12_-_Polarni_sij_iz_Slovenije_2025-11-11-12.webm/Aurora_borealis_from_Slovenia_on_2025_November_11-12_-_Polarni_sij_iz_Slovenije_2025-11-11-12.webm.1080p.vp9.webm",
+   "file": "aurora-red-timelapse.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1620,
+   "src_h": 1080,
+   "start": 48.0,
+   "dur": 8.0,
+   "crop": [
+    1.0,
+    0.5
+   ],
+   "tags": [
+    "aurora",
+    "dark",
+    "glow",
+    "pink",
+    "red",
+    "sky"
+   ],
+   "note": "red aurora timelapse over treeline (tiny credit line top-left cropped out)"
+  },
+  {
+   "source": "commons",
+   "title": "Clouds at sunset (time lapse)",
+   "creator": "https://www.youtube.com/user/Editor",
+   "license": "CC BY 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Clouds_at_sunset_(time_lapse).webm",
+   "id": "clouds-pink-timelapse",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/47/Clouds_at_sunset_%28time_lapse%29.webm/Clouds_at_sunset_%28time_lapse%29.webm.1080p.vp9.webm",
+   "file": "clouds-pink-timelapse.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 0.3,
+   "dur": 5.0,
+   "crop": [
+    0.4,
+    0.5
+   ],
+   "tags": [
+    "clouds",
+    "dusk",
+    "pink",
+    "timelapse"
+   ],
+   "note": "pink dusk clouds streaming, Grand Canyon timelapse"
+  },
+  {
+   "source": "commons",
+   "title": "Monument Valley Star Trails (Video)",
+   "creator": "Eric Kilby",
+   "license": "CC BY-SA 2.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Monument_Valley_Star_Trails_(Video).webm",
+   "id": "star-trails-desert",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/64/Monument_Valley_Star_Trails_%28Video%29.webm/Monument_Valley_Star_Trails_%28Video%29.webm.1080p.vp9.webm",
+   "file": "star-trails-desert.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 0.0,
+   "dur": 4.95,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "dark",
+    "stars",
+    "startrails",
+    "timelapse"
+   ],
+   "note": "star trails streaking over Monument Valley buttes"
+  },
+  {
+   "source": "commons",
+   "title": "Aurora Borealis Timelapse 4K UHD",
+   "creator": "Steve FUNG",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Aurora_Borealis_Timelapse_4K_UHD.webm",
+   "id": "aurora-green-swirl",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8e/Aurora_Borealis_Timelapse_4K_UHD.webm/Aurora_Borealis_Timelapse_4K_UHD.webm.1080p.vp9.webm",
+   "file": "aurora-green-swirl.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 41.0,
+   "dur": 7.0,
+   "crop": [
+    0.6,
+    0.5
+   ],
+   "tags": [
+    "aurora",
+    "dark",
+    "glow",
+    "green",
+    "sky"
+   ],
+   "note": "green aurora curtains swirling overhead"
+  },
+  {
+   "source": "commons",
+   "title": "Aurora Borealis over Spruce Woods, Manitoba",
+   "creator": "HachiBoy",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Aurora_Borealis_over_Spruce_Woods,_Manitoba.webm",
+   "id": "aurora-magenta",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/28/Aurora_Borealis_over_Spruce_Woods%2C_Manitoba.webm/Aurora_Borealis_over_Spruce_Woods%2C_Manitoba.webm.1080p.vp9.webm",
+   "file": "aurora-magenta.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1630,
+   "src_h": 1080,
+   "start": 0.5,
+   "dur": 6.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "aurora",
+    "dark",
+    "glow",
+    "pink",
+    "sky",
+    "violet"
+   ],
+   "note": "magenta/violet aurora rays over treeline"
+  },
+  {
+   "source": "commons",
+   "title": "Total Solar Eclipse over Newberry, South Carolina",
+   "creator": "Michael Roudabush",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Total_Solar_Eclipse_over_Newberry,_South_Carolina.webm",
+   "id": "eclipse-diamond-ring",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a4/Total_Solar_Eclipse_over_Newberry%2C_South_Carolina.webm/Total_Solar_Eclipse_over_Newberry%2C_South_Carolina.webm.1080p.vp9.webm",
+   "file": "eclipse-diamond-ring.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 12.0,
+   "dur": 8.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "dark",
+    "eclipse",
+    "glow",
+    "two"
+   ],
+   "note": "total solar eclipse: diamond ring into corona"
+  },
+  {
+   "source": "commons",
+   "title": "007 Volcano eruption of Litli-Hrútur in Iceland in 2023 Video by Giles Laurent",
+   "creator": "Giles Laurent",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:007_Volcano_eruption_of_Litli-Hr%C3%BAtur_in_Iceland_in_2023_Video_by_Giles_Laurent.webm",
+   "id": "lava-lake-aerial",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/53/007_Volcano_eruption_of_Litli-Hr%C3%BAtur_in_Iceland_in_2023_Video_by_Giles_Laurent.webm/007_Volcano_eruption_of_Litli-Hr%C3%BAtur_in_Iceland_in_2023_Video_by_Giles_Laurent.webm.1080p.vp9.webm",
+   "file": "lava-lake-aerial.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 3.0,
+   "dur": 7.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "fire",
+    "gold",
+    "lava",
+    "red"
+   ],
+   "note": "aerial lava lake churning, steam"
+  },
+  {
+   "source": "commons",
+   "title": "Spattering and lava flow at fissure 20 in Kīlauea Volcano's Lower East Rift Z...",
+   "creator": "USGS Volcanoes",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Spattering_and_lava_flow_at_fissure_20_in_K%C4%ABlauea_Volcano%27s_Lower_East_Rift_Z....webm",
+   "id": "lava-fountain-night",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/Spattering_and_lava_flow_at_fissure_20_in_K%C4%ABlauea_Volcano%27s_Lower_East_Rift_Z....webm/Spattering_and_lava_flow_at_fissure_20_in_K%C4%ABlauea_Volcano%27s_Lower_East_Rift_Z....webm.1080p.vp9.webm",
+   "file": "lava-fountain-night.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 10.0,
+   "dur": 7.0,
+   "crop": [
+    0.8,
+    0.5
+   ],
+   "tags": [
+    "burst",
+    "dark",
+    "fire",
+    "lava",
+    "red"
+   ],
+   "note": "lava fountains spattering in the dark (USGS bug cropped out)"
+  },
+  {
+   "source": "commons",
+   "title": "Time-lapse of opening red rose isolated on black background.Blooming red roses flower buds",
+   "creator": "Alex Tr",
+   "license": "CC BY 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Time-lapse_of_opening_red_rose_isolated_on_black_background.Blooming_red_roses_flower_buds.webm",
+   "id": "rose-bloom-timelapse",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ea/Time-lapse_of_opening_red_rose_isolated_on_black_background.Blooming_red_roses_flower_buds.webm/Time-lapse_of_opening_red_rose_isolated_on_black_background.Blooming_red_roses_flower_buds.webm.1080p.vp9.webm",
+   "file": "rose-bloom-timelapse.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 0.5,
+   "dur": 9.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "bloom",
+    "dark",
+    "pink",
+    "rose",
+    "timelapse"
+   ],
+   "note": "pink rose opening, timelapse on black"
+  },
+  {
+   "source": "commons",
+   "title": "Ink drops in water",
+   "creator": "M0tty",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Ink_drops_in_water.ogv",
+   "id": "ink-in-water",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d3/Ink_drops_in_water.ogv/Ink_drops_in_water.ogv.1080p.vp9.webm",
+   "file": "ink-in-water.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 36.0,
+   "dur": 7.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "dark",
+    "ink",
+    "smoke",
+    "static"
+   ],
+   "note": "black ink billowing in water (B/W, upscaled from narrow source)"
+  },
+  {
+   "source": "commons",
+   "title": "Flock of starlings (Sturnus vulgaris)",
+   "creator": "Karen Roe",
+   "license": "CC BY 2.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Flock_of_starlings_(Sturnus_vulgaris).webm",
+   "id": "murmuration-dusk",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/aa/Flock_of_starlings_%28Sturnus_vulgaris%29.webm/Flock_of_starlings_%28Sturnus_vulgaris%29.webm.1080p.vp9.webm",
+   "file": "murmuration-dusk.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 86.0,
+   "dur": 8.0,
+   "crop": [
+    0.65,
+    0.5
+   ],
+   "tags": [
+    "birds",
+    "dusk",
+    "murmuration",
+    "pink",
+    "two",
+    "wild"
+   ],
+   "note": "starling murmuration swirling over marsh at pink dusk"
+  },
+  {
+   "source": "commons",
+   "title": "Lightning storm over Colorado, USA",
+   "creator": "NathanScientific",
+   "license": "CC0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Lightning_storm_over_Colorado,_USA.ogg",
+   "id": "lightning-storm-night",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/66/Lightning_storm_over_Colorado%2C_USA.ogg/Lightning_storm_over_Colorado%2C_USA.ogg.1080p.vp9.webm",
+   "file": "lightning-storm-night.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 16.5,
+   "dur": 8.0,
+   "crop": [
+    0.9,
+    0.5
+   ],
+   "tags": [
+    "burst",
+    "dark",
+    "gold",
+    "lightning",
+    "storm"
+   ],
+   "note": "night thunderhead, lightning flickers inside cloud"
+  },
+  {
+   "source": "commons",
+   "title": "Peterfeuer der FF Leonstein 2026 mit Funkenflug - Video 1",
+   "creator": "Christoph Waghubinger (Lewenstein)",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Peterfeuer_der_FF_Leonstein_2026_mit_Funkenflug_-_Video_1.webm",
+   "id": "bonfire-sparks",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2d/Peterfeuer_der_FF_Leonstein_2026_mit_Funkenflug_-_Video_1.webm/Peterfeuer_der_FF_Leonstein_2026_mit_Funkenflug_-_Video_1.webm.1080p.vp9.webm",
+   "file": "bonfire-sparks.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 3.0,
+   "dur": 8.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "burst",
+    "dark",
+    "embers",
+    "fire",
+    "gold",
+    "sparks"
+   ],
+   "note": "bonfire throwing a column of sparks into the night"
+  },
+  {
+   "source": "commons",
+   "title": "FREE real VHS static",
+   "creator": "Caleb Minear",
+   "license": "CC0",
+   "landing": "https://commons.wikimedia.org/wiki/File:FREE_real_VHS_static.webm",
+   "id": "vhs-static",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b3/FREE_real_VHS_static.webm/FREE_real_VHS_static.webm.480p.vp9.webm",
+   "file": "vhs-static.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 640,
+   "src_h": 480,
+   "start": 100.0,
+   "dur": 6.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "dead",
+    "grey",
+    "noise",
+    "static"
+   ],
+   "note": "full-frame VHS snow/static with tracking bars, SD"
+  },
+  {
+   "source": "commons",
+   "title": "Analog TV noise",
+   "creator": "JussiClone",
+   "license": "CC BY-SA 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Analog_TV_noise.ogv",
+   "id": "tv-static-crt",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/99/Analog_TV_noise.ogv/Analog_TV_noise.ogv.480p.vp9.webm",
+   "file": "tv-static-crt.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 640,
+   "src_h": 480,
+   "start": 1.0,
+   "dur": 8.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "dead",
+    "noise",
+    "static",
+    "tv"
+   ],
+   "note": "old CRT TV showing snow, warm wood frame edges, SD"
+  },
+  {
+   "source": "nasa",
+   "title": "September 10, 2014 X1.6 flare",
+   "creator": "GSFC",
+   "license": "public domain (NASA)",
+   "landing": "https://images.nasa.gov/details/GSFC_20140911_SDO_m11651_Flare",
+   "id": "sun-flare-red",
+   "url": "https://images-assets.nasa.gov/video/GSFC_20140911_SDO_m11651_Flare/GSFC_20140911_SDO_m11651_Flare~orig.mp4",
+   "file": "sun-flare-red.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 17.0,
+   "dur": 7.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "burst",
+    "fire",
+    "flare",
+    "glow",
+    "red",
+    "sun"
+   ],
+   "note": "SDO: X-class flare erupting on a red solar surface"
+  },
+  {
+   "source": "nasa",
+   "title": "Graceful Eruption",
+   "creator": "GSFC",
+   "license": "public domain (NASA)",
+   "landing": "https://images.nasa.gov/details/GSFC_20140404_SDO_m11517_Flare",
+   "id": "sun-loops-gold",
+   "url": "https://images-assets.nasa.gov/video/GSFC_20140404_SDO_m11517_Flare/GSFC_20140404_SDO_m11517_Flare~orig.mp4",
+   "file": "sun-loops-gold.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 37.0,
+   "dur": 7.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "flare",
+    "glow",
+    "gold",
+    "sun"
+   ],
+   "note": "SDO: gold coronal loops whipping during M6.5 flare"
+  },
+  {
+   "source": "nasa",
+   "title": "Arching Eruption",
+   "creator": "GSFC",
+   "license": "public domain (NASA)",
+   "landing": "https://images.nasa.gov/details/GSFC_20150630_SDO_m11908_ArchingEruption",
+   "id": "sun-prominence-red",
+   "url": "https://images-assets.nasa.gov/video/GSFC_20150630_SDO_m11908_ArchingEruption/GSFC_20150630_SDO_m11908_ArchingEruption~orig.mp4",
+   "file": "sun-prominence-red.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 63.0,
+   "dur": 6.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "fire",
+    "glow",
+    "prominence",
+    "red",
+    "sun"
+   ],
+   "note": "SDO: red prominence arching off the solar limb"
+  },
+  {
+   "source": "nasa",
+   "title": "Arching Eruption",
+   "creator": "GSFC",
+   "license": "public domain (NASA)",
+   "landing": "https://images.nasa.gov/details/GSFC_20150630_SDO_m11908_ArchingEruption",
+   "id": "sun-limb-gold",
+   "url": "https://images-assets.nasa.gov/video/GSFC_20150630_SDO_m11908_ArchingEruption/GSFC_20150630_SDO_m11908_ArchingEruption~orig.mp4",
+   "file": "sun-limb-gold.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 30.0,
+   "dur": 7.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "fire",
+    "glow",
+    "gold",
+    "sun"
+   ],
+   "note": "SDO: gold plasma loops over the solar limb"
+  },
+  {
+   "source": "commons",
+   "title": "Nagaoka Festival Fireworks 2015 Tenchijin Fireworks (No audio version)",
+   "creator": "113icecream Japanese Fireworks",
+   "license": "CC BY 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Nagaoka_Festival_Fireworks_2015_Tenchijin_Fireworks_(No_audio_version).webm",
+   "id": "fireworks-red-wall",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Nagaoka_Festival_Fireworks_2015_Tenchijin_Fireworks_%28No_audio_version%29.webm",
+   "file": "fireworks-red-wall.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 854,
+   "src_h": 480,
+   "start": 132.0,
+   "dur": 7.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "burst",
+    "dark",
+    "fireworks",
+    "red"
+   ],
+   "note": "Nagaoka festival: wall of red peonies, SD 480p"
+  },
+  {
+   "source": "commons",
+   "title": "Fire",
+   "creator": "Cary Bass",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Fire.ogv",
+   "id": "fire-branch-black",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Fire.ogv",
+   "file": "fire-branch-black.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 360,
+   "src_h": 480,
+   "start": 0.5,
+   "dur": 8.5,
+   "crop": [
+    0.45,
+    0.5
+   ],
+   "tags": [
+    "dark",
+    "fire",
+    "flames",
+    "gold"
+   ],
+   "note": "burning branch, flames on pure black; 360x480 source, very grainy"
+  },
+  {
+   "source": "commons",
+   "title": "Ocean surface waves 06",
+   "creator": "Mostafameraji",
+   "license": "CC0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_06.ogv",
+   "id": "ocean-sunset-red",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Ocean_surface_waves_06.ogv",
+   "file": "ocean-sunset-red.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 854,
+   "src_h": 480,
+   "start": 0.3,
+   "dur": 4.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "ocean",
+    "pink",
+    "red",
+    "sun",
+    "sunset"
+   ],
+   "note": "red sun dropping over the sea, SD 480p"
+  },
+  {
+   "source": "commons",
+   "title": "Free HD Stock Video - Time lapse sunset (see description for HQ download)",
+   "creator": "Johann Mynhardt",
+   "license": "CC BY 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Free_HD_Stock_Video_-_Time_lapse_sunset_(see_description_for_HQ_download).webm",
+   "id": "sunset-red-mountains",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Free_HD_Stock_Video_-_Time_lapse_sunset_%28see_description_for_HQ_download%29.webm",
+   "file": "sunset-red-mountains.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 854,
+   "src_h": 480,
+   "start": 3.0,
+   "dur": 9.0,
+   "crop": [
+    0.6,
+    0.5
+   ],
+   "tags": [
+    "dark",
+    "red",
+    "silhouette",
+    "sun",
+    "sunset"
+   ],
+   "note": "red sun sinking behind mountain silhouette, timelapse SD"
   }
  ]
 }
