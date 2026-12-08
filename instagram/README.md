@@ -25,6 +25,9 @@ The loop:
 `data/` is meant to be committed. Cloud sessions start fresh, and this is how
 `stats` knows what was posted.
 
+**Comment-to-DM.** To DM a link to anyone who comments a keyword such as
+"beta", see [`supabase/functions/ig-comment-dm`](../supabase/functions/ig-comment-dm/README.md).
+
 ## Setup (once per account)
 
 Each account must be an Instagram **professional account** (Business or
