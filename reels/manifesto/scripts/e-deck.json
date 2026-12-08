@@ -1,0 +1,31 @@
+{
+  "id": "e-deck",
+  "option": "E",
+  "title": "One hand a night",
+  "caption": "No endless feed. A new deck every night, chart first, face last. Align is in beta.",
+  "bpm": 122,
+  "music": { "key": "Am", "prog": "dark", "drop": "trap", "seed": 17 },
+  "cover": 6.4,
+  "shots": [
+    { "k": "words", "s": 2.4, "m": "silent", "bg": "void", "words": ["it's", "late."], "at": [0, 1.2], "mode": "build", "color": "bone", "glow": false, "size": 54, "weight": 600, "ticks": false },
+    { "k": "flash", "b": 1, "m": "build", "imgs": ["@dead-feeds", "@dead-feeds~2", "@dead-feeds~3", "@sky-red"] },
+    { "k": "image", "b": 4, "img": "@dead-feeds#phone", "grade": "blue", "gradeA": 0.5, "words": ["still", "scrolling"], "at": [0, 1], "mode": "build", "color": "bone", "glow": "rgba(120,160,255,0.6)", "size": 60 },
+    { "k": "wall", "b": 4, "text": "SCROLL", "rows": 6, "drift": 900, "every": 1, "schemes": [["void", "bone"], ["bone", "void"], ["void", "gold"], ["gold", "void"]] },
+    { "k": "words", "b": 4, "bg": "void", "words": ["a", "thousand", "faces"], "at": [0, 0.5, 1.5], "mode": "build", "color": "gold", "size": 62 },
+    { "k": "giant", "b": 3, "text": "ZERO", "step": 0.4, "stages": [{ "b": 0, "bg": "gold", "fg": "void" }, { "b": 1.8, "bg": "void", "fg": "gold" }], "shake": 22 },
+    { "k": "words", "b": 2, "bg": "void", "words": ["sparks"], "at": [0], "color": "gold", "size": 62 },
+    { "k": "crack", "b": 2, "m": "break", "bg": "void", "sfx": "glitch" },
+    { "k": "words", "b": 4, "bg": "void", "words": ["what", "if", "you", "got", "one", "hand", "a", "night"], "at": [0, 0.25, 0.5, 0.75, 2, 2.4, 2.8, 3.2], "mode": "build", "lines": [[0, 1, 2, 3], [4, 5, 6, 7]], "lh": 80, "color": "gold", "glow": "gold", "size": 58 },
+    { "k": "card", "b": 6, "m": "riser", "img": "@lovers", "sign": "Scorpio", "signLine": "SUN · MOON IN PISCES · LEO RISING", "flipAt": 4, "words": ["chart", "first"], "at": [0.8, 1.2], "mode": "build", "color": "bone", "glow": "gold", "size": 60 },
+    { "k": "montage", "b": 8, "m": "drop", "word": "FACE LAST", "size": 130, "glow": "gold", "every": 0.5, "sfx": "boom",
+      "imgs": ["@lovers~2", "@nebula#heart", "@atlas", "@wild#horses", "@hands-eyes#hand", "@moon", "@souls", "@galaxy#two", "@zodiac-art", "@cosmos-paint", "@mystic#lovers", "@starfield", "@angels-light", "@wild#fireworks", "@nebula", "@lovers~3"] },
+    { "k": "stack", "b": 11, "bg": "#1e0f4a", "fg": "gold", "step": 0.5, "foot": "align · join the beta", "footColor": "bone", "pages": [
+      { "lines": ["NO", "ENDLESS", "FEED"], "hold": 1 },
+      { "lines": ["ONE", "HAND", "A", "NIGHT"], "hold": 1 },
+      { "lines": ["LESS", "SCROLL", "MORE", "SOUL"], "hold": 1 },
+      { "lines": ["NEW", "DECK", "TONIGHT"], "hold": 1 }
+    ] },
+    { "k": "cta", "s": 3.6, "m": "outro", "line": "A new deck every night.", "foot": "CHART FIRST · FACE LAST", "sfx": "chime" },
+    { "k": "words", "s": 1.2, "m": "silent", "bg": "void", "words": ["it's", "late."], "at": [0, 0], "mode": "build", "color": "bone", "glow": false, "size": 54, "weight": 600, "ticks": false, "punch": false }
+  ]
+}

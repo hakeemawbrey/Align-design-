@@ -1,0 +1,1281 @@
+{
+ "pool": "atlas",
+ "images": [
+  {
+   "id": "wc-6438954",
+   "source": "commons",
+   "title": "Cellarius Harmonia macrocosica 1708 title",
+   "creator": "Andreas Cellarius",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_macrocosica_1708_title.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Cellarius_Harmonia_macrocosica_1708_title.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Cellarius_Harmonia_macrocosica_1708_title.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 747,
+   "h": 1200,
+   "file": "wc-6438954.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cellarius",
+    "colour",
+    "cosmos",
+    "gold"
+   ],
+   "note": "Harmonia title page: astronomers under cherubs and the heavens"
+  },
+  {
+   "id": "wc-6839892",
+   "source": "commons",
+   "title": "Cellarius Harmonia Macrocosmica - Planisphaerium Braheum",
+   "creator": "Andreas Cellarius",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Braheum.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Braheum.jpg/1920px-Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Braheum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Braheum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1624,
+   "file": "wc-6839892.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cellarius",
+    "colour",
+    "cosmos",
+    "gold",
+    "orbits",
+    "planets"
+   ]
+  },
+  {
+   "id": "wc-6839844",
+   "source": "commons",
+   "title": "Cellarius Harmonia Macrocosmica - Planisphaerium Ptolemaicum",
+   "creator": "Andreas Cellarius",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Ptolemaicum.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Ptolemaicum.jpg/1920px-Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Ptolemaicum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Ptolemaicum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1620,
+   "file": "wc-6839844.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cellarius",
+    "colour",
+    "cosmos",
+    "gold",
+    "orbits",
+    "planets"
+   ]
+  },
+  {
+   "id": "wc-83112282",
+   "source": "commons",
+   "title": "Harmonia Macrocosmica Star Atlas, Andreas Cellarius,1660",
+   "creator": "Andreas Cellarius",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Harmonia_Macrocosmica_Star_Atlas,_Andreas_Cellarius,1660.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Harmonia_Macrocosmica_Star_Atlas%2C_Andreas_Cellarius%2C1660.jpg/1920px-Harmonia_Macrocosmica_Star_Atlas%2C_Andreas_Cellarius%2C1660.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Harmonia_Macrocosmica_Star_Atlas%2C_Andreas_Cellarius%2C1660.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1617,
+   "file": "wc-83112282.jpg",
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "tags": [
+    "cellarius",
+    "colour",
+    "cosmos",
+    "gold"
+   ],
+   "note": "Cellarius 1660 nested planetary spheres, rainbow rings — hypnotic"
+  },
+  {
+   "id": "wc-6839906",
+   "source": "commons",
+   "title": "Cellarius Harmonia Macrocosmica - Planisphaerium Arateum",
+   "creator": "Andreas Cellarius",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Arateum.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Arateum.jpg/1920px-Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Arateum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Arateum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1624,
+   "file": "wc-6839906.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cellarius",
+    "colour",
+    "cosmos",
+    "gold",
+    "orbits",
+    "planets"
+   ]
+  },
+  {
+   "id": "wc-6839886",
+   "source": "commons",
+   "title": "Cellarius Harmonia Macrocosmica - Scenographia Systematis Copernicani",
+   "creator": "Andreas Cellarius",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Scenographia_Systematis_Copernicani.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Cellarius_Harmonia_Macrocosmica_-_Scenographia_Systematis_Copernicani.jpg/1920px-Cellarius_Harmonia_Macrocosmica_-_Scenographia_Systematis_Copernicani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Cellarius_Harmonia_Macrocosmica_-_Scenographia_Systematis_Copernicani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1619,
+   "file": "wc-6839886.jpg",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "tags": [
+    "cellarius",
+    "colour",
+    "cosmos",
+    "gold",
+    "orbits",
+    "planets",
+    "sun"
+   ],
+   "note": "Copernican system, golden sun-face at centre"
+  },
+  {
+   "id": "wc-6839877",
+   "source": "commons",
+   "title": "Cellarius Harmonia Macrocosmica - Planisphaerium Copernicanum",
+   "creator": "Andreas Cellarius",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Copernicanum.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Copernicanum.jpg/1920px-Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Copernicanum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Copernicanum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1657,
+   "file": "wc-6839877.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cellarius",
+    "colour",
+    "cosmos",
+    "gold",
+    "orbits",
+    "planets",
+    "sun"
+   ],
+   "note": "Copernican planisphere, blazing orange sun rays"
+  },
+  {
+   "id": "wc-6840027",
+   "source": "commons",
+   "title": "Cellarius Harmonia Macrocosmica - Coeli Stellati Christiani Haemisphaerium Prius",
+   "creator": "Andreas Cellarius",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Coeli_Stellati_Christiani_Haemisphaerium_Prius.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Cellarius_Harmonia_Macrocosmica_-_Coeli_Stellati_Christiani_Haemisphaerium_Prius.jpg/1920px-Cellarius_Harmonia_Macrocosmica_-_Coeli_Stellati_Christiani_Haemisphaerium_Prius.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Cellarius_Harmonia_Macrocosmica_-_Coeli_Stellati_Christiani_Haemisphaerium_Prius.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1636,
+   "file": "wc-6840027.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cellarius",
+    "christian",
+    "colour",
+    "constellations",
+    "cosmos",
+    "crowded",
+    "gold"
+   ]
+  },
+  {
+   "id": "wc-6840039",
+   "source": "commons",
+   "title": "Cellarius Harmonia Macrocosmica - Coeli Stellati Christiani Haemisphaerium Posterius",
+   "creator": "Andreas Cellarius",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Coeli_Stellati_Christiani_Haemisphaerium_Posterius.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Cellarius_Harmonia_Macrocosmica_-_Coeli_Stellati_Christiani_Haemisphaerium_Posterius.jpg/1920px-Cellarius_Harmonia_Macrocosmica_-_Coeli_Stellati_Christiani_Haemisphaerium_Posterius.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Cellarius_Harmonia_Macrocosmica_-_Coeli_Stellati_Christiani_Haemisphaerium_Posterius.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1618,
+   "file": "wc-6840039.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cellarius",
+    "christian",
+    "colour",
+    "constellations",
+    "cosmos",
+    "crowded",
+    "gold"
+   ]
+  },
+  {
+   "id": "wc-66174454",
+   "source": "commons",
+   "title": "Coeli stellati christiani haemisphaerium posterius - CBT 5870364",
+   "creator": "",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Coeli_stellati_christiani_haemisphaerium_posterius_-_CBT_5870364.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Coeli_stellati_christiani_haemisphaerium_posterius_-_CBT_5870364.jpg/1920px-Coeli_stellati_christiani_haemisphaerium_posterius_-_CBT_5870364.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Coeli_stellati_christiani_haemisphaerium_posterius_-_CBT_5870364.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1599,
+   "file": "wc-66174454.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cellarius",
+    "christian",
+    "colour",
+    "constellations",
+    "cosmos",
+    "crowded",
+    "gold"
+   ]
+  },
+  {
+   "id": "wc-6840080",
+   "source": "commons",
+   "title": "Cellarius Harmonia Macrocosmica - Haemisphaerium Stellatum Australe Antiquum",
+   "creator": "Andreas Cellarius",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Australe_Antiquum.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Australe_Antiquum.jpg/1920px-Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Australe_Antiquum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Australe_Antiquum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1619,
+   "file": "wc-6840080.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cellarius",
+    "colour",
+    "cosmos",
+    "gold"
+   ]
+  },
+  {
+   "id": "wc-6840048",
+   "source": "commons",
+   "title": "Cellarius Harmonia Macrocosmica - Haemisphaerium Stellatum Boreale Antiquum",
+   "creator": "Andreas Cellarius",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Boreale_Antiquum.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Boreale_Antiquum.jpg/1920px-Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Boreale_Antiquum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Boreale_Antiquum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1616,
+   "file": "wc-6840048.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cellarius",
+    "colour",
+    "cosmos",
+    "gold"
+   ]
+  },
+  {
+   "id": "wc-6840094",
+   "source": "commons",
+   "title": "Cellarius Harmonia Macrocosmica - Haemisphaerium Stellatum Australe Aequali Sphaerarum Proportione",
+   "creator": "Andreas Cellarius",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Australe_Aequali_Sphaerarum_Proportione.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Australe_Aequali_Sphaerarum_Proportione.jpg/1920px-Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Australe_Aequali_Sphaerarum_Proportione.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Australe_Aequali_Sphaerarum_Proportione.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1605,
+   "file": "wc-6840094.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "cellarius",
+    "colour",
+    "cosmos",
+    "dark",
+    "gold"
+   ]
+  },
+  {
+   "id": "wc-6840075",
+   "source": "commons",
+   "title": "Cellarius Harmonia Macrocosmica - Haemisphaerium Stellatum Boreale cum Subjecto Haemisphaerio Terrestri",
+   "creator": "Andreas Cellarius (circa 1596, Neuhausen – 1665, Hoorn)",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Boreale_cum_Subjecto_Haemisphaerio_Terrestri.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Boreale_cum_Subjecto_Haemisphaerio_Terrestri.jpg/1920px-Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Boreale_cum_Subjecto_Haemisphaerio_Terrestri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Boreale_cum_Subjecto_Haemisphaerio_Terrestri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1609,
+   "file": "wc-6840075.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "cellarius",
+    "colour",
+    "cosmos",
+    "dark",
+    "gold"
+   ]
+  },
+  {
+   "id": "wc-83604358",
+   "source": "commons",
+   "title": "Cellarius Harmonia Macrocosmica - Haemisphaerium Stellatum Boreale cum Subjecto Haemisphaerio TerrestriFXD",
+   "creator": "Andreas Cellarius (circa 1596, Neuhausen – 1665, Hoorn)",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Boreale_cum_Subjecto_Haemisphaerio_TerrestriFXD.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Boreale_cum_Subjecto_Haemisphaerio_TerrestriFXD.jpg/1920px-Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Boreale_cum_Subjecto_Haemisphaerio_TerrestriFXD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Boreale_cum_Subjecto_Haemisphaerio_TerrestriFXD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1604,
+   "file": "wc-83604358.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "cellarius",
+    "colour",
+    "cosmos",
+    "dark",
+    "gold"
+   ]
+  },
+  {
+   "id": "wc-32100363",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Scorpio",
+   "creator": "Sidney Hall / Adam Cuerden",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Scorpio.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Sidney_Hall_-_Urania%27s_Mirror_-_Scorpio.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Scorpio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Sidney_Hall_-_Urania%27s_Mirror_-_Scorpio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1815,
+   "h": 2600,
+   "file": "wc-32100363.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "green",
+    "sign:scorpio",
+    "urania"
+   ],
+   "note": "Urania's Mirror Scorpio, green scorpion"
+  },
+  {
+   "id": "wc-31332553",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Gloria Frederici, Andromeda, and Triangula",
+   "creator": "Sidney Hall / Adam Cuerden",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Gloria_Frederici,_Andromeda,_and_Triangula.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Sidney_Hall_-_Urania%27s_Mirror_-_Gloria_Frederici%2C_Andromeda%2C_and_Triangula.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Gloria_Frederici%2C_Andromeda%2C_and_Triangula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Sidney_Hall_-_Urania%27s_Mirror_-_Gloria_Frederici%2C_Andromeda%2C_and_Triangula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1823,
+   "h": 2600,
+   "file": "wc-31332553.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "urania"
+   ]
+  },
+  {
+   "id": "wc-31333341",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Auriga",
+   "creator": "Sidney Hall / Adam Cuerden",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Auriga.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Sidney_Hall_-_Urania%27s_Mirror_-_Auriga.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Auriga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Sidney_Hall_-_Urania%27s_Mirror_-_Auriga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1820,
+   "h": 2600,
+   "file": "wc-31333341.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "urania"
+   ]
+  },
+  {
+   "id": "wc-31826223",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Aries and Musca Borealis",
+   "creator": "Sidney Hall / Adam Cuerden",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Aries_and_Musca_Borealis.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Sidney_Hall_-_Urania%27s_Mirror_-_Aries_and_Musca_Borealis.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Aries_and_Musca_Borealis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Sidney_Hall_-_Urania%27s_Mirror_-_Aries_and_Musca_Borealis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1343,
+   "file": "wc-31826223.jpg",
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "sign:aries",
+    "urania"
+   ]
+  },
+  {
+   "id": "wc-31652874",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Sagittarius and Corona Australis, Microscopium, and Telescopium",
+   "creator": "Sidney Hall",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Sagittarius_and_Corona_Australis,_Microscopium,_and_Telescopium.png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Sidney_Hall_-_Urania%27s_Mirror_-_Sagittarius_and_Corona_Australis%2C_Microscopium%2C_and_Telescopium.png/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Sagittarius_and_Corona_Australis%2C_Microscopium%2C_and_Telescopium.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Sidney_Hall_-_Urania%27s_Mirror_-_Sagittarius_and_Corona_Australis%2C_Microscopium%2C_and_Telescopium.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1343,
+   "file": "wc-31652874.jpg",
+   "focus": [
+    0.4,
+    0.55
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "sign:sagittarius",
+    "urania"
+   ]
+  },
+  {
+   "id": "wc-31830125",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Gemini",
+   "creator": "Sidney Hall / Adam Cuerden",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Gemini.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Sidney_Hall_-_Urania%27s_Mirror_-_Gemini.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Gemini.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Sidney_Hall_-_Urania%27s_Mirror_-_Gemini.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1342,
+   "file": "wc-31830125.jpg",
+   "focus": [
+    0.4,
+    0.5
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "sign:gemini",
+    "two",
+    "union",
+    "urania"
+   ],
+   "note": "Gemini twins embracing — 'two becoming one'"
+  },
+  {
+   "id": "wc-31655560",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Cepheus",
+   "creator": "Sidney Hall / Adam Cuerden",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Cepheus.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Sidney_Hall_-_Urania%27s_Mirror_-_Cepheus.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Cepheus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Sidney_Hall_-_Urania%27s_Mirror_-_Cepheus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1817,
+   "h": 2600,
+   "file": "wc-31655560.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "urania"
+   ]
+  },
+  {
+   "id": "wc-31734561",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Capricornus",
+   "creator": "Sidney Hall / Adam Cuerden",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Capricornus.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Sidney_Hall_-_Urania%27s_Mirror_-_Capricornus.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Capricornus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Sidney_Hall_-_Urania%27s_Mirror_-_Capricornus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1342,
+   "file": "wc-31734561.jpg",
+   "focus": [
+    0.45,
+    0.5
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "sign:capricorn",
+    "urania"
+   ]
+  },
+  {
+   "id": "wc-31330201",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Perseus",
+   "creator": "Sidney Hall / Adam Cuerden",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Perseus.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Sidney_Hall_-_Urania%27s_Mirror_-_Perseus.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Perseus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Sidney_Hall_-_Urania%27s_Mirror_-_Perseus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1344,
+   "file": "wc-31330201.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "urania"
+   ]
+  },
+  {
+   "id": "wc-31649419",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Cancer",
+   "creator": "Sidney Hall / Adam Cuerden",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Cancer.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Sidney_Hall_-_Urania%27s_Mirror_-_Cancer.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Cancer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Sidney_Hall_-_Urania%27s_Mirror_-_Cancer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1819,
+   "h": 2600,
+   "file": "wc-31649419.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "sign:cancer",
+    "urania"
+   ]
+  },
+  {
+   "id": "wc-32094641",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Libra",
+   "creator": "Sidney Hall / Adam Cuerden",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Libra.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Sidney_Hall_-_Urania%27s_Mirror_-_Libra.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Libra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Sidney_Hall_-_Urania%27s_Mirror_-_Libra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1342,
+   "file": "wc-32094641.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "gold",
+    "sign:libra",
+    "urania"
+   ]
+  },
+  {
+   "id": "wc-31494163",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Pisces",
+   "creator": "Sidney Hall / Adam Cuerden",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Pisces.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Sidney_Hall_-_Urania%27s_Mirror_-_Pisces.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Pisces.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Sidney_Hall_-_Urania%27s_Mirror_-_Pisces.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1344,
+   "file": "wc-31494163.jpg",
+   "focus": [
+    0.3,
+    0.45
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "sign:pisces",
+    "two",
+    "union",
+    "urania"
+   ],
+   "note": "Pisces fish tied by a red ribbon — bond"
+  },
+  {
+   "id": "wc-31505772",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Taurus",
+   "creator": "Sidney Hall / Adam Cuerden",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Taurus.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Sidney_Hall_-_Urania%27s_Mirror_-_Taurus.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Taurus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Sidney_Hall_-_Urania%27s_Mirror_-_Taurus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1350,
+   "file": "wc-31505772.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "sign:taurus",
+    "urania"
+   ]
+  },
+  {
+   "id": "wc-31956870",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Virgo",
+   "creator": "Sidney Hall / Adam Cuerden",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Virgo.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Sidney_Hall_-_Urania%27s_Mirror_-_Virgo.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Virgo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Sidney_Hall_-_Urania%27s_Mirror_-_Virgo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1349,
+   "file": "wc-31956870.jpg",
+   "focus": [
+    0.55,
+    0.5
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "red",
+    "sign:virgo",
+    "urania"
+   ]
+  },
+  {
+   "id": "wc-32084518",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Leo Major and Leo Minor",
+   "creator": "Sidney Hall / Adam Cuerden",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Leo_Major_and_Leo_Minor.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Sidney_Hall_-_Urania%27s_Mirror_-_Leo_Major_and_Leo_Minor.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Leo_Major_and_Leo_Minor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Sidney_Hall_-_Urania%27s_Mirror_-_Leo_Major_and_Leo_Minor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1825,
+   "h": 2600,
+   "file": "wc-32084518.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "gold",
+    "sign:leo",
+    "urania"
+   ],
+   "note": "Leo Major and Minor, golden lions"
+  },
+  {
+   "id": "wc-16768088",
+   "source": "commons",
+   "title": "Johannes Hevelius - Prodromus Astronomia - Volume III \"Firmamentum Sobiescianum, sive uranographia\" - Tavola Emisfero Boreale",
+   "creator": "Johannes Hevelius",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_Emisfero_Boreale.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum%2C_sive_uranographia%22_-_Tavola_Emisfero_Boreale.jpg/1920px-Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum%2C_sive_uranographia%22_-_Tavola_Emisfero_Boreale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum%2C_sive_uranographia%22_-_Tavola_Emisfero_Boreale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1650,
+   "file": "wc-16768088.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "engraving",
+    "hevelius"
+   ]
+  },
+  {
+   "id": "wc-153861208",
+   "source": "commons",
+   "title": "Cetus (Uranographia Hevelius)",
+   "creator": "Johannes Hevelius",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Cetus_(Uranographia_Hevelius).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Cetus_%28Uranographia_Hevelius%29.jpg/1920px-Cetus_%28Uranographia_Hevelius%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Cetus_%28Uranographia_Hevelius%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1440,
+   "file": "wc-153861208.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "engraving",
+    "hevelius"
+   ]
+  },
+  {
+   "id": "wc-98324",
+   "source": "commons",
+   "title": "Uranometria orion",
+   "creator": "Johann Bayer",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Uranometria_orion.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Uranometria_orion.jpg/1920px-Uranometria_orion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Uranometria_orion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1914,
+   "h": 2600,
+   "file": "wc-98324.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "bayer",
+    "engraving"
+   ]
+  },
+  {
+   "id": "wc-91253144",
+   "source": "commons",
+   "title": "Atlas Novus Coelestis by Johann Gabriel Doppelmayr (1742) 019",
+   "creator": "Johan Gabriel Doppelmayr",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_(1742)_019.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_019.jpg/1920px-Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1532,
+   "file": "wc-91253144.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "constellation",
+    "doppelmayr"
+   ]
+  },
+  {
+   "id": "wc-91253148",
+   "source": "commons",
+   "title": "Atlas Novus Coelestis by Johann Gabriel Doppelmayr (1742) 021",
+   "creator": "Johan Gabriel Doppelmayr",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_(1742)_021.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_021.jpg/1920px-Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1562,
+   "file": "wc-91253148.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "constellation",
+    "doppelmayr"
+   ]
+  },
+  {
+   "id": "wc-91253113",
+   "source": "commons",
+   "title": "Atlas Novus Coelestis by Johann Gabriel Doppelmayr (1742) 006",
+   "creator": "Johan Gabriel Doppelmayr",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_(1742)_006.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_006.jpg/1920px-Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1569,
+   "file": "wc-91253113.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "constellation",
+    "doppelmayr",
+    "gold",
+    "planets",
+    "sun"
+   ]
+  },
+  {
+   "id": "wc-91253119",
+   "source": "commons",
+   "title": "Atlas Novus Coelestis by Johann Gabriel Doppelmayr (1742) 008",
+   "creator": "Johan Gabriel Doppelmayr",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_(1742)_008.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_008.jpg/1920px-Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1547,
+   "file": "wc-91253119.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "constellation",
+    "doppelmayr",
+    "gold",
+    "planets",
+    "sun"
+   ]
+  },
+  {
+   "id": "wc-91253150",
+   "source": "commons",
+   "title": "Atlas Novus Coelestis by Johann Gabriel Doppelmayr (1742) 023",
+   "creator": "Johan Gabriel Doppelmayr",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_(1742)_023.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_023.jpg/1920px-Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1539,
+   "file": "wc-91253150.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "constellation",
+    "doppelmayr"
+   ]
+  },
+  {
+   "id": "wc-91253149",
+   "source": "commons",
+   "title": "Atlas Novus Coelestis by Johann Gabriel Doppelmayr (1742) 022",
+   "creator": "Johan Gabriel Doppelmayr",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_(1742)_022.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_022.jpg/1920px-Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1522,
+   "file": "wc-91253149.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "constellation",
+    "doppelmayr"
+   ]
+  },
+  {
+   "id": "wc-91253145",
+   "source": "commons",
+   "title": "Atlas Novus Coelestis by Johann Gabriel Doppelmayr (1742) 020",
+   "creator": "Johan Gabriel Doppelmayr",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_(1742)_020.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_020.jpg/1920px-Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Atlas_Novus_Coelestis_by_Johann_Gabriel_Doppelmayr_%281742%29_020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1499,
+   "file": "wc-91253145.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "constellation",
+    "doppelmayr"
+   ]
+  },
+  {
+   "id": "wc-156377281",
+   "source": "commons",
+   "title": "Gemini (Uranographia Bode)",
+   "creator": "Johann Bode (1747-1826)",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Gemini_(Uranographia_Bode).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Gemini_%28Uranographia_Bode%29.jpg/1920px-Gemini_%28Uranographia_Bode%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Gemini_%28Uranographia_Bode%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1440,
+   "file": "wc-156377281.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "bode",
+    "engraving",
+    "sign:gemini",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-31383545",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Aquarius, Piscis Australis & Ballon Aerostatique",
+   "creator": "Sidney Hall / Adam Cuerden",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Aquarius,_Piscis_Australis_%26_Ballon_Aerostatique.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Sidney_Hall_-_Urania%27s_Mirror_-_Aquarius%2C_Piscis_Australis_%26_Ballon_Aerostatique.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Aquarius%2C_Piscis_Australis_%26_Ballon_Aerostatique.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Sidney_Hall_-_Urania%27s_Mirror_-_Aquarius%2C_Piscis_Australis_%26_Ballon_Aerostatique.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1344,
+   "file": "wc-31383545.jpg",
+   "focus": [
+    0.4,
+    0.45
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "gold",
+    "sign:aquarius",
+    "urania"
+   ]
+  },
+  {
+   "id": "wc-31350572",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Ursa Major",
+   "creator": "Sidney Hall / Adam Cuerden",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Ursa_Major.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Sidney_Hall_-_Urania%27s_Mirror_-_Ursa_Major.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Ursa_Major.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Sidney_Hall_-_Urania%27s_Mirror_-_Ursa_Major.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1349,
+   "file": "wc-31350572.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "urania"
+   ]
+  },
+  {
+   "id": "wc-33202358",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Draco and Ursa Minor",
+   "creator": "Sidney Hall / Adam Cuerden",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Draco_and_Ursa_Minor.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Sidney_Hall_-_Urania%27s_Mirror_-_Draco_and_Ursa_Minor.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Draco_and_Ursa_Minor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Sidney_Hall_-_Urania%27s_Mirror_-_Draco_and_Ursa_Minor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1827,
+   "h": 2600,
+   "file": "wc-33202358.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "urania"
+   ]
+  },
+  {
+   "id": "wc-31380681",
+   "source": "commons",
+   "title": "Sidney Hall - Urania's Mirror - Lacerta, Cygnus, Lyra, Vulpecula and Anser",
+   "creator": "Sidney Hall / Adam Cuerden",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Lacerta,_Cygnus,_Lyra,_Vulpecula_and_Anser.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Sidney_Hall_-_Urania%27s_Mirror_-_Lacerta%2C_Cygnus%2C_Lyra%2C_Vulpecula_and_Anser.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Lacerta%2C_Cygnus%2C_Lyra%2C_Vulpecula_and_Anser.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Sidney_Hall_-_Urania%27s_Mirror_-_Lacerta%2C_Cygnus%2C_Lyra%2C_Vulpecula_and_Anser.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1348,
+   "file": "wc-31380681.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "constellation",
+    "urania"
+   ]
+  },
+  {
+   "id": "wc-92125985",
+   "source": "commons",
+   "title": "Johannes Hevelius - Leo Minor",
+   "creator": "Johannes Hevelius",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Leo_Minor.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Johannes_Hevelius_-_Leo_Minor.jpg/1920px-Johannes_Hevelius_-_Leo_Minor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Johannes_Hevelius_-_Leo_Minor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1604,
+   "file": "wc-92125985.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "constellation",
+    "hevelius"
+   ]
+  },
+  {
+   "id": "wc-92127593",
+   "source": "commons",
+   "title": "Johannes Hevelius - Leo",
+   "creator": "Johannes Hevelius",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Leo.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Johannes_Hevelius_-_Leo.jpg/1920px-Johannes_Hevelius_-_Leo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Johannes_Hevelius_-_Leo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1583,
+   "file": "wc-92127593.jpg",
+   "focus": [
+    0.45,
+    0.45
+   ],
+   "tags": [
+    "colour",
+    "constellation",
+    "gold",
+    "hevelius",
+    "sign:leo"
+   ],
+   "note": "Hevelius Leo, hand-coloured — bronze lion"
+  },
+  {
+   "id": "wc-92127585",
+   "source": "commons",
+   "title": "Johannes Hevelius - Scorpius",
+   "creator": "Johannes Hevelius",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Scorpius.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Johannes_Hevelius_-_Scorpius.jpg/1920px-Johannes_Hevelius_-_Scorpius.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Johannes_Hevelius_-_Scorpius.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1567,
+   "file": "wc-92127585.jpg",
+   "focus": [
+    0.45,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "constellation",
+    "green",
+    "hevelius",
+    "sign:scorpio"
+   ]
+  },
+  {
+   "id": "wc-185682686",
+   "source": "commons",
+   "title": "Northern constellations no annotations",
+   "creator": "Pablo Carlos Budassi",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Northern_constellations_no_annotations.png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Northern_constellations_no_annotations.png/1920px-Northern_constellations_no_annotations.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Northern_constellations_no_annotations.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1920,
+   "file": "wc-185682686.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "black",
+    "blue",
+    "constellations",
+    "dark",
+    "glow",
+    "modern-render"
+   ],
+   "note": "Hevelius figures redrawn as glowing cyan lines on black (Budassi, CC BY-SA)"
+  },
+  {
+   "id": "wc-185682687",
+   "source": "commons",
+   "title": "Southern constellations no annotations",
+   "creator": "Pablo Carlos Budassi",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Southern_constellations_no_annotations.png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Southern_constellations_no_annotations.png/1920px-Southern_constellations_no_annotations.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Southern_constellations_no_annotations.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1920,
+   "file": "wc-185682687.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "black",
+    "constellations",
+    "dark",
+    "glow",
+    "modern-render",
+    "pink"
+   ],
+   "note": "Southern constellations in glowing pink on black — matches brand type"
+  },
+  {
+   "id": "wc-194242222",
+   "source": "commons",
+   "title": "Plate 2) (Cetus, Aquarius, Andromeda and other constellations. (IA dr plate-2-cetus-aquarius-andromeda-and-other-constellations-6900002)",
+   "creator": "Pardies, Ignace Gaston, 1636-1673\nDuchange, Gaspard",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Plate_2)_(Cetus,_Aquarius,_Andromeda_and_other_constellations._(IA_dr_plate-2-cetus-aquarius-andromeda-and-other-constellations-6900002).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Plate_2%29_%28Cetus%2C_Aquarius%2C_Andromeda_and_other_constellations._%28IA_dr_plate-2-cetus-aquarius-andromeda-and-other-constellations-6900002%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Plate_2%29_%28Cetus%2C_Aquarius%2C_Andromeda_and_other_constellations._%28IA_dr_plate-2-cetus-aquarius-andromeda-and-other-constellations-6900002%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1536,
+   "h": 1141,
+   "file": "wc-194242222.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "constellation",
+    "pardies",
+    "sign:aquarius"
+   ]
+  },
+  {
+   "id": "wc-194241716",
+   "source": "commons",
+   "title": "Plate 1) Ursa Major, Ursa Minor, Perseus, and other constellations. Dedication to the Duke of Brunswick. (IA dr plate-1-ursa-major-ursa-minor-perseus-and-other-constellations-dedica-6900001)",
+   "creator": "Pardies, Ignace Gaston, 1636-1673\nDuchange, Gaspard",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Plate_1)_Ursa_Major,_Ursa_Minor,_Perseus,_and_other_constellations._Dedication_to_the_Duke_of_Brunswick._(IA_dr_plate-1-ursa-major-ursa-minor-perseus-and-other-constellations-dedica-6900001).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Plate_1%29_Ursa_Major%2C_Ursa_Minor%2C_Perseus%2C_and_other_constellations._Dedication_to_the_Duke_of_Brunswick._%28IA_dr_plate-1-ursa-major-ursa-minor-perseus-and-other-constellations-dedica-6900001%29.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Plate_1%29_Ursa_Major%2C_Ursa_Minor%2C_Perseus%2C_and_other_constellations._Dedication_to_the_Duke_of_Brunswick._%28IA_dr_plate-1-ursa-major-ursa-minor-perseus-and-other-constellations-dedica-6900001%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1452,
+   "file": "wc-194241716.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "constellation",
+    "pardies"
+   ]
+  },
+  {
+   "id": "wc-194242476",
+   "source": "commons",
+   "title": "Plate 3) (Gemini, Orion, Taurus and other constellations. Text on comets. (IA dr plate-3-gemini-orion-taurus-and-other-constellations-text-on-comets-6900003)",
+   "creator": "Pardies, Ignace Gaston, 1636-1673\nDuchange, Gaspard",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Plate_3)_(Gemini,_Orion,_Taurus_and_other_constellations._Text_on_comets._(IA_dr_plate-3-gemini-orion-taurus-and-other-constellations-text-on-comets-6900003).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Plate_3%29_%28Gemini%2C_Orion%2C_Taurus_and_other_constellations._Text_on_comets._%28IA_dr_plate-3-gemini-orion-taurus-and-other-constellations-text-on-comets-6900003%29.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Plate_3%29_%28Gemini%2C_Orion%2C_Taurus_and_other_constellations._Text_on_comets._%28IA_dr_plate-3-gemini-orion-taurus-and-other-constellations-text-on-comets-6900003%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1420,
+   "file": "wc-194242476.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "constellation",
+    "pardies",
+    "sign:gemini",
+    "sign:taurus"
+   ]
+  }
+ ]
+}
