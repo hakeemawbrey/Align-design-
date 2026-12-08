@@ -7,7 +7,8 @@
 const W = 1080, H = 1920
 const cv = document.getElementById('c')
 cv.width = W; cv.height = H
-const ctx = cv.getContext('2d')
+let ctx = cv.getContext('2d')
+const mainCtx = ctx
 
 // ---------- fonts ----------
 const FONT = {
@@ -253,7 +254,7 @@ function alignMark(cx, cy, size, p = 1, o = {}) {
     ctx.beginPath(); ctx.arc(x, y, r, a0, a0 + q * Math.PI * 2); ctx.stroke()
   })
   ctx.shadowBlur = 0
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < (o.noChakra ? 0 : 7); i++) {
     const q = clamp((p - 0.5 - i * 0.06) / 0.12)
     if (q <= 0) continue
     const y = 3 * 10.6 - i * 10.6
@@ -295,10 +296,19 @@ KIND.words = async (s, u, ub, fr) => {
   const glow = s.glow === false ? null : col(s.glow || s.color || 'pink')
   const y = (s.y ?? 0.5) * H
   const lines = s.lines // optional explicit line groups: [[0,1],[2]]
+  const recol = s.recolor && ub >= s.recolor.at ? col(s.recolor.color) : null
+  if (s.pos) {
+    for (let j = 0; j < shown; j++) {
+      const c = recol || (s.colors?.[j] ? col(s.colors[j]) : color)
+      glowText(words[j], s.fonts?.[j] ? font(s.fonts[j], s.sizes?.[j] || size) : f, s.pos[j][0] * W, s.pos[j][1] * H, c, glow ? (recol || c) : null, { blurs: glow ? [40, 14] : [] })
+    }
+    return
+  }
   if ((s.mode || 'swap') === 'swap') {
     const w = words[shown - 1]
+    const sc = recol || (s.colors?.[shown - 1] ? col(s.colors[shown - 1]) : color)
     const f2 = s.fonts?.[shown - 1] ? font(s.fonts[shown - 1], s.sizes?.[shown - 1] || size) : (s.sizes?.[shown - 1] ? font(s.font || 'inter', s.sizes[shown - 1], s.weight || 700) : f)
-    glowText(w, f2, W / 2 + (s.xs?.[shown - 1] || 0) * W, y, color, glow, { blurs: glow ? [40, 14] : [] })
+    glowText(w, f2, W / 2 + (s.xs?.[shown - 1] || 0) * W, y + (s.ys?.[shown - 1] || 0) * H, sc, glow ? (s.colors ? sc : glow) : null, { blurs: glow ? (s.blurs || [40, 14]) : [] })
   } else if (lines) {
     const lh = s.lh || size * 1.25
     lines.forEach((grp, li) => {
@@ -306,7 +316,7 @@ KIND.words = async (s, u, ub, fr) => {
       if (!vis.length) return
       const txt = vis.map((j) => words[j]).join(' ')
       const fj = s.fonts?.[li] ? font(s.fonts[li], s.sizes?.[li] || size) : f
-      glowText(txt, fj, W / 2, y + (li - (lines.length - 1) / 2) * lh, s.colors?.[li] ? col(s.colors[li]) : color, glow, { blurs: glow ? [40, 14] : [] })
+      glowText(txt, fj, W / 2, y + (s.lineAnchor === 'top' ? li : li - (lines.length - 1) / 2) * lh, recol || (s.colors?.[li] ? col(s.colors[li]) : color), glow, { blurs: glow ? [40, 14] : [] })
     })
   } else {
     glowText(words.slice(0, shown).join(' '), f, W / 2, y, color, glow, { blurs: glow ? [40, 14] : [] })
@@ -319,7 +329,9 @@ async function layerImage(s, u, ub) {
   const z0 = s.z0 ?? 1.08, z1 = s.z1 ?? 1.0
   const zoom = z0 + (z1 - z0) * ease.out(p)
   const ref = s.img
-  const im = ref.startsWith('@clip') ? await clipFrame(ref, u + (s.clipStart || 0)) : picture(ref)
+  const im = ref.startsWith('@clip') ? await clipFrame(ref, u + (s.clipStart || 0)) : (s.paint ? painted(ref, s.paintR || 3) : picture(ref))
+  ctx.save()
+  if (s.tilt) ctx.translate(0, s.tilt * H * (1 - ease.out(p)))
   const fx = s.focus || A.focus?.[ref] || [0.5, 0.5]
   ctx.save()
   if (s.filter) ctx.filter = s.filter
@@ -360,6 +372,7 @@ async function layerImage(s, u, ub) {
       drawCover(oim, { focus: [0.5, 0.6], zoom: 1.0 }); ctx.restore()
     }
   }
+  ctx.restore()
 }
 
 KIND.image = async (s, u, ub, fr) => {
@@ -428,9 +441,15 @@ KIND.paper = async (s, u, ub) => {
   const y = (s.y ?? 0.5) * H
   ctx.textBaseline = 'middle'; ctx.textAlign = 'left'
   const hi = ub >= (s.hiAt ?? 1e9)
+  if (s.solo && ub >= s.solo.at) {
+    const j = s.hi.findIndex((c) => c)
+    ctx.font = font(s.font || 'inter', s.size || 44, 600)
+    ctx.font = font(s.font || 'inter', (s.size || 44) * (s.solo.scale || 1.4), 700); ctx.textAlign = 'center'; ctx.fillStyle = col(s.solo.color || 'gold'); ctx.fillText(words[j], W / 2, y)
+    return
+  }
   for (let i = 0; i < shown; i++) {
     const w = words[i]
-    ctx.fillStyle = hi && s.hi?.[i] ? col(s.hi[i]) : col(s.color || '#1a1414')
+    ctx.fillStyle = hi && s.hi?.[i] ? col(s.hi[i]) : hi && s.dim ? col(s.dim) : col(s.color || '#1a1414')
     ctx.fillText(w, x, y)
     x += ctx.measureText(w + ' ').width
   }
@@ -480,6 +499,20 @@ KIND.wall = async (s, u, ub) => {
     const per = fullW / word.length
     stretched(txt, font(s.font || 'anton', 300), s.margin ?? 12, y0 + r * (rh + gap), per * txt.length, rh, col(fgc))
   }
+  if (s.strips && ub >= (s.strips.at || 0)) {
+    // collage eye strips pasted in the gaps between rows
+    const st = s.strips, sh = st.h || 120
+    for (let r = 0; r < rows - 1; r++) {
+      const ref = st.imgs[r % st.imgs.length], im = picture(ref)
+      if (!im) continue
+      const yy = y0 + (r + 1) * (rh + gap) - gap / 2 - sh / 2 + (st.dy || 0)
+      const ww = W * (st.w || 0.62), xx = (W - ww) / 2 + (hash(r, 61) - 0.5) * W * 0.12
+      ctx.save(); ctx.translate(xx + ww / 2, yy + sh / 2); ctx.rotate((hash(r, 62) - 0.5) * 0.06); ctx.translate(-(xx + ww / 2), -(yy + sh / 2))
+      ctx.beginPath(); ctx.ellipse(xx + ww / 2, yy + sh / 2, ww / 2, sh / 2, 0, 0, Math.PI * 2); ctx.clip()
+      drawCover(st.paint ? painted(ref, 3, 640) : im, { x: xx, y: yy, w: ww, h: sh, focus: A.focus?.[ref] || [0.5, 0.5], zoom: st.zoom || 1.4 })
+      ctx.restore()
+    }
+  }
   if (s.cut) await cutout(s, u, ub)
 }
 
@@ -525,18 +558,25 @@ KIND.montage = async (s, u, ub, fr) => {
   bg('black')
   const imgs = s.imgs
   const every = s.every ?? 0.5
-  const i = Math.min(imgs.length - 1, Math.floor(ub / every))
-  const lu = ub - i * every
+  let i = Math.min(imgs.length - 1, Math.floor(ub / every)), i0 = i * every
+  if (s.durs) { let acc = 0; i = imgs.length - 1; for (let j = 0; j < imgs.length; j++) { if (ub < acc + s.durs[j]) { i = j; break } acc += s.durs[j] } i0 = s.durs.slice(0, i).reduce((a, b) => a + b, 0) }
+  const lu = ub - i0
   const ref = imgs[i]
-  const im = ref.startsWith('@clip') ? await clipFrame(ref, u) : picture(ref)
-  const z = 1.12 - 0.08 * ease.out(lu / every)
-  drawCover(im, { focus: A.focus?.[ref] || [0.5, 0.5], zoom: z })
+  if (typeof ref === 'object') await collage(ref.layers, lu * beat, lu, i + 1)
+  else {
+    const im = ref.startsWith('@clip') ? await clipFrame(ref, u) : (s.paint ? painted(ref) : picture(ref))
+    const z = 1.12 - 0.08 * ease.out(lu / every)
+    drawCover(im, { focus: A.focus?.[ref] || [0.5, 0.5], zoom: z })
+  }
   grade(s.grade, s.gradeA ?? 1)
   if (s.word && ub >= (s.wordAt ?? 0)) {
-    const f = font(s.font || 'inter', s.size || 110, 900)
-    glowText(s.word, f, W / 2, (s.y ?? 0.5) * H, '#ffe3f6', col(s.glow || 'pink'), { blurs: [80, 34, 12] })
+    if (ub < (s.wordB ?? 1e9)) {
+      const f = font(s.font || 'inter', s.size || 110, 900)
+      glowText(s.word, f, W / 2, (s.y ?? 0.5) * H, '#ffe3f6', col(s.glow || 'pink'), { blurs: [80, 34, 12] })
+    }
   }
-  if (s.sparkles !== false) {
+  if (s.stickers && ub < (s.stickersB ?? 1e9)) await collage([{ t: 'stickers', ...s.stickers }], u, ub, 3)
+  if (s.sparkles !== false && !s.stickers) {
     const n = s.sparkles || 7
     for (let k = 0; k < n; k++) {
       const seed = i * 13 + k
@@ -550,7 +590,7 @@ KIND.montage = async (s, u, ub, fr) => {
 
 // stack: huge condensed lines stacking on a flat colour, one per beat, on pages
 KIND.stack = async (s, u, ub, fr) => {
-  bg(s.bg || 'pink')
+  if (s.grad) { const g = ctx.createLinearGradient(0, 0, 0, H); s.grad.forEach((c, i) => g.addColorStop(i / (s.grad.length - 1), col(c))); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H) } else bg(s.bg || 'pink')
   if (s.under) { await layerImage({ ...s, img: s.under }, u, ub) }
   const pages = s.pages
   const step = s.step ?? 0.5
@@ -582,7 +622,7 @@ KIND.stack = async (s, u, ub, fr) => {
     const m = measure(L, f)
     const h = heights[i]
     const w = Math.min(colW, (m.l + m.r) * h / ((m.asc + m.desc) * v))
-    const pop = ease.back((pb - i * st) / 0.22)
+    const pop = s.pop === false ? 1 : ease.back((pb - i * st) / 0.22)
     const hh = h * (0.75 + 0.25 * pop)
     const fg = page.colors?.[i] ? col(page.colors[i]) : col(page.fg || s.fg || 'black')
     stretched(L, f, (W - w) / 2, y + (h - hh) / 2, w, hh, fg, { glow: page.glow ? col(page.glow) : null })
@@ -601,7 +641,7 @@ KIND.mark = async (s, u, ub, fr) => {
   const p = clamp(u / (s.drawS || 1.6))
   const size = s.markSize || 480
   const cx = W / 2, cy = (s.y ?? 0.42) * H
-  const glitch = (s.glitch ?? true) && (hash(fr, 7) < 0.22 || u < 0.15)
+  const glitch = (s.glitch ?? true) && !s.mono && (hash(fr, 7) < 0.22 || u < 0.15)
   if (glitch) {
     const off = 6 + hash(fr, 8) * 14
     ctx.save(); ctx.globalCompositeOperation = 'screen'
@@ -611,9 +651,14 @@ KIND.mark = async (s, u, ub, fr) => {
   }
   // soft halo
   const hg = ctx.createRadialGradient(cx, cy, 10, cx, cy, size * 0.9)
-  hg.addColorStop(0, `rgba(154,123,224,${0.25 * p})`); hg.addColorStop(1, 'rgba(91,47,184,0)')
+  hg.addColorStop(0, s.mono ? `rgba(200,225,255,${0.18 * clamp(u / 0.25)})` : `rgba(154,123,224,${0.25 * p})`); hg.addColorStop(1, 'rgba(91,47,184,0)')
   ctx.fillStyle = hg; ctx.fillRect(0, 0, W, H)
-  alignMark(cx, cy, size, p, { stroke: 0.8, lineGlow: 'rgba(217,205,240,0.6)' })
+  if (s.mono) {
+    const fl = clamp(u / 0.25) * (0.85 + 0.15 * hash(fr, 5))
+    ctx.save(); ctx.globalAlpha = fl
+    alignMark(cx, cy, size, 1, { stroke: 2.2, line: 'rgba(235,245,255,0.95)', lineGlow: 'rgba(190,220,255,1)', noChakra: true })
+    ctx.restore()
+  } else alignMark(cx, cy, size, p, { stroke: 0.8, lineGlow: 'rgba(217,205,240,0.6)' })
   if (s.word || s.words) await KIND.words({ ...s, bg: 'transparent', y: s.wy ?? 0.72 }, u, ub, fr)
 }
 
@@ -742,6 +787,347 @@ KIND.cta = async (s, u, ub, fr) => {
   }
 }
 
+
+// ---------- v2: collage, paint, warp, drip, stickers ----------
+const CACHE = new Map()
+function offscreen(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c }
+function srcCanvas(img, max = 1200) {
+  const s = Math.min(1, max / Math.max(img.width, img.height))
+  const c = offscreen(Math.round(img.width * s), Math.round(img.height * s))
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
+  return c
+}
+
+// painterly: a Kuwahara filter (integral images) so photos read as brushwork
+function painted(ref, r = 3, max = 900, sat = 1.25) {
+  const key = `paint|${ref}|${r}|${max}|${sat}`
+  if (CACHE.has(key)) return CACHE.get(key)
+  const img = picture(ref)
+  if (!img) return null
+  const c = srcCanvas(img, max), w = c.width, h = c.height
+  const x = c.getContext('2d', { willReadFrequently: true })
+  const d = x.getImageData(0, 0, w, h), px = d.data
+  const W1 = w + 1
+  const I = [new Float64Array(W1 * (h + 1)), new Float64Array(W1 * (h + 1)), new Float64Array(W1 * (h + 1)), new Float64Array(W1 * (h + 1)), new Float64Array(W1 * (h + 1))]
+  for (let yy = 0; yy < h; yy++) {
+    const row = [0, 0, 0, 0, 0]
+    for (let xx = 0; xx < w; xx++) {
+      const q = (yy * w + xx) * 4
+      const R = px[q], G = px[q + 1], B = px[q + 2], L = 0.3 * R + 0.59 * G + 0.11 * B
+      row[0] += R; row[1] += G; row[2] += B; row[3] += L; row[4] += L * L
+      const o = (yy + 1) * W1 + xx + 1, o2 = yy * W1 + xx + 1
+      for (let k = 0; k < 5; k++) I[k][o] = I[k][o2] + row[k]
+    }
+  }
+  const box = (k, x0, y0, x1, y1) => I[k][y1 * W1 + x1] - I[k][y0 * W1 + x1] - I[k][y1 * W1 + x0] + I[k][y0 * W1 + x0]
+  const out = x.createImageData(w, h), op = out.data
+  for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) {
+    let best = 1e18, br = 0, bg = 0, bb = 0
+    for (const [ax, ay] of [[-r, -r], [0, -r], [-r, 0], [0, 0]]) {
+      const x0 = Math.max(0, xx + ax), y0 = Math.max(0, yy + ay), x1 = Math.min(w, xx + ax + r + 1), y1 = Math.min(h, yy + ay + r + 1)
+      const n = (x1 - x0) * (y1 - y0)
+      const m = box(3, x0, y0, x1, y1) / n
+      const v = box(4, x0, y0, x1, y1) / n - m * m
+      if (v < best) { best = v; br = box(0, x0, y0, x1, y1) / n; bg = box(1, x0, y0, x1, y1) / n; bb = box(2, x0, y0, x1, y1) / n }
+    }
+    const q = (yy * w + xx) * 4
+    const L = 0.3 * br + 0.59 * bg + 0.11 * bb
+    op[q] = clamp(L + (br - L) * sat, 0, 255); op[q + 1] = clamp(L + (bg - L) * sat, 0, 255); op[q + 2] = clamp(L + (bb - L) * sat, 0, 255); op[q + 3] = 255
+  }
+  x.putImageData(out, 0, 0)
+  CACHE.set(key, c)
+  return c
+}
+
+// silhouette: the dark shapes of a backlit photo, filled flat or with a field of stars
+function silhouette(ref, o = {}) {
+  const thr = o.thr ?? 70, fill = o.fill || 'stars', inv = !!o.invert
+  const key = `sil|${ref}|${thr}|${fill}|${inv}|${o.base || ''}`
+  if (CACHE.has(key)) return CACHE.get(key)
+  const img = picture(ref)
+  if (!img) return null
+  const c = srcCanvas(img, 1100), w = c.width, h = c.height
+  const x = c.getContext('2d', { willReadFrequently: true })
+  const d = x.getImageData(0, 0, w, h), px = d.data
+  const mask = offscreen(w, h), mx = mask.getContext('2d')
+  const md = mx.createImageData(w, h)
+  for (let q = 0; q < px.length; q += 4) {
+    const L = 0.3 * px[q] + 0.59 * px[q + 1] + 0.11 * px[q + 2]
+    let a = clamp((thr + 14 - L) / 28)
+    if (inv) a = 1 - a
+    md.data[q + 3] = a * 255
+  }
+  mx.putImageData(md, 0, 0)
+  const out = offscreen(w, h), ox = out.getContext('2d')
+  ox.fillStyle = col(o.base || (fill === 'stars' ? '#06061a' : fill)); ox.fillRect(0, 0, w, h)
+  if (fill === 'stars') {
+    for (let k = 0; k < w * h / 900; k++) {
+      const sx = hash(k, 91) * w, sy = hash(k, 92) * h, r = 0.6 + Math.pow(hash(k, 93), 4) * 3.4
+      ox.fillStyle = `rgba(255,255,255,${0.45 + 0.55 * hash(k, 94)})`
+      ox.shadowColor = '#fff'; ox.shadowBlur = r * 3
+      ox.beginPath(); ox.arc(sx, sy, r, 0, Math.PI * 2); ox.fill()
+    }
+  }
+  ox.shadowBlur = 0
+  ox.globalCompositeOperation = 'destination-in'; ox.drawImage(mask, 0, 0)
+  CACHE.set(key, out)
+  return out
+}
+
+// keyed cut-out: the object off its plain background (estimated from the border), optional sticker edge
+function cutoutKey(ref, o = {}) {
+  const lo = o.lo ?? 40, hi = o.hi ?? 90, edge = o.edge || 0
+  const key = `key|${ref}|${lo}|${hi}|${edge}|${o.edgeColor || ''}|${o.crop || ''}`
+  if (CACHE.has(key)) return CACHE.get(key)
+  const img = picture(ref)
+  if (!img) return null
+  let c = srcCanvas(img, 1000)
+  if (o.crop) { // [x0,y0,x1,y1] in 0..1
+    const [a, b, e, f] = o.crop, cc = offscreen(Math.round((e - a) * c.width), Math.round((f - b) * c.height))
+    cc.getContext('2d').drawImage(c, -a * c.width, -b * c.height); c = cc
+  }
+  const w = c.width, h = c.height
+  const x = c.getContext('2d', { willReadFrequently: true })
+  const d = x.getImageData(0, 0, w, h), px = d.data
+  // border colour: median of the outer ring
+  const ring = []
+  for (let i = 0; i < w; i += 3) for (const yy of [1, h - 2]) { const q = (yy * w + i) * 4; ring.push([px[q], px[q + 1], px[q + 2]]) }
+  for (let j = 0; j < h; j += 3) for (const xx of [1, w - 2]) { const q = (j * w + xx) * 4; ring.push([px[q], px[q + 1], px[q + 2]]) }
+  const med = [0, 1, 2].map((k) => ring.map((p) => p[k]).sort((a, b) => a - b)[ring.length >> 1])
+  for (let q = 0; q < px.length; q += 4) {
+    const dd = Math.hypot(px[q] - med[0], px[q + 1] - med[1], px[q + 2] - med[2])
+    px[q + 3] = clamp((dd - lo) / (hi - lo)) * 255
+  }
+  x.putImageData(d, 0, 0)
+  if (!edge) { CACHE.set(key, c); return c }
+  const out = offscreen(w + edge * 2, h + edge * 2), ox = out.getContext('2d')
+  for (let a = 0; a < 16; a++) ox.drawImage(c, edge + Math.cos(a / 16 * Math.PI * 2) * edge, edge + Math.sin(a / 16 * Math.PI * 2) * edge)
+  ox.globalCompositeOperation = 'source-in'; ox.fillStyle = col(o.edgeColor || 'white'); ox.fillRect(0, 0, out.width, out.height)
+  ox.globalCompositeOperation = 'source-over'; ox.drawImage(c, edge, edge)
+  CACHE.set(key, out)
+  return out
+}
+
+// the cartoon star stickers (six points, yellow and blue, with a darker edge and a shine)
+function stickerStar(x, y, r, color = 'yellow', rot = 0) {
+  const pal = { yellow: ['#ffe14a', '#e0a600', '#fff7b0'], blue: ['#3aa0ff', '#1659c9', '#bfe6ff'], pink: ['#ff7ad9', '#c43a9e', '#ffd3f2'] }[color] || [color, '#0006', '#fff8']
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot)
+  const path = (rr) => {
+    ctx.beginPath()
+    for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2 - Math.PI / 2, q = k % 2 ? rr * 0.52 : rr; ctx[k ? 'lineTo' : 'moveTo'](Math.cos(a) * q, Math.sin(a) * q) }
+    ctx.closePath()
+  }
+  ctx.lineJoin = 'round'
+  ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = r * 0.25; ctx.shadowOffsetY = r * 0.06
+  path(r); ctx.fillStyle = pal[1]; ctx.fill()
+  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0
+  path(r * 0.9); const g = ctx.createLinearGradient(-r, -r, r, r); g.addColorStop(0, pal[2]); g.addColorStop(0.35, pal[0]); g.addColorStop(1, pal[1]); ctx.fillStyle = g; ctx.fill()
+  ctx.globalAlpha = 0.7; ctx.fillStyle = pal[2]; ctx.beginPath(); ctx.ellipse(-r * 0.22, -r * 0.3, r * 0.16, r * 0.08, -0.6, 0, Math.PI * 2); ctx.fill()
+  ctx.restore()
+}
+
+function starField(n, seed, u, o = {}) {
+  ctx.save()
+  for (let k = 0; k < n; k++) {
+    const x = hash(seed, k, 1) * W, y = hash(seed, k, 2) * H * (o.h ?? 1), r = 0.8 + Math.pow(hash(seed, k, 3), 5) * (o.big ?? 7)
+    ctx.globalAlpha = (0.4 + 0.6 * hash(seed, k, 4)) * (0.75 + 0.25 * Math.sin(u * 9 + k))
+    ctx.fillStyle = '#fff'; ctx.shadowColor = '#fff'; ctx.shadowBlur = r * 4
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill()
+  }
+  ctx.restore()
+}
+
+// gradient map over what is drawn so far (thermal scan look), palette cycling over time
+const GMAPS = {
+  thermal: ['#000010', '#1a0a6e', '#7a00b8', '#ff0080', '#ff4a00', '#ffd000', '#ffffff'],
+  mri: ['#000000', '#0b1d6e', '#00a0ff', '#00ff9c', '#fff200', '#ff3d00', '#ff00a8'],
+  pinkred: ['#0a0004', '#5a0010', '#e8231f', '#ff4fb8', '#ffd6f2'],
+}
+function gradientMap(name, shift = 0, a = 1) {
+  const stops = (GMAPS[name] || GMAPS.thermal).map((h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)])
+  const lut = new Uint8ClampedArray(256 * 3)
+  for (let i = 0; i < 256; i++) {
+    let v = (i / 255 + shift) % 1
+    const f = v * (stops.length - 1), k = Math.floor(f), t = f - k, A0 = stops[k], B0 = stops[Math.min(k + 1, stops.length - 1)]
+    for (let c = 0; c < 3; c++) lut[i * 3 + c] = A0[c] + (B0[c] - A0[c]) * t
+  }
+  const d = ctx.getImageData(0, 0, W, H), px = d.data
+  for (let q = 0; q < px.length; q += 4) {
+    const L = (0.3 * px[q] + 0.59 * px[q + 1] + 0.11 * px[q + 2]) | 0
+    px[q] = px[q] + (lut[L * 3] - px[q]) * a; px[q + 1] = px[q + 1] + (lut[L * 3 + 1] - px[q + 1]) * a; px[q + 2] = px[q + 2] + (lut[L * 3 + 2] - px[q + 2]) * a
+  }
+  ctx.putImageData(d, 0, 0)
+}
+
+// draw a canvas/picture centred at (x, y) with width w (0..1 of frame), rotation and bob
+function placed(im, L, u) {
+  if (!im) return
+  const w = W * (L.w ?? 1), h = w * im.height / im.width
+  const bob = L.bob ? Math.sin(u * (L.bobF || 6) + (L.ph || 0)) * L.bob : 0
+  const z = (L.z0 ?? 1) + ((L.z1 ?? L.z0 ?? 1) - (L.z0 ?? 1)) * clamp(u / (L.zs || 0.6))
+  ctx.save()
+  ctx.translate(W * (L.x ?? 0.5) + (L.dx || 0) * u * W, H * (L.y ?? 0.5) + bob + (L.dy || 0) * u * H)
+  ctx.rotate(((L.rot || 0) + (L.spin || 0) * u) * Math.PI / 180)
+  ctx.scale(z * (L.flip ? -1 : 1), z)
+  if (L.alpha != null) ctx.globalAlpha = L.alpha
+  if (L.blend) ctx.globalCompositeOperation = L.blend
+  if (L.filter) ctx.filter = L.filter
+  ctx.drawImage(im, -w / 2, -h / 2, w, h)
+  ctx.restore()
+}
+
+// a collage scene: a list of layers painted in order
+async function collage(layers, u, ub, seed = 0) {
+  for (const L of layers) {
+    const t = L.t
+    if (L.at != null && ub < L.at) continue
+    if (t === 'bg') bg(L.c)
+    else if (t === 'grad') {
+      const g = L.dir === 'h' ? ctx.createLinearGradient(0, 0, W, 0) : ctx.createLinearGradient(0, 0, 0, H)
+      L.c.forEach((c, i) => g.addColorStop(i / (L.c.length - 1), col(c)))
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H)
+    } else if (t === 'stars') starField(L.n || 140, L.seed ?? seed, u, L)
+    else if (t === 'img') {
+      const im = L.img.startsWith('@clip') ? await clipFrame(L.img, u + (L.clipStart || 0)) : (L.paint ? painted(L.img, L.r || 3, L.max || 900, L.sat || 1.25) : picture(L.img))
+      ctx.save()
+      if (L.alpha != null) ctx.globalAlpha = L.alpha
+      if (L.blend) ctx.globalCompositeOperation = L.blend
+      if (L.filter) ctx.filter = L.filter
+      const z = (L.z0 ?? 1.1) + ((L.z1 ?? 1.0) - (L.z0 ?? 1.1)) * ease.out(u / (L.zs || 0.8))
+      drawCover(im, { focus: L.focus || A.focus?.[L.img] || [0.5, 0.5], zoom: z, dy: (L.tilt || 0) * (1 - ease.out(u / (L.ts || 0.8))) * H })
+      ctx.restore()
+      if (L.grade) grade(L.grade, L.gradeA ?? 1)
+    } else if (t === 'sil') placed(silhouette(L.img, L), L, u)
+    else if (t === 'cut') placed(cutoutKey(L.img, L), L, u)
+    else if (t === 'stickers') {
+      const n = L.n || 8
+      for (let k = 0; k < n; k++) {
+        const s0 = (L.seed ?? seed) * 31 + k
+        const cl = (L.colors || ['yellow', 'yellow', 'blue'])[k % (L.colors || [0, 0, 0]).length]
+        const r = (L.r || 70) * (0.5 + hash(s0, 3) * 0.9) * (1 + 0.12 * Math.sin(u * 14 + k))
+        const x = (L.xs?.[k] ?? hash(s0, 1)) * W, y = (L.ys?.[k] ?? hash(s0, 2)) * H + Math.sin(u * 7 + k) * 10
+        if (L.pop && u < hash(s0, 5) * L.pop) continue
+        stickerStar(x, y, r, cl, hash(s0, 4) * 1.2 - 0.6 + u * (hash(s0, 6) - 0.5) * 2)
+      }
+    } else if (t === 'gmap') gradientMap(L.map || 'thermal', (L.shift || 0) + u * (L.cycle || 0), L.a ?? 1)
+    else if (t === 'grade') grade(L.g, L.a ?? 1)
+    else if (t === 'word') glowText(L.text, font(L.font || 'anton', L.size || 200, L.weight || 400), W * (L.x ?? 0.5), H * (L.y ?? 0.5), col(L.color || '#ffe3f6'), L.glow === false ? null : col(L.glow || 'pink'), { blurs: L.blurs || [80, 34, 12], core: L.core ? col(L.core) : undefined })
+  }
+}
+
+KIND.collage = async (s, u, ub, fr) => {
+  bg(s.bg || 'black')
+  await collage(s.layers, u, ub, s.i)
+  if (s.word || s.words) await KIND.words({ ...s, img: null, bg: 'transparent' }, u, ub, fr)
+}
+
+// scribble: the stop-motion painted opener, a new hand-made frame every few frames
+KIND.scribble = async (s, u, ub, fr) => {
+  const hold = s.hold || 3
+  const k = Math.floor(Math.floor(u * 30) / hold)
+  const pal = s.pal || ['#d8261c', '#efe2c4', '#f2c230', '#ff6fb5', '#1b1530', '#e9d6b0']
+  const imgs = s.imgs || []
+  if (imgs.length && hash(k, 1) < (s.imgP ?? 0.45)) {
+    const ref = imgs[k % imgs.length]
+    drawCover(painted(ref, 4, 500, 1.6) || picture(ref), { zoom: 1.1 + hash(k, 2) * 0.6, focus: [hash(k, 3), hash(k, 4)] })
+  } else bg(pal[Math.floor(hash(k, 5) * pal.length)])
+  // a rounded TV-screen blob of flat paint
+  ctx.save()
+  const bx = W * (0.1 + hash(k, 6) * 0.3), by = H * (0.15 + hash(k, 7) * 0.4), bw = W * (0.5 + hash(k, 8) * 0.4), bh = H * (0.25 + hash(k, 9) * 0.3)
+  ctx.fillStyle = pal[Math.floor(hash(k, 10) * pal.length)]
+  ctx.globalAlpha = 0.92
+  ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, Math.min(bw, bh) * 0.28); ctx.fill()
+  ctx.globalAlpha = 1
+  // chalk scribbles
+  for (let n = 0; n < 3 + hash(k, 11) * 4; n++) {
+    ctx.strokeStyle = hash(k, n, 12) < 0.6 ? 'rgba(250,246,236,0.9)' : 'rgba(20,14,20,0.85)'
+    ctx.lineCap = 'round'
+    let x = hash(k, n, 13) * W, y = hash(k, n, 14) * H
+    for (let pass = 0; pass < 3; pass++) {
+      ctx.lineWidth = 4 + hash(k, n, 15) * 10 - pass * 2
+      ctx.beginPath(); let xx = x + pass * 3, yy = y + pass * 2; ctx.moveTo(xx, yy)
+      for (let m = 0; m < 10; m++) { xx += (hash(k, n, m, 16) - 0.5) * 260; yy += (hash(k, n, m, 17) - 0.5) * 260; ctx.quadraticCurveTo(xx + (hash(k, n, m, 18) - 0.5) * 120, yy + (hash(k, n, m, 19) - 0.5) * 120, xx, yy) }
+      ctx.stroke()
+    }
+  }
+  ctx.restore()
+}
+
+// invite: the end page, Align's own invite card (no store chrome)
+KIND.invite = async (s, u, ub, fr) => {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#ff5fc8'); g.addColorStop(0.3, '#f45ec4'); g.addColorStop(1, '#2a0f3e')
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H)
+  const slide = ease.out(u / 0.25)
+  ctx.save(); ctx.translate(0, (1 - slide) * 120)
+  glowText('align', font('garamond', 150, 500), W / 2 - 40, H * 0.1, '#1a0b2c', null)
+  sparkle(W / 2 + 150, H * 0.085, 34, '#1a0b2c', 0, false)
+  // app row
+  const iy = H * 0.19
+  ctx.fillStyle = '#150b35'; ctx.beginPath(); ctx.roundRect(70, iy, 190, 190, 44); ctx.fill()
+  alignMark(165, iy + 95, 190, 1, { stroke: 1.1, line: 'rgba(242,199,92,0.95)' })
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'
+  ctx.fillStyle = '#1a0b2c'; ctx.font = font('inter', 46, 800); ctx.fillText('Align', 300, iy + 70)
+  ctx.font = font('inter', 34, 600); ctx.fillStyle = 'rgba(26,11,44,0.75)'; ctx.fillText(s.sub || 'chart first, face last', 300, iy + 118)
+  ctx.fillStyle = '#1a0b2c'; ctx.beginPath(); ctx.roundRect(300, iy + 140, 150, 58, 29); ctx.fill()
+  ctx.fillStyle = '#ff6ad5'; ctx.font = font('inter', 30, 800); ctx.textAlign = 'center'; ctx.fillText('JOIN', 375, iy + 180)
+  // two panels
+  const py = H * 0.34, ph = H * 0.56
+  ctx.save(); ctx.beginPath(); ctx.roundRect(60, py, 600, ph, 46); ctx.clip()
+  const pg = ctx.createLinearGradient(0, py, 0, py + ph); pg.addColorStop(0, '#2a1a5e'); pg.addColorStop(1, '#0b0620'); ctx.fillStyle = pg; ctx.fillRect(60, py, 600, ph)
+  if (s.img) { ctx.globalAlpha = 0.85; drawCover(painted(s.img, 3, 640) || picture(s.img), { x: 60, y: py + ph * 0.42, w: 600, h: ph * 0.58, focus: A.focus?.[s.img] || [0.5, 0.5] }); ctx.globalAlpha = 1 }
+  ctx.restore()
+  glowText("YOU'RE", font('anton', 128), 360, py + 120, '#ffd9f2', '#ff4fb8', { blurs: [30] })
+  glowText('INVITED', font('anton', 128), 360, py + 250, '#ffd9f2', '#ff4fb8', { blurs: [30] })
+  ctx.save(); ctx.beginPath(); ctx.roundRect(690, py, 420, ph, 46); ctx.clip()
+  ctx.fillStyle = '#ffc6ec'; ctx.fillRect(690, py, 420, ph)
+  ctx.restore()
+  stickerStar(800, py + 120, 60, 'pink', 0.2)
+  ctx.fillStyle = '#1a0b2c'; ctx.textAlign = 'left'; ctx.font = font('anton', 96)
+  ;(s.side || ['A NEW', 'DECK', 'EVERY', 'NIGHT']).forEach((l, i) => ctx.fillText(l, 730, py + 290 + i * 104))
+  ctx.restore()
+}
+
+// post effects: bulge warp (fisheye), drip/smear, white flash
+let tmpA = null, tmpB = null
+function warpFrame(k) {
+  if (!tmpA) { tmpA = offscreen(W, H); tmpB = offscreen(W, H) }
+  const a = tmpA.getContext('2d'), b = tmpB.getContext('2d')
+  a.clearRect(0, 0, W, H); a.drawImage(cv, 0, 0)
+  // horizontal: centre columns magnified
+  const map = (d) => Math.sign(d) * Math.pow(Math.abs(d), 1 + k)
+  b.clearRect(0, 0, W, H)
+  const step = 3
+  for (let x = 0; x < W; x += step) {
+    const d = (x + step / 2 - W / 2) / (W / 2), sx = W / 2 + map(d) * W / 2
+    const d2 = (x + step * 1.5 - W / 2) / (W / 2), sx2 = W / 2 + map(d2) * W / 2
+    b.drawImage(tmpA, sx, 0, Math.max(0.5, sx2 - sx), H, x, 0, step, H)
+  }
+  mainCtx.save(); mainCtx.globalCompositeOperation = 'copy'
+  for (let y = 0; y < H; y += step) {
+    const d = (y + step / 2 - H / 2) / (H / 2), sy = H / 2 + map(d) * 0.6 * H / 2 + d * 0.4 * H / 2
+    const d2 = (y + step * 1.5 - H / 2) / (H / 2), sy2 = H / 2 + map(d2) * 0.6 * H / 2 + d2 * 0.4 * H / 2
+    mainCtx.drawImage(tmpB, 0, sy, W, Math.max(0.5, sy2 - sy), 0, y, W, step)
+    if (y === 0) mainCtx.globalCompositeOperation = 'source-over'
+  }
+  mainCtx.restore()
+}
+function dripFrame(amount, u, seed) {
+  if (!tmpA) { tmpA = offscreen(W, H); tmpB = offscreen(W, H) }
+  const a = tmpA.getContext('2d'); a.clearRect(0, 0, W, H); a.drawImage(cv, 0, 0)
+  mainCtx.save(); mainCtx.globalCompositeOperation = 'lighten'
+  const sw = 6
+  for (let x = 0; x < W; x += sw) {
+    const n = 0.35 + 0.65 * Math.pow(hash(Math.floor(x / 18), seed, 5), 2)
+    const L = amount * n * H * 0.5
+    if (L < 2) continue
+    mainCtx.globalAlpha = 0.85
+    mainCtx.drawImage(tmpA, x, 0, sw, H, x, 0, sw, H + L)
+    mainCtx.globalAlpha = 0.5
+    mainCtx.drawImage(tmpA, x, 0, sw, H, x, 0, sw, H + L * 2.2)
+  }
+  mainCtx.restore()
+}
+
 // ---------- frame ----------
 let lastShot = -1
 let keyCv = null, keyX = null
@@ -761,6 +1147,8 @@ window.frame = async (t, o = {}) => {
   if (s.shake) { const a = s.shake * Math.max(0, 1 - u / 0.4); ctx.translate((hash(fr, 31) - 0.5) * a, (hash(fr, 32) - 0.5) * a) }
   await (KIND[s.k] || KIND.words)(s, u, ub, fr)
   ctx.restore()
+  if (s.warp) { const wv = typeof s.warp === 'number' ? s.warp : s.warp.k; warpFrame(wv * (1 + 0.35 * Math.exp(-u * 8))) }
+  if (s.drip) dripFrame(s.drip * clamp((u - (s.dripAt || 0)) / Math.max(0.05, s.dur - (s.dripAt || 0))), u, s.i)
   // post: chromatic split on the cut, grain, vignette, flicker
   if (punch && S.post?.split !== false) {
     ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = 0.35
@@ -772,6 +1160,7 @@ window.frame = async (t, o = {}) => {
     ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = post.grain
     ctx.drawImage(grain[fr % grain.length], 0, 0, W, H); ctx.restore()
   }
+  if (s.white) { const wf = Math.floor(u * fps); if (wf < s.white) { ctx.save(); ctx.globalAlpha = 1 - wf / (s.white + 1) * 0.6; ctx.globalCompositeOperation = s.whiteMode || 'screen'; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.restore() } }
   if (post.flicker) { ctx.fillStyle = `rgba(0,0,0,${post.flicker * hash(fr, 77)})`; ctx.fillRect(0, 0, W, H) }
   return cv.toDataURL('image/jpeg', o.q || 0.9)
 }

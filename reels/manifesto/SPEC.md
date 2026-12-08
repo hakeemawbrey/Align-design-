@@ -29,6 +29,19 @@ A script is `scripts/<id>.json`:
 - Fonts: `inter`, `anton`, `shoulders` (Big Shoulders), `sixcaps`, `bebas`, `garamond` (italic),
   `garamondUp`, `fraktur`, `script` (Pinyon), `playfair`, `cinzel`, `mono`, `monoton`.
 
+## Effects on any shot
+
+- `warp: 0.3` bulges the frame like a fisheye (the giant type); `drip: 0.5` (+ `dripAt` beats) smears it
+  downward as it plays; `white: 3` opens the shot on that many white flash frames.
+- `paint: true` on a picture (image, montage, collage layer) runs a painterly filter so photographs read as brushwork.
+- `words`: `pos` [[x, y]…] puts each word in its own place, `colors` per word in `swap` mode, `recolor` {at, color}.
+- `paper`: `dim` greys the other words at `hiAt`, `solo` {at, color} leaves only the highlighted word.
+- `stack`: `grad` [colours] for a gradient ground, `pop: false` for hard cuts, a negative `top` crops the first line.
+- `montage`: an entry in `imgs` can be a collage scene `{layers: […]}`; `durs` sets beats per entry; `stickers` {…}.
+- `wall`: `strips` {imgs, at, h} pastes collage eye strips in the gaps between rows.
+- `image`: `tilt` (−0.12 starts low and tilts up).
+- `mark`: `mono: true` draws the mark as a single white glowing line (no chakra colours).
+
 ## Shot kinds (`k`)
 
 | k | what | params |
@@ -46,4 +59,7 @@ A script is `scripts/<id>.json`:
 | `flash` | a beat of torn collage between sections | `imgs` |
 | `veil` | a picture behind frosted glass that clears: face last | `img`, `liftAt`, `liftB`, `blur`, `grade`, words |
 | `card` | an Align mystery card dealt in, then flipped to a picture | `img`, `sign`, `signLine`, `flipAt`, words (at `wy`) |
+| `collage` | a scene built from layers, painted in order | `layers`: `{t:'bg',c}`, `{t:'grad',c:[…],dir}`, `{t:'stars',n,h}`, `{t:'img',img,paint,z0,z1,tilt,grade,blend,alpha}`, `{t:'sil',img,thr,fill:'stars'|colour,invert,w,x,y,rot,bob,dx}` (the dark shapes of a backlit photo), `{t:'cut',img,lo,hi,edge,crop,w,x,y,rot,bob}` (an object keyed off its plain background), `{t:'stickers',n,r,colors,pop}` (cartoon star stickers), `{t:'gmap',map:'thermal'|'mri'|'pinkred',cycle}` (gradient map over everything below), `{t:'word',text,font,size,glow,core}`; any layer takes `at` (beats) |
+| `scribble` | the stop-motion painted opener: a new hand-made frame every `hold` frames | `imgs` (painted), `pal`, `hold`, `imgP` |
+| `invite` | the end page: Align's invite card | `img`, `sub`, `side` (lines on the pink panel) |
 | `cta` | the end card: mark, wordmark, line, pearl "Join the beta" pill | `line`, `pill`, `foot`, `under` |

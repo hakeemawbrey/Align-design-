@@ -16,12 +16,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 
 CONCEPT = {
-    "A": "The closest to the reference. Dating apps are dead: they promised love and made us swipe on faces. Then the turn: remember why you came here, to be known. Ends on the pink wall: chart first, face last.",
-    "B": "Cosmic and gold. You are not a profile, you are literally stardust (the iron in your blood came from dying stars, which is true). Star atlases and nebulae. Ends on read the sky, not the bio.",
-    "C": "The veil. They judge you in a blink; your laugh and your 3am thoughts go unseen. What if the face came last? The soul first, your moon, your rising, and the veil lifts when you both align.",
-    "D": "Auras. Filters and angles hide the real you; you have an aura they never saw (Align's aura photo paints it in your element's colours). Prisms and violet light. More aura, less filter.",
-    "E": "Tonight's deck. Late-night scrolling, a thousand faces, zero sparks. What if you got one hand a night? A mystery card is dealt and flips. No endless feed, a new deck every night.",
-    "F": "A 15-second cut of A for ads and stories: DEAD, swipe, the burning rose, meet the soul, the pink wall, the end card.",
+    "A": "Shot for shot in the reference's grammar. Dating apps are dead: they promised love but made us SWIPE; our dates got REPLACED by GHOSTS; endless matches left us empty. Then the quiet turn: remember why we fell in love, to be KNOWN. A painted collage montage on the drop, the pink wall (MORE DATES LESS APPS / FEEL SEEN AGAIN / SOULMATES NOT MATCHES / CHART FIRST), the invite.",
+    "B": "Same grammar, violet, about faces: everyone is a face now; we used to fall for voices, now we just JUDGE; our hearts got LOST in FILTERS; a thousand faces, zero feelings. What if you met the soul first? Face last. ALIGNED. The wall: CHART FIRST FACE LAST / SOULS NOT SELFIES / NEW DECK TONIGHT.",
+    "C": "A 15-second cut of A for ads and stories: dating apps are dead, SWIPE, the burning rose, to be KNOWN, the montage, two pages of the pink wall, the invite.",
 }
 
 
@@ -43,6 +40,10 @@ def lines_of(script):
             out.append(f"{s['word']}  (+{len(s['imgs'])} pictures on the beat)")
         if k == "stack":
             out += [" / ".join(p["lines"]) for p in s["pages"]]
+        if k == "collage" and any(L.get("t") == "word" for L in s.get("layers", [])):
+            out.append(next(L["text"] for L in s["layers"] if L.get("t") == "word") + "  (neon, sticker stars)")
+        if k == "invite":
+            out.append("[Align invite page] YOU'RE INVITED")
         if k == "cta":
             out.append(f"[Align mark] {s.get('line', '')} · {s.get('pill', 'Join the beta')}")
     return out
@@ -64,6 +65,8 @@ def main():
             continue
         base = rid.split("-s")[0] if "-s" in rid and rid.rsplit("-s", 1)[1].isdigit() else rid
         sp = os.path.join(HERE, "scripts", f"{base}.json")
+        if not os.path.exists(sp) or base.startswith("zz"):
+            continue
         script = json.load(open(sp))
         shutil.copy(vid, os.path.join(rdir, f"{rid}.mp4"))
         if os.path.exists(os.path.join(OUT, f"{rid}.cover.jpg")):
@@ -92,8 +95,8 @@ video{{width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;display:b
 .cap{{font-size:14px;color:var(--muted)}} .cap span{{display:block;font:11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--bone);margin-bottom:2px}}
 code{{font-size:12px;color:var(--muted)}}
 </style></head><body><header><h1>Align manifesto reels</h1>
-<p>Options made from the reference video's format: a silent hook, kinetic type that hits on the beat, grainy cinematic pictures, a quiet turn, a montage on the drop and the big stacked-type finale, then an end card. Every one is about Align's core idea: chart first, face last.</p>
-<p><b>Start with A and E.</b> Two independent reviews picked A as the closest to the reference and the most cinematic (the burning rose, the eye in the FACES wall), and E as the clearest product story (the mystery card dealt and flipped). The "alt pictures" versions are the same reels with other picks from the library.</p>
+<p>Round two, rebuilt frame by frame against the reference: its exact rhythm (0.1–0.4 s per hit), plain lowercase copy instead of astrology talk, bulge-warped giant type, dripping words, a stop-motion painted opener, a thermal-scan face, and a montage of painted collages (cut-out mouths on clouds, star-filled silhouettes, flocks on a purple starry sky, roses stacked on a gradient, sticker stars) before the pink wall and an invite page.</p>
+<p><b>Start with A.</b> It follows the reference beat for beat. B is the same grammar in violet with a different script, C is the 15-second cut.</p>
 <p>The music is original (synthesised for each reel), the type is open-licence, and every picture is public domain or Creative Commons with credits saved next to each video.</p>{lib}</header>
 <main>{"".join(cards)}</main></body></html>"""
     open(os.path.join(rdir, "index.html"), "w").write(page)

@@ -1,0 +1,194 @@
+{
+ "pool": "collage",
+ "images": [
+  {
+   "id": "wc-127243053",
+   "source": "commons",
+   "title": "White Cumulus Clouds against Blue Sky (4)",
+   "creator": "Lance Vanlewen",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:White_Cumulus_Clouds_against_Blue_Sky_(4).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/White_Cumulus_Clouds_against_Blue_Sky_%284%29.jpg/1920px-White_Cumulus_Clouds_against_Blue_Sky_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/White_Cumulus_Clouds_against_Blue_Sky_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1236,
+   "file": "wc-127243053.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "clouds"
+   ]
+  },
+  {
+   "id": "wc-127243049",
+   "source": "commons",
+   "title": "White Cumulus Clouds against Blue Sky (2)",
+   "creator": "Lance Vanlewen",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:White_Cumulus_Clouds_against_Blue_Sky_(2).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/White_Cumulus_Clouds_against_Blue_Sky_%282%29.jpg/1920px-White_Cumulus_Clouds_against_Blue_Sky_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/White_Cumulus_Clouds_against_Blue_Sky_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1080,
+   "file": "wc-127243049.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "clouds"
+   ]
+  },
+  {
+   "id": "wc-127243050",
+   "source": "commons",
+   "title": "White Cumulus Clouds against Blue Sky (3)",
+   "creator": "Lance Vanlewen",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:White_Cumulus_Clouds_against_Blue_Sky_(3).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/White_Cumulus_Clouds_against_Blue_Sky_%283%29.jpg/1920px-White_Cumulus_Clouds_against_Blue_Sky_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/White_Cumulus_Clouds_against_Blue_Sky_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1080,
+   "file": "wc-127243050.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "clouds"
+   ]
+  },
+  {
+   "id": "wc-127243051",
+   "source": "commons",
+   "title": "White Cumulus Clouds against Blue Sky with Sun Shining",
+   "creator": "Lance Vanlewen",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:White_Cumulus_Clouds_against_Blue_Sky_with_Sun_Shining.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/White_Cumulus_Clouds_against_Blue_Sky_with_Sun_Shining.jpg/1920px-White_Cumulus_Clouds_against_Blue_Sky_with_Sun_Shining.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/White_Cumulus_Clouds_against_Blue_Sky_with_Sun_Shining.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1080,
+   "file": "wc-127243051.jpg",
+   "focus": [
+    0.55,
+    0.3
+   ],
+   "tags": [
+    "blue",
+    "clouds"
+   ]
+  },
+  {
+   "id": "wc-127243047",
+   "source": "commons",
+   "title": "White Cumulus Clouds against Blue Sky",
+   "creator": "Lance Vanlewen",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:White_Cumulus_Clouds_against_Blue_Sky.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/White_Cumulus_Clouds_against_Blue_Sky.jpg/1920px-White_Cumulus_Clouds_against_Blue_Sky.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/White_Cumulus_Clouds_against_Blue_Sky.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1080,
+   "file": "wc-127243047.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "clouds"
+   ]
+  },
+  {
+   "id": "ov-97061ccf-3d03-4187-8132-d795035b928a",
+   "source": "openverse/wordpress",
+   "title": "Cumulus clouds in a blue sky above green trees.",
+   "creator": "ctijerino",
+   "license": "cc0 1.0",
+   "landing": "https://wordpress.org/photos/photo/95166f9814/",
+   "url": "https://api.openverse.org/v1/images/97061ccf-3d03-4187-8132-d795035b928a/thumb/?full_size=true",
+   "alt_url": "https://pd.w.org/2024/09/95166f9814030b501.03521988-1536x2048.jpeg",
+   "w": 1536,
+   "h": 2048,
+   "file": "ov-97061ccf-3d03-4187-8132-d795035b928a.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "clouds"
+   ]
+  },
+  {
+   "id": "wc-198178986",
+   "source": "commons",
+   "title": "Bright blue sky with scenic white cloud patterns",
+   "creator": "Trixia Lao",
+   "license": "CC0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Bright_blue_sky_with_scenic_white_cloud_patterns.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Bright_blue_sky_with_scenic_white_cloud_patterns.jpg/1920px-Bright_blue_sky_with_scenic_white_cloud_patterns.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Bright_blue_sky_with_scenic_white_cloud_patterns.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1733,
+   "h": 2600,
+   "file": "wc-198178986.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "clouds"
+   ]
+  },
+  {
+   "id": "wc-94248571",
+   "source": "commons",
+   "title": "Fluffy white clouds (125699325)",
+   "creator": "Richard Leonard",
+   "license": "CC BY 2.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Fluffy_white_clouds_(125699325).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Fluffy_white_clouds_%28125699325%29.jpg/1920px-Fluffy_white_clouds_%28125699325%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Fluffy_white_clouds_%28125699325%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1277,
+   "file": "wc-94248571.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "clouds"
+   ]
+  },
+  {
+   "id": "ov-e4d67f40-a2b1-44d2-a19e-f3f743411eb8",
+   "source": "openverse/wordpress",
+   "title": "A clear blue sky with fluffy white clouds drifting peacefully overhead on a sunny day",
+   "creator": "Moustafa Brahimi",
+   "license": "cc0 1.0",
+   "landing": "https://wordpress.org/photos/photo/552688b71e/",
+   "url": "https://api.openverse.org/v1/images/e4d67f40-a2b1-44d2-a19e-f3f743411eb8/thumb/?full_size=true",
+   "alt_url": "https://pd.w.org/2025/07/552688b71e82bc6f8.89841989-1536x2048.jpg",
+   "w": 1536,
+   "h": 2048,
+   "file": "ov-e4d67f40-a2b1-44d2-a19e-f3f743411eb8.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "clouds"
+   ]
+  }
+ ]
+}

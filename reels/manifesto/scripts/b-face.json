@@ -1,0 +1,787 @@
+{
+ "id": "b-face",
+ "option": "B",
+ "title": "Everyone is a face now",
+ "caption": "We used to fall for voices. Now we just judge. Meet the soul first: the face comes last. Align is in beta.",
+ "bpm": 128,
+ "music": {
+  "key": "Dm",
+  "prog": "dream",
+  "drop": "four",
+  "seed": 5
+ },
+ "cover": 9.8,
+ "post": {
+  "grain": 0.14,
+  "vignette": 0.6,
+  "flicker": 0.03
+ },
+ "shots": [
+  {
+   "k": "words",
+   "s": 2.2,
+   "m": "silent",
+   "words": [
+    "are",
+    "you",
+    "ready?"
+   ],
+   "at": [
+    0,
+    0,
+    1.4
+   ],
+   "mode": "build",
+   "color": "#ece8f2",
+   "glow": false,
+   "size": 46,
+   "weight": 600,
+   "ticks": false
+  },
+  {
+   "k": "scribble",
+   "b": 1.5,
+   "m": "build",
+   "punch": false,
+   "imgs": [
+    "@collage#paint",
+    "@collage#paint~2",
+    "@collage#paint~3",
+    "@collage#paint~4"
+   ],
+   "sfx": "glitch"
+  },
+  {
+   "k": "paper",
+   "b": 3.6,
+   "words": [
+    "everyone",
+    "is",
+    "a",
+    "face",
+    "now"
+   ],
+   "at": [
+    0,
+    0.3,
+    0.55,
+    0.8,
+    1.2
+   ],
+   "hi": [
+    null,
+    null,
+    null,
+    "red",
+    null
+   ],
+   "hiAt": 2.0,
+   "dim": "#cfc8bf",
+   "solo": {
+    "at": 2.8,
+    "color": "#9a5cff"
+   },
+   "size": 46
+  },
+  {
+   "k": "giant",
+   "b": 1,
+   "text": "FACE",
+   "step": 0.11,
+   "warp": 0.45,
+   "shake": 24,
+   "stages": [
+    {
+     "b": 0,
+     "bg": "#7d3cff",
+     "fg": "black"
+    },
+    {
+     "b": 0.55,
+     "bg": "#7d3cff",
+     "fg": "#ffd6f2"
+    }
+   ]
+  },
+  {
+   "k": "words",
+   "b": 1.6,
+   "words": [
+    "we used to",
+    "we used to fall for",
+    "voices"
+   ],
+   "at": [
+    0,
+    0.35,
+    1.0
+   ]
+  },
+  {
+   "k": "collage",
+   "b": 1.1,
+   "layers": [
+    {
+     "t": "grad",
+     "c": [
+      "#f3a35c",
+      "#e0577a",
+      "#3b1d6e"
+     ]
+    },
+    {
+     "t": "stars",
+     "n": 90,
+     "h": 0.6
+    },
+    {
+     "t": "sil",
+     "img": "@collage#couple",
+     "thr": 80,
+     "fill": "#120818",
+     "w": 1.3,
+     "y": 0.62,
+     "z0": 1.1,
+     "z1": 1.0
+    }
+   ],
+   "words": [
+    "voices"
+   ],
+   "at": [
+    0
+   ],
+   "size": 58,
+   "y": 0.22,
+   "color": "#ffd6f2",
+   "glow": "pink",
+   "ticks": false
+  },
+  {
+   "k": "words",
+   "b": 1.1,
+   "words": [
+    "now",
+    "now we just",
+    "now we just"
+   ],
+   "at": [
+    0,
+    0.3,
+    0.6
+   ]
+  },
+  {
+   "k": "wall",
+   "b": 1.2,
+   "text": "JUDGE",
+   "rows": 6,
+   "typeB": 0.35,
+   "rowB": 0.05,
+   "every": 0.55,
+   "warp": 0.3,
+   "schemes": [
+    [
+     "#7d3cff",
+     "black"
+    ],
+    [
+     "#7d3cff",
+     "#ffd6f2"
+    ],
+    [
+     "black",
+     "#7d3cff"
+    ]
+   ]
+  },
+  {
+   "k": "image",
+   "b": 1.8,
+   "img": "@collage#bust",
+   "paint": true,
+   "z0": 1.15,
+   "z1": 1.05,
+   "grade": "violet",
+   "gradeA": 0.5,
+   "burn": true,
+   "burnAt": 0,
+   "burnB": 2.2,
+   "big": {
+    "text": "JUDGE",
+    "color": "#ffd6f2",
+    "h": 0.13,
+    "at": 0.9
+   },
+   "sfx": [
+    {
+     "k": "burn",
+     "b": 0,
+     "v": 3
+    }
+   ]
+  },
+  {
+   "k": "collage",
+   "b": 0.25,
+   "layers": [],
+   "punch": false
+  },
+  {
+   "k": "fontcycle",
+   "b": 1.9,
+   "pre": "our",
+   "word": "Hearts",
+   "post": "got",
+   "wordAt": 0.3,
+   "settle": 1.3,
+   "postAt": 1.0,
+   "size": 170,
+   "every": 2
+  },
+  {
+   "k": "words",
+   "b": 0.22,
+   "bg": "white",
+   "words": [
+    "LOST"
+   ],
+   "at": [
+    0
+   ],
+   "color": "#7d3cff",
+   "glow": false,
+   "size": 64,
+   "weight": 800,
+   "sfx": "hit"
+  },
+  {
+   "k": "words",
+   "b": 1.0,
+   "words": [
+    "LOST in"
+   ],
+   "at": [
+    0
+   ],
+   "color": "#9a5cff",
+   "glow": "#7d3cff",
+   "size": 64,
+   "weight": 800,
+   "drip": 0.55,
+   "dripAt": 0.15,
+   "ticks": false
+  },
+  {
+   "k": "wall",
+   "b": 2.1,
+   "text": "FILTERS",
+   "rows": 5,
+   "typeB": 0.3,
+   "every": 0.6,
+   "warp": 0.25,
+   "schemes": [
+    [
+     "black",
+     "#7d3cff"
+    ],
+    [
+     "#7d3cff",
+     "black"
+    ],
+    [
+     "black",
+     "#f4f1ea"
+    ]
+   ],
+   "strips": {
+    "imgs": [
+     "@collage#mouth",
+     "@collage#eye~2",
+     "@collage#mouth~2",
+     "@collage#eye~3"
+    ],
+    "at": 1.25,
+    "h": 120
+   }
+  },
+  {
+   "k": "words",
+   "b": 0.75,
+   "words": [
+    "SWIPE",
+    "SCROLL",
+    "SWIPE"
+   ],
+   "at": [
+    0,
+    0.24,
+    0.48
+   ],
+   "font": "anton",
+   "size": 230,
+   "colors": [
+    "#ff8a1c",
+    "red",
+    "#ff8a1c"
+   ],
+   "glow": "red",
+   "sfx": "glitch"
+  },
+  {
+   "k": "collage",
+   "b": 0.95,
+   "layers": [
+    {
+     "t": "img",
+     "img": "@collage#bust~2",
+     "z0": 1.3,
+     "z1": 1.1,
+     "zs": 0.45
+    },
+    {
+     "t": "gmap",
+     "map": "mri",
+     "cycle": 0.9
+    }
+   ]
+  },
+  {
+   "k": "collage",
+   "b": 0.25,
+   "layers": [],
+   "punch": false
+  },
+  {
+   "k": "words",
+   "b": 2.8,
+   "words": [
+    "a thousand",
+    "faces",
+    "zero",
+    "feelings"
+   ],
+   "at": [
+    0,
+    0.7,
+    1.4,
+    2.0
+   ],
+   "size": 50
+  },
+  {
+   "k": "crack",
+   "b": 3.0,
+   "m": "silent",
+   "n": 5,
+   "punch": false
+  },
+  {
+   "k": "mark",
+   "b": 1.5,
+   "m": "break",
+   "mono": true,
+   "markSize": 300,
+   "y": 0.5,
+   "sfx": "chime",
+   "punch": false
+  },
+  {
+   "k": "words",
+   "b": 2.0,
+   "words": [
+    "what",
+    "if",
+    "you",
+    "met",
+    "the",
+    "soul",
+    "first"
+   ],
+   "lines": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ]
+   ],
+   "at": [
+    0,
+    0,
+    0,
+    0,
+    1.1,
+    1.1,
+    1.1
+   ],
+   "mode": "build",
+   "size": 50,
+   "lh": 62
+  },
+  {
+   "k": "words",
+   "b": 1.3,
+   "m": "riser",
+   "words": [
+    "face",
+    "last"
+   ],
+   "at": [
+    0,
+    0.35
+   ],
+   "pos": [
+    [
+     0.12,
+     0.5
+    ],
+    [
+     0.88,
+     0.5
+    ]
+   ],
+   "recolor": {
+    "at": 0.9,
+    "color": "#9a5cff"
+   },
+   "size": 50
+  },
+  {
+   "k": "collage",
+   "b": 1.6,
+   "m": "drop",
+   "sfx": "boom",
+   "white": 4,
+   "layers": [
+    {
+     "t": "img",
+     "img": "@collage#hands~3",
+     "paint": true,
+     "at": 0.2
+    },
+    {
+     "t": "stickers",
+     "n": 9,
+     "r": 80,
+     "pop": 0.3,
+     "colors": [
+      "yellow",
+      "blue",
+      "pink"
+     ]
+    },
+    {
+     "t": "word",
+     "text": "ALIGNED",
+     "size": 220,
+     "core": "#fff0fa",
+     "glow": "#9a5cff"
+    }
+   ]
+  },
+  {
+   "k": "montage",
+   "b": 6.0,
+   "every": 0.5,
+   "sparkles": false,
+   "imgs": [
+    {
+     "layers": [
+      {
+       "t": "img",
+       "img": "@collage#fire~2",
+       "paint": true
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "t": "img",
+       "img": "@collage#clouds~2",
+       "paint": true
+      },
+      {
+       "t": "cut",
+       "img": "@collage#mouth~2",
+       "w": 0.8,
+       "y": 0.5,
+       "bob": 14
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "t": "grad",
+       "c": [
+        "#2f5fd8",
+        "#c98a6a",
+        "#e2603a"
+       ]
+      },
+      {
+       "t": "cut",
+       "img": "@collage#rose~2",
+       "w": 0.55,
+       "y": 0.24,
+       "x": 0.52
+      },
+      {
+       "t": "cut",
+       "img": "@collage#rose~2",
+       "w": 0.66,
+       "y": 0.5
+      },
+      {
+       "t": "cut",
+       "img": "@collage#rose~3",
+       "w": 0.5,
+       "y": 0.76,
+       "x": 0.46
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "t": "img",
+       "img": "@collage#fireworks~2",
+       "paint": true
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "t": "grad",
+       "c": [
+        "#3a1f6e",
+        "#9b4fc9",
+        "#f08ad0"
+       ]
+      },
+      {
+       "t": "stars",
+       "n": 160
+      },
+      {
+       "t": "sil",
+       "img": "@collage#birds~2",
+       "thr": 110,
+       "fill": "#0a0410",
+       "w": 1.4,
+       "dx": -0.08
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "t": "grad",
+       "c": [
+        "#0a1a8a",
+        "#2443ff",
+        "#0b2bd0"
+       ]
+      },
+      {
+       "t": "sil",
+       "img": "@collage#silhouette~2",
+       "thr": 80,
+       "fill": "stars",
+       "w": 1.4,
+       "y": 0.62
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "t": "img",
+       "img": "@collage#horses~2",
+       "paint": true
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "t": "img",
+       "img": "@collage#eye~2",
+       "paint": true,
+       "z0": 1.5,
+       "z1": 1.3
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "t": "img",
+       "img": "@collage#eclipse~2",
+       "paint": true
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "t": "grad",
+       "c": [
+        "#f3a35c",
+        "#e0577a",
+        "#3b1d6e"
+       ]
+      },
+      {
+       "t": "stars",
+       "n": 90,
+       "h": 0.6
+      },
+      {
+       "t": "sil",
+       "img": "@collage#couple~2",
+       "thr": 80,
+       "fill": "#120818",
+       "w": 1.3,
+       "y": 0.6
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "t": "img",
+       "img": "@collage#hands~2",
+       "paint": true,
+       "grade": "red",
+       "gradeA": 0.5
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "t": "img",
+       "img": "@zodiac-art",
+       "paint": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "stack",
+   "b": 13.2,
+   "grad": [
+    "#a983ff",
+    "#9b6cff",
+    "#7f4ff0"
+   ],
+   "pop": false,
+   "top": -0.02,
+   "warp": 0.12,
+   "step": 0.45,
+   "post": {
+    "vignette": 0.25,
+    "grain": 0.1
+   },
+   "foot": "align \u00b7 chart first, face last",
+   "pages": [
+    {
+     "lines": [
+      "CHART",
+      "FIRST",
+      "FACE",
+      "LAST"
+     ],
+     "hold": 0.4
+    },
+    {
+     "lines": [
+      "SOULS",
+      "NOT",
+      "SELFIES"
+     ],
+     "hold": 0.4
+    },
+    {
+     "lines": [
+      "FEEL",
+      "IT",
+      "FIRST"
+     ],
+     "hold": 0.4
+    },
+    {
+     "lines": [
+      "MORE",
+      "SPARK",
+      "LESS",
+      "SCROLL"
+     ],
+     "hold": 0.4
+    },
+    {
+     "lines": [
+      "NEW",
+      "DECK",
+      "TONIGHT"
+     ],
+     "hold": 0.4
+    },
+    {
+     "lines": [
+      "CHART",
+      "FIRST",
+      "FACE",
+      "LAST"
+     ],
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "k": "invite",
+   "b": 1.6,
+   "img": "@collage#eclipse~2",
+   "side": [
+    "THE",
+    "FACE",
+    "COMES",
+    "LAST"
+   ],
+   "post": {
+    "vignette": 0.2
+   }
+  },
+  {
+   "k": "words",
+   "s": 2.0,
+   "m": "silent",
+   "words": [
+    "are",
+    "you",
+    "ready?"
+   ],
+   "at": [
+    0,
+    0.5,
+    1.4
+   ],
+   "mode": "build",
+   "color": "#ece8f2",
+   "glow": false,
+   "size": 46,
+   "weight": 600,
+   "punch": false
+  }
+ ]
+}
