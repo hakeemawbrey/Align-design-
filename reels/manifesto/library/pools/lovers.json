@@ -1,0 +1,847 @@
+{
+ "pool": "lovers",
+ "images": [
+  {
+   "id": "wc-38827275",
+   "source": "commons",
+   "title": "The Kiss - Gustav Klimt - Google Cultural Institute",
+   "creator": "Gustav Klimt",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg/1920px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1927,
+   "file": "wc-38827275.jpg",
+   "focus": [
+    0.45,
+    0.3
+   ],
+   "tags": [
+    "glow",
+    "gold",
+    "two",
+    "union"
+   ],
+   "note": "Klimt, The Kiss — gold embrace; must-have"
+  },
+  {
+   "id": "wc-23751751",
+   "source": "commons",
+   "title": "Klimt - The Kiss (detail)",
+   "creator": "Gustav Klimt",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Klimt_-_The_Kiss_(detail).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Klimt_-_The_Kiss_%28detail%29.jpg/1920px-Klimt_-_The_Kiss_%28detail%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Klimt_-_The_Kiss_%28detail%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1843,
+   "h": 2600,
+   "file": "wc-23751751.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "tags": [
+    "gold",
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-125946464",
+   "source": "commons",
+   "title": "Hayez, Il bacio (1859)",
+   "creator": "Francesco Hayez",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Hayez,_Il_bacio_(1859).png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Hayez%2C_Il_bacio_%281859%29.png/1920px-Hayez%2C_Il_bacio_%281859%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Hayez%2C_Il_bacio_%281859%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2349,
+   "file": "wc-125946464.jpg",
+   "focus": [
+    0.42,
+    0.35
+   ],
+   "tags": [
+    "blue",
+    "dark",
+    "two",
+    "union"
+   ],
+   "note": "Hayez, Il Bacio — the canonical kiss"
+  },
+  {
+   "id": "wc-47146287",
+   "source": "commons",
+   "title": "Dettaglio bacio 1859 hayez",
+   "creator": "Francesco Hayez",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Dettaglio_bacio_1859_hayez.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Dettaglio_bacio_1859_hayez.jpg/1920px-Dettaglio_bacio_1859_hayez.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Dettaglio_bacio_1859_hayez.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2557,
+   "file": "wc-47146287.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "tags": [
+    "blue",
+    "hand",
+    "red",
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-37658810",
+   "source": "commons",
+   "title": "Edvard Munch - The Kiss - Google Art Project",
+   "creator": "Edvard Munch",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Kiss_-_Google_Art_Project.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Edvard_Munch_-_The_Kiss_-_Google_Art_Project.jpg/1920px-Edvard_Munch_-_The_Kiss_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Edvard_Munch_-_The_Kiss_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2351,
+   "file": "wc-37658810.jpg",
+   "focus": [
+    0.6,
+    0.35
+   ],
+   "tags": [
+    "dark",
+    "red",
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-80506300",
+   "source": "commons",
+   "title": "Edvard Munch - The Kiss - BF.1968.1 - Museum of Fine Arts, Houston",
+   "creator": "Edvard Munch",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Kiss_-_BF.1968.1_-_Museum_of_Fine_Arts,_Houston.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Edvard_Munch_-_The_Kiss_-_BF.1968.1_-_Museum_of_Fine_Arts%2C_Houston.jpg/1920px-Edvard_Munch_-_The_Kiss_-_BF.1968.1_-_Museum_of_Fine_Arts%2C_Houston.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Edvard_Munch_-_The_Kiss_-_BF.1968.1_-_Museum_of_Fine_Arts%2C_Houston.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1674,
+   "file": "wc-80506300.jpg",
+   "focus": [
+    0.35,
+    0.35
+   ],
+   "tags": [
+    "blue",
+    "moon",
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-115137640",
+   "source": "commons",
+   "title": "Munch - Kyss, 1906–07, RES.A.00306",
+   "creator": "Edvard Munch",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Munch_-_Kyss,_1906%E2%80%9307,_RES.A.00306.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Munch_-_Kyss%2C_1906%E2%80%9307%2C_RES.A.00306.jpg/1920px-Munch_-_Kyss%2C_1906%E2%80%9307%2C_RES.A.00306.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Munch_-_Kyss%2C_1906%E2%80%9307%2C_RES.A.00306.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1850,
+   "h": 2600,
+   "file": "wc-115137640.jpg",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "tags": [
+    "glow",
+    "gold",
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-22490457",
+   "source": "commons",
+   "title": "Dante Gabriel Rossetti - Paolo and Francesca da Rimini - Google Art Project",
+   "creator": "Dante Gabriel Rossetti",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Dante_Gabriel_Rossetti_-_Paolo_and_Francesca_da_Rimini_-_Google_Art_Project.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Dante_Gabriel_Rossetti_-_Paolo_and_Francesca_da_Rimini_-_Google_Art_Project.jpg/1920px-Dante_Gabriel_Rossetti_-_Paolo_and_Francesca_da_Rimini_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Dante_Gabriel_Rossetti_-_Paolo_and_Francesca_da_Rimini_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2333,
+   "file": "wc-22490457.jpg",
+   "focus": [
+    0.42,
+    0.3
+   ],
+   "tags": [
+    "red",
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-21878677",
+   "source": "commons",
+   "title": "Henry Holiday - Dante and Beatrice - Google Art Project",
+   "creator": "Henry Holiday (1839 - 1927)  (British) Born in London, England. Died in London, England. Details on Google Art Project",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Henry_Holiday_-_Dante_and_Beatrice_-_Google_Art_Project.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Henry_Holiday_-_Dante_and_Beatrice_-_Google_Art_Project.jpg/1920px-Henry_Holiday_-_Dante_and_Beatrice_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Henry_Holiday_-_Dante_and_Beatrice_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1330,
+   "file": "wc-21878677.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "gold",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-81782415",
+   "source": "commons",
+   "title": "Odilon Redon - Dante et Béatrice - Uehara Museum of Art",
+   "creator": "Odilon Redon",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Dante_et_B%C3%A9atrice_-_Uehara_Museum_of_Art.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Odilon_Redon_-_Dante_et_B%C3%A9atrice_-_Uehara_Museum_of_Art.jpg/1920px-Odilon_Redon_-_Dante_et_B%C3%A9atrice_-_Uehara_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Odilon_Redon_-_Dante_et_B%C3%A9atrice_-_Uehara_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1464,
+   "file": "wc-81782415.jpg",
+   "focus": [
+    0.45,
+    0.4
+   ],
+   "tags": [
+    "blue",
+    "red",
+    "two"
+   ],
+   "note": "Redon, Dante et Béatrice — two souls as profiles in coloured cloud"
+  },
+  {
+   "id": "wc-17461925",
+   "source": "commons",
+   "title": "Selene and Endymion by Ubaldo Gandolfi",
+   "creator": "Ubaldo Gandolfi",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Selene_and_Endymion_by_Ubaldo_Gandolfi.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Selene_and_Endymion_by_Ubaldo_Gandolfi.jpg/1920px-Selene_and_Endymion_by_Ubaldo_Gandolfi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Selene_and_Endymion_by_Ubaldo_Gandolfi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1609,
+   "h": 2600,
+   "file": "wc-17461925.jpg",
+   "focus": [
+    0.55,
+    0.25
+   ],
+   "tags": [
+    "dark",
+    "moon",
+    "two"
+   ],
+   "note": "Gandolfi, Selene and Endymion — moon goddess descends to a sleeping mortal"
+  },
+  {
+   "id": "wc-112030",
+   "source": "commons",
+   "title": "Romeo and juliet brown",
+   "creator": "Ford Madox Brown",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Romeo_and_juliet_brown.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Romeo_and_juliet_brown.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Romeo_and_juliet_brown.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 768,
+   "h": 1119,
+   "file": "wc-112030.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "tags": [
+    "gold",
+    "red",
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-896519",
+   "source": "commons",
+   "title": "Frank Bernard Dicksee - Romeo and Juliet, 1884",
+   "creator": "Frank Bernard Dicksee",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Frank_Bernard_Dicksee_-_Romeo_and_Juliet,_1884.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Frank_Bernard_Dicksee_-_Romeo_and_Juliet%2C_1884.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Frank_Bernard_Dicksee_-_Romeo_and_Juliet%2C_1884.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1000,
+   "h": 1449,
+   "file": "wc-896519.jpg",
+   "focus": [
+    0.35,
+    0.3
+   ],
+   "tags": [
+    "dark",
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-145796821",
+   "source": "commons",
+   "title": "Konstantin Makovsky – Romeo and Juliet (1890)",
+   "creator": "Konstantin Makovsky",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Konstantin_Makovsky_%E2%80%93_Romeo_and_Juliet_(1890).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Konstantin_Makovsky_%E2%80%93_Romeo_and_Juliet_%281890%29.jpg/1920px-Konstantin_Makovsky_%E2%80%93_Romeo_and_Juliet_%281890%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Konstantin_Makovsky_%E2%80%93_Romeo_and_Juliet_%281890%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1401,
+   "file": "wc-145796821.jpg",
+   "focus": [
+    0.4,
+    0.4
+   ],
+   "tags": [
+    "blue",
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-896527",
+   "source": "commons",
+   "title": "Romeo and Juliet (detail) by Frank Dicksee",
+   "creator": "Frank Bernard Dicksee",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Romeo_and_Juliet_(detail)_by_Frank_Dicksee.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Romeo_and_Juliet_%28detail%29_by_Frank_Dicksee.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Romeo_and_Juliet_%28detail%29_by_Frank_Dicksee.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 864,
+   "h": 701,
+   "file": "wc-896527.jpg",
+   "focus": [
+    0.4,
+    0.35
+   ],
+   "tags": [
+    "red",
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-54555924",
+   "source": "commons",
+   "title": "Hugues Merle - Tristan and Isolde (3698339)",
+   "creator": "Hugues Merle",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Hugues_Merle_-_Tristan_and_Isolde_(3698339).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Hugues_Merle_-_Tristan_and_Isolde_%283698339%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Hugues_Merle_-_Tristan_and_Isolde_%283698339%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 827,
+   "h": 1289,
+   "file": "wc-54555924.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "tags": [
+    "pink",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-3709493",
+   "source": "commons",
+   "title": "John william waterhouse tristan and isolde with the potion",
+   "creator": "John William Waterhouse",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:John_william_waterhouse_tristan_and_isolde_with_the_potion.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/John_william_waterhouse_tristan_and_isolde_with_the_potion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/John_william_waterhouse_tristan_and_isolde_with_the_potion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1601,
+   "h": 2181,
+   "file": "wc-3709493.jpg",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "tags": [
+    "red",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-1782348",
+   "source": "commons",
+   "title": "Edmund Blair Leighton - The End of the Song (1902)",
+   "creator": "Edmund Blair Leighton",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Edmund_Blair_Leighton_-_The_End_of_the_Song_(1902).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Edmund_Blair_Leighton_-_The_End_of_the_Song_%281902%29.jpg/1920px-Edmund_Blair_Leighton_-_The_End_of_the_Song_%281902%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Edmund_Blair_Leighton_-_The_End_of_the_Song_%281902%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1668,
+   "file": "wc-1782348.jpg",
+   "focus": [
+    0.45,
+    0.4
+   ],
+   "tags": [
+    "pink",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-13453123",
+   "source": "commons",
+   "title": "Arthur Hughes - April Love - Google Art Project",
+   "creator": "Arthur Hughes",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Arthur_Hughes_-_April_Love_-_Google_Art_Project.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Arthur_Hughes_-_April_Love_-_Google_Art_Project.jpg/1920px-Arthur_Hughes_-_April_Love_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Arthur_Hughes_-_April_Love_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1462,
+   "h": 2600,
+   "file": "wc-13453123.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "tags": [
+    "blue",
+    "veil"
+   ]
+  },
+  {
+   "id": "wc-68240075",
+   "source": "commons",
+   "title": "Arthur hughes, april love, 1855-56, 02",
+   "creator": "Sailko",
+   "license": "CC BY 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Arthur_hughes,_april_love,_1855-56,_02.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Arthur_hughes%2C_april_love%2C_1855-56%2C_02.jpg/1920px-Arthur_hughes%2C_april_love%2C_1855-56%2C_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Arthur_hughes%2C_april_love%2C_1855-56%2C_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1733,
+   "h": 2600,
+   "file": "wc-68240075.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "tags": [
+    "blue",
+    "veil"
+   ]
+  },
+  {
+   "id": "wc-114487630",
+   "source": "commons",
+   "title": "Arthur Hughes - The Long Engagement, 1859",
+   "creator": "Arthur Hughes",
+   "license": "CC0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Arthur_Hughes_-_The_Long_Engagement,_1859.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Arthur_Hughes_-_The_Long_Engagement%2C_1859.jpg/1920px-Arthur_Hughes_-_The_Long_Engagement%2C_1859.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Arthur_Hughes_-_The_Long_Engagement%2C_1859.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1273,
+   "h": 2600,
+   "file": "wc-114487630.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "tags": [
+    "two",
+    "veil"
+   ]
+  },
+  {
+   "id": "wc-7928072",
+   "source": "commons",
+   "title": "Jean-Honoré Fragonard - The Stolen Kiss",
+   "creator": "Jean-Honoré Fragonard / Marguerite Gérard",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_The_Stolen_Kiss.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Jean-Honor%C3%A9_Fragonard_-_The_Stolen_Kiss.jpg/1920px-Jean-Honor%C3%A9_Fragonard_-_The_Stolen_Kiss.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Jean-Honor%C3%A9_Fragonard_-_The_Stolen_Kiss.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1575,
+   "file": "wc-7928072.jpg",
+   "focus": [
+    0.3,
+    0.35
+   ],
+   "tags": [
+    "dark",
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-21880478",
+   "source": "commons",
+   "title": "Jean-Baptiste-Camille Corot - Orpheus Leading Eurydice from the Underworld - Google Art Project",
+   "creator": "Jean-Baptiste Camille Corot",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Jean-Baptiste-Camille_Corot_-_Orpheus_Leading_Eurydice_from_the_Underworld_-_Google_Art_Project.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Jean-Baptiste-Camille_Corot_-_Orpheus_Leading_Eurydice_from_the_Underworld_-_Google_Art_Project.jpg/1920px-Jean-Baptiste-Camille_Corot_-_Orpheus_Leading_Eurydice_from_the_Underworld_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Jean-Baptiste-Camille_Corot_-_Orpheus_Leading_Eurydice_from_the_Underworld_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1574,
+   "file": "wc-21880478.jpg",
+   "focus": [
+    0.75,
+    0.6
+   ],
+   "tags": [
+    "dark",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-1314089",
+   "source": "commons",
+   "title": "Frederic Leighton-Orfeo ed Euridice-1864",
+   "creator": "Frederic Leighton",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Frederic_Leighton-Orfeo_ed_Euridice-1864.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Frederic_Leighton-Orfeo_ed_Euridice-1864.jpg/1920px-Frederic_Leighton-Orfeo_ed_Euridice-1864.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Frederic_Leighton-Orfeo_ed_Euridice-1864.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2245,
+   "file": "wc-1314089.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "tags": [
+    "dark",
+    "red",
+    "two",
+    "union"
+   ],
+   "note": "Leighton, Orpheus and Eurydice — the last look, on black"
+  },
+  {
+   "id": "wc-110503000",
+   "source": "commons",
+   "title": "Sir Edward John Poynter - Orpheus and Eurydice",
+   "creator": "Edward Poynter",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sir_Edward_John_Poynter_-_Orpheus_and_Eurydice.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Sir_Edward_John_Poynter_-_Orpheus_and_Eurydice.jpg/1920px-Sir_Edward_John_Poynter_-_Orpheus_and_Eurydice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Sir_Edward_John_Poynter_-_Orpheus_and_Eurydice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1352,
+   "file": "wc-110503000.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "hand",
+    "red",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-32145313",
+   "source": "commons",
+   "title": "Edward Burne-Jones - The Beguiling of Merlin, 1873-1874",
+   "creator": "Edward Burne-Jones",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Edward_Burne-Jones_-_The_Beguiling_of_Merlin,_1873-1874.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Edward_Burne-Jones_-_The_Beguiling_of_Merlin%2C_1873-1874.jpg/1920px-Edward_Burne-Jones_-_The_Beguiling_of_Merlin%2C_1873-1874.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Edward_Burne-Jones_-_The_Beguiling_of_Merlin%2C_1873-1874.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1507,
+   "h": 2600,
+   "file": "wc-32145313.jpg",
+   "focus": [
+    0.55,
+    0.35
+   ],
+   "tags": [
+    "blue",
+    "dark",
+    "two"
+   ]
+  },
+  {
+   "id": "aic-180709",
+   "source": "aic",
+   "title": "The Lovers",
+   "creator": "William Powell Frith (English, 1819–1909)",
+   "license": "public domain",
+   "landing": "https://www.artic.edu/artworks/180709",
+   "url": "https://www.artic.edu/iiif/2/57e7455f-9c4f-7b6d-ffac-6d2269258265/full/1686,/0/default.jpg",
+   "alt_url": null,
+   "w": 1686,
+   "h": 2048,
+   "file": "aic-180709.jpg",
+   "focus": [
+    0.6,
+    0.4
+   ],
+   "tags": [
+    "two"
+   ]
+  },
+  {
+   "id": "wc-106664769",
+   "source": "commons",
+   "title": "KlimtDieUmarmung",
+   "creator": "Gustav Klimt",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:KlimtDieUmarmung.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/KlimtDieUmarmung.jpg/1920px-KlimtDieUmarmung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/KlimtDieUmarmung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1594,
+   "h": 2600,
+   "file": "wc-106664769.jpg",
+   "focus": [
+    0.4,
+    0.25
+   ],
+   "tags": [
+    "eye",
+    "glow",
+    "gold",
+    "two",
+    "union"
+   ],
+   "note": "Klimt, Fulfilment (Stoclet) — embrace in gold spirals"
+  },
+  {
+   "id": "wc-10554618",
+   "source": "commons",
+   "title": "Klimt - Liebe - 1895",
+   "creator": "Gustav Klimt",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Klimt_-_Liebe_-_1895.jpeg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Klimt_-_Liebe_-_1895.jpeg/1920px-Klimt_-_Liebe_-_1895.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Klimt_-_Liebe_-_1895.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1899,
+   "h": 2600,
+   "file": "wc-10554618.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "dark",
+    "glow",
+    "gold",
+    "two",
+    "union"
+   ],
+   "note": "Klimt, Love (1895) — lovers with ghostly faces above; souls watching"
+  },
+  {
+   "id": "wc-39934355",
+   "source": "commons",
+   "title": "Dance-At-Bougival",
+   "creator": "Pierre-Auguste Renoir",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Dance-At-Bougival.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Dance-At-Bougival.jpg/1920px-Dance-At-Bougival.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Dance-At-Bougival.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1370,
+   "h": 2600,
+   "file": "wc-39934355.jpg",
+   "focus": [
+    0.55,
+    0.3
+   ],
+   "tags": [
+    "pink",
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-47392565",
+   "source": "commons",
+   "title": "Pierre auguste renoir, ballo in città, 1883, 02",
+   "creator": "Sailko",
+   "license": "CC BY 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Pierre_auguste_renoir,_ballo_in_citt%C3%A0,_1883,_02.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Pierre_auguste_renoir%2C_ballo_in_citt%C3%A0%2C_1883%2C_02.JPG/1920px-Pierre_auguste_renoir%2C_ballo_in_citt%C3%A0%2C_1883%2C_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Pierre_auguste_renoir%2C_ballo_in_citt%C3%A0%2C_1883%2C_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1733,
+   "h": 2600,
+   "file": "wc-47392565.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "tags": [
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-115136708",
+   "source": "commons",
+   "title": "Munch - Two Human Beings. The Lonely Ones, Ca. 1935, MM.M.00029",
+   "creator": "Edvard Munch",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Munch_-_Two_Human_Beings._The_Lonely_Ones,_Ca._1935,_MM.M.00029.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Munch_-_Two_Human_Beings._The_Lonely_Ones%2C_Ca._1935%2C_MM.M.00029.jpg/1920px-Munch_-_Two_Human_Beings._The_Lonely_Ones%2C_Ca._1935%2C_MM.M.00029.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Munch_-_Two_Human_Beings._The_Lonely_Ones%2C_Ca._1935%2C_MM.M.00029.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1343,
+   "file": "wc-115136708.jpg",
+   "focus": [
+    0.55,
+    0.4
+   ],
+   "tags": [
+    "blue",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-37657881",
+   "source": "commons",
+   "title": "Edvard Munch - Separation - Google Art Project",
+   "creator": "Edvard Munch",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Separation_-_Google_Art_Project.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Edvard_Munch_-_Separation_-_Google_Art_Project.jpg/1920px-Edvard_Munch_-_Separation_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Edvard_Munch_-_Separation_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1446,
+   "file": "wc-37657881.jpg",
+   "focus": [
+    0.3,
+    0.4
+   ],
+   "tags": [
+    "dark",
+    "hand",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-1758431",
+   "source": "commons",
+   "title": "Leighton-God Speed!",
+   "creator": "Edmund Blair Leighton",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Leighton-God_Speed!.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Leighton-God_Speed%21.jpg/1920px-Leighton-God_Speed%21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Leighton-God_Speed%21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1887,
+   "h": 2600,
+   "file": "wc-1758431.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "tags": [
+    "gold",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-440524",
+   "source": "commons",
+   "title": "Edmund blair leighton accolade",
+   "creator": "Edmund Blair Leighton",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Edmund_blair_leighton_accolade.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Edmund_blair_leighton_accolade.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Edmund_blair_leighton_accolade.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1632,
+   "h": 2326,
+   "file": "wc-440524.jpg",
+   "focus": [
+    0.4,
+    0.4
+   ],
+   "tags": [
+    "red",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-83041809",
+   "source": "commons",
+   "title": "Tremezzo - Villa Carlotta 0713FXD",
+   "creator": "Francesco Hayez",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Tremezzo_-_Villa_Carlotta_0713FXD.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Tremezzo_-_Villa_Carlotta_0713FXD.jpg/1920px-Tremezzo_-_Villa_Carlotta_0713FXD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Tremezzo_-_Villa_Carlotta_0713FXD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1280,
+   "file": "wc-83041809.jpg",
+   "focus": [
+    0.55,
+    0.4
+   ],
+   "tags": [
+    "red",
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-27253466",
+   "source": "commons",
+   "title": "Toulouse Lautrec In bed the kiss",
+   "creator": "Henri de Toulouse-Lautrec",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Toulouse_Lautrec_In_bed_the_kiss.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Toulouse_Lautrec_In_bed_the_kiss.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Toulouse_Lautrec_In_bed_the_kiss.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1094,
+   "h": 815,
+   "file": "wc-27253466.jpg",
+   "focus": [
+    0.55,
+    0.3
+   ],
+   "tags": [
+    "red",
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-184700315",
+   "source": "commons",
+   "title": "Frank Dicksee - La Belle Dame sans Merci - Bristol Museums, Galleries and Archives",
+   "creator": "Frank Bernard Dicksee",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Frank_Dicksee_-_La_Belle_Dame_sans_Merci_-_Bristol_Museums,_Galleries_and_Archives.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Frank_Dicksee_-_La_Belle_Dame_sans_Merci_-_Bristol_Museums%2C_Galleries_and_Archives.jpg/1920px-Frank_Dicksee_-_La_Belle_Dame_sans_Merci_-_Bristol_Museums%2C_Galleries_and_Archives.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Frank_Dicksee_-_La_Belle_Dame_sans_Merci_-_Bristol_Museums%2C_Galleries_and_Archives.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1400,
+   "file": "wc-184700315.jpg",
+   "focus": [
+    0.55,
+    0.3
+   ],
+   "tags": [
+    "red",
+    "two",
+    "union"
+   ]
+  }
+ ]
+}

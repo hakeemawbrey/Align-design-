@@ -57,33 +57,6 @@
   },
   {
    "source": "commons",
-   "title": "Shanghai Bund fireworks show (20250502 ~ Video 2)",
-   "creator": "Fumikas Sagisavas",
-   "license": "CC BY 4.0",
-   "landing": "https://commons.wikimedia.org/wiki/File:Shanghai_Bund_fireworks_show_(20250502_~_Video_2).webm",
-   "id": "fireworks-gold-wall",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/37/Shanghai_Bund_fireworks_show_%2820250502_~_Video_2%29.webm/Shanghai_Bund_fireworks_show_%2820250502_~_Video_2%29.webm.1080p.vp9.webm",
-   "file": "fireworks-gold-wall.mp4",
-   "w": 1080,
-   "h": 1920,
-   "src_w": 1920,
-   "src_h": 1080,
-   "start": 48.0,
-   "dur": 7.0,
-   "crop": [
-    0.5,
-    0.5
-   ],
-   "tags": [
-    "burst",
-    "dark",
-    "fireworks",
-    "gold"
-   ],
-   "note": "wall of gold fireworks over skyline"
-  },
-  {
-   "source": "commons",
    "title": "Valdosta Fireworks 2026 July 4",
    "creator": "Michael Rivera",
    "license": "CC BY 4.0",
@@ -135,59 +108,6 @@
     "gold"
    ],
    "note": "campfire flames on black, SD"
-  },
-  {
-   "source": "commons",
-   "title": "Fire آتش 10",
-   "creator": "Mostafameraji",
-   "license": "CC0",
-   "landing": "https://commons.wikimedia.org/wiki/File:Fire_%D8%A2%D8%AA%D8%B4_10.ogv",
-   "id": "fire-closeup-red",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/71/Fire_%D8%A2%D8%AA%D8%B4_10.ogv/Fire_%D8%A2%D8%AA%D8%B4_10.ogv.1080p.vp9.webm",
-   "file": "fire-closeup-red.mp4",
-   "w": 1080,
-   "h": 1920,
-   "src_w": 1920,
-   "src_h": 1080,
-   "start": 2.0,
-   "dur": 7.0,
-   "crop": [
-    0.7,
-    0.5
-   ],
-   "tags": [
-    "fire",
-    "flames",
-    "gold",
-    "red"
-   ],
-   "note": "close-up roaring flames"
-  },
-  {
-   "source": "commons",
-   "title": "Fire آتش 08",
-   "creator": "Mostafameraji",
-   "license": "CC0",
-   "landing": "https://commons.wikimedia.org/wiki/File:Fire_%D8%A2%D8%AA%D8%B4_08.ogv",
-   "id": "fire-tongue",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cf/Fire_%D8%A2%D8%AA%D8%B4_08.ogv/Fire_%D8%A2%D8%AA%D8%B4_08.ogv.1080p.vp9.webm",
-   "file": "fire-tongue.mp4",
-   "w": 1080,
-   "h": 1920,
-   "src_w": 1920,
-   "src_h": 1080,
-   "start": 3.0,
-   "dur": 7.0,
-   "crop": [
-    0.6,
-    0.5
-   ],
-   "tags": [
-    "fire",
-    "flame",
-    "red"
-   ],
-   "note": "single tongue of flame on dark green bokeh"
   },
   {
    "source": "commons",
@@ -748,46 +668,19 @@
    "note": "SDO: red prominence arching off the solar limb"
   },
   {
-   "source": "nasa",
-   "title": "Arching Eruption",
-   "creator": "GSFC",
-   "license": "public domain (NASA)",
-   "landing": "https://images.nasa.gov/details/GSFC_20150630_SDO_m11908_ArchingEruption",
-   "id": "sun-limb-gold",
-   "url": "https://images-assets.nasa.gov/video/GSFC_20150630_SDO_m11908_ArchingEruption/GSFC_20150630_SDO_m11908_ArchingEruption~orig.mp4",
-   "file": "sun-limb-gold.mp4",
-   "w": 1080,
-   "h": 1920,
-   "src_w": 1920,
-   "src_h": 1080,
-   "start": 30.0,
-   "dur": 7.0,
-   "crop": [
-    0.5,
-    0.5
-   ],
-   "tags": [
-    "fire",
-    "glow",
-    "gold",
-    "sun"
-   ],
-   "note": "SDO: gold plasma loops over the solar limb"
-  },
-  {
    "source": "commons",
    "title": "Nagaoka Festival Fireworks 2015 Tenchijin Fireworks (No audio version)",
    "creator": "113icecream Japanese Fireworks",
    "license": "CC BY 3.0",
    "landing": "https://commons.wikimedia.org/wiki/File:Nagaoka_Festival_Fireworks_2015_Tenchijin_Fireworks_(No_audio_version).webm",
    "id": "fireworks-red-wall",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Nagaoka_Festival_Fireworks_2015_Tenchijin_Fireworks_%28No_audio_version%29.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2f/Nagaoka_Festival_Fireworks_2015_Tenchijin_Fireworks_%28No_audio_version%29.webm/Nagaoka_Festival_Fireworks_2015_Tenchijin_Fireworks_%28No_audio_version%29.webm.480p.vp9.webm",
    "file": "fireworks-red-wall.mp4",
    "w": 1080,
    "h": 1920,
    "src_w": 854,
    "src_h": 480,
-   "start": 132.0,
+   "start": 135.0,
    "dur": 7.0,
    "crop": [
     0.5,
@@ -858,31 +751,259 @@
   },
   {
    "source": "commons",
-   "title": "Free HD Stock Video - Time lapse sunset (see description for HQ download)",
-   "creator": "Johann Mynhardt",
-   "license": "CC BY 3.0",
-   "landing": "https://commons.wikimedia.org/wiki/File:Free_HD_Stock_Video_-_Time_lapse_sunset_(see_description_for_HQ_download).webm",
-   "id": "sunset-red-mountains",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Free_HD_Stock_Video_-_Time_lapse_sunset_%28see_description_for_HQ_download%29.webm",
-   "file": "sunset-red-mountains.mp4",
+   "title": "Ocean surface waves 08",
+   "creator": "Mostafameraji",
+   "license": "CC0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_08.ogv",
+   "id": "ocean-waves-dusk",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a2/Ocean_surface_waves_08.ogv/Ocean_surface_waves_08.ogv.480p.vp9.webm",
+   "file": "ocean-waves-dusk.mp4",
    "w": 1080,
    "h": 1920,
    "src_w": 854,
    "src_h": 480,
-   "start": 3.0,
-   "dur": 9.0,
+   "start": 1.0,
+   "dur": 8.0,
    "crop": [
     0.6,
     0.5
    ],
    "tags": [
-    "dark",
-    "red",
-    "silhouette",
-    "sun",
-    "sunset"
+    "blue",
+    "dusk",
+    "ocean",
+    "pink",
+    "waves"
    ],
-   "note": "red sun sinking behind mountain silhouette, timelapse SD"
+   "note": "choppy sea at pink-blue dusk, SD 480p"
+  },
+  {
+   "source": "commons",
+   "title": "Timelapse of Milky way changing colors during Aurora - 53921478021",
+   "creator": "[1]",
+   "license": "CC BY 2.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Timelapse_of_Milky_way_changing_colors_during_Aurora_-_53921478021.webm",
+   "id": "milkyway-violet-aurora",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/48/Timelapse_of_Milky_way_changing_colors_during_Aurora_-_53921478021.webm/Timelapse_of_Milky_way_changing_colors_during_Aurora_-_53921478021.webm.1080p.vp9.webm",
+   "file": "milkyway-violet-aurora.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 1.0,
+   "dur": 8.0,
+   "crop": [
+    0.45,
+    0.5
+   ],
+   "tags": [
+    "aurora",
+    "glow",
+    "milkyway",
+    "pink",
+    "stars",
+    "timelapse",
+    "violet"
+   ],
+   "note": "Milky Way drifting through violet/pink aurora glow"
+  },
+  {
+   "source": "commons",
+   "title": "Sparklers - tokyo - 2020 8 11",
+   "creator": "Nesnad",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sparklers_-_tokyo_-_2020_8_11.webm",
+   "id": "sparklers-night",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/31/Sparklers_-_tokyo_-_2020_8_11.webm/Sparklers_-_tokyo_-_2020_8_11.webm.1080p.vp9.webm",
+   "file": "sparklers-night.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 0.3,
+   "dur": 3.6,
+   "crop": [
+    0.6,
+    0.5
+   ],
+   "tags": [
+    "burst",
+    "dark",
+    "glow",
+    "gold",
+    "sparkler",
+    "sparks"
+   ],
+   "note": "sparklers waved in the dark, bokeh behind"
+  },
+  {
+   "source": "commons",
+   "title": "Film leader from Dollar Bill - The Decimal Currency Jingle",
+   "creator": "Commonwealth Film Unit",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Film_leader_from_Dollar_Bill_-_The_Decimal_Currency_Jingle.webm",
+   "id": "film-leader",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1a/Film_leader_from_Dollar_Bill_-_The_Decimal_Currency_Jingle.webm/Film_leader_from_Dollar_Bill_-_The_Decimal_Currency_Jingle.webm.480p.vp9.webm",
+   "file": "film-leader.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 688,
+   "src_h": 480,
+   "start": 0.0,
+   "dur": 5.2,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "countdown",
+    "film",
+    "grain",
+    "leader",
+    "static"
+   ],
+   "note": "film leader: cross-hair frames and a flashed 7, 1970s, SD"
+  },
+  {
+   "source": "commons",
+   "title": "Light Leaks 6 --FREE FOOTAGE--",
+   "creator": "VFX FOOTAGE",
+   "license": "CC BY 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Light_Leaks_6_--FREE_FOOTAGE--.webm",
+   "id": "lightleak-blue",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/49/Light_Leaks_6_--FREE_FOOTAGE--.webm/Light_Leaks_6_--FREE_FOOTAGE--.webm.480p.vp9.webm",
+   "file": "lightleak-blue.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 854,
+   "src_h": 480,
+   "start": 2.0,
+   "dur": 8.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "film",
+    "glow",
+    "lightleak"
+   ],
+   "note": "blue-white light leak flaring, SD (good as overlay/screen blend)"
+  },
+  {
+   "source": "commons",
+   "title": "Light Leaks 1 --FREE FOOTAGE--",
+   "creator": "VFX FOOTAGE",
+   "license": "CC BY 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Light_Leaks_1_--FREE_FOOTAGE--.webm",
+   "id": "lightleak-orange",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cb/Light_Leaks_1_--FREE_FOOTAGE--.webm/Light_Leaks_1_--FREE_FOOTAGE--.webm.480p.vp9.webm",
+   "file": "lightleak-orange.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 854,
+   "src_h": 480,
+   "start": 30.0,
+   "dur": 8.0,
+   "crop": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "film",
+    "glow",
+    "gold",
+    "lightleak",
+    "red"
+   ],
+   "note": "warm orange/red light leak drifting, SD (overlay)"
+  },
+  {
+   "source": "commons",
+   "title": "ISS074-E-693499-695971-20260605-Night - 2026-06-05 ISS074 2473 Night",
+   "creator": "NASA Johnson Space Center",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:ISS074-E-693499-695971-20260605-Night_-_2026-06-05_ISS074_2473_Night.webm",
+   "id": "iss-aurora",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/99/ISS074-E-693499-695971-20260605-Night_-_2026-06-05_ISS074_2473_Night.webm/ISS074-E-693499-695971-20260605-Night_-_2026-06-05_ISS074_2473_Night.webm.480p.vp9.webm",
+   "file": "iss-aurora.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 720,
+   "src_h": 480,
+   "start": 2.0,
+   "dur": 8.0,
+   "crop": [
+    0.6,
+    0.5
+   ],
+   "tags": [
+    "aurora",
+    "dark",
+    "earth",
+    "glow",
+    "green",
+    "space"
+   ],
+   "note": "ISS timelapse: green aurora band over night Earth"
+  },
+  {
+   "source": "commons",
+   "title": "ISS073-E-723444-724571-20250903-Night - 2025-09-03 ISS073 1128 Night",
+   "creator": "NASA Johnson Space Center",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:ISS073-E-723444-724571-20250903-Night_-_2025-09-03_ISS073_1128_Night.webm",
+   "id": "iss-earth-night",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/50/ISS073-E-723444-724571-20250903-Night_-_2025-09-03_ISS073_1128_Night.webm/ISS073-E-723444-724571-20250903-Night_-_2025-09-03_ISS073_1128_Night.webm.480p.vp9.webm",
+   "file": "iss-earth-night.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 720,
+   "src_h": 480,
+   "start": 18.0,
+   "dur": 8.0,
+   "crop": [
+    0.55,
+    0.5
+   ],
+   "tags": [
+    "dark",
+    "earth",
+    "glow",
+    "gold",
+    "night",
+    "space"
+   ],
+   "note": "ISS timelapse: city lights sweeping by on night Earth"
+  },
+  {
+   "source": "commons",
+   "title": "Zoom into the Horsehead Nebula ESA496748",
+   "creator": "European Space Agency",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Zoom_into_the_Horsehead_Nebula_ESA496748.webm",
+   "id": "nebula-horsehead-zoom",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/03/Zoom_into_the_Horsehead_Nebula_ESA496748.webm/Zoom_into_the_Horsehead_Nebula_ESA496748.webm.1080p.vp9.webm",
+   "file": "nebula-horsehead-zoom.mp4",
+   "w": 1080,
+   "h": 1920,
+   "src_w": 1920,
+   "src_h": 1080,
+   "start": 44.0,
+   "dur": 8.0,
+   "crop": [
+    0.42,
+    0.5
+   ],
+   "tags": [
+    "glow",
+    "nebula",
+    "pink",
+    "red",
+    "space"
+   ],
+   "note": "ESA zoom into the Horsehead Nebula (logo top-left cropped out)"
   }
  ]
 }
