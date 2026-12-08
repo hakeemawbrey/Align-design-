@@ -323,7 +323,9 @@ async function layerImage(s, u, ub) {
   const fx = s.focus || A.focus?.[ref] || [0.5, 0.5]
   ctx.save()
   if (s.filter) ctx.filter = s.filter
-  drawCover(im, { focus: fx, zoom, dx: (s.pan || 0) * p * W })
+  // gate weave: film never sits still
+  const wf = Math.floor(u * 30)
+  drawCover(im, { focus: fx, zoom: zoom * 1.01, dx: (s.pan || 0) * p * W + (hash(wf, 41) - 0.5) * 5, dy: (hash(wf, 42) - 0.5) * 4 })
   ctx.restore()
   grade(s.grade, s.gradeA ?? 1)
   if (s.over) {

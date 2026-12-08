@@ -1110,6 +1110,75 @@
     "two"
    ],
    "note": "two figures from behind facing a blaze"
+  },
+  {
+   "id": "wc-181427287",
+   "source": "commons",
+   "title": "The House of Leaves - Burning 8 (4140306649)",
+   "creator": "LearningLark",
+   "license": "CC BY 2.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:The_House_of_Leaves_-_Burning_8_(4140306649).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/The_House_of_Leaves_-_Burning_8_%284140306649%29.jpg/1920px-The_House_of_Leaves_-_Burning_8_%284140306649%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/The_House_of_Leaves_-_Burning_8_%284140306649%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1440,
+   "file": "wc-181427287.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "burn",
+    "fire",
+    "gold",
+    "paper"
+   ],
+   "note": "burning book page"
+  },
+  {
+   "id": "wc-92668455",
+   "source": "commons",
+   "title": "SMOKING ABSTRACT(EXPLORED 28-12-2014 ^273) - Flickr - Nithi clicks",
+   "creator": "Nithi Anand from Paris, France",
+   "license": "CC BY 2.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:SMOKING_ABSTRACT(EXPLORED_28-12-2014_%5E273)_-_Flickr_-_Nithi_clicks.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/SMOKING_ABSTRACT%28EXPLORED_28-12-2014_%5E273%29_-_Flickr_-_Nithi_clicks.jpg/1920px-SMOKING_ABSTRACT%28EXPLORED_28-12-2014_%5E273%29_-_Flickr_-_Nithi_clicks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/SMOKING_ABSTRACT%28EXPLORED_28-12-2014_%5E273%29_-_Flickr_-_Nithi_clicks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1276,
+   "file": "wc-92668455.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "dark",
+    "smoke"
+   ],
+   "note": "blue smoke wisps on black"
+  },
+  {
+   "id": "wc-2376087",
+   "source": "commons",
+   "title": "Gluehende Kohle (CloseUp) 001",
+   "creator": "Andreas Fink (andreas-fink@gmx.de)",
+   "license": "CC BY-SA 2.5",
+   "landing": "https://commons.wikimedia.org/wiki/File:Gluehende_Kohle_(CloseUp)_001.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Gluehende_Kohle_%28CloseUp%29_001.JPG/1920px-Gluehende_Kohle_%28CloseUp%29_001.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Gluehende_Kohle_%28CloseUp%29_001.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1280,
+   "file": "wc-2376087.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "embers",
+    "fire",
+    "red"
+   ]
   }
  ]
 }
