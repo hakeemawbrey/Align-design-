@@ -48,12 +48,16 @@ BLURB = {
 }
 
 
-def thumb(path, w=240):
+TW, TH = 240, 427
+SPRITES = {}  # pool -> list of thumbnails; written as one sprite sheet per pool, so the page is a handful of files
+
+
+def thumb(path, pool):
     im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
-    im = ImageOps.fit(im, (w, round(w * 16 / 9)), Image.LANCZOS)
-    b = io.BytesIO()
-    im.save(b, "JPEG", quality=68)
-    return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
+    im = ImageOps.fit(im, (TW, TH), Image.LANCZOS)
+    SPRITES.setdefault(pool, []).append(im)
+    i = len(SPRITES[pool]) - 1
+    return f"sprite-{pool}.jpg", i
 
 
 def clip_strip(path, w=120):
@@ -86,22 +90,31 @@ def main():
                 continue
             items = json.load(open(p)).get("images") or json.load(open(p)).get("clips") or []
             cards = []
+            nexist = sum(1 for im in items if name != "motion" and os.path.exists(os.path.join(HERE, "img", name, im["file"])))
             for im in items:
                 if name == "motion":
                     fp = os.path.join(HERE, "clips", im["file"])
                     src = clip_strip(fp) if os.path.exists(fp) else None
                 else:
                     fp = os.path.join(HERE, "img", name, im["file"])
-                    src = thumb(fp) if os.path.exists(fp) else None
+                    src = thumb(fp, name) if os.path.exists(fp) else None
                 if not src:
                     continue
                 count += 1
                 tags = " ".join(f"<i>{html.escape(t)}</i>" for t in im.get("tags", []))
                 ref = f"@{'clip' if name == 'motion' else name}/{im['id']}"
                 note = f"<b>{html.escape(im['note'])}</b>" if im.get("note") else ""
+                a = f'<a href="{html.escape(im.get("landing") or "#")}" target="_blank" rel="noopener"'
+                if isinstance(src, str):
+                    pic = f'{a}><img loading="lazy" src="{src}" alt=""></a>'
+                else:
+                    rows = max(1, -(-nexist // 10))
+                    x = (src[1] % 10) / 9 * 100
+                    y = (src[1] // 10) / max(1, rows - 1) * 100
+                    pic = f'{a} class="sp" style="background-image:url({src[0]});background-size:1000% {rows * 100}%;background-position:{x:.3f}% {y:.3f}%"></a>'
                 cards.append(
                     f'<figure class="{"clip" if name == "motion" else ""}" data-s="{html.escape((im.get("title", "") + " " + im.get("note", "") + " " + " ".join(im.get("tags", []))).lower())}">'
-                    f'<a href="{html.escape(im.get("landing") or "#")}" target="_blank" rel="noopener"><img loading="lazy" src="{src}" alt=""></a>'
+                    + pic +
                     f'<figcaption>{note}<span class="t">{html.escape(im.get("title", "")[:90])}</span>'
                     f'<span class="c">{html.escape((im.get("creator") or "unknown")[:60])} · {html.escape(im.get("license", ""))}</span>'
                     f'<span class="tags">{tags}</span><code>{html.escape(ref)}</code></figcaption></figure>')
@@ -111,7 +124,7 @@ def main():
             sections.append(f'<h2>{html.escape(gname)}</h2>' + "".join(pools_html))
     nav = " ".join(f'<a href="#{n}">{n}</a>' for _, ns in GROUPS for n in ns if os.path.exists(os.path.join(HERE, "pools", f"{n}.json")))
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Align manifesto · image library</title><style>
+<title>Align image library</title><meta name="claude:search" content="A browsable library of open-licence pictures and video clips for Align reels: nebulae, star atlases, zodiac art, tarot, souls and lovers in painting, auras, roses and fire. Each is shown cropped tall like a reel, with its credit, licence, tags and a ref to paste into a script. Searchable by word."><style>
 :root{{color-scheme:dark;--bg:#0b0620;--raised:#1a1038;--bone:#efe6d6;--muted:#b3a6c4;--gold:#f2c75c;--pink:#ff6ad5}}
 *{{box-sizing:border-box}} body{{margin:0;background:var(--bg);color:var(--bone);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}}
 header{{padding:40px 24px 16px;max-width:1400px;margin:auto}} h1{{font:italic 500 44px/1.1 Georgia,serif;margin:0 0 8px}}
@@ -122,7 +135,7 @@ main{{max-width:1400px;margin:auto;padding:0 24px 80px}} h2{{font:italic 500 32p
 h3{{font-size:18px;margin:26px 0 12px;font-weight:650}} h3 small{{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}}
 figure{{margin:0;background:var(--raised);border-radius:14px;overflow:hidden;border:1px solid rgba(179,166,196,.16)}}
-figure img{{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}} figure.clip img{{aspect-ratio:27/16}}
+figure img,.sp{{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background-repeat:no-repeat}} figure.clip img{{aspect-ratio:27/16}}
 .grid:has(.clip){{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
 figcaption{{padding:8px 10px 10px;font-size:11.5px;display:flex;flex-direction:column;gap:3px}} figcaption b{{color:var(--gold);font-weight:600}}
 .t{{color:var(--bone)}} .c{{color:var(--muted)}} .tags i{{font-style:normal;font-size:10.5px;color:var(--pink);margin-right:5px}}
@@ -133,6 +146,12 @@ code{{font-size:10px;color:var(--muted);user-select:all;word-break:break-all}} .
 <nav>{nav}<input id="q" placeholder="Search: rose, veil, leo, gold…"></nav><main>{"".join(sections)}</main>
 <script>const q=document.getElementById('q');q.addEventListener('input',()=>{{const v=q.value.trim().toLowerCase();document.querySelectorAll('figure').forEach(f=>f.classList.toggle('hide',!!v&&!f.dataset.s.includes(v)))}})</script>
 </body></html>"""
+    for pool, ims in SPRITES.items():
+        rows = -(-len(ims) // 10)
+        sheet = Image.new("RGB", (TW * 10, TH * rows), (11, 6, 32))
+        for i, im in enumerate(ims):
+            sheet.paste(im, ((i % 10) * TW, (i // 10) * TH))
+        sheet.save(os.path.join(OUT, f"sprite-{pool}.jpg"), quality=70)
     with open(os.path.join(OUT, "index.html"), "w") as f:
         f.write(page)
     print(f"{count} items → {os.path.relpath(os.path.join(OUT, 'index.html'))} ({os.path.getsize(os.path.join(OUT, 'index.html')) / 1e6:.1f} MB)")
