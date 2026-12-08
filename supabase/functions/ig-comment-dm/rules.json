@@ -1,0 +1,15 @@
+{
+  "rules": [
+    {
+      "name": "beta",
+      "keywords": ["beta"],
+      "media": "all",
+      "dm": "hey {name} ✨ you're on the list. here's everything for the Align beta: https://comealign.com",
+      "public_reply": [
+        "sent you a DM {name} ✨",
+        "check your DMs {name} 💌",
+        "just sent it {name} 🌙"
+      ]
+    }
+  ]
+}
