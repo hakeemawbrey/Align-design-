@@ -37,7 +37,7 @@ def lines_of(script):
         if k == "fontcycle":
             out.append(" ".join(x for x in (s.get("pre"), s.get("word"), s.get("post")) if x))
         if k == "montage":
-            out.append(f"{s['word']}  (+{len(s['imgs'])} pictures on the beat)")
+            out.append(f"{s.get('word') or 'montage'}  (+{len(s['imgs'])} pictures on the beat)")
         if k == "stack":
             out += [" / ".join(p["lines"]) for p in s["pages"]]
         if k == "collage" and any(L.get("t") == "word" for L in s.get("layers", [])):

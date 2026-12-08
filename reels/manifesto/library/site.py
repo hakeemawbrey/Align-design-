@@ -23,9 +23,11 @@ GROUPS = [
     ("Stars on paper: atlases, zodiac and the occult", ["atlas", "zodiac-art", "mystic", "cosmos-paint"]),
     ("Souls, lovers and light", ["souls", "lovers", "hands-eyes", "angels-light"]),
     ("Fire, auras, red skies and the feed", ["rose-fire", "aura-light", "sky-red", "dead-feeds", "wild"]),
+    ("Collage: pieces to cut out and paint", ["collage"]),
     ("Motion", ["motion"]),
 ]
 BLURB = {
+    "collage": "Cut-out material for the painted collages: clouds, mouths, silhouettes, birds, horses, eyes, eclipses, fire, roses, hands, fireworks, paint, couples, busts.",
     "nebula": "Nebulae: Heart and Soul, Rosette, Carina, Pillars, Helix.",
     "galaxy": "Galaxies, including pairs and mergers (two becoming one).",
     "starfield": "Night skies, the Milky Way, star trails and auroras.",

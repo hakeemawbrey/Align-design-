@@ -14,7 +14,7 @@ CC BY or CC BY-SA, with credits written next to each video.
 
 | Path | What |
 | --- | --- |
-| `scripts/*.json` | one reel per file: the options (A–F) |
+| `scripts/*.json` | one reel per file: the options (A: dating apps are dead, B: everyone is a face now, C: the 15 s cut of A); round one is kept in `scripts/v1/` |
 | `SPEC.md` | the script format and every shot kind |
 | `engine.js` | the frame engine (canvas, runs in Chromium) |
 | `render.mjs` | script → frames → score → MP4 (+ 720p web copy, cover, credits) |
@@ -52,7 +52,9 @@ python3 reels/manifesto/library/site.py             # → out/library/index.html
 
 Pools: deep space (`nebula`, `galaxy`, `starfield`, `moon`, `planets`), stars on paper (`atlas`,
 `zodiac-art`, `mystic`, `cosmos-paint`), souls (`souls`, `lovers`, `hands-eyes`, `angels-light`),
-fire and light (`rose-fire`, `aura-light`, `sky-red`, `dead-feeds`, `wild`) and video clips (`motion`).
+fire and light (`rose-fire`, `aura-light`, `sky-red`, `dead-feeds`, `wild`), cut-out material for the painted
+collages (`collage`: clouds, mouths, silhouettes, birds, horses, eyes, eclipses, fire, roses, hands, fireworks, paint,
+couples, busts) and video clips (`motion`).
 
 ## Copy rules
 
