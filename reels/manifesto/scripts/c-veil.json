@@ -1,32 +1,392 @@
 {
-  "id": "c-veil",
-  "option": "C",
-  "title": "Face last",
-  "caption": "They judged you in a blink. Here you meet the soul first, and the veil lifts when you both align.",
-  "bpm": 128,
-  "music": { "key": "Cm", "prog": "dark", "drop": "four", "seed": 21 },
-  "cover": 6.0,
-  "shots": [
-    { "k": "words", "s": 2.4, "m": "silent", "words": ["be", "honest."], "at": [0, 1.3], "mode": "build", "color": "bone", "glow": false, "size": 54, "weight": 600, "ticks": false },
-    { "k": "flash", "b": 1, "m": "build", "imgs": ["@hands-eyes#veil", "@souls", "@sky-red", "@dead-feeds"] },
-    { "k": "words", "b": 4, "words": ["how", "fast", "do", "they", "judge", "you?"], "at": [0, 0.5, 1, 1.5, 2, 2.5], "mode": "build", "lines": [[0, 1, 2], [3, 4, 5]], "lh": 76, "color": "bone", "glow": "rgba(255,255,255,0.4)", "size": 58 },
-    { "k": "wall", "b": 3, "text": "BLINK", "font": "sixcaps", "rows": 4, "every": 0.5, "schemes": [["black", "bone"], ["bone", "black"], ["black", "red"], ["red", "black"], ["black", "bone"], ["bone", "black"]] },
-    { "k": "image", "b": 4, "img": "@hands-eyes#eye", "grade": "red", "gradeA": 0.4, "z0": 1.3, "z1": 1.05, "big": { "text": "SWIPED", "font": "sixcaps", "color": "bone", "h": 0.2, "w": 0.6, "at": 1 } },
-    { "k": "words", "b": 6, "words": ["your", "laugh.", "your", "3am", "thoughts.", "your", "soft", "spots."], "at": [0, 0.5, 1.5, 2, 2.5, 3.5, 4, 4.5], "mode": "build", "lines": [[0, 1], [2, 3, 4], [5, 6, 7]], "lh": 80, "color": "bone", "glow": false, "size": 56 },
-    { "k": "giant", "b": 3, "text": "UNSEEN", "font": "sixcaps", "step": 0.3, "gap": 10, "stages": [{ "b": 0, "bg": "red", "fg": "black" }, { "b": 2.2, "bg": "black", "fg": "red" }], "shake": 20 },
-    { "k": "crack", "b": 2, "m": "break", "sfx": "glitch" },
-    { "k": "words", "b": 3, "words": ["what", "if", "the", "face", "came"], "at": [0, 0.4, 0.8, 1.2, 1.6], "mode": "build", "color": "bone", "glow": false, "size": 56 },
-    { "k": "giant", "b": 2, "m": "riser", "text": "LAST", "font": "sixcaps", "step": 0.3, "stages": [{ "b": 0, "bg": "black", "fg": "bone" }] },
-    { "k": "fontcycle", "b": 4, "m": "drop", "pre": "first, the", "word": "Soul", "post": "then the rest", "color": "bone", "glow": "red", "core": "white", "settle": 2, "postAt": 2.6, "size": 190, "sfx": "boom" },
-    { "k": "montage", "b": 4, "word": "YOUR MOON", "font": "sixcaps", "size": 190, "glow": "red", "every": 0.5, "sparkles": false, "imgs": ["@moon", "@atlas", "@moon~2", "@cosmos-paint", "@moon~3", "@atlas~2", "@moon#eclipse", "@zodiac-art"] },
-    { "k": "montage", "b": 4, "word": "YOUR RISING", "font": "sixcaps", "size": 190, "glow": "red", "every": 0.5, "sparkles": false, "imgs": ["@sky-red", "@nebula", "@planets#sun", "@sky-red~2", "@angels-light", "@nebula~2", "@sky-red~3", "@souls"] },
-    { "k": "veil", "b": 6, "img": "@lovers", "liftAt": 2, "liftB": 3, "blur": 70, "grade": "red", "words": ["and", "when", "you", "both", "align"], "at": [0, 0.3, 0.6, 0.9, 1.4], "mode": "build", "color": "bone", "glow": "rgba(0,0,0,0.6)", "size": 62, "y": 0.82 },
-    { "k": "stack", "b": 11, "bg": "red", "fg": "black", "font": "sixcaps", "w": 0.7, "v": 1.0, "step": 0.5, "foot": "align · join the beta", "pages": [
-      { "lines": ["MEET", "THE", "SOUL"], "hold": 1 },
-      { "lines": ["THEN", "THE", "FACE"], "hold": 1 },
-      { "lines": ["CHART", "FIRST", "FACE", "LAST"], "hold": 1.5 }
-    ] },
-    { "k": "cta", "s": 3.6, "m": "outro", "line": "The veil lifts when you both align.", "foot": "JOIN THE BETA", "sfx": "chime" },
-    { "k": "words", "s": 1.2, "m": "silent", "words": ["be", "honest."], "at": [0, 0], "mode": "build", "color": "bone", "glow": false, "size": 54, "weight": 600, "ticks": false, "punch": false }
-  ]
+ "id": "c-veil",
+ "option": "C",
+ "title": "Face last",
+ "caption": "They judged you in a blink. Here you meet the soul first, and the veil lifts when you both align.",
+ "bpm": 128,
+ "music": {
+  "key": "Cm",
+  "prog": "dark",
+  "drop": "four",
+  "seed": 21
+ },
+ "cover": 6.0,
+ "shots": [
+  {
+   "k": "words",
+   "s": 2.4,
+   "m": "silent",
+   "words": [
+    "be",
+    "honest."
+   ],
+   "at": [
+    0,
+    1.3
+   ],
+   "mode": "build",
+   "color": "bone",
+   "glow": false,
+   "size": 54,
+   "weight": 600,
+   "ticks": false
+  },
+  {
+   "k": "flash",
+   "b": 1,
+   "m": "build",
+   "imgs": [
+    "@hands-eyes#veil",
+    "@souls",
+    "@sky-red",
+    "@dead-feeds"
+   ]
+  },
+  {
+   "k": "words",
+   "b": 4,
+   "words": [
+    "how",
+    "fast",
+    "do",
+    "they",
+    "judge",
+    "you?"
+   ],
+   "at": [
+    0,
+    0.5,
+    1,
+    1.5,
+    2,
+    2.5
+   ],
+   "mode": "build",
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ]
+   ],
+   "lh": 76,
+   "color": "bone",
+   "glow": "rgba(255,255,255,0.4)",
+   "size": 58
+  },
+  {
+   "k": "wall",
+   "b": 3,
+   "text": "BLINK",
+   "font": "sixcaps",
+   "rows": 4,
+   "every": 0.5,
+   "schemes": [
+    [
+     "black",
+     "bone"
+    ],
+    [
+     "bone",
+     "black"
+    ],
+    [
+     "black",
+     "red"
+    ],
+    [
+     "red",
+     "black"
+    ],
+    [
+     "black",
+     "bone"
+    ],
+    [
+     "bone",
+     "black"
+    ]
+   ]
+  },
+  {
+   "k": "image",
+   "b": 4,
+   "img": "@hands-eyes#eye",
+   "grade": "red",
+   "gradeA": 0.4,
+   "z0": 1.3,
+   "z1": 1.05,
+   "big": {
+    "text": "SWIPED",
+    "font": "sixcaps",
+    "color": "bone",
+    "h": 0.2,
+    "w": 0.6,
+    "at": 1
+   }
+  },
+  {
+   "k": "words",
+   "b": 6,
+   "words": [
+    "your",
+    "laugh.",
+    "your",
+    "3am",
+    "thoughts.",
+    "your",
+    "soft",
+    "spots."
+   ],
+   "at": [
+    0,
+    0.5,
+    1.5,
+    2,
+    2.5,
+    3.5,
+    4,
+    4.5
+   ],
+   "mode": "build",
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     5,
+     6,
+     7
+    ]
+   ],
+   "lh": 80,
+   "color": "bone",
+   "glow": false,
+   "size": 56
+  },
+  {
+   "k": "giant",
+   "b": 3,
+   "text": "UNSEEN",
+   "font": "sixcaps",
+   "step": 0.3,
+   "gap": 10,
+   "stages": [
+    {
+     "b": 0,
+     "bg": "red",
+     "fg": "black"
+    },
+    {
+     "b": 2.2,
+     "bg": "black",
+     "fg": "red"
+    }
+   ],
+   "shake": 20
+  },
+  {
+   "k": "crack",
+   "b": 2,
+   "m": "break",
+   "sfx": "glitch"
+  },
+  {
+   "k": "words",
+   "b": 3,
+   "words": [
+    "what",
+    "if",
+    "the",
+    "face",
+    "came"
+   ],
+   "at": [
+    0,
+    0.4,
+    0.8,
+    1.2,
+    1.6
+   ],
+   "mode": "build",
+   "color": "bone",
+   "glow": false,
+   "size": 56
+  },
+  {
+   "k": "giant",
+   "b": 2,
+   "m": "riser",
+   "text": "LAST",
+   "font": "sixcaps",
+   "step": 0.3,
+   "stages": [
+    {
+     "b": 0,
+     "bg": "black",
+     "fg": "bone"
+    }
+   ]
+  },
+  {
+   "k": "fontcycle",
+   "b": 4,
+   "m": "drop",
+   "pre": "first, the",
+   "word": "Soul",
+   "post": "then the rest",
+   "color": "bone",
+   "glow": "red",
+   "core": "white",
+   "settle": 2,
+   "postAt": 2.6,
+   "size": 190,
+   "sfx": "boom"
+  },
+  {
+   "k": "montage",
+   "b": 4,
+   "word": "YOUR MOON",
+   "font": "sixcaps",
+   "size": 190,
+   "glow": "red",
+   "every": 0.5,
+   "sparkles": false,
+   "imgs": [
+    "@moon",
+    "@atlas",
+    "@moon~2",
+    "@cosmos-paint",
+    "@moon~3",
+    "@atlas~2",
+    "@clip/eclipse-diamond-ring",
+    "@zodiac-art"
+   ]
+  },
+  {
+   "k": "montage",
+   "b": 4,
+   "word": "YOUR RISING",
+   "font": "sixcaps",
+   "size": 190,
+   "glow": "red",
+   "every": 0.5,
+   "sparkles": false,
+   "imgs": [
+    "@sky-red",
+    "@nebula",
+    "@clip/sun-flare-red",
+    "@sky-red~2",
+    "@angels-light",
+    "@nebula~2",
+    "@clip/ocean-sunset-red",
+    "@souls"
+   ]
+  },
+  {
+   "k": "veil",
+   "b": 6,
+   "img": "@lovers",
+   "liftAt": 2,
+   "liftB": 3,
+   "blur": 70,
+   "grade": "red",
+   "words": [
+    "and",
+    "when",
+    "you",
+    "both",
+    "align"
+   ],
+   "at": [
+    0,
+    0.3,
+    0.6,
+    0.9,
+    1.4
+   ],
+   "mode": "build",
+   "color": "bone",
+   "glow": "rgba(0,0,0,0.6)",
+   "size": 62,
+   "y": 0.82
+  },
+  {
+   "k": "stack",
+   "b": 11,
+   "bg": "red",
+   "fg": "black",
+   "font": "sixcaps",
+   "w": 0.7,
+   "v": 1.0,
+   "step": 0.5,
+   "foot": "align · join the beta",
+   "pages": [
+    {
+     "lines": [
+      "MEET",
+      "THE",
+      "SOUL"
+     ],
+     "hold": 1
+    },
+    {
+     "lines": [
+      "THEN",
+      "THE",
+      "FACE"
+     ],
+     "hold": 1
+    },
+    {
+     "lines": [
+      "CHART",
+      "FIRST",
+      "FACE",
+      "LAST"
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "k": "cta",
+   "s": 3.6,
+   "m": "outro",
+   "line": "The veil lifts when you both align.",
+   "foot": "JOIN THE BETA",
+   "sfx": "chime"
+  },
+  {
+   "k": "words",
+   "s": 1.2,
+   "m": "silent",
+   "words": [
+    "be",
+    "honest."
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "mode": "build",
+   "color": "bone",
+   "glow": false,
+   "size": 54,
+   "weight": 600,
+   "ticks": false,
+   "punch": false
+  }
+ ]
 }

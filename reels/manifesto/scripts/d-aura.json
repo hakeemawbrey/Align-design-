@@ -1,31 +1,305 @@
 {
-  "id": "d-aura",
-  "option": "D",
-  "title": "More aura, less filter",
-  "caption": "You're not your angles. Align paints your aura in your element's colours and deals you by the stars.",
-  "bpm": 126,
-  "music": { "key": "Em", "prog": "lift", "drop": "four", "seed": 5 },
-  "cover": 7.0,
-  "shots": [
-    { "k": "words", "s": 2.4, "m": "silent", "words": ["you're", "not", "a", "photo."], "at": [0, 0, 0, 1.2], "mode": "build", "color": "bone", "glow": false, "size": 54, "weight": 600, "ticks": false },
-    { "k": "flash", "b": 1, "m": "build", "imgs": ["@aura-light", "@aura-light~2", "@nebula#violet", "@dead-feeds"] },
-    { "k": "paper", "b": 5, "words": ["filters,", "angles,", "good", "lighting"], "at": [0.4, 1.2, 2, 2.4], "hi": ["#c23cff", "#c23cff", "#c23cff", "#c23cff"], "hiAt": 3.6, "size": 52 },
-    { "k": "wall", "b": 3, "text": "FILTER", "rows": 5, "every": 0.75, "schemes": [["#14081f", "lilac"], ["lilac", "#14081f"], ["#14081f", "teal"], ["teal", "#14081f"]] },
-    { "k": "image", "b": 4, "img": "@dead-feeds#phone", "grade": "violet", "gradeA": 0.6, "words": ["hiding", "the", "real", "you"], "at": [0, 0.5, 1, 1.5], "mode": "build", "color": "lilac", "glow": "lilac", "size": 60 },
-    { "k": "giant", "b": 3, "text": "BLUR", "step": 0.4, "stages": [{ "b": 0, "bg": "lilac", "fg": "#14081f" }, { "b": 1.8, "bg": "#14081f", "fg": "teal", "glow": "teal" }], "shake": 24 },
-    { "k": "fontcycle", "b": 4, "pre": "you have", "word": "an Aura", "post": "they never saw", "color": "lilac", "glow": "#c23cff", "core": "#f6e6ff", "settle": 2.5, "postAt": 3, "size": 150 },
-    { "k": "crack", "b": 2, "m": "break", "sfx": "glitch" },
-    { "k": "mark", "b": 5, "words": ["fire,", "earth,", "air,", "water"], "at": [1.5, 2.2, 2.9, 3.6], "mode": "build", "color": "lilac", "glow": "#c23cff", "size": 56 },
-    { "k": "words", "b": 2, "m": "riser", "words": ["feel", "the"], "at": [0, 1], "xs": [-0.3, 0.3], "color": "lilac", "glow": "#c23cff" },
-    { "k": "montage", "b": 8, "m": "drop", "word": "ENERGY", "size": 140, "glow": "#c23cff", "sparkleColor": "#e9a8ff", "every": 0.5, "sfx": "boom",
-      "imgs": ["@aura-light#prism", "@nebula#violet", "@aura-light~2", "@starfield#aurora", "@aura-light~3", "@angels-light", "@aura-light~4", "@galaxy", "@aura-light~5", "@cosmos-paint#klint", "@aura-light~6", "@nebula#pink", "@aura-light~7", "@wild#fireworks", "@aura-light~8", "@souls"] },
-    { "k": "stack", "b": 11, "bg": "lilac", "fg": "#14081f", "step": 0.5, "foot": "align · join the beta", "footColor": "#14081f", "pages": [
-      { "lines": ["MORE", "AURA", "LESS", "FILTER"], "hold": 1 },
-      { "lines": ["SOUL", "OVER", "SELFIE"], "hold": 1 },
-      { "lines": ["FEEL", "THE", "ENERGY"], "hold": 1 },
-      { "lines": ["THEN", "THE", "FACE"], "hold": 1 }
-    ] },
-    { "k": "cta", "s": 3.6, "m": "outro", "line": "Your aura, not your angles.", "foot": "JOIN THE BETA", "sfx": "chime" },
-    { "k": "words", "s": 1.2, "m": "silent", "words": ["you're", "not", "a", "photo."], "at": [0, 0, 0, 0], "mode": "build", "color": "bone", "glow": false, "size": 54, "weight": 600, "ticks": false, "punch": false }
-  ]
+ "id": "d-aura",
+ "option": "D",
+ "title": "More aura, less filter",
+ "caption": "You're not your angles. Align paints your aura in your element's colours and deals you by the stars.",
+ "bpm": 126,
+ "music": {
+  "key": "Em",
+  "prog": "lift",
+  "drop": "four",
+  "seed": 5
+ },
+ "cover": 7.0,
+ "shots": [
+  {
+   "k": "words",
+   "s": 2.4,
+   "m": "silent",
+   "words": [
+    "you're",
+    "not",
+    "a",
+    "photo."
+   ],
+   "at": [
+    0,
+    0,
+    0,
+    1.2
+   ],
+   "mode": "build",
+   "color": "bone",
+   "glow": false,
+   "size": 54,
+   "weight": 600,
+   "ticks": false
+  },
+  {
+   "k": "flash",
+   "b": 1,
+   "m": "build",
+   "imgs": [
+    "@aura-light",
+    "@aura-light~2",
+    "@nebula#violet",
+    "@dead-feeds"
+   ]
+  },
+  {
+   "k": "paper",
+   "b": 5,
+   "words": [
+    "filters,",
+    "angles,",
+    "good",
+    "lighting"
+   ],
+   "at": [
+    0.4,
+    1.2,
+    2,
+    2.4
+   ],
+   "hi": [
+    "#c23cff",
+    "#c23cff",
+    "#c23cff",
+    "#c23cff"
+   ],
+   "hiAt": 3.6,
+   "size": 52
+  },
+  {
+   "k": "wall",
+   "b": 3,
+   "text": "FILTER",
+   "rows": 5,
+   "every": 0.75,
+   "schemes": [
+    [
+     "#14081f",
+     "lilac"
+    ],
+    [
+     "lilac",
+     "#14081f"
+    ],
+    [
+     "#14081f",
+     "teal"
+    ],
+    [
+     "teal",
+     "#14081f"
+    ]
+   ]
+  },
+  {
+   "k": "image",
+   "b": 4,
+   "img": "@dead-feeds#phone",
+   "grade": "violet",
+   "gradeA": 0.6,
+   "words": [
+    "hiding",
+    "the",
+    "real",
+    "you"
+   ],
+   "at": [
+    0,
+    0.5,
+    1,
+    1.5
+   ],
+   "mode": "build",
+   "color": "lilac",
+   "glow": "lilac",
+   "size": 60
+  },
+  {
+   "k": "giant",
+   "b": 3,
+   "text": "BLUR",
+   "step": 0.4,
+   "stages": [
+    {
+     "b": 0,
+     "bg": "lilac",
+     "fg": "#14081f"
+    },
+    {
+     "b": 1.8,
+     "bg": "#14081f",
+     "fg": "teal",
+     "glow": "teal"
+    }
+   ],
+   "shake": 24
+  },
+  {
+   "k": "fontcycle",
+   "b": 4,
+   "pre": "you have",
+   "word": "an Aura",
+   "post": "they never saw",
+   "color": "lilac",
+   "glow": "#c23cff",
+   "core": "#f6e6ff",
+   "settle": 2.5,
+   "postAt": 3,
+   "size": 150
+  },
+  {
+   "k": "crack",
+   "b": 2,
+   "m": "break",
+   "sfx": "glitch"
+  },
+  {
+   "k": "mark",
+   "b": 5,
+   "words": [
+    "fire,",
+    "earth,",
+    "air,",
+    "water"
+   ],
+   "at": [
+    1.5,
+    2.2,
+    2.9,
+    3.6
+   ],
+   "mode": "build",
+   "color": "lilac",
+   "glow": "#c23cff",
+   "size": 56
+  },
+  {
+   "k": "words",
+   "b": 2,
+   "m": "riser",
+   "words": [
+    "feel",
+    "the"
+   ],
+   "at": [
+    0,
+    1
+   ],
+   "xs": [
+    -0.3,
+    0.3
+   ],
+   "color": "lilac",
+   "glow": "#c23cff"
+  },
+  {
+   "k": "montage",
+   "b": 8,
+   "m": "drop",
+   "word": "ENERGY",
+   "size": 140,
+   "glow": "#c23cff",
+   "sparkleColor": "#e9a8ff",
+   "every": 0.5,
+   "sfx": "boom",
+   "imgs": [
+    "@aura-light#prism",
+    "@clip/aurora-magenta",
+    "@aura-light~2",
+    "@starfield#aurora",
+    "@aura-light~3",
+    "@clip/ink-in-water",
+    "@aura-light~4",
+    "@galaxy",
+    "@aura-light~5",
+    "@clip/lightleak-orange",
+    "@aura-light~6",
+    "@nebula#pink",
+    "@aura-light~7",
+    "@clip/milkyway-violet-aurora",
+    "@aura-light~8",
+    "@souls"
+   ]
+  },
+  {
+   "k": "stack",
+   "b": 11,
+   "bg": "lilac",
+   "fg": "#14081f",
+   "step": 0.5,
+   "foot": "align · join the beta",
+   "footColor": "#14081f",
+   "pages": [
+    {
+     "lines": [
+      "MORE",
+      "AURA",
+      "LESS",
+      "FILTER"
+     ],
+     "hold": 1
+    },
+    {
+     "lines": [
+      "SOUL",
+      "OVER",
+      "SELFIE"
+     ],
+     "hold": 1
+    },
+    {
+     "lines": [
+      "FEEL",
+      "THE",
+      "ENERGY"
+     ],
+     "hold": 1
+    },
+    {
+     "lines": [
+      "THEN",
+      "THE",
+      "FACE"
+     ],
+     "hold": 1
+    }
+   ]
+  },
+  {
+   "k": "cta",
+   "s": 3.6,
+   "m": "outro",
+   "line": "Your aura, not your angles.",
+   "foot": "JOIN THE BETA",
+   "sfx": "chime"
+  },
+  {
+   "k": "words",
+   "s": 1.2,
+   "m": "silent",
+   "words": [
+    "you're",
+    "not",
+    "a",
+    "photo."
+   ],
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mode": "build",
+   "color": "bone",
+   "glow": false,
+   "size": 54,
+   "weight": 600,
+   "ticks": false,
+   "punch": false
+  }
+ ]
 }

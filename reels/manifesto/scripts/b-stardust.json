@@ -1,35 +1,432 @@
 {
-  "id": "b-stardust",
-  "option": "B",
-  "title": "You are a whole sky",
-  "caption": "You were never just a photo. Read the sky, not the bio. Align is in beta.",
-  "bpm": 124,
-  "music": { "key": "Dm", "prog": "dream", "drop": "trap", "seed": 11 },
-  "cover": 9.5,
-  "post": { "grain": 0.14 },
-  "shots": [
-    { "k": "words", "s": 2.6, "m": "silent", "bg": "void", "words": ["who", "are", "you,", "really?"], "at": [0, 0, 0, 1.4], "mode": "build", "font": "garamond", "size": 72, "weight": 500, "color": "bone", "glow": false, "ticks": false },
-    { "k": "flash", "b": 1, "m": "build", "imgs": ["@atlas", "@nebula#gold", "@zodiac-art", "@cosmos-paint"] },
-    { "k": "words", "b": 4, "bg": "void", "words": ["a", "photo?", "a", "height?", "a", "job?"], "at": [0, 0.5, 1.5, 2, 3, 3.5], "mode": "build", "lines": [[0, 1], [2, 3], [4, 5]], "lh": 90, "color": "gold", "size": 64 },
-    { "k": "wall", "b": 3, "text": "NEXT", "font": "shoulders", "rows": 6, "every": 0.75, "schemes": [["void", "gold"], ["gold", "void"], ["void", "bone"], ["#2a1a5e", "gold"]] },
-    { "k": "words", "b": 2, "bg": "void", "words": ["you", "are", "not", "a"], "at": [0, 0.4, 0.8, 1.2], "mode": "build", "color": "gold", "size": 60 },
-    { "k": "giant", "b": 3, "text": "PROFILE", "font": "shoulders", "step": 0.25, "gap": 8, "stages": [{ "b": 0, "bg": "gold", "fg": "void" }, { "b": 2, "bg": "void", "fg": "gold" }], "shake": 24 },
-    { "k": "fontcycle", "b": 4, "bg": "void", "pre": "you are", "word": "Stardust", "post": "literally", "color": "gold", "glow": "gold", "core": "goldl", "fonts": ["script", "cinzel", "fraktur", "garamondUp", "playfair", "garamond"], "settle": 2.5, "postAt": 3, "size": 160 },
-    { "k": "image", "b": 4, "img": "@nebula#gold", "z0": 1.2, "z1": 1.02, "words": ["the", "iron", "in", "your", "blood"], "at": [0, 0.5, 1, 1.5, 2], "mode": "build", "color": "goldl", "glow": "gold", "size": 60 },
-    { "k": "image", "b": 4, "img": "@nebula#red", "z0": 1.0, "z1": 1.15, "words": ["came", "from", "dying", "stars"], "at": [0, 0.5, 1, 1.5], "mode": "build", "color": "goldl", "glow": "gold", "size": 60 },
-    { "k": "wall", "b": 3, "text": "STARS", "font": "shoulders", "rows": 5, "every": 1, "schemes": [["void", "gold"], ["gold", "void"], ["void", "goldl"]], "cut": { "img": "@atlas#sign:leo", "at": 1, "w": 0.88, "ratio": 0.5, "edge": "goldl" } },
-    { "k": "crack", "b": 2, "m": "break", "bg": "void", "sfx": "glitch" },
-    { "k": "mark", "b": 5, "bg": "void", "words": ["so", "why", "let", "a", "photo", "decide?"], "at": [1.5, 1.8, 2.6, 2.8, 3, 3.3], "mode": "build", "lines": [[0, 1], [2, 3, 4, 5]], "lh": 74, "color": "gold", "glow": "gold", "size": 52 },
-    { "k": "words", "b": 2, "m": "riser", "bg": "void", "words": ["it's", "written"], "at": [0, 1], "color": "gold", "glow": "gold", "size": 60 },
-    { "k": "montage", "b": 8, "m": "drop", "word": "IN THE STARS", "font": "shoulders", "size": 130, "glow": "gold", "every": 0.5, "sfx": "boom",
-      "imgs": ["@atlas~2", "@nebula#heart", "@cosmos-paint~2", "@galaxy", "@zodiac-art~2", "@moon", "@mystic#star", "@starfield", "@atlas~3", "@planets#venus", "@souls#star", "@galaxy#two", "@mystic~2", "@starfield~2", "@cosmos-paint~3", "@nebula~3"] },
-    { "k": "stack", "b": 12, "bg": "gold", "fg": "void", "font": "shoulders", "w": 0.8, "step": 0.5, "foot": "align · join the beta", "footColor": "void", "pages": [
-      { "lines": ["READ", "THE", "SKY"], "hold": 1 },
-      { "lines": ["NOT", "THE", "BIO"], "hold": 1 },
-      { "lines": ["CHART", "FIRST", "FACE", "LAST"], "hold": 1 },
-      { "lines": ["YOU", "ARE", "A", "WHOLE", "SKY"], "hold": 1.5 }
-    ] },
-    { "k": "cta", "s": 3.6, "m": "outro", "line": "Read the sky, not the bio.", "foot": "A NEW DECK EVERY NIGHT", "sfx": "chime" },
-    { "k": "words", "s": 1.4, "m": "silent", "bg": "void", "words": ["who", "are", "you,", "really?"], "at": [0, 0, 0, 0], "mode": "build", "font": "garamond", "size": 72, "color": "bone", "glow": false, "ticks": false, "punch": false }
-  ]
+ "id": "b-stardust",
+ "option": "B",
+ "title": "You are a whole sky",
+ "caption": "You were never just a photo. Read the sky, not the bio. Align is in beta.",
+ "bpm": 124,
+ "music": {
+  "key": "Dm",
+  "prog": "dream",
+  "drop": "trap",
+  "seed": 11
+ },
+ "cover": 9.5,
+ "post": {
+  "grain": 0.14
+ },
+ "shots": [
+  {
+   "k": "words",
+   "s": 2.6,
+   "m": "silent",
+   "bg": "void",
+   "words": [
+    "who",
+    "are",
+    "you,",
+    "really?"
+   ],
+   "at": [
+    0,
+    0,
+    0,
+    1.4
+   ],
+   "mode": "build",
+   "font": "garamond",
+   "size": 72,
+   "weight": 500,
+   "color": "bone",
+   "glow": false,
+   "ticks": false
+  },
+  {
+   "k": "flash",
+   "b": 1,
+   "m": "build",
+   "imgs": [
+    "@atlas",
+    "@nebula#gold",
+    "@zodiac-art",
+    "@cosmos-paint"
+   ]
+  },
+  {
+   "k": "words",
+   "b": 4,
+   "bg": "void",
+   "words": [
+    "a",
+    "photo?",
+    "a",
+    "height?",
+    "a",
+    "job?"
+   ],
+   "at": [
+    0,
+    0.5,
+    1.5,
+    2,
+    3,
+    3.5
+   ],
+   "mode": "build",
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "lh": 90,
+   "color": "gold",
+   "size": 64
+  },
+  {
+   "k": "wall",
+   "b": 3,
+   "text": "NEXT",
+   "font": "shoulders",
+   "rows": 6,
+   "every": 0.75,
+   "schemes": [
+    [
+     "void",
+     "gold"
+    ],
+    [
+     "gold",
+     "void"
+    ],
+    [
+     "void",
+     "bone"
+    ],
+    [
+     "#2a1a5e",
+     "gold"
+    ]
+   ]
+  },
+  {
+   "k": "words",
+   "b": 2,
+   "bg": "void",
+   "words": [
+    "you",
+    "are",
+    "not",
+    "a"
+   ],
+   "at": [
+    0,
+    0.4,
+    0.8,
+    1.2
+   ],
+   "mode": "build",
+   "color": "gold",
+   "size": 60
+  },
+  {
+   "k": "giant",
+   "b": 3,
+   "text": "PROFILE",
+   "font": "shoulders",
+   "step": 0.25,
+   "gap": 8,
+   "stages": [
+    {
+     "b": 0,
+     "bg": "gold",
+     "fg": "void"
+    },
+    {
+     "b": 2,
+     "bg": "void",
+     "fg": "gold"
+    }
+   ],
+   "shake": 24
+  },
+  {
+   "k": "fontcycle",
+   "b": 4,
+   "bg": "void",
+   "pre": "you are",
+   "word": "Stardust",
+   "post": "literally",
+   "color": "gold",
+   "glow": "gold",
+   "core": "goldl",
+   "fonts": [
+    "script",
+    "cinzel",
+    "fraktur",
+    "garamondUp",
+    "playfair",
+    "garamond"
+   ],
+   "settle": 2.5,
+   "postAt": 3,
+   "size": 160
+  },
+  {
+   "k": "image",
+   "b": 4,
+   "img": "@nebula#gold",
+   "z0": 1.2,
+   "z1": 1.02,
+   "words": [
+    "the",
+    "iron",
+    "in",
+    "your",
+    "blood"
+   ],
+   "at": [
+    0,
+    0.5,
+    1,
+    1.5,
+    2
+   ],
+   "mode": "build",
+   "color": "goldl",
+   "glow": "gold",
+   "size": 60
+  },
+  {
+   "k": "image",
+   "b": 4,
+   "img": "@clip/sun-prominence-red",
+   "z0": 1.05,
+   "z1": 1.0,
+   "words": [
+    "came",
+    "from",
+    "dying",
+    "stars"
+   ],
+   "at": [
+    0,
+    0.5,
+    1,
+    1.5
+   ],
+   "mode": "build",
+   "color": "goldl",
+   "glow": "gold",
+   "size": 60
+  },
+  {
+   "k": "wall",
+   "b": 3,
+   "text": "STARS",
+   "font": "shoulders",
+   "rows": 5,
+   "every": 1,
+   "schemes": [
+    [
+     "void",
+     "gold"
+    ],
+    [
+     "gold",
+     "void"
+    ],
+    [
+     "void",
+     "goldl"
+    ]
+   ],
+   "cut": {
+    "img": "@atlas#sign:leo",
+    "at": 1,
+    "w": 0.88,
+    "ratio": 0.5,
+    "edge": "goldl"
+   }
+  },
+  {
+   "k": "crack",
+   "b": 2,
+   "m": "break",
+   "bg": "void",
+   "sfx": "glitch"
+  },
+  {
+   "k": "mark",
+   "b": 5,
+   "bg": "void",
+   "words": [
+    "so",
+    "why",
+    "let",
+    "a",
+    "photo",
+    "decide?"
+   ],
+   "at": [
+    1.5,
+    1.8,
+    2.6,
+    2.8,
+    3,
+    3.3
+   ],
+   "mode": "build",
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "lh": 74,
+   "color": "gold",
+   "glow": "gold",
+   "size": 52
+  },
+  {
+   "k": "words",
+   "b": 2,
+   "m": "riser",
+   "bg": "void",
+   "words": [
+    "it's",
+    "written"
+   ],
+   "at": [
+    0,
+    1
+   ],
+   "color": "gold",
+   "glow": "gold",
+   "size": 60
+  },
+  {
+   "k": "montage",
+   "b": 8,
+   "m": "drop",
+   "word": "IN THE STARS",
+   "font": "shoulders",
+   "size": 130,
+   "glow": "gold",
+   "every": 0.5,
+   "sfx": "boom",
+   "imgs": [
+    "@atlas~2",
+    "@nebula#heart",
+    "@clip/milkyway-violet-aurora",
+    "@galaxy",
+    "@zodiac-art~2",
+    "@moon",
+    "@mystic#star",
+    "@clip/star-trails-desert",
+    "@atlas~3",
+    "@planets#venus",
+    "@souls#star",
+    "@clip/nebula-horsehead-zoom",
+    "@mystic~2",
+    "@starfield~2",
+    "@clip/sun-loops-gold",
+    "@nebula~3"
+   ]
+  },
+  {
+   "k": "stack",
+   "b": 12,
+   "bg": "gold",
+   "fg": "void",
+   "font": "shoulders",
+   "w": 0.8,
+   "step": 0.5,
+   "foot": "align · join the beta",
+   "footColor": "void",
+   "pages": [
+    {
+     "lines": [
+      "READ",
+      "THE",
+      "SKY"
+     ],
+     "hold": 1
+    },
+    {
+     "lines": [
+      "NOT",
+      "THE",
+      "BIO"
+     ],
+     "hold": 1
+    },
+    {
+     "lines": [
+      "CHART",
+      "FIRST",
+      "FACE",
+      "LAST"
+     ],
+     "hold": 1
+    },
+    {
+     "lines": [
+      "YOU",
+      "ARE",
+      "A",
+      "WHOLE",
+      "SKY"
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "k": "cta",
+   "s": 3.6,
+   "m": "outro",
+   "line": "Read the sky, not the bio.",
+   "foot": "A NEW DECK EVERY NIGHT",
+   "sfx": "chime"
+  },
+  {
+   "k": "words",
+   "s": 1.4,
+   "m": "silent",
+   "bg": "void",
+   "words": [
+    "who",
+    "are",
+    "you,",
+    "really?"
+   ],
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mode": "build",
+   "font": "garamond",
+   "size": 72,
+   "color": "bone",
+   "glow": false,
+   "ticks": false,
+   "punch": false
+  }
+ ]
 }

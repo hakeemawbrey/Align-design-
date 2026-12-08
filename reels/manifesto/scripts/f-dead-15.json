@@ -1,23 +1,177 @@
 {
-  "id": "f-dead-15",
-  "option": "F",
-  "title": "Dating apps are dead (15 s cut)",
-  "caption": "Chart first. Face last. Align is in beta.",
-  "bpm": 126,
-  "music": { "key": "F#m", "prog": "dark", "drop": "four", "seed": 3 },
-  "cover": 1.4,
-  "shots": [
-    { "k": "giant", "b": 3, "m": "build", "text": "DEAD", "step": 0.4, "stages": [{ "b": 0, "bg": "red", "fg": "black" }, { "b": 1.8, "bg": "red", "fg": "lilac" }], "shake": 30, "punch": false, "sfx": "hit" },
-    { "k": "words", "b": 2, "words": ["dating", "apps"], "at": [0, 0.5], "mode": "build", "size": 60 },
-    { "k": "wall", "b": 3, "text": "SWIPE", "rows": 5, "every": 0.75, "schemes": [["red", "black"], ["red", "lilac"], ["black", "red"], ["lilac", "black"]] },
-    { "k": "image", "b": 3, "img": "@rose-fire#rose", "grade": "red", "gradeA": 0.5, "big": { "text": "FACES", "color": "lilac", "h": 0.12 }, "burn": true, "burnAt": 0.3, "burnB": 3.5, "sfx": [{ "k": "burn", "b": 0.3, "v": 2 }] },
-    { "k": "words", "b": 2, "m": "riser", "words": ["meet", "the"], "at": [0, 1], "xs": [-0.3, 0.3] },
-    { "k": "montage", "b": 6, "m": "drop", "word": "SOUL", "every": 0.5, "size": 140, "sfx": "boom",
-      "imgs": ["@nebula#heart", "@lovers", "@atlas#sign:gemini", "@wild#horses", "@hands-eyes#eye~2", "@moon#eclipse", "@souls", "@galaxy#two", "@starfield#aurora", "@hands-eyes#hand", "@cosmos-paint", "@wild#fireworks"] },
-    { "k": "stack", "b": 7, "bg": "spark", "step": 0.4, "foot": "align · join the beta", "pages": [
-      { "lines": ["CHART", "FIRST", "FACE", "LAST"], "hold": 0.8 },
-      { "lines": ["SOULS", "NOT", "SWIPES"], "hold": 1 }
-    ] },
-    { "k": "cta", "s": 2.6, "m": "outro", "line": "Chart first. Face last.", "foot": "JOIN THE BETA", "sfx": "chime" }
-  ]
+ "id": "f-dead-15",
+ "option": "F",
+ "title": "Dating apps are dead (15 s cut)",
+ "caption": "Chart first. Face last. Align is in beta.",
+ "bpm": 126,
+ "music": {
+  "key": "F#m",
+  "prog": "dark",
+  "drop": "four",
+  "seed": 3
+ },
+ "cover": 1.4,
+ "shots": [
+  {
+   "k": "giant",
+   "b": 3,
+   "m": "build",
+   "text": "DEAD",
+   "step": 0.4,
+   "stages": [
+    {
+     "b": 0,
+     "bg": "red",
+     "fg": "black"
+    },
+    {
+     "b": 1.8,
+     "bg": "red",
+     "fg": "lilac"
+    }
+   ],
+   "shake": 30,
+   "punch": false,
+   "sfx": "hit"
+  },
+  {
+   "k": "words",
+   "b": 2,
+   "words": [
+    "dating",
+    "apps"
+   ],
+   "at": [
+    0,
+    0.5
+   ],
+   "mode": "build",
+   "size": 60
+  },
+  {
+   "k": "wall",
+   "b": 3,
+   "text": "SWIPE",
+   "rows": 5,
+   "every": 0.75,
+   "schemes": [
+    [
+     "red",
+     "black"
+    ],
+    [
+     "red",
+     "lilac"
+    ],
+    [
+     "black",
+     "red"
+    ],
+    [
+     "lilac",
+     "black"
+    ]
+   ]
+  },
+  {
+   "k": "image",
+   "b": 3,
+   "img": "@rose-fire#rose",
+   "grade": "red",
+   "gradeA": 0.5,
+   "big": {
+    "text": "FACES",
+    "color": "lilac",
+    "h": 0.12
+   },
+   "burn": true,
+   "burnAt": 0.3,
+   "burnB": 3.5,
+   "sfx": [
+    {
+     "k": "burn",
+     "b": 0.3,
+     "v": 2
+    }
+   ],
+   "over": "@clip/fire-flames-black",
+   "overAt": 0.5,
+   "overIn": 2,
+   "overBlend": "screen"
+  },
+  {
+   "k": "words",
+   "b": 2,
+   "m": "riser",
+   "words": [
+    "meet",
+    "the"
+   ],
+   "at": [
+    0,
+    1
+   ],
+   "xs": [
+    -0.3,
+    0.3
+   ]
+  },
+  {
+   "k": "montage",
+   "b": 6,
+   "m": "drop",
+   "word": "SOUL",
+   "every": 0.5,
+   "size": 140,
+   "sfx": "boom",
+   "imgs": [
+    "@nebula#heart",
+    "@lovers",
+    "@atlas#sign:gemini",
+    "@clip/horses-run-pink-dusk",
+    "@hands-eyes#eye~2",
+    "@clip/eclipse-diamond-ring",
+    "@souls",
+    "@galaxy#two",
+    "@starfield#aurora",
+    "@hands-eyes#hand",
+    "@cosmos-paint",
+    "@clip/fireworks-pink-pines"
+   ]
+  },
+  {
+   "k": "stack",
+   "b": 7,
+   "bg": "spark",
+   "step": 0.4,
+   "foot": "align · join the beta",
+   "pages": [
+    {
+     "lines": [
+      "CHART",
+      "FIRST",
+      "FACE",
+      "LAST"
+     ],
+     "hold": 0.8
+    },
+    {
+     "lines": [
+      "SOULS",
+      "NOT",
+      "SWIPES"
+     ],
+     "hold": 1
+    }
+   ]
+  },
+  {
+   "k": "cta",
+   "s": 2.6,
+   "m": "outro",
+   "line": "Chart first. Face last.",
+   "foot": "JOIN THE BETA",
+   "sfx": "chime"
+  }
+ ]
 }
