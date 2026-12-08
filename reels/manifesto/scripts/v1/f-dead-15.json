@@ -1,0 +1,185 @@
+{
+ "id": "f-dead-15",
+ "option": "F",
+ "title": "Dating apps are dead (15 s cut)",
+ "caption": "Chart first. Face last. Align is in beta.",
+ "bpm": 126,
+ "music": {
+  "key": "F#m",
+  "prog": "dark",
+  "drop": "four",
+  "seed": 3
+ },
+ "cover": 1.4,
+ "shots": [
+  {
+   "k": "words",
+   "b": 1.5,
+   "words": [
+    "dating",
+    "apps"
+   ],
+   "at": [
+    0,
+    0.5
+   ],
+   "mode": "build",
+   "size": 60,
+   "m": "build"
+  },
+  {
+   "k": "giant",
+   "b": 3,
+   "text": "DEAD",
+   "step": 0.4,
+   "stages": [
+    {
+     "b": 0,
+     "bg": "red",
+     "fg": "black"
+    },
+    {
+     "b": 1.8,
+     "bg": "red",
+     "fg": "lilac"
+    }
+   ],
+   "shake": 30,
+   "punch": true,
+   "sfx": "hit"
+  },
+  {
+   "k": "wall",
+   "b": 3,
+   "text": "SWIPE",
+   "rows": 5,
+   "every": 0.75,
+   "schemes": [
+    [
+     "red",
+     "black"
+    ],
+    [
+     "red",
+     "lilac"
+    ],
+    [
+     "black",
+     "red"
+    ],
+    [
+     "lilac",
+     "black"
+    ]
+   ]
+  },
+  {
+   "k": "image",
+   "b": 3,
+   "img": "@sky-red/ov-ffe6ab5e-e943-431f-85e8-5928d6c5bf84",
+   "grade": "red",
+   "gradeA": 0.25,
+   "big": {
+    "text": "FACES",
+    "color": "lilac",
+    "h": 0.12
+   },
+   "burn": true,
+   "burnAt": 0.3,
+   "burnB": 3.5,
+   "sfx": [
+    {
+     "k": "burn",
+     "b": 0.3,
+     "v": 2
+    }
+   ],
+   "over": "@clip/rose-bloom-timelapse",
+   "overAt": 0,
+   "overIn": 0.01,
+   "overBlend": "screen",
+   "overKey": true,
+   "overZoom": 0.78,
+   "overY": 0.58,
+   "z0": 1.12,
+   "z1": 1.0,
+   "overClipStart": 2.5,
+   "overFilter": "hue-rotate(16deg) saturate(1.2) contrast(1.08)"
+  },
+  {
+   "k": "words",
+   "b": 1,
+   "m": "riser",
+   "words": [
+    "meet",
+    "the"
+   ],
+   "at": [
+    0,
+    0.5
+   ],
+   "xs": [
+    -0.15,
+    0.15
+   ],
+   "size": 80
+  },
+  {
+   "k": "montage",
+   "b": 6,
+   "m": "drop",
+   "word": "SOUL",
+   "every": 0.5,
+   "size": 140,
+   "sfx": "boom",
+   "imgs": [
+    "@nebula#heart",
+    "@lovers/wc-38827275",
+    "@atlas#sign:gemini",
+    "@clip/horses-run-pink-dusk",
+    "@hands-eyes#eye~2",
+    "@clip/eclipse-diamond-ring",
+    "@souls",
+    "@galaxy#two",
+    "@starfield#aurora",
+    "@hands-eyes/wc-836238",
+    "@cosmos-paint",
+    "@clip/fireworks-pink-pines"
+   ]
+  },
+  {
+   "k": "stack",
+   "b": 7,
+   "bg": "spark",
+   "step": 0.4,
+   "foot": "align · join the beta",
+   "pages": [
+    {
+     "lines": [
+      "CHART",
+      "FIRST",
+      "FACE",
+      "LAST"
+     ],
+     "hold": 0.8
+    },
+    {
+     "lines": [
+      "SOULS",
+      "NOT",
+      "SWIPES"
+     ],
+     "hold": 0.5
+    }
+   ]
+  },
+  {
+   "k": "cta",
+   "s": 3.2,
+   "m": "outro",
+   "line": "Chart first. Face last.",
+   "foot": "JOIN THE BETA",
+   "sfx": "chime"
+  }
+ ]
+}

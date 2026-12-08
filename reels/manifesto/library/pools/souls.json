@@ -1,0 +1,921 @@
+{
+ "pool": "souls",
+ "images": [
+  {
+   "id": "wc-1221273",
+   "source": "commons",
+   "title": "Blake Dante Hell V",
+   "creator": "William Blake",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Blake_Dante_Hell_V.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Blake_Dante_Hell_V.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Blake_Dante_Hell_V.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1232,
+   "h": 910,
+   "file": "wc-1221273.jpg",
+   "focus": [
+    0.33,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "dark",
+    "glow",
+    "star",
+    "two",
+    "union"
+   ],
+   "note": "Blake, The Lovers' Whirlwind (Paolo & Francesca) — souls swept together; must-have"
+  },
+  {
+   "id": "wc-29660897",
+   "source": "commons",
+   "title": "Edward Robert Hughes - Night with her Train of Stars - Google Art Project",
+   "creator": "Edward Robert Hughes",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Edward_Robert_Hughes_-_Night_with_her_Train_of_Stars_-_Google_Art_Project.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Edward_Robert_Hughes_-_Night_with_her_Train_of_Stars_-_Google_Art_Project.jpg/1920px-Edward_Robert_Hughes_-_Night_with_her_Train_of_Stars_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Edward_Robert_Hughes_-_Night_with_her_Train_of_Stars_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1146,
+   "file": "wc-29660897.jpg",
+   "focus": [
+    0.68,
+    0.3
+   ],
+   "tags": [
+    "blue",
+    "dark",
+    "glow",
+    "star"
+   ],
+   "note": "E.R. Hughes, Night with her Train of Stars — winged Night hushing, stars trailing"
+  },
+  {
+   "id": "wc-167121627",
+   "source": "commons",
+   "title": "Midsummer Eve - Edward Robert Hughes (1908)",
+   "creator": "Edward Robert Hughes",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Midsummer_Eve_-_Edward_Robert_Hughes_(1908).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Midsummer_Eve_-_Edward_Robert_Hughes_%281908%29.jpg/1920px-Midsummer_Eve_-_Edward_Robert_Hughes_%281908%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Midsummer_Eve_-_Edward_Robert_Hughes_%281908%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1733,
+   "h": 2600,
+   "file": "wc-167121627.jpg",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "tags": [
+    "dark",
+    "glow",
+    "star"
+   ],
+   "note": "E.R. Hughes, Midsummer Eve — girl among glowing fairy lights"
+  },
+  {
+   "id": "wc-30027981",
+   "source": "commons",
+   "title": "Night and Sleep - Evelyn de Morgan (1878)",
+   "creator": "Evelyn De Morgan",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Night_and_Sleep_-_Evelyn_de_Morgan_(1878).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Night_and_Sleep_-_Evelyn_de_Morgan_%281878%29.jpg/1920px-Night_and_Sleep_-_Evelyn_de_Morgan_%281878%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Night_and_Sleep_-_Evelyn_de_Morgan_%281878%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1324,
+   "file": "wc-30027981.jpg",
+   "focus": [
+    0.35,
+    0.4
+   ],
+   "tags": [
+    "pink",
+    "red",
+    "rose",
+    "two",
+    "union"
+   ],
+   "note": "De Morgan, Night and Sleep — two figures drifting, scattering poppies"
+  },
+  {
+   "id": "wc-1147033",
+   "source": "commons",
+   "title": "Evelyn De Morgan - The Love Potion (1903) - Google Cultural Institute",
+   "creator": "Evelyn De Morgan",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Evelyn_De_Morgan_-_The_Love_Potion_(1903)_-_Google_Cultural_Institute.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Evelyn_De_Morgan_-_The_Love_Potion_%281903%29_-_Google_Cultural_Institute.jpg/1920px-Evelyn_De_Morgan_-_The_Love_Potion_%281903%29_-_Google_Cultural_Institute.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Evelyn_De_Morgan_-_The_Love_Potion_%281903%29_-_Google_Cultural_Institute.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1655,
+   "h": 2600,
+   "file": "wc-1147033.jpg",
+   "focus": [
+    0.45,
+    0.3
+   ],
+   "tags": [
+    "glow",
+    "gold",
+    "red"
+   ]
+  },
+  {
+   "id": "wc-6880111",
+   "source": "commons",
+   "title": "Burne-Jones, Edward - The Mirror of Venus - 1875 - hi res",
+   "creator": "Edward Burne-Jones",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Burne-Jones,_Edward_-_The_Mirror_of_Venus_-_1875_-_hi_res.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Burne-Jones%2C_Edward_-_The_Mirror_of_Venus_-_1875_-_hi_res.jpg/1920px-Burne-Jones%2C_Edward_-_The_Mirror_of_Venus_-_1875_-_hi_res.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Burne-Jones%2C_Edward_-_The_Mirror_of_Venus_-_1875_-_hi_res.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1165,
+   "file": "wc-6880111.jpg",
+   "focus": [
+    0.45,
+    0.55
+   ],
+   "tags": [
+    "blue",
+    "red"
+   ]
+  },
+  {
+   "id": "wc-553727",
+   "source": "commons",
+   "title": "Burne-jones-love-among-the-ruins",
+   "creator": "Edward Burne-Jones",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Burne-jones-love-among-the-ruins.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Burne-jones-love-among-the-ruins.jpg/1920px-Burne-jones-love-among-the-ruins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Burne-jones-love-among-the-ruins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1229,
+   "file": "wc-553727.jpg",
+   "focus": [
+    0.65,
+    0.35
+   ],
+   "tags": [
+    "blue",
+    "dark",
+    "rose",
+    "two",
+    "union"
+   ],
+   "note": "Burne-Jones, Love Among the Ruins — embrace in deep blue"
+  },
+  {
+   "id": "wc-256244",
+   "source": "commons",
+   "title": "Flaming June, by Frederic Lord Leighton (1830-1896)",
+   "creator": "Frederic Leighton",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Flaming_June,_by_Frederic_Lord_Leighton_(1830-1896).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Flaming_June%2C_by_Frederic_Lord_Leighton_%281830-1896%29.jpg/1920px-Flaming_June%2C_by_Frederic_Lord_Leighton_%281830-1896%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Flaming_June%2C_by_Frederic_Lord_Leighton_%281830-1896%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1922,
+   "file": "wc-256244.jpg",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "tags": [
+    "glow",
+    "gold",
+    "red"
+   ]
+  },
+  {
+   "id": "wc-1169897",
+   "source": "commons",
+   "title": "Arnold Boecklin - Island of the Dead, Third Version",
+   "creator": "Arnold Böcklin",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Arnold_Boecklin_-_Island_of_the_Dead,_Third_Version.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Arnold_Boecklin_-_Island_of_the_Dead%2C_Third_Version.JPG/1920px-Arnold_Boecklin_-_Island_of_the_Dead%2C_Third_Version.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Arnold_Boecklin_-_Island_of_the_Dead%2C_Third_Version.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1056,
+   "file": "wc-1169897.jpg",
+   "focus": [
+    0.42,
+    0.75
+   ],
+   "tags": [
+    "dark"
+   ]
+  },
+  {
+   "id": "wc-1680038",
+   "source": "commons",
+   "title": "Redon.bouddha",
+   "creator": "Odilon Redon",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Redon.bouddha.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Redon.bouddha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Redon.bouddha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 940,
+   "h": 1188,
+   "file": "wc-1680038.jpg",
+   "focus": [
+    0.22,
+    0.6
+   ],
+   "tags": [
+    "blue",
+    "gold"
+   ]
+  },
+  {
+   "id": "wc-1680043",
+   "source": "commons",
+   "title": "Redon.ophelia",
+   "creator": "Odilon Redon",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Redon.ophelia.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Redon.ophelia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Redon.ophelia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1080,
+   "h": 800,
+   "file": "wc-1680043.jpg",
+   "focus": [
+    0.45,
+    0.6
+   ],
+   "tags": [
+    "blue",
+    "gold",
+    "rose"
+   ]
+  },
+  {
+   "id": "wc-202154110",
+   "source": "commons",
+   "title": "Odilon Redon L’enfant prédestiné (Ophélie)",
+   "creator": "Odilon Redon",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_L%E2%80%99enfant_pr%C3%A9destin%C3%A9_(Oph%C3%A9lie).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Odilon_Redon_L%E2%80%99enfant_pr%C3%A9destin%C3%A9_%28Oph%C3%A9lie%29.jpg/1920px-Odilon_Redon_L%E2%80%99enfant_pr%C3%A9destin%C3%A9_%28Oph%C3%A9lie%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Odilon_Redon_L%E2%80%99enfant_pr%C3%A9destin%C3%A9_%28Oph%C3%A9lie%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2339,
+   "file": "wc-202154110.jpg",
+   "focus": [
+    0.62,
+    0.4
+   ],
+   "tags": [
+    "pink",
+    "red"
+   ]
+  },
+  {
+   "id": "wc-121429123",
+   "source": "commons",
+   "title": "The Boat - Odilon Redon - 1898",
+   "creator": "Painting by Odilon Redon",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:The_Boat_-_Odilon_Redon_-_1898.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/The_Boat_-_Odilon_Redon_-_1898.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/The_Boat_-_Odilon_Redon_-_1898.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1278,
+   "h": 1907,
+   "file": "wc-121429123.jpg",
+   "focus": [
+    0.35,
+    0.45
+   ],
+   "tags": [
+    "blue",
+    "dark",
+    "glow"
+   ]
+  },
+  {
+   "id": "wc-1170865",
+   "source": "commons",
+   "title": "John William Waterhouse - I am half-sick of shadows, said the lady of shalott",
+   "creator": "John William Waterhouse",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_I_am_half-sick_of_shadows,_said_the_lady_of_shalott.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/John_William_Waterhouse_-_I_am_half-sick_of_shadows%2C_said_the_lady_of_shalott.JPG/1920px-John_William_Waterhouse_-_I_am_half-sick_of_shadows%2C_said_the_lady_of_shalott.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/John_William_Waterhouse_-_I_am_half-sick_of_shadows%2C_said_the_lady_of_shalott.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1903,
+   "h": 2600,
+   "file": "wc-1170865.jpg",
+   "focus": [
+    0.3,
+    0.3
+   ],
+   "tags": [
+    "red"
+   ]
+  },
+  {
+   "id": "wc-34239236",
+   "source": "commons",
+   "title": "John William Waterhouse - The Lady of Shalott - Google Art Project (derivative work - AutoContrast edit in LCH space)",
+   "creator": "John William Waterhouse",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_The_Lady_of_Shalott_-_Google_Art_Project_(derivative_work_-_AutoContrast_edit_in_LCH_space).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/John_William_Waterhouse_-_The_Lady_of_Shalott_-_Google_Art_Project_%28derivative_work_-_AutoContrast_edit_in_LCH_space%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/John_William_Waterhouse_-_The_Lady_of_Shalott_-_Google_Art_Project_%28derivative_work_-_AutoContrast_edit_in_LCH_space%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1712,
+   "h": 1314,
+   "file": "wc-34239236.jpg",
+   "focus": [
+    0.4,
+    0.4
+   ],
+   "tags": [
+    "dark"
+   ]
+  },
+  {
+   "id": "wc-153270759",
+   "source": "commons",
+   "title": "John William Waterhouse The Lady of Shalott (1888) (detail) Tate Britain",
+   "creator": "Colin McLaughlin",
+   "license": "CC0",
+   "landing": "https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_The_Lady_of_Shalott_(1888)_(detail)_Tate_Britain.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/John_William_Waterhouse_The_Lady_of_Shalott_%281888%29_%28detail%29_Tate_Britain.jpg/1920px-John_William_Waterhouse_The_Lady_of_Shalott_%281888%29_%28detail%29_Tate_Britain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/John_William_Waterhouse_The_Lady_of_Shalott_%281888%29_%28detail%29_Tate_Britain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1079,
+   "file": "wc-153270759.jpg",
+   "focus": [
+    0.55,
+    0.4
+   ],
+   "tags": [
+    "red"
+   ]
+  },
+  {
+   "id": "wc-21880423",
+   "source": "commons",
+   "title": "Odilon Redon - Closed Eyes - Google Art Project",
+   "creator": "Odilon Redon",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Closed_Eyes_-_Google_Art_Project.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Odilon_Redon_-_Closed_Eyes_-_Google_Art_Project.jpg/1920px-Odilon_Redon_-_Closed_Eyes_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Odilon_Redon_-_Closed_Eyes_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2373,
+   "file": "wc-21880423.jpg",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "tags": [
+    "eye",
+    "glow"
+   ]
+  },
+  {
+   "id": "wc-79840386",
+   "source": "commons",
+   "title": "Redon-Closed-eyes-1894",
+   "creator": "Odilon Redon",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Redon-Closed-eyes-1894.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Redon-Closed-eyes-1894.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Redon-Closed-eyes-1894.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1024,
+   "h": 1121,
+   "file": "wc-79840386.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "eye",
+    "gold"
+   ],
+   "note": "Redon, Closed Eyes (blue) — inner sight; soul not face"
+  },
+  {
+   "id": "wc-157776",
+   "source": "commons",
+   "title": "Muse of Pegasus - Odilon Redon",
+   "creator": "Odilon Redon",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Muse_of_Pegasus_-_Odilon_Redon.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Muse_of_Pegasus_-_Odilon_Redon.jpg/1920px-Muse_of_Pegasus_-_Odilon_Redon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Muse_of_Pegasus_-_Odilon_Redon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2464,
+   "file": "wc-157776.jpg",
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "tags": [
+    "gold",
+    "red"
+   ]
+  },
+  {
+   "id": "aic-59798",
+   "source": "aic",
+   "title": "Winged Figure",
+   "creator": "Abbott Handerson Thayer (American, 1849–1921)",
+   "license": "public domain",
+   "landing": "https://www.artic.edu/artworks/59798",
+   "url": "https://www.artic.edu/iiif/2/e7f7d1fb-9b18-45b4-1279-204a150279f5/full/1686,/0/default.jpg",
+   "alt_url": null,
+   "w": 843,
+   "h": 1188,
+   "file": "aic-59798.jpg",
+   "focus": [
+    0.45,
+    0.35
+   ],
+   "tags": [
+    "blue",
+    "glow"
+   ]
+  },
+  {
+   "id": "wc-120297301",
+   "source": "commons",
+   "title": "Evelyn De Morgan - Angel of DeathFXD",
+   "creator": "Evelyn De Morgan",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Evelyn_De_Morgan_-_Angel_of_DeathFXD.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Evelyn_De_Morgan_-_Angel_of_DeathFXD.jpg/1920px-Evelyn_De_Morgan_-_Angel_of_DeathFXD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Evelyn_De_Morgan_-_Angel_of_DeathFXD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2573,
+   "file": "wc-120297301.jpg",
+   "focus": [
+    0.55,
+    0.4
+   ],
+   "tags": [
+    "dark",
+    "red",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-50983630",
+   "source": "commons",
+   "title": "The Storm Spirits, by Evelyn De Morgan",
+   "creator": "Evelyn De Morgan",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:The_Storm_Spirits,_by_Evelyn_De_Morgan.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/The_Storm_Spirits%2C_by_Evelyn_De_Morgan.jpg/1920px-The_Storm_Spirits%2C_by_Evelyn_De_Morgan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/The_Storm_Spirits%2C_by_Evelyn_De_Morgan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1307,
+   "file": "wc-50983630.jpg",
+   "focus": [
+    0.75,
+    0.4
+   ],
+   "tags": [
+    "pink",
+    "red"
+   ]
+  },
+  {
+   "id": "wc-260834",
+   "source": "commons",
+   "title": "Eos",
+   "creator": "Evelyn De Morgan",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Eos.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Eos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Eos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1114,
+   "h": 1920,
+   "file": "wc-260834.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "tags": [
+    "glow",
+    "gold",
+    "red"
+   ]
+  },
+  {
+   "id": "wc-1728636",
+   "source": "commons",
+   "title": "Psyche-Waterhouse",
+   "creator": "John William Waterhouse",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Psyche-Waterhouse.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Psyche-Waterhouse.jpg/1920px-Psyche-Waterhouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Psyche-Waterhouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1663,
+   "h": 2600,
+   "file": "wc-1728636.jpg",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "tags": [
+    "gold"
+   ]
+  },
+  {
+   "id": "wc-1728609",
+   "source": "commons",
+   "title": "John William Waterhouse - Boreas (1903)",
+   "creator": "John William Waterhouse",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_Boreas_(1903).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/John_William_Waterhouse_-_Boreas_%281903%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/John_William_Waterhouse_-_Boreas_%281903%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 853,
+   "h": 1200,
+   "file": "wc-1728609.jpg",
+   "focus": [
+    0.6,
+    0.3
+   ],
+   "tags": [
+    "blue",
+    "veil"
+   ]
+  },
+  {
+   "id": "wc-29660475",
+   "source": "commons",
+   "title": "Edward Burne-Jones - The Star of Bethlehem - Google Art Project",
+   "creator": "Edward Burne-Jones",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Edward_Burne-Jones_-_The_Star_of_Bethlehem_-_Google_Art_Project.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Edward_Burne-Jones_-_The_Star_of_Bethlehem_-_Google_Art_Project.jpg/1920px-Edward_Burne-Jones_-_The_Star_of_Bethlehem_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Edward_Burne-Jones_-_The_Star_of_Bethlehem_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1257,
+   "file": "wc-29660475.jpg",
+   "focus": [
+    0.5,
+    0.25
+   ],
+   "tags": [
+    "dark",
+    "glow",
+    "star"
+   ]
+  },
+  {
+   "id": "wc-86274479",
+   "source": "commons",
+   "title": "Françoise Foliot - William Blake - L'Éternel",
+   "creator": "William Blake",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7oise_Foliot_-_William_Blake_-_L%27%C3%89ternel.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Fran%C3%A7oise_Foliot_-_William_Blake_-_L%27%C3%89ternel.jpg/1920px-Fran%C3%A7oise_Foliot_-_William_Blake_-_L%27%C3%89ternel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Fran%C3%A7oise_Foliot_-_William_Blake_-_L%27%C3%89ternel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1839,
+   "h": 2600,
+   "file": "wc-86274479.jpg",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "tags": [
+    "glow",
+    "red",
+    "star"
+   ],
+   "note": "Blake, Ancient of Days — compass of creation, red-gold"
+  },
+  {
+   "id": "wc-127417",
+   "source": "commons",
+   "title": "Whistler-Nocturne in black and gold",
+   "creator": "James McNeill Whistler",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Whistler-Nocturne_in_black_and_gold.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Whistler-Nocturne_in_black_and_gold.jpg/1920px-Whistler-Nocturne_in_black_and_gold.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Whistler-Nocturne_in_black_and_gold.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2551,
+   "file": "wc-127417.jpg",
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "tags": [
+    "dark",
+    "gold",
+    "star"
+   ],
+   "note": "Whistler, Falling Rocket — gold sparks on black, perfect grain bed"
+  },
+  {
+   "id": "wc-8616218",
+   "source": "commons",
+   "title": "James McNeill Whistler - Nocturne en bleu et or",
+   "creator": "James McNeill Whistler",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Nocturne_en_bleu_et_or.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/James_McNeill_Whistler_-_Nocturne_en_bleu_et_or.jpg/1920px-James_McNeill_Whistler_-_Nocturne_en_bleu_et_or.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/James_McNeill_Whistler_-_Nocturne_en_bleu_et_or.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2576,
+   "file": "wc-8616218.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "dark"
+   ]
+  },
+  {
+   "id": "wc-86768663",
+   "source": "commons",
+   "title": "Redon - Sita, c. 1893",
+   "creator": "Odilon Redon",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Redon_-_Sita,_c._1893.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Redon_-_Sita%2C_c._1893.jpg/1920px-Redon_-_Sita%2C_c._1893.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Redon_-_Sita%2C_c._1893.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1829,
+   "h": 2600,
+   "file": "wc-86768663.jpg",
+   "focus": [
+    0.62,
+    0.3
+   ],
+   "tags": [
+    "blue",
+    "glow",
+    "gold",
+    "star"
+   ],
+   "note": "Redon, Sita — haloed profile on starry blue"
+  },
+  {
+   "id": "wc-9831544",
+   "source": "commons",
+   "title": "Odilon Redon - Orpheus' Kopf auf dem Wasser treibend",
+   "creator": "Odilon Redon",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Orpheus%27_Kopf_auf_dem_Wasser_treibend.jpeg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Odilon_Redon_-_Orpheus%27_Kopf_auf_dem_Wasser_treibend.jpeg/1920px-Odilon_Redon_-_Orpheus%27_Kopf_auf_dem_Wasser_treibend.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Odilon_Redon_-_Orpheus%27_Kopf_auf_dem_Wasser_treibend.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2344,
+   "file": "wc-9831544.jpg",
+   "focus": [
+    0.45,
+    0.5
+   ],
+   "tags": [
+    "dark"
+   ]
+  },
+  {
+   "id": "wc-21856540",
+   "source": "commons",
+   "title": "Gustave Moreau - Orpheus - Google Art Project",
+   "creator": "Gustave Moreau",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_Orpheus_-_Google_Art_Project.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Gustave_Moreau_-_Orpheus_-_Google_Art_Project.jpg/1920px-Gustave_Moreau_-_Orpheus_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Gustave_Moreau_-_Orpheus_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1642,
+   "h": 2600,
+   "file": "wc-21856540.jpg",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "tags": [
+    "dark",
+    "gold"
+   ]
+  },
+  {
+   "id": "wc-68240088",
+   "source": "commons",
+   "title": "Arthur hacker, l'annunciazione, 1892, 02",
+   "creator": "Sailko",
+   "license": "CC BY 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Arthur_hacker,_l%27annunciazione,_1892,_02.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Arthur_hacker%2C_l%27annunciazione%2C_1892%2C_02.jpg/1920px-Arthur_hacker%2C_l%27annunciazione%2C_1892%2C_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Arthur_hacker%2C_l%27annunciazione%2C_1892%2C_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1733,
+   "h": 2600,
+   "file": "wc-68240088.jpg",
+   "focus": [
+    0.42,
+    0.4
+   ],
+   "tags": [
+    "glow",
+    "two",
+    "veil"
+   ]
+  },
+  {
+   "id": "wc-1869973",
+   "source": "commons",
+   "title": "Blake jacobsladder",
+   "creator": "William Blake",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Blake_jacobsladder.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Blake_jacobsladder.jpg/1920px-Blake_jacobsladder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Blake_jacobsladder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2444,
+   "file": "wc-1869973.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "glow",
+    "star"
+   ],
+   "note": "Blake, Jacob's Ladder — spiral stair of souls into a starry sky"
+  },
+  {
+   "id": "wc-48547995",
+   "source": "commons",
+   "title": "Sonata No. 6 (Sonata of the Stars). Allegro",
+   "creator": "Mikalojus Konstantinas Čiurlionis",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Sonata_No._6_(Sonata_of_the_Stars)._Allegro.jpeg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Sonata_No._6_%28Sonata_of_the_Stars%29._Allegro.jpeg/1920px-Sonata_No._6_%28Sonata_of_the_Stars%29._Allegro.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Sonata_No._6_%28Sonata_of_the_Stars%29._Allegro.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2238,
+   "file": "wc-48547995.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "gold",
+    "star"
+   ]
+  },
+  {
+   "id": "wc-127318373",
+   "source": "commons",
+   "title": "Mikalojus Konstantinas Ciurlionis - FAIRY TALE (CASTLE FAIRY TALE) - 1909 (cropped)",
+   "creator": "Mikalojus Konstantinas Čiurlionis",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Mikalojus_Konstantinas_Ciurlionis_-_FAIRY_TALE_(CASTLE_FAIRY_TALE)_-_1909_(cropped).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Mikalojus_Konstantinas_Ciurlionis_-_FAIRY_TALE_%28CASTLE_FAIRY_TALE%29_-_1909_%28cropped%29.jpg/1920px-Mikalojus_Konstantinas_Ciurlionis_-_FAIRY_TALE_%28CASTLE_FAIRY_TALE%29_-_1909_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Mikalojus_Konstantinas_Ciurlionis_-_FAIRY_TALE_%28CASTLE_FAIRY_TALE%29_-_1909_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1422,
+   "file": "wc-127318373.jpg",
+   "focus": [
+    0.4,
+    0.5
+   ],
+   "tags": [
+    "glow",
+    "gold"
+   ]
+  },
+  {
+   "id": "wc-189978512",
+   "source": "commons",
+   "title": "L-Homme-Dieu - Jean Delville - Musea Brugge - 1",
+   "creator": "Jean Delville",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:L-Homme-Dieu_-_Jean_Delville_-_Musea_Brugge_-_1.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/L-Homme-Dieu_-_Jean_Delville_-_Musea_Brugge_-_1.jpg/1920px-L-Homme-Dieu_-_Jean_Delville_-_Musea_Brugge_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/L-Homme-Dieu_-_Jean_Delville_-_Musea_Brugge_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1836,
+   "file": "wc-189978512.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "tags": [
+    "blue",
+    "glow"
+   ]
+  },
+  {
+   "id": "wc-26143405",
+   "source": "commons",
+   "title": "Khnopff I-lock-my-door-upon-myself detail2",
+   "creator": "Fernand Khnopff",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Khnopff_I-lock-my-door-upon-myself_detail2.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Khnopff_I-lock-my-door-upon-myself_detail2.jpg/1920px-Khnopff_I-lock-my-door-upon-myself_detail2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Khnopff_I-lock-my-door-upon-myself_detail2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 935,
+   "file": "wc-26143405.jpg",
+   "focus": [
+    0.38,
+    0.4
+   ],
+   "tags": [
+    "dark",
+    "eye"
+   ]
+  },
+  {
+   "id": "wc-116137960",
+   "source": "commons",
+   "title": "Alphonse Mucha - Zodiac, 1869",
+   "creator": "Alphonse Mucha",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Zodiac,_1869.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Alphonse_Mucha_-_Zodiac%2C_1869.jpg/1920px-Alphonse_Mucha_-_Zodiac%2C_1869.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Alphonse_Mucha_-_Zodiac%2C_1869.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2550,
+   "file": "wc-116137960.jpg",
+   "focus": [
+    0.62,
+    0.4
+   ],
+   "tags": [
+    "gold",
+    "red",
+    "star"
+   ],
+   "note": "Mucha, Zodiac — literal zodiac halo, profile"
+  },
+  {
+   "id": "wc-34325031",
+   "source": "commons",
+   "title": "Carlos Schwabe - A Festa de Todos os Santos",
+   "creator": "Carlos Schwabe",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Carlos_Schwabe_-_A_Festa_de_Todos_os_Santos.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Carlos_Schwabe_-_A_Festa_de_Todos_os_Santos.jpg/1920px-Carlos_Schwabe_-_A_Festa_de_Todos_os_Santos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Carlos_Schwabe_-_A_Festa_de_Todos_os_Santos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2488,
+   "file": "wc-34325031.jpg",
+   "focus": [
+    0.45,
+    0.5
+   ],
+   "tags": [
+    "dark",
+    "veil"
+   ]
+  },
+  {
+   "id": "wc-13466071",
+   "source": "commons",
+   "title": "Assistants and George Frederic Watts - Hope - Google Art Project",
+   "creator": "George Frederic Watts and workshop",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Assistants_and_George_Frederic_Watts_-_Hope_-_Google_Art_Project.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Assistants_and_George_Frederic_Watts_-_Hope_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Assistants_and_George_Frederic_Watts_-_Hope_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1738,
+   "h": 2193,
+   "file": "wc-13466071.jpg",
+   "focus": [
+    0.45,
+    0.4
+   ],
+   "tags": [
+    "blue",
+    "dark",
+    "star"
+   ]
+  },
+  {
+   "id": "wc-53156701",
+   "source": "commons",
+   "title": "OdilonRedon-The Chariot of Apollo",
+   "creator": "亜顎十郎",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:OdilonRedon-The_Chariot_of_Apollo.png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/OdilonRedon-The_Chariot_of_Apollo.png/1920px-OdilonRedon-The_Chariot_of_Apollo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/OdilonRedon-The_Chariot_of_Apollo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2361,
+   "file": "wc-53156701.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "tags": [
+    "blue",
+    "gold"
+   ]
+  }
+ ]
+}

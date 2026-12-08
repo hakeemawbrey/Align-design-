@@ -1,0 +1,470 @@
+{
+ "id": "c-dead-15",
+ "option": "C",
+ "title": "Dating apps are dead (15 s)",
+ "caption": "They promised love and gave us a feed of faces. Chart first, face last. Align is in beta.",
+ "bpm": 128,
+ "music": {
+  "key": "F#m",
+  "prog": "dark",
+  "drop": "four",
+  "seed": 3
+ },
+ "cover": 2.8,
+ "post": {
+  "grain": 0.14,
+  "vignette": 0.6,
+  "flicker": 0.03
+ },
+ "shots": [
+  {
+   "k": "scribble",
+   "b": 1.5,
+   "m": "build",
+   "punch": false,
+   "imgs": [
+    "@collage#paint",
+    "@collage#paint~2",
+    "@collage#paint~3",
+    "@collage#paint~4"
+   ],
+   "sfx": "glitch"
+  },
+  {
+   "k": "paper",
+   "b": 3.5,
+   "words": [
+    "dating",
+    "apps",
+    "are",
+    "dead"
+   ],
+   "at": [
+    0,
+    0.3,
+    1.0,
+    1.3
+   ],
+   "hi": [
+    null,
+    null,
+    null,
+    "red"
+   ],
+   "hiAt": 2.0,
+   "dim": "#cfc8bf",
+   "solo": {
+    "at": 2.8,
+    "color": "#f2c230"
+   },
+   "size": 48
+  },
+  {
+   "k": "giant",
+   "b": 1,
+   "text": "DEAD",
+   "step": 0.11,
+   "warp": 0.45,
+   "shake": 24,
+   "stages": [
+    {
+     "b": 0,
+     "bg": "red",
+     "fg": "black"
+    },
+    {
+     "b": 0.55,
+     "bg": "red",
+     "fg": "lilac"
+    }
+   ]
+  },
+  {
+   "k": "words",
+   "b": 1.6,
+   "words": [
+    "they",
+    "they promised",
+    "love"
+   ],
+   "at": [
+    0,
+    0.3,
+    1.0
+   ]
+  },
+  {
+   "k": "image",
+   "b": 1.1,
+   "img": "@sky-red/ov-ffe6ab5e-e943-431f-85e8-5928d6c5bf84",
+   "grade": "red",
+   "gradeA": 0.25,
+   "over": "@clip/rose-bloom-timelapse",
+   "overKey": true,
+   "overAt": 0,
+   "overIn": 0.01,
+   "overZoom": 0.78,
+   "overY": 0.58,
+   "overFilter": "hue-rotate(16deg) saturate(1.2) contrast(1.08)",
+   "z0": 1.3,
+   "z1": 1.18,
+   "tilt": -0.12,
+   "words": [
+    "love"
+   ],
+   "at": [
+    0
+   ],
+   "size": 58,
+   "y": 0.22,
+   "color": "#ffd6f2",
+   "glow": "pink",
+   "ticks": false
+  },
+  {
+   "k": "words",
+   "b": 1.1,
+   "words": [
+    "but",
+    "but made",
+    "but made us"
+   ],
+   "at": [
+    0,
+    0.3,
+    0.6
+   ]
+  },
+  {
+   "k": "wall",
+   "b": 1.2,
+   "text": "SWIPE",
+   "rows": 6,
+   "typeB": 0.35,
+   "rowB": 0.05,
+   "every": 0.55,
+   "warp": 0.3,
+   "schemes": [
+    [
+     "red",
+     "black"
+    ],
+    [
+     "red",
+     "lilac"
+    ],
+    [
+     "black",
+     "red"
+    ]
+   ]
+  },
+  {
+   "k": "image",
+   "b": 1.8,
+   "img": "@sky-red/ov-ffe6ab5e-e943-431f-85e8-5928d6c5bf84",
+   "grade": "red",
+   "gradeA": 0.25,
+   "over": "@clip/rose-bloom-timelapse",
+   "overKey": true,
+   "overAt": 0,
+   "overIn": 0.01,
+   "overZoom": 0.78,
+   "overY": 0.58,
+   "overFilter": "hue-rotate(16deg) saturate(1.2) contrast(1.08)",
+   "z0": 1.12,
+   "z1": 1.04,
+   "burn": true,
+   "burnAt": 0.0,
+   "burnB": 2.2,
+   "big": {
+    "text": "SWIPE",
+    "color": "lilac",
+    "h": 0.13,
+    "at": 0.9
+   },
+   "overClipStart": 1.43,
+   "sfx": [
+    {
+     "k": "burn",
+     "b": 0,
+     "v": 3
+    }
+   ]
+  },
+  {
+   "k": "words",
+   "b": 2.0,
+   "words": [
+    "remember",
+    "why",
+    "we",
+    "fell",
+    "in",
+    "love"
+   ],
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "at": [
+    0,
+    0,
+    1.1,
+    1.1,
+    1.1,
+    1.1
+   ],
+   "mode": "build",
+   "size": 50,
+   "lh": 62
+  },
+  {
+   "k": "words",
+   "b": 1.3,
+   "m": "riser",
+   "words": [
+    "to",
+    "be"
+   ],
+   "at": [
+    0,
+    0.35
+   ],
+   "pos": [
+    [
+     0.09,
+     0.5
+    ],
+    [
+     0.91,
+     0.5
+    ]
+   ],
+   "recolor": {
+    "at": 0.9,
+    "color": "red"
+   },
+   "size": 50
+  },
+  {
+   "k": "collage",
+   "b": 1.6,
+   "m": "drop",
+   "sfx": "boom",
+   "white": 4,
+   "layers": [
+    {
+     "t": "img",
+     "img": "@collage#hands",
+     "paint": true,
+     "at": 0.2
+    },
+    {
+     "t": "stickers",
+     "n": 9,
+     "r": 80,
+     "pop": 0.3
+    },
+    {
+     "t": "word",
+     "text": "KNOWN",
+     "size": 250,
+     "core": "#fff0fa"
+    }
+   ]
+  },
+  {
+   "k": "montage",
+   "b": 4.0,
+   "every": 0.5,
+   "sparkles": false,
+   "imgs": [
+    {
+     "layers": [
+      {
+       "t": "img",
+       "img": "@collage#fire",
+       "paint": true
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "t": "img",
+       "img": "@collage#clouds",
+       "paint": true
+      },
+      {
+       "t": "cut",
+       "img": "@collage#mouth",
+       "w": 0.8,
+       "y": 0.5,
+       "bob": 14
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "t": "grad",
+       "c": [
+        "#2f5fd8",
+        "#c98a6a",
+        "#e2603a"
+       ]
+      },
+      {
+       "t": "cut",
+       "img": "@collage#rose",
+       "w": 0.55,
+       "y": 0.24,
+       "x": 0.52
+      },
+      {
+       "t": "cut",
+       "img": "@collage#rose~2",
+       "w": 0.66,
+       "y": 0.5
+      },
+      {
+       "t": "cut",
+       "img": "@collage#rose~3",
+       "w": 0.5,
+       "y": 0.76,
+       "x": 0.46
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "t": "img",
+       "img": "@collage#fireworks",
+       "paint": true
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "t": "grad",
+       "c": [
+        "#3a1f6e",
+        "#9b4fc9",
+        "#f08ad0"
+       ]
+      },
+      {
+       "t": "stars",
+       "n": 160
+      },
+      {
+       "t": "sil",
+       "img": "@collage#birds",
+       "thr": 110,
+       "fill": "#0a0410",
+       "w": 1.4,
+       "dx": -0.08
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "t": "grad",
+       "c": [
+        "#0a1a8a",
+        "#2443ff",
+        "#0b2bd0"
+       ]
+      },
+      {
+       "t": "sil",
+       "img": "@collage#silhouette",
+       "thr": 80,
+       "fill": "stars",
+       "w": 1.4,
+       "y": 0.62
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "t": "img",
+       "img": "@collage#horses",
+       "paint": true
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "t": "img",
+       "img": "@collage#eye",
+       "paint": true,
+       "z0": 1.5,
+       "z1": 1.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "stack",
+   "b": 7.0,
+   "grad": [
+    "#ff5cc6",
+    "#f56bca",
+    "#e64fb6"
+   ],
+   "pop": false,
+   "top": -0.02,
+   "warp": 0.12,
+   "step": 0.45,
+   "post": {
+    "vignette": 0.25,
+    "grain": 0.1
+   },
+   "foot": "align \u00b7 chart first, face last",
+   "pages": [
+    {
+     "lines": [
+      "MORE",
+      "DATES",
+      "LESS",
+      "APPS"
+     ],
+     "hold": 0.4
+    },
+    {
+     "lines": [
+      "CHART",
+      "FIRST",
+      "FACE",
+      "LAST"
+     ],
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "k": "invite",
+   "b": 1.6,
+   "img": "@collage#eclipse",
+   "post": {
+    "vignette": 0.2
+   }
+  }
+ ]
+}

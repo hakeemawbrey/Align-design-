@@ -1,0 +1,1138 @@
+{
+ "pool": "zodiac-art",
+ "images": [
+  {
+   "id": "wc-108849",
+   "source": "commons",
+   "title": "Anatomical Man",
+   "creator": "Limbourg brothers",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Anatomical_Man.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Anatomical_Man.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Anatomical_Man.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1677,
+   "h": 2179,
+   "file": "wc-108849.jpg",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "tags": [
+    "blue",
+    "body",
+    "colour",
+    "gold",
+    "manuscript",
+    "two",
+    "union",
+    "zodiac-man"
+   ],
+   "note": "Très Riches Heures 'Anatomical Man': two bodies back to back in a zodiac mandorla — two becoming one"
+  },
+  {
+   "id": "wc-108568",
+   "source": "commons",
+   "title": "Les Très Riches Heures du duc de Berry juin",
+   "creator": "Limbourg brothers / Barthélemy d'Eyck / Jean Colombe",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_juin.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_juin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_juin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1167,
+   "h": 1884,
+   "file": "wc-108568.jpg",
+   "focus": [
+    0.5,
+    0.25
+   ],
+   "tags": [
+    "blue",
+    "calendar",
+    "gold",
+    "manuscript",
+    "sign:cancer",
+    "sign:gemini",
+    "sky"
+   ]
+  },
+  {
+   "id": "wc-65624207",
+   "source": "commons",
+   "title": "December-Capricorn - De natuurkunde van het geheelal by Gheraert van Lienhout - part of Der naturen bloeme - KB KA 16 - 019r b2",
+   "creator": "Jacob van Maerlant",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:December-Capricorn_-_De_natuurkunde_van_het_geheelal_by_Gheraert_van_Lienhout_-_part_of_Der_naturen_bloeme_-_KB_KA_16_-_019r_b2.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/December-Capricorn_-_De_natuurkunde_van_het_geheelal_by_Gheraert_van_Lienhout_-_part_of_Der_naturen_bloeme_-_KB_KA_16_-_019r_b2.jpg/1920px-December-Capricorn_-_De_natuurkunde_van_het_geheelal_by_Gheraert_van_Lienhout_-_part_of_Der_naturen_bloeme_-_KB_KA_16_-_019r_b2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/December-Capricorn_-_De_natuurkunde_van_het_geheelal_by_Gheraert_van_Lienhout_-_part_of_Der_naturen_bloeme_-_KB_KA_16_-_019r_b2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1278,
+   "file": "wc-65624207.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "gold",
+    "manuscript",
+    "red",
+    "sign:capricorn"
+   ]
+  },
+  {
+   "id": "wc-65624206",
+   "source": "commons",
+   "title": "November-Sagittarius - De natuurkunde van het geheelal by Gheraert van Lienhout - part of Der naturen bloeme - KB KA 16 - 019r b1",
+   "creator": "Jacob van Maerlant",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:November-Sagittarius_-_De_natuurkunde_van_het_geheelal_by_Gheraert_van_Lienhout_-_part_of_Der_naturen_bloeme_-_KB_KA_16_-_019r_b1.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/November-Sagittarius_-_De_natuurkunde_van_het_geheelal_by_Gheraert_van_Lienhout_-_part_of_Der_naturen_bloeme_-_KB_KA_16_-_019r_b1.jpg/1920px-November-Sagittarius_-_De_natuurkunde_van_het_geheelal_by_Gheraert_van_Lienhout_-_part_of_Der_naturen_bloeme_-_KB_KA_16_-_019r_b1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/November-Sagittarius_-_De_natuurkunde_van_het_geheelal_by_Gheraert_van_Lienhout_-_part_of_Der_naturen_bloeme_-_KB_KA_16_-_019r_b1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1262,
+   "file": "wc-65624206.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "gold",
+    "manuscript",
+    "sign:sagittarius"
+   ]
+  },
+  {
+   "id": "wc-138434484",
+   "source": "commons",
+   "title": "Ferrara Palazzo Schifanoia Interno Salone dei Mesi 12",
+   "creator": "Zairon",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Ferrara_Palazzo_Schifanoia_Interno_Salone_dei_Mesi_12.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Ferrara_Palazzo_Schifanoia_Interno_Salone_dei_Mesi_12.jpg/1920px-Ferrara_Palazzo_Schifanoia_Interno_Salone_dei_Mesi_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Ferrara_Palazzo_Schifanoia_Interno_Salone_dei_Mesi_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2304,
+   "file": "wc-138434484.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "colour",
+    "fresco",
+    "schifanoia"
+   ]
+  },
+  {
+   "id": "wc-138434479",
+   "source": "commons",
+   "title": "Ferrara Palazzo Schifanoia Interno Salone dei Mesi 07",
+   "creator": "Zairon",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Ferrara_Palazzo_Schifanoia_Interno_Salone_dei_Mesi_07.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Ferrara_Palazzo_Schifanoia_Interno_Salone_dei_Mesi_07.jpg/1920px-Ferrara_Palazzo_Schifanoia_Interno_Salone_dei_Mesi_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Ferrara_Palazzo_Schifanoia_Interno_Salone_dei_Mesi_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2571,
+   "file": "wc-138434479.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "colour",
+    "fresco",
+    "schifanoia",
+    "sign:taurus"
+   ]
+  },
+  {
+   "id": "wc-138434474",
+   "source": "commons",
+   "title": "Ferrara Palazzo Schifanoia Interno Salone dei Mesi 03",
+   "creator": "Zairon",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Ferrara_Palazzo_Schifanoia_Interno_Salone_dei_Mesi_03.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Ferrara_Palazzo_Schifanoia_Interno_Salone_dei_Mesi_03.jpg/1920px-Ferrara_Palazzo_Schifanoia_Interno_Salone_dei_Mesi_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Ferrara_Palazzo_Schifanoia_Interno_Salone_dei_Mesi_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1408,
+   "file": "wc-138434474.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "colour",
+    "fresco",
+    "schifanoia"
+   ]
+  },
+  {
+   "id": "wc-200032324",
+   "source": "commons",
+   "title": "Zodiac Ceiling Painting at Gdynia Główna Railway Station",
+   "creator": "Siarhei V",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Zodiac_Ceiling_Painting_at_Gdynia_G%C5%82%C3%B3wna_Railway_Station.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Zodiac_Ceiling_Painting_at_Gdynia_G%C5%82%C3%B3wna_Railway_Station.jpg/1920px-Zodiac_Ceiling_Painting_at_Gdynia_G%C5%82%C3%B3wna_Railway_Station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Zodiac_Ceiling_Painting_at_Gdynia_G%C5%82%C3%B3wna_Railway_Station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1095,
+   "file": "wc-200032324.jpg",
+   "focus": [
+    0.45,
+    0.5
+   ],
+   "tags": [
+    "ceiling",
+    "dark",
+    "gold",
+    "sign:leo",
+    "sign:pisces",
+    "sun"
+   ],
+   "note": "Gdynia zodiac ceiling: golden sun face on night blue"
+  },
+  {
+   "id": "wc-62304867",
+   "source": "commons",
+   "title": "Palazzo Rosso - Sala dello zodiaco",
+   "creator": "Salvatore.caminiti",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Palazzo_Rosso_-_Sala_dello_zodiaco.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Palazzo_Rosso_-_Sala_dello_zodiaco.jpg/1920px-Palazzo_Rosso_-_Sala_dello_zodiaco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Palazzo_Rosso_-_Sala_dello_zodiaco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1733,
+   "h": 2600,
+   "file": "wc-62304867.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "ceiling",
+    "colour",
+    "gold"
+   ]
+  },
+  {
+   "id": "wc-52712270",
+   "source": "commons",
+   "title": "Chodorov Synagogue ceiling16",
+   "creator": "ביקורת",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Chodorov_Synagogue_ceiling16.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Chodorov_Synagogue_ceiling16.jpg/1920px-Chodorov_Synagogue_ceiling16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Chodorov_Synagogue_ceiling16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1440,
+   "file": "wc-52712270.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "ceiling",
+    "colour",
+    "gold"
+   ]
+  },
+  {
+   "id": "wc-124627362",
+   "source": "commons",
+   "title": "Zodiaque de Dendéra - Musée du Louvre Antiquités Egyptiennes D 38 ; E 13482",
+   "creator": "Shonagon",
+   "license": "CC0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Zodiaque_de_Dend%C3%A9ra_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_Egyptiennes_D_38_;_E_13482.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Zodiaque_de_Dend%C3%A9ra_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_Egyptiennes_D_38_%3B_E_13482.jpg/1920px-Zodiaque_de_Dend%C3%A9ra_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_Egyptiennes_D_38_%3B_E_13482.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Zodiaque_de_Dend%C3%A9ra_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_Egyptiennes_D_38_%3B_E_13482.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1848,
+   "file": "wc-124627362.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "dark",
+    "dendera",
+    "egypt",
+    "stone"
+   ]
+  },
+  {
+   "id": "wc-124146108",
+   "source": "commons",
+   "title": "Dendera zodiac, E 13482 (222)",
+   "creator": "Onceinawhile",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Dendera_zodiac,_E_13482_(222).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Dendera_zodiac%2C_E_13482_%28222%29.jpg/1920px-Dendera_zodiac%2C_E_13482_%28222%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Dendera_zodiac%2C_E_13482_%28222%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2560,
+   "file": "wc-124146108.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "dark",
+    "dendera",
+    "egypt",
+    "stone"
+   ]
+  },
+  {
+   "id": "wc-28608413",
+   "source": "commons",
+   "title": "Czech-2013-Prague-Astronomical clock face",
+   "creator": "Godot13",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Czech-2013-Prague-Astronomical_clock_face.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Czech-2013-Prague-Astronomical_clock_face.jpg/1920px-Czech-2013-Prague-Astronomical_clock_face.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Czech-2013-Prague-Astronomical_clock_face.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1445,
+   "file": "wc-28608413.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "clock",
+    "gold",
+    "prague",
+    "wheel"
+   ]
+  },
+  {
+   "id": "wc-19167086",
+   "source": "commons",
+   "title": "The Prague Astronomical Clock in Old Town - 8559",
+   "creator": "Jorge Royan",
+   "license": "CC BY-SA 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:The_Prague_Astronomical_Clock_in_Old_Town_-_8559.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/The_Prague_Astronomical_Clock_in_Old_Town_-_8559.jpg/1920px-The_Prague_Astronomical_Clock_in_Old_Town_-_8559.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/The_Prague_Astronomical_Clock_in_Old_Town_-_8559.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1280,
+   "file": "wc-19167086.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "clock",
+    "gold",
+    "prague",
+    "wheel"
+   ]
+  },
+  {
+   "id": "wc-61054270",
+   "source": "commons",
+   "title": "Praha Astronomical Clock Dial 01",
+   "creator": "Uoaei1",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Praha_Astronomical_Clock_Dial_01.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Praha_Astronomical_Clock_Dial_01.jpg/1920px-Praha_Astronomical_Clock_Dial_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Praha_Astronomical_Clock_Dial_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1280,
+   "file": "wc-61054270.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "clock",
+    "gold",
+    "prague",
+    "wheel"
+   ]
+  },
+  {
+   "id": "wc-19167090",
+   "source": "commons",
+   "title": "The Prague Astronomical Clock in Old Town - 8560",
+   "creator": "Jorge Royan",
+   "license": "CC BY-SA 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:The_Prague_Astronomical_Clock_in_Old_Town_-_8560.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/The_Prague_Astronomical_Clock_in_Old_Town_-_8560.jpg/1920px-The_Prague_Astronomical_Clock_in_Old_Town_-_8560.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/The_Prague_Astronomical_Clock_in_Old_Town_-_8560.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1280,
+   "file": "wc-19167090.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "clock",
+    "gold",
+    "prague",
+    "wheel"
+   ]
+  },
+  {
+   "id": "wc-115416820",
+   "source": "commons",
+   "title": "Prague Astronomical Clock Prague Orloj 4",
+   "creator": "EWilson (Volunteer)",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Prague_Astronomical_Clock_Prague_Orloj_4.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Prague_Astronomical_Clock_Prague_Orloj_4.jpg/1920px-Prague_Astronomical_Clock_Prague_Orloj_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Prague_Astronomical_Clock_Prague_Orloj_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1440,
+   "file": "wc-115416820.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "clock",
+    "gold",
+    "prague",
+    "wheel"
+   ]
+  },
+  {
+   "id": "wc-115416822",
+   "source": "commons",
+   "title": "Prague Astronomical Clock Prague Orloj 3",
+   "creator": "EWilson (Volunteer)",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Prague_Astronomical_Clock_Prague_Orloj_3.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Prague_Astronomical_Clock_Prague_Orloj_3.jpg/1920px-Prague_Astronomical_Clock_Prague_Orloj_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Prague_Astronomical_Clock_Prague_Orloj_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 904,
+   "file": "wc-115416822.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "clock",
+    "gold",
+    "prague",
+    "wheel"
+   ],
+   "note": "Prague Orloj zodiac ring in gold on deep blue — macro"
+  },
+  {
+   "id": "wc-30604307",
+   "source": "commons",
+   "title": "Astronomical Clock Prague 2014-01 1",
+   "creator": "Sebaso",
+   "license": "CC BY-SA 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Astronomical_Clock_Prague_2014-01_1.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Astronomical_Clock_Prague_2014-01_1.jpg/1920px-Astronomical_Clock_Prague_2014-01_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Astronomical_Clock_Prague_2014-01_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1733,
+   "h": 2600,
+   "file": "wc-30604307.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "clock",
+    "gold",
+    "prague",
+    "wheel"
+   ]
+  },
+  {
+   "id": "wc-21540749",
+   "source": "commons",
+   "title": "Prague Astronomical Clock, Prague Orloj picture-007",
+   "creator": "AlfvanBeem",
+   "license": "CC0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Prague_Astronomical_Clock,_Prague_Orloj_picture-007.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Prague_Astronomical_Clock%2C_Prague_Orloj_picture-007.JPG/1920px-Prague_Astronomical_Clock%2C_Prague_Orloj_picture-007.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Prague_Astronomical_Clock%2C_Prague_Orloj_picture-007.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2560,
+   "file": "wc-21540749.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "clock",
+    "gold",
+    "prague",
+    "wheel"
+   ]
+  },
+  {
+   "id": "wc-28242225",
+   "source": "commons",
+   "title": "Prague astronomical clock 2007",
+   "creator": "Urilei",
+   "license": "CC BY-SA 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Prague_astronomical_clock_2007.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Prague_astronomical_clock_2007.JPG/1920px-Prague_astronomical_clock_2007.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Prague_astronomical_clock_2007.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1440,
+   "file": "wc-28242225.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "clock",
+    "gold",
+    "prague",
+    "wheel"
+   ]
+  },
+  {
+   "id": "wc-62384475",
+   "source": "commons",
+   "title": "Strasbourg - Pillar of the Angels & Astronomical Clock",
+   "creator": "Txllxt TxllxT",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Strasbourg_-_Pillar_of_the_Angels_%26_Astronomical_Clock.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Strasbourg_-_Pillar_of_the_Angels_%26_Astronomical_Clock.jpg/1920px-Strasbourg_-_Pillar_of_the_Angels_%26_Astronomical_Clock.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Strasbourg_-_Pillar_of_the_Angels_%26_Astronomical_Clock.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1741,
+   "h": 2600,
+   "file": "wc-62384475.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "clock",
+    "gold",
+    "strasbourg"
+   ]
+  },
+  {
+   "id": "wc-85817337",
+   "source": "commons",
+   "title": "Strasbourg Astronomical clock (present) Uhrturm",
+   "creator": "Akiramifune",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Strasbourg_Astronomical_clock_(present)_Uhrturm.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Strasbourg_Astronomical_clock_%28present%29_Uhrturm.jpg/1920px-Strasbourg_Astronomical_clock_%28present%29_Uhrturm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Strasbourg_Astronomical_clock_%28present%29_Uhrturm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1280,
+   "file": "wc-85817337.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "clock",
+    "gold",
+    "strasbourg"
+   ]
+  },
+  {
+   "id": "wc-119756134",
+   "source": "commons",
+   "title": "Astronomical clock Cathédrale Notre Dame Strasbourg France copr 2022 by Tim Adams CC by 3",
+   "creator": "Tim Adams",
+   "license": "CC BY 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Astronomical_clock_Cath%C3%A9drale_Notre_Dame_Strasbourg_France_copr_2022_by_Tim_Adams_CC_by_3.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Astronomical_clock_Cath%C3%A9drale_Notre_Dame_Strasbourg_France_copr_2022_by_Tim_Adams_CC_by_3.jpg/1920px-Astronomical_clock_Cath%C3%A9drale_Notre_Dame_Strasbourg_France_copr_2022_by_Tim_Adams_CC_by_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Astronomical_clock_Cath%C3%A9drale_Notre_Dame_Strasbourg_France_copr_2022_by_Tim_Adams_CC_by_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1730,
+   "h": 2600,
+   "file": "wc-119756134.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "clock",
+    "gold",
+    "strasbourg"
+   ]
+  },
+  {
+   "id": "wc-36119137",
+   "source": "commons",
+   "title": "Persian Miniature Paintings Wellcome L0045218",
+   "creator": "",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Persian_Miniature_Paintings_Wellcome_L0045218.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Persian_Miniature_Paintings_Wellcome_L0045218.jpg/1920px-Persian_Miniature_Paintings_Wellcome_L0045218.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Persian_Miniature_Paintings_Wellcome_L0045218.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1850,
+   "h": 2600,
+   "file": "wc-36119137.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "manuscript",
+    "persian"
+   ]
+  },
+  {
+   "id": "wc-108560",
+   "source": "commons",
+   "title": "Les Très Riches Heures du duc de Berry Janvier",
+   "creator": "Limbourg brothers",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_Janvier.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_Janvier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_Janvier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1333,
+   "h": 2062,
+   "file": "wc-108560.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "tags": [
+    "blue",
+    "calendar",
+    "gold",
+    "manuscript",
+    "sign:aquarius",
+    "sign:capricorn",
+    "sky",
+    "tres-riches-heures"
+   ],
+   "note": "TRH January: lapis zodiac arch with sun chariot over the feast"
+  },
+  {
+   "id": "wc-108571",
+   "source": "commons",
+   "title": "Les Très Riches Heures du duc de Berry septembre",
+   "creator": "Limbourg brothers / Barthélemy d'Eyck / Jean Colombe",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_septembre.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_septembre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_septembre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1159,
+   "h": 1922,
+   "file": "wc-108571.jpg",
+   "focus": [
+    0.5,
+    0.25
+   ],
+   "tags": [
+    "blue",
+    "calendar",
+    "gold",
+    "manuscript",
+    "sign:libra",
+    "sign:virgo",
+    "sky",
+    "tres-riches-heures"
+   ]
+  },
+  {
+   "id": "wc-108574",
+   "source": "commons",
+   "title": "Les Très Riches Heures du duc de Berry décembre",
+   "creator": "Barthélemy d'Eyck",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_d%C3%A9cembre.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_d%C3%A9cembre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_d%C3%A9cembre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1110,
+   "h": 1907,
+   "file": "wc-108574.jpg",
+   "focus": [
+    0.5,
+    0.2
+   ],
+   "tags": [
+    "blue",
+    "calendar",
+    "gold",
+    "manuscript",
+    "sign:sagittarius",
+    "sky",
+    "tres-riches-heures"
+   ]
+  },
+  {
+   "id": "wc-5320899",
+   "source": "commons",
+   "title": "Labors of the months in Tres Riches Heures du Duc de Berry1",
+   "creator": "Limbourg brothers and others",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Labors_of_the_months_in_Tres_Riches_Heures_du_Duc_de_Berry1.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Labors_of_the_months_in_Tres_Riches_Heures_du_Duc_de_Berry1.jpg/1920px-Labors_of_the_months_in_Tres_Riches_Heures_du_Duc_de_Berry1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Labors_of_the_months_in_Tres_Riches_Heures_du_Duc_de_Berry1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2300,
+   "file": "wc-5320899.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "calendar",
+    "gold",
+    "manuscript",
+    "sky",
+    "tres-riches-heures"
+   ]
+  },
+  {
+   "id": "wc-89914991",
+   "source": "commons",
+   "title": "The astronomical clock of Lund cathedral",
+   "creator": "Helen Simonsson",
+   "license": "CC BY-SA 2.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:The_astronomical_clock_of_Lund_cathedral.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/The_astronomical_clock_of_Lund_cathedral.jpg/1920px-The_astronomical_clock_of_Lund_cathedral.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/The_astronomical_clock_of_Lund_cathedral.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1351,
+   "file": "wc-89914991.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "clock",
+    "gold",
+    "lund",
+    "red",
+    "wheel"
+   ]
+  },
+  {
+   "id": "wc-89919575",
+   "source": "commons",
+   "title": "Lund Cathedral astronomical clock",
+   "creator": "User:Colin",
+   "license": "CC BY-SA 2.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Lund_Cathedral_astronomical_clock.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Lund_Cathedral_astronomical_clock.jpg/1920px-Lund_Cathedral_astronomical_clock.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Lund_Cathedral_astronomical_clock.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1920,
+   "file": "wc-89919575.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "clock",
+    "gold",
+    "lund",
+    "red",
+    "wheel"
+   ]
+  },
+  {
+   "id": "wc-80874872",
+   "source": "commons",
+   "title": "Lund, the cathedral, astronomical clock, detail-3",
+   "creator": "Dguendel",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Lund,_the_cathedral,_astronomical_clock,_detail-3.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Lund%2C_the_cathedral%2C_astronomical_clock%2C_detail-3.JPG/1920px-Lund%2C_the_cathedral%2C_astronomical_clock%2C_detail-3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Lund%2C_the_cathedral%2C_astronomical_clock%2C_detail-3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1280,
+   "file": "wc-80874872.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "clock",
+    "gold",
+    "lund",
+    "red",
+    "wheel"
+   ]
+  },
+  {
+   "id": "wc-80874834",
+   "source": "commons",
+   "title": "Lund, the cathedral, astronomical clock",
+   "creator": "Dguendel",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Lund,_the_cathedral,_astronomical_clock.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Lund%2C_the_cathedral%2C_astronomical_clock.JPG/1920px-Lund%2C_the_cathedral%2C_astronomical_clock.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Lund%2C_the_cathedral%2C_astronomical_clock.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1458,
+   "h": 2600,
+   "file": "wc-80874834.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "clock",
+    "gold",
+    "lund",
+    "red",
+    "wheel"
+   ]
+  },
+  {
+   "id": "wc-58712448",
+   "source": "commons",
+   "title": "Wells clock",
+   "creator": "DeFacto",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Wells_clock.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Wells_clock.jpg/1920px-Wells_clock.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Wells_clock.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2262,
+   "file": "wc-58712448.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "clock",
+    "gold",
+    "moon",
+    "wells",
+    "wheel"
+   ]
+  },
+  {
+   "id": "wc-185173278",
+   "source": "commons",
+   "title": "Padua, Palazzo della Ragione, frescos 6",
+   "creator": "Armin Kleiner",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Padua,_Palazzo_della_Ragione,_frescos_6.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Padua%2C_Palazzo_della_Ragione%2C_frescos_6.jpg/1920px-Padua%2C_Palazzo_della_Ragione%2C_frescos_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Padua%2C_Palazzo_della_Ragione%2C_frescos_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1606,
+   "file": "wc-185173278.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "fresco",
+    "padua",
+    "red"
+   ]
+  },
+  {
+   "id": "wc-185173290",
+   "source": "commons",
+   "title": "Padua, Palazzo della Ragione, frescos 12",
+   "creator": "Armin Kleiner",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Padua,_Palazzo_della_Ragione,_frescos_12.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Padua%2C_Palazzo_della_Ragione%2C_frescos_12.jpg/1920px-Padua%2C_Palazzo_della_Ragione%2C_frescos_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Padua%2C_Palazzo_della_Ragione%2C_frescos_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1280,
+   "file": "wc-185173290.jpg",
+   "focus": [
+    0.6,
+    0.3
+   ],
+   "tags": [
+    "blue",
+    "fresco",
+    "padua",
+    "red",
+    "sign:gemini",
+    "two",
+    "union"
+   ],
+   "note": "Padua Palazzo della Ragione: Gemini twins in a blue niche"
+  },
+  {
+   "id": "wc-185173308",
+   "source": "commons",
+   "title": "Padua, Palazzo della Ragione, frescos 15",
+   "creator": "Armin Kleiner",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Padua,_Palazzo_della_Ragione,_frescos_15.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Padua%2C_Palazzo_della_Ragione%2C_frescos_15.jpg/1920px-Padua%2C_Palazzo_della_Ragione%2C_frescos_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Padua%2C_Palazzo_della_Ragione%2C_frescos_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1538,
+   "file": "wc-185173308.jpg",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "tags": [
+    "blue",
+    "fresco",
+    "padua",
+    "red",
+    "sign:libra"
+   ]
+  },
+  {
+   "id": "wc-42661713",
+   "source": "commons",
+   "title": "Book of the Fixed Stars Auv0333 Orion",
+   "creator": "Abd al-Rahman al-Sufi",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Book_of_the_Fixed_Stars_Auv0333_Orion.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Book_of_the_Fixed_Stars_Auv0333_Orion.jpg/1920px-Book_of_the_Fixed_Stars_Auv0333_Orion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Book_of_the_Fixed_Stars_Auv0333_Orion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1576,
+   "h": 2600,
+   "file": "wc-42661713.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "constellation",
+    "fixed-stars",
+    "islamic",
+    "manuscript",
+    "red"
+   ]
+  },
+  {
+   "id": "wc-36183538",
+   "source": "commons",
+   "title": "Al Sufi - Book of Fixed Stars - Ursa Major (The Great Bear) - Bodleian Library - Marsh 144",
+   "creator": "Abd al-Rahman al-Sufi",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Al_Sufi_-_Book_of_Fixed_Stars_-_Ursa_Major_(The_Great_Bear)_-_Bodleian_Library_-_Marsh_144.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Al_Sufi_-_Book_of_Fixed_Stars_-_Ursa_Major_%28The_Great_Bear%29_-_Bodleian_Library_-_Marsh_144.jpg/1920px-Al_Sufi_-_Book_of_Fixed_Stars_-_Ursa_Major_%28The_Great_Bear%29_-_Bodleian_Library_-_Marsh_144.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Al_Sufi_-_Book_of_Fixed_Stars_-_Ursa_Major_%28The_Great_Bear%29_-_Bodleian_Library_-_Marsh_144.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1754,
+   "h": 2600,
+   "file": "wc-36183538.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "constellation",
+    "fixed-stars",
+    "islamic",
+    "manuscript",
+    "red"
+   ]
+  },
+  {
+   "id": "wc-185050772",
+   "source": "commons",
+   "title": "Kitab al-Bulhan, Leo",
+   "creator": "Abd al-Ḥasan Al-Iṣfāhānī",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Kitab_al-Bulhan,_Leo.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Kitab_al-Bulhan%2C_Leo.jpg/1920px-Kitab_al-Bulhan%2C_Leo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Kitab_al-Bulhan%2C_Leo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1715,
+   "h": 2600,
+   "file": "wc-185050772.jpg",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "tags": [
+    "blue",
+    "bulhan",
+    "colour",
+    "gold",
+    "islamic",
+    "manuscript",
+    "sign:leo",
+    "sun"
+   ],
+   "note": "Kitab al-Bulhan Leo: sun-faced figure riding the lion in a lapis roundel"
+  },
+  {
+   "id": "wc-199340177",
+   "source": "commons",
+   "title": "Gemini, Folio 84r, Kitab al-Bulhan (Bodleian Library, Oxford, Ms. Or. 133)",
+   "creator": "First half of 13th century",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Gemini,_Folio_84r,_Kitab_al-Bulhan_(Bodleian_Library,_Oxford,_Ms._Or._133).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Gemini%2C_Folio_84r%2C_Kitab_al-Bulhan_%28Bodleian_Library%2C_Oxford%2C_Ms._Or._133%29.jpg/1920px-Gemini%2C_Folio_84r%2C_Kitab_al-Bulhan_%28Bodleian_Library%2C_Oxford%2C_Ms._Or._133%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Gemini%2C_Folio_84r%2C_Kitab_al-Bulhan_%28Bodleian_Library%2C_Oxford%2C_Ms._Or._133%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1744,
+   "h": 2600,
+   "file": "wc-199340177.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "bulhan",
+    "colour",
+    "islamic",
+    "manuscript",
+    "sign:gemini",
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-199340034",
+   "source": "commons",
+   "title": "Virgo, folio 87r. Kitab al-Bulhan (Bodleian Library, Oxford, Ms. Or. 133)",
+   "creator": "First half of 13th century",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Virgo,_folio_87r._Kitab_al-Bulhan_(Bodleian_Library,_Oxford,_Ms._Or._133).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Virgo%2C_folio_87r._Kitab_al-Bulhan_%28Bodleian_Library%2C_Oxford%2C_Ms._Or._133%29.jpg/1920px-Virgo%2C_folio_87r._Kitab_al-Bulhan_%28Bodleian_Library%2C_Oxford%2C_Ms._Or._133%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Virgo%2C_folio_87r._Kitab_al-Bulhan_%28Bodleian_Library%2C_Oxford%2C_Ms._Or._133%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1751,
+   "h": 2600,
+   "file": "wc-199340034.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "bulhan",
+    "colour",
+    "islamic",
+    "manuscript",
+    "sign:virgo"
+   ]
+  },
+  {
+   "id": "wc-199340033",
+   "source": "commons",
+   "title": "Aquarius, folio 91v. Kitab al-Bulhan (Bodleian Library, Oxford, Ms. Or. 133)",
+   "creator": "First half of 13th century",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Aquarius,_folio_91v._Kitab_al-Bulhan_(Bodleian_Library,_Oxford,_Ms._Or._133).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Aquarius%2C_folio_91v._Kitab_al-Bulhan_%28Bodleian_Library%2C_Oxford%2C_Ms._Or._133%29.jpg/1920px-Aquarius%2C_folio_91v._Kitab_al-Bulhan_%28Bodleian_Library%2C_Oxford%2C_Ms._Or._133%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Aquarius%2C_folio_91v._Kitab_al-Bulhan_%28Bodleian_Library%2C_Oxford%2C_Ms._Or._133%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1782,
+   "h": 2600,
+   "file": "wc-199340033.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "bulhan",
+    "colour",
+    "islamic",
+    "manuscript",
+    "sign:aquarius"
+   ]
+  },
+  {
+   "id": "wc-65624205",
+   "source": "commons",
+   "title": "October-Scorpio - De natuurkunde van het geheelal by Gheraert van Lienhout - part of Der naturen bloeme - KB KA 16 - 019r a",
+   "creator": "Jacob van Maerlant",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:October-Scorpio_-_De_natuurkunde_van_het_geheelal_by_Gheraert_van_Lienhout_-_part_of_Der_naturen_bloeme_-_KB_KA_16_-_019r_a.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/October-Scorpio_-_De_natuurkunde_van_het_geheelal_by_Gheraert_van_Lienhout_-_part_of_Der_naturen_bloeme_-_KB_KA_16_-_019r_a.jpg/1920px-October-Scorpio_-_De_natuurkunde_van_het_geheelal_by_Gheraert_van_Lienhout_-_part_of_Der_naturen_bloeme_-_KB_KA_16_-_019r_a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/October-Scorpio_-_De_natuurkunde_van_het_geheelal_by_Gheraert_van_Lienhout_-_part_of_Der_naturen_bloeme_-_KB_KA_16_-_019r_a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1279,
+   "file": "wc-65624205.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "gold",
+    "manuscript",
+    "sign:scorpio"
+   ]
+  },
+  {
+   "id": "wc-66059771",
+   "source": "commons",
+   "title": "October - Scorpio - Book of hours Simon de Varie - KB 74 G37a - 097r det randv 2",
+   "creator": "Master of Jean Rolin II",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:October_-_Scorpio_-_Book_of_hours_Simon_de_Varie_-_KB_74_G37a_-_097r_det_randv_2.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/October_-_Scorpio_-_Book_of_hours_Simon_de_Varie_-_KB_74_G37a_-_097r_det_randv_2.jpg/1920px-October_-_Scorpio_-_Book_of_hours_Simon_de_Varie_-_KB_74_G37a_-_097r_det_randv_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/October_-_Scorpio_-_Book_of_hours_Simon_de_Varie_-_KB_74_G37a_-_097r_det_randv_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1696,
+   "h": 2600,
+   "file": "wc-66059771.jpg",
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "tags": [
+    "book-of-hours",
+    "colour",
+    "manuscript",
+    "sign:scorpio"
+   ]
+  },
+  {
+   "id": "wc-28746362",
+   "source": "commons",
+   "title": "Palazzo schifanoia, salone dei mesi, 03 marzo (f. del cossa), ariete 03",
+   "creator": "Sailko",
+   "license": "CC BY-SA 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Palazzo_schifanoia,_salone_dei_mesi,_03_marzo_(f._del_cossa),_ariete_03.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Palazzo_schifanoia%2C_salone_dei_mesi%2C_03_marzo_%28f._del_cossa%29%2C_ariete_03.JPG/1920px-Palazzo_schifanoia%2C_salone_dei_mesi%2C_03_marzo_%28f._del_cossa%29%2C_ariete_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Palazzo_schifanoia%2C_salone_dei_mesi%2C_03_marzo_%28f._del_cossa%29%2C_ariete_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1344,
+   "file": "wc-28746362.jpg",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "tags": [
+    "fresco",
+    "red",
+    "schifanoia",
+    "sign:aries"
+   ],
+   "note": "Schifanoia March (Cossa): woman in red above the ram"
+  },
+  {
+   "id": "wc-66059721",
+   "source": "commons",
+   "title": "March - Aries - Book of hours Simon de Varie - KB 74 G37a - 090r det randv 2",
+   "creator": "Master of Jean Rolin II",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:March_-_Aries_-_Book_of_hours_Simon_de_Varie_-_KB_74_G37a_-_090r_det_randv_2.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/March_-_Aries_-_Book_of_hours_Simon_de_Varie_-_KB_74_G37a_-_090r_det_randv_2.jpg/1920px-March_-_Aries_-_Book_of_hours_Simon_de_Varie_-_KB_74_G37a_-_090r_det_randv_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/March_-_Aries_-_Book_of_hours_Simon_de_Varie_-_KB_74_G37a_-_090r_det_randv_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1696,
+   "h": 2600,
+   "file": "wc-66059721.jpg",
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "tags": [
+    "book-of-hours",
+    "colour",
+    "manuscript",
+    "sign:aries"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,468 @@
+{
+ "id": "a-dead",
+ "option": "A",
+ "title": "Dating apps are dead",
+ "caption": "They promised love and gave us a feed of faces. Chart first. Face last. Align is in beta.",
+ "bpm": 126,
+ "music": {
+  "key": "F#m",
+  "prog": "dark",
+  "drop": "four",
+  "seed": 3
+ },
+ "cover": 6.2,
+ "shots": [
+  {
+   "k": "words",
+   "s": 2.6,
+   "m": "silent",
+   "words": [
+    "are",
+    "you",
+    "ready?"
+   ],
+   "at": [
+    0,
+    0,
+    1.6
+   ],
+   "mode": "build",
+   "color": "bone",
+   "glow": false,
+   "size": 50,
+   "weight": 600,
+   "ticks": false
+  },
+  {
+   "k": "flash",
+   "b": 1,
+   "m": "build",
+   "imgs": [
+    "@sky-red",
+    "@aura-light",
+    "@nebula~2",
+    "@dead-feeds"
+   ]
+  },
+  {
+   "k": "paper",
+   "b": 5,
+   "words": [
+    "dating",
+    "apps",
+    "are",
+    "dead"
+   ],
+   "at": [
+    0.5,
+    0.9,
+    2.5,
+    3
+   ],
+   "hi": [
+    null,
+    null,
+    null,
+    "red"
+   ],
+   "hiAt": 4,
+   "size": 52
+  },
+  {
+   "k": "giant",
+   "b": 2,
+   "text": "DEAD",
+   "step": 0.275,
+   "stages": [
+    {
+     "b": 0,
+     "bg": "red",
+     "fg": "black"
+    },
+    {
+     "b": 1.3,
+     "bg": "red",
+     "fg": "lilac"
+    }
+   ],
+   "shake": 30
+  },
+  {
+   "k": "words",
+   "b": 2,
+   "words": [
+    "they",
+    "promised"
+   ],
+   "at": [
+    0,
+    0.5
+   ],
+   "mode": "build"
+  },
+  {
+   "k": "image",
+   "b": 3,
+   "img": "@sky-red/ov-ffe6ab5e-e943-431f-85e8-5928d6c5bf84",
+   "grade": "red",
+   "gradeA": 0.25,
+   "words": [
+    "love"
+   ],
+   "at": [
+    0
+   ],
+   "size": 70,
+   "over": "@clip/rose-bloom-timelapse",
+   "overKey": true,
+   "overAt": 0,
+   "overIn": 0.01,
+   "overZoom": 0.78,
+   "overY": 0.58,
+   "z0": 1.12,
+   "z1": 1.0,
+   "overFilter": "hue-rotate(16deg) saturate(1.2) contrast(1.08)",
+   "y": 0.2,
+   "color": "bone",
+   "glow": "pink"
+  },
+  {
+   "k": "words",
+   "b": 2,
+   "words": [
+    "but",
+    "made",
+    "us"
+   ],
+   "at": [
+    0,
+    0.5,
+    1
+   ],
+   "mode": "build"
+  },
+  {
+   "k": "wall",
+   "b": 2,
+   "text": "SWIPE",
+   "rows": 5,
+   "every": 0.75,
+   "schemes": [
+    [
+     "red",
+     "black"
+    ],
+    [
+     "red",
+     "lilac"
+    ],
+    [
+     "black",
+     "red"
+    ],
+    [
+     "lilac",
+     "black"
+    ]
+   ]
+  },
+  {
+   "k": "image",
+   "b": 4,
+   "img": "@sky-red/ov-ffe6ab5e-e943-431f-85e8-5928d6c5bf84",
+   "grade": "red",
+   "gradeA": 0.25,
+   "big": {
+    "text": "SWIPE",
+    "color": "lilac",
+    "h": 0.12
+   },
+   "burn": true,
+   "burnAt": 0.8,
+   "burnB": 4.5,
+   "sfx": [
+    {
+     "k": "burn",
+     "b": 1,
+     "v": 3
+    }
+   ],
+   "over": "@clip/rose-bloom-timelapse",
+   "overAt": 0,
+   "overIn": 0.01,
+   "overBlend": "screen",
+   "overKey": true,
+   "overZoom": 0.78,
+   "overY": 0.58,
+   "z0": 1.12,
+   "z1": 1.0,
+   "overClipStart": 1.43,
+   "overFilter": "hue-rotate(16deg) saturate(1.2) contrast(1.08)"
+  },
+  {
+   "k": "fontcycle",
+   "b": 4,
+   "pre": "our",
+   "word": "Souls",
+   "post": "got",
+   "settle": 2.5,
+   "postAt": 3,
+   "size": 170
+  },
+  {
+   "k": "words",
+   "b": 2,
+   "words": [
+    "JUDGED",
+    "by"
+   ],
+   "at": [
+    0,
+    1
+   ],
+   "mode": "build",
+   "lines": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "fonts": [
+    "anton",
+    "inter"
+   ],
+   "sizes": [
+    190,
+    48
+   ],
+   "colors": [
+    "red",
+    "pink"
+   ],
+   "lh": 170,
+   "glow": "red"
+  },
+  {
+   "k": "wall",
+   "b": 3,
+   "text": "FACES",
+   "rows": 5,
+   "every": 1,
+   "schemes": [
+    [
+     "red",
+     "pink"
+    ],
+    [
+     "black",
+     "bone"
+    ],
+    [
+     "black",
+     "bone"
+    ]
+   ],
+   "cut": {
+    "img": "@hands-eyes#eye",
+    "at": 0.8,
+    "w": 0.86,
+    "ratio": 0.4
+   }
+  },
+  {
+   "k": "giant",
+   "b": 1.5,
+   "text": "FAKE",
+   "step": 0.206,
+   "stages": [
+    {
+     "b": 0,
+     "bg": "black",
+     "fg": "#ff5a1f"
+    }
+   ],
+   "margin": 40,
+   "top": 200
+  },
+  {
+   "k": "words",
+   "b": 3,
+   "words": [
+    "endless",
+    "swiping",
+    "left",
+    "us",
+    "empty"
+   ],
+   "at": [
+    0,
+    0.6,
+    1.2,
+    1.8,
+    2.4
+   ],
+   "img": "@clip/vhs-static",
+   "filter": "brightness(0.35) contrast(1.3)",
+   "size": 64
+  },
+  {
+   "k": "crack",
+   "b": 2,
+   "m": "break",
+   "sfx": "glitch"
+  },
+  {
+   "k": "mark",
+   "b": 5,
+   "words": [
+    "remember",
+    "why",
+    "you",
+    "came",
+    "here"
+   ],
+   "at": [
+    2,
+    2.4,
+    3.2,
+    3.5,
+    3.8
+   ],
+   "mode": "build",
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3,
+     4
+    ]
+   ],
+   "lh": 70,
+   "wy": 0.72,
+   "size": 50
+  },
+  {
+   "k": "words",
+   "b": 2,
+   "m": "riser",
+   "words": [
+    "to",
+    "be"
+   ],
+   "at": [
+    0,
+    1
+   ],
+   "xs": [
+    -0.15,
+    0.15
+   ],
+   "size": 80
+  },
+  {
+   "k": "montage",
+   "b": 8,
+   "m": "drop",
+   "word": "KNOWN",
+   "every": 0.5,
+   "size": 120,
+   "sfx": "boom",
+   "imgs": [
+    "@nebula#heart",
+    "@lovers/wc-38827275",
+    "@atlas#sign:gemini",
+    "@wild#horses",
+    "@hands-eyes/met-16606",
+    "@clip/eclipse-diamond-ring",
+    "@souls",
+    "@galaxy#two",
+    "@clip/aurora-magenta",
+    "@nebula#rose",
+    "@hands-eyes/wc-836238",
+    "@mystic#tarot",
+    "@cosmos-paint",
+    "@clip/fireworks-red-peony",
+    "@zodiac-art",
+    "@clip/murmuration-dusk"
+   ]
+  },
+  {
+   "k": "stack",
+   "b": 11,
+   "bg": "spark",
+   "step": 0.5,
+   "foot": "align · join the beta",
+   "pages": [
+    {
+     "lines": [
+      "CHART",
+      "FIRST",
+      "FACE",
+      "LAST"
+     ],
+     "hold": 1
+    },
+    {
+     "lines": [
+      "SOULS",
+      "NOT",
+      "SWIPES"
+     ],
+     "hold": 1
+    },
+    {
+     "lines": [
+      "MORE",
+      "STARS",
+      "LESS",
+      "SCROLL"
+     ],
+     "hold": 1
+    },
+    {
+     "lines": [
+      "FEEL",
+      "ALIGNED",
+      "AGAIN"
+     ],
+     "hold": 1
+    }
+   ]
+  },
+  {
+   "k": "cta",
+   "s": 3.6,
+   "m": "outro",
+   "line": "Chart first. Face last.",
+   "foot": "A NEW DECK EVERY NIGHT",
+   "sfx": "chime"
+  },
+  {
+   "k": "words",
+   "s": 1.4,
+   "m": "silent",
+   "words": [
+    "are",
+    "you",
+    "ready?"
+   ],
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "mode": "build",
+   "color": "bone",
+   "glow": false,
+   "size": 50,
+   "weight": 600,
+   "ticks": false,
+   "punch": false
+  }
+ ]
+}

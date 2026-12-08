@@ -1,0 +1,1180 @@
+{
+ "pool": "cosmos-paint",
+ "images": [
+  {
+   "id": "wc-21856227",
+   "source": "commons",
+   "title": "Vincent van Gogh - Starry Night - Google Art Project",
+   "creator": "Vincent van Gogh",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1920px-Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1483,
+   "file": "wc-21856227.jpg",
+   "focus": [
+    0.4,
+    0.4
+   ],
+   "tags": [
+    "blue",
+    "gold",
+    "night",
+    "stars",
+    "vangogh"
+   ],
+   "note": "Van Gogh The Starry Night — swirling sky, cypress"
+  },
+  {
+   "id": "wc-22493417",
+   "source": "commons",
+   "title": "Van Gogh - Starry Night - Google Art Project-x1-y0",
+   "creator": "Vincent van Gogh",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project-x1-y0.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Van_Gogh_-_Starry_Night_-_Google_Art_Project-x1-y0.jpg/1920px-Van_Gogh_-_Starry_Night_-_Google_Art_Project-x1-y0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Van_Gogh_-_Starry_Night_-_Google_Art_Project-x1-y0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1302,
+   "h": 2600,
+   "file": "wc-22493417.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "gold",
+    "moon",
+    "night",
+    "stars",
+    "vangogh"
+   ],
+   "note": "Starry Night detail: crescent moon tile, vertical"
+  },
+  {
+   "id": "wc-142141",
+   "source": "commons",
+   "title": "Starry Night Over the Rhone",
+   "creator": "Vincent van Gogh",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Starry_Night_Over_the_Rhone.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Starry_Night_Over_the_Rhone.jpg/1920px-Starry_Night_Over_the_Rhone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Starry_Night_Over_the_Rhone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1488,
+   "file": "wc-142141.jpg",
+   "focus": [
+    0.6,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "gold",
+    "night",
+    "stars",
+    "two",
+    "vangogh"
+   ]
+  },
+  {
+   "id": "wc-54925778",
+   "source": "commons",
+   "title": "Vincent van Gogh (1853-1890) Caféterras bij nacht (place du Forum) Kröller-Müller Museum Otterlo 23-8-2016 13-35-40",
+   "creator": "Vincent van Gogh",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_(1853-1890)_Caf%C3%A9terras_bij_nacht_(place_du_Forum)_Kr%C3%B6ller-M%C3%BCller_Museum_Otterlo_23-8-2016_13-35-40.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Vincent_van_Gogh_%281853-1890%29_Caf%C3%A9terras_bij_nacht_%28place_du_Forum%29_Kr%C3%B6ller-M%C3%BCller_Museum_Otterlo_23-8-2016_13-35-40.JPG/1920px-Vincent_van_Gogh_%281853-1890%29_Caf%C3%A9terras_bij_nacht_%28place_du_Forum%29_Kr%C3%B6ller-M%C3%BCller_Museum_Otterlo_23-8-2016_13-35-40.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Vincent_van_Gogh_%281853-1890%29_Caf%C3%A9terras_bij_nacht_%28place_du_Forum%29_Kr%C3%B6ller-M%C3%BCller_Museum_Otterlo_23-8-2016_13-35-40.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2392,
+   "file": "wc-54925778.jpg",
+   "focus": [
+    0.45,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "gold",
+    "night",
+    "stars",
+    "vangogh"
+   ]
+  },
+  {
+   "id": "wc-37633934",
+   "source": "commons",
+   "title": "'Starry Night' by Edvard Munch, 1893, Getty Center",
+   "creator": "Edvard Munch",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:%27Starry_Night%27_by_Edvard_Munch,_1893,_Getty_Center.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/%27Starry_Night%27_by_Edvard_Munch%2C_1893%2C_Getty_Center.JPG/1920px-%27Starry_Night%27_by_Edvard_Munch%2C_1893%2C_Getty_Center.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/%27Starry_Night%27_by_Edvard_Munch%2C_1893%2C_Getty_Center.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1847,
+   "file": "wc-37633934.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "dark",
+    "munch",
+    "night",
+    "stars"
+   ]
+  },
+  {
+   "id": "wc-14618493",
+   "source": "commons",
+   "title": "Starry Night by Jean-François Millet",
+   "creator": "Jean-François Millet",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Starry_Night_by_Jean-Fran%C3%A7ois_Millet.jpeg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Starry_Night_by_Jean-Fran%C3%A7ois_Millet.jpeg/1920px-Starry_Night_by_Jean-Fran%C3%A7ois_Millet.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Starry_Night_by_Jean-Fran%C3%A7ois_Millet.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1543,
+   "file": "wc-14618493.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "dark",
+    "millet",
+    "night",
+    "stars"
+   ]
+  },
+  {
+   "id": "wc-54262282",
+   "source": "commons",
+   "title": "Moonlit Night (Aivazovsky)",
+   "creator": "Ivan Aivazovsky",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Moonlit_Night_(Aivazovsky).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Moonlit_Night_%28Aivazovsky%29.jpg/1920px-Moonlit_Night_%28Aivazovsky%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Moonlit_Night_%28Aivazovsky%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1475,
+   "file": "wc-54262282.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "aivazovsky",
+    "moon",
+    "night",
+    "sea"
+   ]
+  },
+  {
+   "id": "wc-134370761",
+   "source": "commons",
+   "title": "Steamship on a moonlit night (by Ivan Aivazovsky)",
+   "creator": "Ivan Aivazovsky",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Steamship_on_a_moonlit_night_(by_Ivan_Aivazovsky).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Steamship_on_a_moonlit_night_%28by_Ivan_Aivazovsky%29.jpg/1920px-Steamship_on_a_moonlit_night_%28by_Ivan_Aivazovsky%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Steamship_on_a_moonlit_night_%28by_Ivan_Aivazovsky%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1288,
+   "file": "wc-134370761.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "aivazovsky",
+    "moon",
+    "night",
+    "sea"
+   ]
+  },
+  {
+   "id": "wc-53556767",
+   "source": "commons",
+   "title": "Storm at Sea on a Moonlit Night (Aivazovsky)",
+   "creator": "Ivan Aivazovsky",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Storm_at_Sea_on_a_Moonlit_Night_(Aivazovsky).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Storm_at_Sea_on_a_Moonlit_Night_%28Aivazovsky%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Storm_at_Sea_on_a_Moonlit_Night_%28Aivazovsky%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1694,
+   "h": 1200,
+   "file": "wc-53556767.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "aivazovsky",
+    "moon",
+    "night",
+    "sea",
+    "storm"
+   ]
+  },
+  {
+   "id": "wc-123174451",
+   "source": "commons",
+   "title": "Ivan Konstantinovich Aivazovsky - Passing Ship on a Moonlit Night",
+   "creator": "Ivan Aivazovsky",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Ivan_Konstantinovich_Aivazovsky_-_Passing_Ship_on_a_Moonlit_Night.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Ivan_Konstantinovich_Aivazovsky_-_Passing_Ship_on_a_Moonlit_Night.jpg/1920px-Ivan_Konstantinovich_Aivazovsky_-_Passing_Ship_on_a_Moonlit_Night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Ivan_Konstantinovich_Aivazovsky_-_Passing_Ship_on_a_Moonlit_Night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1468,
+   "file": "wc-123174451.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "aivazovsky",
+    "moon",
+    "night",
+    "sea",
+    "storm"
+   ]
+  },
+  {
+   "id": "wc-110220226",
+   "source": "commons",
+   "title": "Moonlit Night - Ivan Aivazovsky - Golestan Palace",
+   "creator": "Ivan Aivazovsky",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Moonlit_Night_-_Ivan_Aivazovsky_-_Golestan_Palace.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Moonlit_Night_-_Ivan_Aivazovsky_-_Golestan_Palace.jpg/1920px-Moonlit_Night_-_Ivan_Aivazovsky_-_Golestan_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Moonlit_Night_-_Ivan_Aivazovsky_-_Golestan_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1274,
+   "file": "wc-110220226.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "aivazovsky",
+    "moon",
+    "night",
+    "sea"
+   ]
+  },
+  {
+   "id": "wc-132494673",
+   "source": "commons",
+   "title": "A Moonlit Night on the Crimean Coast)",
+   "creator": "Ivan Aivazovsky",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:A_Moonlit_Night_on_the_Crimean_Coast).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/A_Moonlit_Night_on_the_Crimean_Coast%29.jpg/1920px-A_Moonlit_Night_on_the_Crimean_Coast%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/A_Moonlit_Night_on_the_Crimean_Coast%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1327,
+   "file": "wc-132494673.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "aivazovsky",
+    "moon",
+    "night",
+    "sea"
+   ]
+  },
+  {
+   "id": "wc-15594309",
+   "source": "commons",
+   "title": "Aivazovsky. Moon over Odessa",
+   "creator": "Ivan Aivazovsky",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Aivazovsky._Moon_over_Odessa.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Aivazovsky._Moon_over_Odessa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Aivazovsky._Moon_over_Odessa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1918,
+   "h": 1200,
+   "file": "wc-15594309.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "aivazovsky",
+    "moon",
+    "night",
+    "sea"
+   ]
+  },
+  {
+   "id": "wc-48442758",
+   "source": "commons",
+   "title": "Ivan Aivazovsky Segelschiff auf hoher See bei Mondschein 1840er",
+   "creator": "Ivan Aivazovsky",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Ivan_Aivazovsky_Segelschiff_auf_hoher_See_bei_Mondschein_1840er.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Ivan_Aivazovsky_Segelschiff_auf_hoher_See_bei_Mondschein_1840er.jpg/1920px-Ivan_Aivazovsky_Segelschiff_auf_hoher_See_bei_Mondschein_1840er.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Ivan_Aivazovsky_Segelschiff_auf_hoher_See_bei_Mondschein_1840er.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2446,
+   "file": "wc-48442758.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "aivazovsky",
+    "moon",
+    "night",
+    "sea"
+   ],
+   "note": "Aivazovsky ship under a full moon, vertical canvas"
+  },
+  {
+   "id": "wc-92037890",
+   "source": "commons",
+   "title": "Иван К. Айвазовский - Морской пейзаж с полной луной (1857)",
+   "creator": "Ivan Aivazovsky",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%B2%D0%B0%D0%BD_%D0%9A._%D0%90%D0%B9%D0%B2%D0%B0%D0%B7%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_-_%D0%9C%D0%BE%D1%80%D1%81%D0%BA%D0%BE%D0%B9_%D0%BF%D0%B5%D0%B9%D0%B7%D0%B0%D0%B6_%D1%81_%D0%BF%D0%BE%D0%BB%D0%BD%D0%BE%D0%B9_%D0%BB%D1%83%D0%BD%D0%BE%D0%B9_(1857).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/%D0%98%D0%B2%D0%B0%D0%BD_%D0%9A._%D0%90%D0%B9%D0%B2%D0%B0%D0%B7%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_-_%D0%9C%D0%BE%D1%80%D1%81%D0%BA%D0%BE%D0%B9_%D0%BF%D0%B5%D0%B9%D0%B7%D0%B0%D0%B6_%D1%81_%D0%BF%D0%BE%D0%BB%D0%BD%D0%BE%D0%B9_%D0%BB%D1%83%D0%BD%D0%BE%D0%B9_%281857%29.jpg/1920px-%D0%98%D0%B2%D0%B0%D0%BD_%D0%9A._%D0%90%D0%B9%D0%B2%D0%B0%D0%B7%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_-_%D0%9C%D0%BE%D1%80%D1%81%D0%BA%D0%BE%D0%B9_%D0%BF%D0%B5%D0%B9%D0%B7%D0%B0%D0%B6_%D1%81_%D0%BF%D0%BE%D0%BB%D0%BD%D0%BE%D0%B9_%D0%BB%D1%83%D0%BD%D0%BE%D0%B9_%281857%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/%D0%98%D0%B2%D0%B0%D0%BD_%D0%9A._%D0%90%D0%B9%D0%B2%D0%B0%D0%B7%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_-_%D0%9C%D0%BE%D1%80%D1%81%D0%BA%D0%BE%D0%B9_%D0%BF%D0%B5%D0%B9%D0%B7%D0%B0%D0%B6_%D1%81_%D0%BF%D0%BE%D0%BB%D0%BD%D0%BE%D0%B9_%D0%BB%D1%83%D0%BD%D0%BE%D0%B9_%281857%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1280,
+   "file": "wc-92037890.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "aivazovsky",
+    "moon",
+    "night",
+    "sea"
+   ]
+  },
+  {
+   "id": "wc-13290421",
+   "source": "commons",
+   "title": "Caspar David Friedrich - Mondaufgang am Meer - Google Art Project",
+   "creator": "Caspar David Friedrich",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Mondaufgang_am_Meer_-_Google_Art_Project.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Caspar_David_Friedrich_-_Mondaufgang_am_Meer_-_Google_Art_Project.jpg/1920px-Caspar_David_Friedrich_-_Mondaufgang_am_Meer_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Caspar_David_Friedrich_-_Mondaufgang_am_Meer_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1469,
+   "file": "wc-13290421.jpg",
+   "focus": [
+    0.45,
+    0.5
+   ],
+   "tags": [
+    "contemplation",
+    "friedrich",
+    "moon",
+    "sea",
+    "two"
+   ],
+   "note": "Friedrich Moonrise by the Sea: figures watching the moon rise — waiting to align"
+  },
+  {
+   "id": "wc-151079",
+   "source": "commons",
+   "title": "Caspar David Friedrich - Mondaufgang über dem Meer",
+   "creator": "Caspar David Friedrich",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Mondaufgang_%C3%BCber_dem_Meer.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Caspar_David_Friedrich_-_Mondaufgang_%C3%BCber_dem_Meer.jpg/1920px-Caspar_David_Friedrich_-_Mondaufgang_%C3%BCber_dem_Meer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Caspar_David_Friedrich_-_Mondaufgang_%C3%BCber_dem_Meer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1538,
+   "file": "wc-151079.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "contemplation",
+    "friedrich",
+    "moon",
+    "sea",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-4797668",
+   "source": "commons",
+   "title": "Mondaufgang-am-meer-1822",
+   "creator": "Caspar David Friedrich",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Mondaufgang-am-meer-1822.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Mondaufgang-am-meer-1822.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Mondaufgang-am-meer-1822.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1505,
+   "h": 1114,
+   "file": "wc-4797668.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "contemplation",
+    "friedrich",
+    "moon",
+    "pink",
+    "sea",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-191019139",
+   "source": "commons",
+   "title": "0818Ha. Kuindzhi A.I. Moonlit Night, 1890-е",
+   "creator": "Arkhip Kuindzhi",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:0818Ha._Kuindzhi_A.I._Moonlit_Night,_1890-%D0%B5.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/0818Ha._Kuindzhi_A.I._Moonlit_Night%2C_1890-%D0%B5.jpg/1920px-0818Ha._Kuindzhi_A.I._Moonlit_Night%2C_1890-%D0%B5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/0818Ha._Kuindzhi_A.I._Moonlit_Night%2C_1890-%D0%B5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1062,
+   "file": "wc-191019139.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "dark",
+    "kuindzhi",
+    "moon",
+    "night"
+   ]
+  },
+  {
+   "id": "wc-191597711",
+   "source": "commons",
+   "title": "0843Ha. Kuindzhi A.I. Elbrus. Moonlit Night, 1890-1895",
+   "creator": "Arkhip Kuindzhi",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:0843Ha._Kuindzhi_A.I._Elbrus._Moonlit_Night,_1890-1895.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/0843Ha._Kuindzhi_A.I._Elbrus._Moonlit_Night%2C_1890-1895.jpg/1920px-0843Ha._Kuindzhi_A.I._Elbrus._Moonlit_Night%2C_1890-1895.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/0843Ha._Kuindzhi_A.I._Elbrus._Moonlit_Night%2C_1890-1895.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1268,
+   "file": "wc-191597711.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "dark",
+    "green",
+    "kuindzhi",
+    "moon",
+    "night"
+   ],
+   "note": "Kuindzhi Elbrus by moonlight — ghost-green peak on black"
+  },
+  {
+   "id": "wc-167482106",
+   "source": "commons",
+   "title": "Hilma af Klint — The Ten Largest — Number 1 Childhood",
+   "creator": "Gsimonov",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_%E2%80%94_The_Ten_Largest_%E2%80%94_Number_1_Childhood.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Hilma_af_Klint_%E2%80%94_The_Ten_Largest_%E2%80%94_Number_1_Childhood.jpg/1920px-Hilma_af_Klint_%E2%80%94_The_Ten_Largest_%E2%80%94_Number_1_Childhood.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Hilma_af_Klint_%E2%80%94_The_Ten_Largest_%E2%80%94_Number_1_Childhood.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1892,
+   "h": 2600,
+   "file": "wc-167482106.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "abstract",
+    "blue",
+    "colour",
+    "hilmaafklint",
+    "orange",
+    "spiritual",
+    "ten-largest"
+   ]
+  },
+  {
+   "id": "wc-167482115",
+   "source": "commons",
+   "title": "Hilma af Klint — The Ten Largest — Number 3 Youth",
+   "creator": "Gsimonov",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_%E2%80%94_The_Ten_Largest_%E2%80%94_Number_3_Youth.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Hilma_af_Klint_%E2%80%94_The_Ten_Largest_%E2%80%94_Number_3_Youth.jpg/1920px-Hilma_af_Klint_%E2%80%94_The_Ten_Largest_%E2%80%94_Number_3_Youth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Hilma_af_Klint_%E2%80%94_The_Ten_Largest_%E2%80%94_Number_3_Youth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1837,
+   "h": 2600,
+   "file": "wc-167482115.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "abstract",
+    "blue",
+    "colour",
+    "hilmaafklint",
+    "orange",
+    "spiritual",
+    "ten-largest"
+   ]
+  },
+  {
+   "id": "wc-167482131",
+   "source": "commons",
+   "title": "Hilma af Klint — The Ten Largest — Number 7 Adulthood",
+   "creator": "Gsimonov",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_%E2%80%94_The_Ten_Largest_%E2%80%94_Number_7_Adulthood.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Hilma_af_Klint_%E2%80%94_The_Ten_Largest_%E2%80%94_Number_7_Adulthood.jpg/1920px-Hilma_af_Klint_%E2%80%94_The_Ten_Largest_%E2%80%94_Number_7_Adulthood.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Hilma_af_Klint_%E2%80%94_The_Ten_Largest_%E2%80%94_Number_7_Adulthood.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2590,
+   "file": "wc-167482131.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "abstract",
+    "colour",
+    "hilmaafklint",
+    "spiritual",
+    "ten-largest"
+   ]
+  },
+  {
+   "id": "wc-167482126",
+   "source": "commons",
+   "title": "Hilma af Klint — The Ten Largest — Number 6 Adulthood",
+   "creator": "Gsimonov",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_%E2%80%94_The_Ten_Largest_%E2%80%94_Number_6_Adulthood.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Hilma_af_Klint_%E2%80%94_The_Ten_Largest_%E2%80%94_Number_6_Adulthood.jpg/1920px-Hilma_af_Klint_%E2%80%94_The_Ten_Largest_%E2%80%94_Number_6_Adulthood.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Hilma_af_Klint_%E2%80%94_The_Ten_Largest_%E2%80%94_Number_6_Adulthood.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1766,
+   "h": 2600,
+   "file": "wc-167482126.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "abstract",
+    "colour",
+    "hilmaafklint",
+    "spiritual",
+    "ten-largest"
+   ]
+  },
+  {
+   "id": "wc-79024200",
+   "source": "commons",
+   "title": "Hilma af Klint - Altarpiece No. 2 (13916)",
+   "creator": "Rhododendrites",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_Altarpiece_No._2_(13916).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Hilma_af_Klint_-_Altarpiece_No._2_%2813916%29.jpg/1920px-Hilma_af_Klint_-_Altarpiece_No._2_%2813916%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Hilma_af_Klint_-_Altarpiece_No._2_%2813916%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2555,
+   "file": "wc-79024200.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "altarpiece",
+    "dark",
+    "gold",
+    "hilmaafklint",
+    "spiritual",
+    "sun"
+   ]
+  },
+  {
+   "id": "wc-79024199",
+   "source": "commons",
+   "title": "Hilma af Klint - Altarpiece No. 1 Group X (13919)",
+   "creator": "Rhododendrites",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_Altarpiece_No._1_Group_X_(13919).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Hilma_af_Klint_-_Altarpiece_No._1_Group_X_%2813919%29.jpg/1920px-Hilma_af_Klint_-_Altarpiece_No._1_Group_X_%2813919%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Hilma_af_Klint_-_Altarpiece_No._1_Group_X_%2813919%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2548,
+   "file": "wc-79024199.jpg",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "tags": [
+    "altarpiece",
+    "dark",
+    "gold",
+    "hilmaafklint",
+    "spiritual",
+    "sun"
+   ],
+   "note": "Hilma af Klint Altarpiece No.1: golden sun over a rainbow pyramid — ascension"
+  },
+  {
+   "id": "wc-3379367",
+   "source": "commons",
+   "title": "Bierstadt Albert Sunset in the Rockies",
+   "creator": "Albert Bierstadt",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Bierstadt_Albert_Sunset_in_the_Rockies.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Bierstadt_Albert_Sunset_in_the_Rockies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Bierstadt_Albert_Sunset_in_the_Rockies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1440,
+   "h": 1018,
+   "file": "wc-3379367.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "bierstadt",
+    "gold",
+    "orange",
+    "red",
+    "sunset"
+   ]
+  },
+  {
+   "id": "wc-114161077",
+   "source": "commons",
+   "title": "Albert Bierstadt - Sunset on the Mountain (1859)",
+   "creator": "Albert Bierstadt",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Albert_Bierstadt_-_Sunset_on_the_Mountain_(1859).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Albert_Bierstadt_-_Sunset_on_the_Mountain_%281859%29.jpg/1920px-Albert_Bierstadt_-_Sunset_on_the_Mountain_%281859%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Albert_Bierstadt_-_Sunset_on_the_Mountain_%281859%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2185,
+   "file": "wc-114161077.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "bierstadt",
+    "gold",
+    "orange",
+    "red",
+    "sunset"
+   ]
+  },
+  {
+   "id": "wc-3379368",
+   "source": "commons",
+   "title": "Bierstadt Albert Sunset in the Yosemite Valley",
+   "creator": "Albert Bierstadt",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Bierstadt_Albert_Sunset_in_the_Yosemite_Valley.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Bierstadt_Albert_Sunset_in_the_Yosemite_Valley.jpg/1920px-Bierstadt_Albert_Sunset_in_the_Yosemite_Valley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Bierstadt_Albert_Sunset_in_the_Yosemite_Valley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1322,
+   "file": "wc-3379368.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "bierstadt",
+    "dark",
+    "gold",
+    "orange",
+    "red",
+    "sunset"
+   ]
+  },
+  {
+   "id": "wc-21847087",
+   "source": "commons",
+   "title": "Caspar David Friedrich - Two Men Contemplating the Moon - Google Art Project",
+   "creator": "Caspar David Friedrich",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Two_Men_Contemplating_the_Moon_-_Google_Art_Project.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Caspar_David_Friedrich_-_Two_Men_Contemplating_the_Moon_-_Google_Art_Project.jpg/1920px-Caspar_David_Friedrich_-_Two_Men_Contemplating_the_Moon_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Caspar_David_Friedrich_-_Two_Men_Contemplating_the_Moon_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1538,
+   "file": "wc-21847087.jpg",
+   "focus": [
+    0.55,
+    0.45
+   ],
+   "tags": [
+    "contemplation",
+    "dark",
+    "friedrich",
+    "moon",
+    "night",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-182703189",
+   "source": "commons",
+   "title": "Caspar David Friedrich - Mann und Frau in Betrachtung des Mondes (um 1824)",
+   "creator": "Caspar David Friedrich",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Mann_und_Frau_in_Betrachtung_des_Mondes_(um_1824).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Caspar_David_Friedrich_-_Mann_und_Frau_in_Betrachtung_des_Mondes_%28um_1824%29.jpg/1920px-Caspar_David_Friedrich_-_Mann_und_Frau_in_Betrachtung_des_Mondes_%28um_1824%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Caspar_David_Friedrich_-_Mann_und_Frau_in_Betrachtung_des_Mondes_%28um_1824%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1498,
+   "file": "wc-182703189.jpg",
+   "focus": [
+    0.55,
+    0.45
+   ],
+   "tags": [
+    "contemplation",
+    "dark",
+    "friedrich",
+    "lovers",
+    "moon",
+    "night",
+    "two",
+    "union"
+   ],
+   "note": "Friedrich Man and Woman Contemplating the Moon — a couple waiting under the moon"
+  },
+  {
+   "id": "wc-4951511",
+   "source": "commons",
+   "title": "Caspar David Friedrich - Küste bei Mondschein",
+   "creator": "Caspar David Friedrich",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_K%C3%BCste_bei_Mondschein.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Caspar_David_Friedrich_-_K%C3%BCste_bei_Mondschein.jpg/1920px-Caspar_David_Friedrich_-_K%C3%BCste_bei_Mondschein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Caspar_David_Friedrich_-_K%C3%BCste_bei_Mondschein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1524,
+   "file": "wc-4951511.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "dark",
+    "friedrich",
+    "moon",
+    "night",
+    "sea"
+   ]
+  },
+  {
+   "id": "wc-79024204",
+   "source": "commons",
+   "title": "Hilma af Klint - Group VI, Evolution No. 13 (13949)",
+   "creator": "Rhododendrites",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_Group_VI,_Evolution_No._13_(13949).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Hilma_af_Klint_-_Group_VI%2C_Evolution_No._13_%2813949%29.jpg/1920px-Hilma_af_Klint_-_Group_VI%2C_Evolution_No._13_%2813949%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Hilma_af_Klint_-_Group_VI%2C_Evolution_No._13_%2813949%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1475,
+   "file": "wc-79024204.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "abstract",
+    "colour",
+    "hilmaafklint",
+    "spiritual"
+   ]
+  },
+  {
+   "id": "wc-75296591",
+   "source": "commons",
+   "title": "Hilma af Klint, 1915, Svanen, No. 17",
+   "creator": "Hilma af Klint",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint,_1915,_Svanen,_No._17.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Hilma_af_Klint%2C_1915%2C_Svanen%2C_No._17.jpg/1920px-Hilma_af_Klint%2C_1915%2C_Svanen%2C_No._17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Hilma_af_Klint%2C_1915%2C_Svanen%2C_No._17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1906,
+   "file": "wc-75296591.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "abstract",
+    "colour",
+    "dark",
+    "hilmaafklint",
+    "red",
+    "spiritual",
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-79024198",
+   "source": "commons",
+   "title": "Group IX SUW, The Swan No. 9 by Hilma af Klint (13939)",
+   "creator": "Rhododendrites",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Group_IX_SUW,_The_Swan_No._9_by_Hilma_af_Klint_(13939).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Group_IX_SUW%2C_The_Swan_No._9_by_Hilma_af_Klint_%2813939%29.jpg/1920px-Group_IX_SUW%2C_The_Swan_No._9_by_Hilma_af_Klint_%2813939%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Group_IX_SUW%2C_The_Swan_No._9_by_Hilma_af_Klint_%2813939%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1919,
+   "file": "wc-79024198.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "abstract",
+    "colour",
+    "hilmaafklint",
+    "red",
+    "spiritual",
+    "swan"
+   ]
+  },
+  {
+   "id": "wc-79024202",
+   "source": "commons",
+   "title": "Hilma af Klint - Group IX SUW, The Swan No. 7 (13945)",
+   "creator": "Rhododendrites",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_Group_IX_SUW,_The_Swan_No._7_(13945).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Hilma_af_Klint_-_Group_IX_SUW%2C_The_Swan_No._7_%2813945%29.jpg/1920px-Hilma_af_Klint_-_Group_IX_SUW%2C_The_Swan_No._7_%2813945%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Hilma_af_Klint_-_Group_IX_SUW%2C_The_Swan_No._7_%2813945%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1911,
+   "file": "wc-79024202.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "abstract",
+    "colour",
+    "hilmaafklint",
+    "red",
+    "spiritual",
+    "swan"
+   ]
+  },
+  {
+   "id": "wc-79024206",
+   "source": "commons",
+   "title": "Hilma Af Klint - The Swan, No. 12, Group IX SUW, 1915 (13926)",
+   "creator": "Rhododendrites",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Hilma_Af_Klint_-_The_Swan,_No._12,_Group_IX_SUW,_1915_(13926).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Hilma_Af_Klint_-_The_Swan%2C_No._12%2C_Group_IX_SUW%2C_1915_%2813926%29.jpg/1920px-Hilma_Af_Klint_-_The_Swan%2C_No._12%2C_Group_IX_SUW%2C_1915_%2813926%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Hilma_Af_Klint_-_The_Swan%2C_No._12%2C_Group_IX_SUW%2C_1915_%2813926%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1932,
+   "file": "wc-79024206.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "abstract",
+    "colour",
+    "hilmaafklint",
+    "prism",
+    "rainbow",
+    "spiritual"
+   ]
+  },
+  {
+   "id": "wc-38518720",
+   "source": "commons",
+   "title": "Hilma Af Klint - 1915 - The Swan, No. 18",
+   "creator": "Hilma af Klint",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Hilma_Af_Klint_-_1915_-_The_Swan,_No._18.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Hilma_Af_Klint_-_1915_-_The_Swan%2C_No._18.jpg/1920px-Hilma_Af_Klint_-_1915_-_The_Swan%2C_No._18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Hilma_Af_Klint_-_1915_-_The_Swan%2C_No._18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1920,
+   "file": "wc-38518720.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "abstract",
+    "colour",
+    "dark",
+    "hilmaafklint",
+    "red",
+    "spiritual",
+    "two",
+    "union"
+   ],
+   "note": "Hilma af Klint Swan: red-blue target on black — the eye/aura"
+  },
+  {
+   "id": "wc-141388015",
+   "source": "commons",
+   "title": "Tree of Knowledge No. 1, Hilma af Klint, 1913-1915, Glenstone 2023",
+   "creator": "Hilma af Klint",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Tree_of_Knowledge_No._1,_Hilma_af_Klint,_1913-1915,_Glenstone_2023.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Tree_of_Knowledge_No._1%2C_Hilma_af_Klint%2C_1913-1915%2C_Glenstone_2023.jpg/1920px-Tree_of_Knowledge_No._1%2C_Hilma_af_Klint%2C_1913-1915%2C_Glenstone_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Tree_of_Knowledge_No._1%2C_Hilma_af_Klint%2C_1913-1915%2C_Glenstone_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1738,
+   "h": 2600,
+   "file": "wc-141388015.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "abstract",
+    "colour",
+    "hilmaafklint",
+    "spiritual",
+    "tree"
+   ]
+  },
+  {
+   "id": "wc-126018032",
+   "source": "commons",
+   "title": "(Barcelona) The Lake, Petworth, Sunset; Sample Study - William Turner - Tate Britain",
+   "creator": "Didier Descouens",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:(Barcelona)_The_Lake,_Petworth,_Sunset;_Sample_Study_-_William_Turner_-_Tate_Britain.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/%28Barcelona%29_The_Lake%2C_Petworth%2C_Sunset%3B_Sample_Study_-_William_Turner_-_Tate_Britain.jpg/1920px-%28Barcelona%29_The_Lake%2C_Petworth%2C_Sunset%3B_Sample_Study_-_William_Turner_-_Tate_Britain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/%28Barcelona%29_The_Lake%2C_Petworth%2C_Sunset%3B_Sample_Study_-_William_Turner_-_Tate_Britain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 875,
+   "file": "wc-126018032.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "gold",
+    "orange",
+    "sunset",
+    "turner"
+   ]
+  },
+  {
+   "id": "wc-30815081",
+   "source": "commons",
+   "title": "Turner, J. M. W. - The Fighting Téméraire tugged to her last Berth to be broken (cropped)",
+   "creator": "J. M. W. Turner",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Turner,_J._M._W._-_The_Fighting_T%C3%A9m%C3%A9raire_tugged_to_her_last_Berth_to_be_broken_(cropped).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Turner%2C_J._M._W._-_The_Fighting_T%C3%A9m%C3%A9raire_tugged_to_her_last_Berth_to_be_broken_%28cropped%29.jpg/1920px-Turner%2C_J._M._W._-_The_Fighting_T%C3%A9m%C3%A9raire_tugged_to_her_last_Berth_to_be_broken_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Turner%2C_J._M._W._-_The_Fighting_T%C3%A9m%C3%A9raire_tugged_to_her_last_Berth_to_be_broken_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2400,
+   "file": "wc-30815081.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "gold",
+    "orange",
+    "sunset",
+    "turner"
+   ]
+  },
+  {
+   "id": "wc-7273435",
+   "source": "commons",
+   "title": "Aivazovsky, Ivan - The Ninth Wave",
+   "creator": "Ivan Aivazovsky",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Aivazovsky,_Ivan_-_The_Ninth_Wave.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Aivazovsky%2C_Ivan_-_The_Ninth_Wave.jpg/1920px-Aivazovsky%2C_Ivan_-_The_Ninth_Wave.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Aivazovsky%2C_Ivan_-_The_Ninth_Wave.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1268,
+   "file": "wc-7273435.jpg",
+   "focus": [
+    0.45,
+    0.4
+   ],
+   "tags": [
+    "aivazovsky",
+    "fire",
+    "orange",
+    "red",
+    "sea",
+    "storm",
+    "sun"
+   ],
+   "note": "Aivazovsky The Ninth Wave — burning red-gold sky over survivors"
+  },
+  {
+   "id": "wc-167428579",
+   "source": "commons",
+   "title": "John Atkinson Grimshaw (1836-1893) - Moonlight Scene near Leeds - 1983.396 - Kirklees Museums and Galleries",
+   "creator": "John Atkinson Grimshaw",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:John_Atkinson_Grimshaw_(1836-1893)_-_Moonlight_Scene_near_Leeds_-_1983.396_-_Kirklees_Museums_and_Galleries.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/John_Atkinson_Grimshaw_%281836-1893%29_-_Moonlight_Scene_near_Leeds_-_1983.396_-_Kirklees_Museums_and_Galleries.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/John_Atkinson_Grimshaw_%281836-1893%29_-_Moonlight_Scene_near_Leeds_-_1983.396_-_Kirklees_Museums_and_Galleries.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1200,
+   "h": 922,
+   "file": "wc-167428579.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "green",
+    "grimshaw",
+    "moon",
+    "night"
+   ]
+  },
+  {
+   "id": "wc-127417",
+   "source": "commons",
+   "title": "Whistler-Nocturne in black and gold",
+   "creator": "James McNeill Whistler",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Whistler-Nocturne_in_black_and_gold.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Whistler-Nocturne_in_black_and_gold.jpg/1920px-Whistler-Nocturne_in_black_and_gold.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Whistler-Nocturne_in_black_and_gold.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2551,
+   "file": "wc-127417.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "dark",
+    "fireworks",
+    "gold",
+    "night",
+    "nocturne",
+    "whistler"
+   ],
+   "note": "Whistler Nocturne in Black and Gold — sparks falling through black"
+  },
+  {
+   "id": "wc-18576612",
+   "source": "commons",
+   "title": "Mikalojus Konstantinas Ciurlionis - FAIRY TALE (FAIRY TALE OF KINGS) - 1909",
+   "creator": "Mikalojus Konstantinas Čiurlionis",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Mikalojus_Konstantinas_Ciurlionis_-_FAIRY_TALE_(FAIRY_TALE_OF_KINGS)_-_1909.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Mikalojus_Konstantinas_Ciurlionis_-_FAIRY_TALE_%28FAIRY_TALE_OF_KINGS%29_-_1909.jpg/1920px-Mikalojus_Konstantinas_Ciurlionis_-_FAIRY_TALE_%28FAIRY_TALE_OF_KINGS%29_-_1909.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Mikalojus_Konstantinas_Ciurlionis_-_FAIRY_TALE_%28FAIRY_TALE_OF_KINGS%29_-_1909.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1802,
+   "file": "wc-18576612.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "ciurlionis",
+    "dark",
+    "glow",
+    "spiritual"
+   ]
+  },
+  {
+   "id": "wc-115376105",
+   "source": "commons",
+   "title": "Rigden japo expo",
+   "creator": "Nicholas Roerich",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Rigden_japo_expo.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Rigden_japo_expo.jpg/1920px-Rigden_japo_expo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Rigden_japo_expo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 994,
+   "file": "wc-115376105.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "mountains",
+    "pink",
+    "purple",
+    "roerich",
+    "spiritual"
+   ]
+  },
+  {
+   "id": "wc-115376857",
+   "source": "commons",
+   "title": "Ardzhuna",
+   "creator": "Nicholas Roerich",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Ardzhuna.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Ardzhuna.jpg/1920px-Ardzhuna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Ardzhuna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1219,
+   "file": "wc-115376857.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "mountains",
+    "pink",
+    "purple",
+    "roerich",
+    "spiritual"
+   ]
+  },
+  {
+   "id": "wc-65847819",
+   "source": "commons",
+   "title": "Ferenc Szikszay - Moon Rising over the Sea",
+   "creator": "František Szikszay",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Ferenc_Szikszay_-_Moon_Rising_over_the_Sea.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Ferenc_Szikszay_-_Moon_Rising_over_the_Sea.jpg/1920px-Ferenc_Szikszay_-_Moon_Rising_over_the_Sea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Ferenc_Szikszay_-_Moon_Rising_over_the_Sea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1403,
+   "file": "wc-65847819.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "moon",
+    "pale",
+    "sea"
+   ]
+  }
+ ]
+}

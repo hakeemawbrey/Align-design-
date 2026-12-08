@@ -1,0 +1,1150 @@
+{
+ "pool": "mystic",
+ "images": [
+  {
+   "id": "wc-188730247",
+   "source": "commons",
+   "title": "The Lovers (Rider-Waite Smith tarot deck)",
+   "creator": "Pamela Colman Smith",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:The_Lovers_(Rider-Waite_Smith_tarot_deck).png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/The_Lovers_%28Rider-Waite_Smith_tarot_deck%29.png/1920px-The_Lovers_%28Rider-Waite_Smith_tarot_deck%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/The_Lovers_%28Rider-Waite_Smith_tarot_deck%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1517,
+   "h": 2600,
+   "file": "wc-188730247.jpg",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "heart",
+    "lovers",
+    "nude",
+    "rws",
+    "tarot",
+    "two",
+    "union"
+   ],
+   "note": "RWS The Lovers: angel over Adam and Eve — two becoming one"
+  },
+  {
+   "id": "wc-188730308",
+   "source": "commons",
+   "title": "The Star (Rider-Waite Smith tarot deck)",
+   "creator": "Pamela Colman Smith",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:The_Star_(Rider-Waite_Smith_tarot_deck).png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/The_Star_%28Rider-Waite_Smith_tarot_deck%29.png/1920px-The_Star_%28Rider-Waite_Smith_tarot_deck%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/The_Star_%28Rider-Waite_Smith_tarot_deck%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1517,
+   "h": 2600,
+   "file": "wc-188730308.jpg",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "tags": [
+    "blue",
+    "card",
+    "colour",
+    "nude",
+    "rws",
+    "star",
+    "tarot"
+   ],
+   "note": "RWS The Star: eight-pointed star, pouring water"
+  },
+  {
+   "id": "wc-188730321",
+   "source": "commons",
+   "title": "The Moon (Rider-Waite Smith tarot deck)",
+   "creator": "Pamela Colman Smith",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:The_Moon_(Rider-Waite_Smith_tarot_deck).png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/The_Moon_%28Rider-Waite_Smith_tarot_deck%29.png/1920px-The_Moon_%28Rider-Waite_Smith_tarot_deck%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/The_Moon_%28Rider-Waite_Smith_tarot_deck%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1517,
+   "h": 2600,
+   "file": "wc-188730321.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "moon",
+    "rws",
+    "tarot"
+   ]
+  },
+  {
+   "id": "wc-188730327",
+   "source": "commons",
+   "title": "The Sun (Rider-Waite Smith tarot deck)",
+   "creator": "Pamela Colman Smith",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:The_Sun_(Rider-Waite_Smith_tarot_deck).png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/The_Sun_%28Rider-Waite_Smith_tarot_deck%29.png/1920px-The_Sun_%28Rider-Waite_Smith_tarot_deck%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/The_Sun_%28Rider-Waite_Smith_tarot_deck%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1517,
+   "h": 2600,
+   "file": "wc-188730327.jpg",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "gold",
+    "nude",
+    "rws",
+    "sun",
+    "tarot"
+   ]
+  },
+  {
+   "id": "wc-188730340",
+   "source": "commons",
+   "title": "The World (Rider-Waite Smith tarot deck)",
+   "creator": "Pamela Colman Smith",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:The_World_(Rider-Waite_Smith_tarot_deck).png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/The_World_%28Rider-Waite_Smith_tarot_deck%29.png/1920px-The_World_%28Rider-Waite_Smith_tarot_deck%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/The_World_%28Rider-Waite_Smith_tarot_deck%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1517,
+   "h": 2600,
+   "file": "wc-188730340.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "nude",
+    "rws",
+    "tarot",
+    "wheel",
+    "world"
+   ]
+  },
+  {
+   "id": "wc-53763650",
+   "source": "commons",
+   "title": "Splendor Solis 19 dark sun",
+   "creator": "Splendor Solis",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Splendor_Solis_19_dark_sun.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Splendor_Solis_19_dark_sun.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Splendor_Solis_19_dark_sun.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1024,
+   "h": 1638,
+   "file": "wc-53763650.jpg",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "tags": [
+    "alchemy",
+    "colour",
+    "dark",
+    "red",
+    "splendor-solis",
+    "sun"
+   ],
+   "note": "Splendor Solis 'dark sun' setting over a blasted land"
+  },
+  {
+   "id": "wc-53751474",
+   "source": "commons",
+   "title": "Splendor Solis 04 solar king and lunar queen meet",
+   "creator": "Splendor Solis",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Splendor_Solis_04_solar_king_and_lunar_queen_meet.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Splendor_Solis_04_solar_king_and_lunar_queen_meet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Splendor_Solis_04_solar_king_and_lunar_queen_meet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1024,
+   "h": 1532,
+   "file": "wc-53751474.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "alchemy",
+    "colour",
+    "moon",
+    "red",
+    "splendor-solis",
+    "sun",
+    "two",
+    "union"
+   ],
+   "note": "Splendor Solis: Solar King meets Lunar Queen — the alchemical marriage"
+  },
+  {
+   "id": "wc-195890492",
+   "source": "commons",
+   "title": "Lion eating Sun Rosarium philosophorum",
+   "creator": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Lion_eating_Sun_Rosarium_philosophorum.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Lion_eating_Sun_Rosarium_philosophorum.jpg/1920px-Lion_eating_Sun_Rosarium_philosophorum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Lion_eating_Sun_Rosarium_philosophorum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2597,
+   "file": "wc-195890492.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "alchemy",
+    "engraving",
+    "lion",
+    "sign:leo",
+    "sun"
+   ]
+  },
+  {
+   "id": "wc-68133462",
+   "source": "commons",
+   "title": "Mutus liber, in quo tamen ... LCCN92517553",
+   "creator": "Miscellaneous Items in High Demand, PPOC, Library of Congress",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Mutus_liber,_in_quo_tamen_..._LCCN92517553.tif",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Mutus_liber%2C_in_quo_tamen_..._LCCN92517553.tif/lossy-page1-960px-Mutus_liber%2C_in_quo_tamen_..._LCCN92517553.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Mutus_liber%2C_in_quo_tamen_..._LCCN92517553.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 960,
+   "h": 1293,
+   "file": "wc-68133462.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "alchemy",
+    "engraving"
+   ]
+  },
+  {
+   "id": "wc-68182044",
+   "source": "commons",
+   "title": "Cosmological scene showing concentric circles depicting creation LCCN96504159",
+   "creator": "Miscellaneous Items in High Demand, PPOC, Library of Congress",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Cosmological_scene_showing_concentric_circles_depicting_creation_LCCN96504159.tif",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Cosmological_scene_showing_concentric_circles_depicting_creation_LCCN96504159.tif/lossy-page1-960px-Cosmological_scene_showing_concentric_circles_depicting_creation_LCCN96504159.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Cosmological_scene_showing_concentric_circles_depicting_creation_LCCN96504159.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 960,
+   "h": 1353,
+   "file": "wc-68182044.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "alchemy",
+    "engraving"
+   ]
+  },
+  {
+   "id": "wc-68182035",
+   "source": "commons",
+   "title": "Alchemical scene showing two putti holding philosopher's stone containing image of Hermes, below which are a man and a woman kneeling before furnace where transmutation is to take place LCCN96504158",
+   "creator": "Miscellaneous Items in High Demand, PPOC, Library of Congress",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Alchemical_scene_showing_two_putti_holding_philosopher%27s_stone_containing_image_of_Hermes,_below_which_are_a_man_and_a_woman_kneeling_before_furnace_where_transmutation_is_to_take_place_LCCN96504158.tif",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Alchemical_scene_showing_two_putti_holding_philosopher%27s_stone_containing_image_of_Hermes%2C_below_which_are_a_man_and_a_woman_kneeling_before_furnace_where_transmutation_is_to_take_place_LCCN96504158.tif/lossy-page1-960px-thumbnail.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Alchemical_scene_showing_two_putti_holding_philosopher%27s_stone_containing_image_of_Hermes%2C_below_which_are_a_man_and_a_woman_kneeling_before_furnace_where_transmutation_is_to_take_place_LCCN96504158.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 960,
+   "h": 1259,
+   "file": "wc-68182035.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "alchemy",
+    "engraving",
+    "moon",
+    "sun",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-180938",
+   "source": "commons",
+   "title": "FlammarionWoodcut",
+   "creator": "AnonymousUnknown author",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:FlammarionWoodcut.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/FlammarionWoodcut.jpg/1920px-FlammarionWoodcut.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/FlammarionWoodcut.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1745,
+   "file": "wc-180938.jpg",
+   "focus": [
+    0.25,
+    0.55
+   ],
+   "tags": [
+    "engraving",
+    "flammarion",
+    "stars",
+    "veil"
+   ],
+   "note": "Flammarion woodcut: wanderer peers through the edge of the sky"
+  },
+  {
+   "id": "wc-153493994",
+   "source": "commons",
+   "title": "Flammarion",
+   "creator": "Heikenwaelder Hugo, Austria, Email : heikenwaelder@aon.at, https://heikenwaelder.blogspot.com",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Flammarion.png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Flammarion.png/1920px-Flammarion.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Flammarion.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1442,
+   "file": "wc-153493994.jpg",
+   "focus": [
+    0.3,
+    0.55
+   ],
+   "tags": [
+    "blue",
+    "colour",
+    "flammarion",
+    "stars",
+    "veil"
+   ]
+  },
+  {
+   "id": "wc-64854222",
+   "source": "commons",
+   "title": "Flammarion Colored",
+   "creator": "Houston Physicist",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Flammarion_Colored.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Flammarion_Colored.jpg/1920px-Flammarion_Colored.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Flammarion_Colored.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1608,
+   "file": "wc-64854222.jpg",
+   "focus": [
+    0.3,
+    0.55
+   ],
+   "tags": [
+    "blue",
+    "colour",
+    "flammarion",
+    "stars",
+    "veil"
+   ]
+  },
+  {
+   "id": "wc-39827732",
+   "source": "commons",
+   "title": "Flammarion-color",
+   "creator": ".Raven",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Flammarion-color.png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Flammarion-color.png/1920px-Flammarion-color.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Flammarion-color.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1600,
+   "file": "wc-39827732.jpg",
+   "focus": [
+    0.3,
+    0.55
+   ],
+   "tags": [
+    "blue",
+    "colour",
+    "flammarion",
+    "stars",
+    "veil"
+   ]
+  },
+  {
+   "id": "wc-140459306",
+   "source": "commons",
+   "title": "Flammarion Earth",
+   "creator": "Jhmadden",
+   "license": "CC0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Flammarion_Earth.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Flammarion_Earth.jpg/1920px-Flammarion_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Flammarion_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2400,
+   "file": "wc-140459306.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "engraving",
+    "flammarion",
+    "moon",
+    "sepia"
+   ]
+  },
+  {
+   "id": "wc-140459305",
+   "source": "commons",
+   "title": "Flammarion's Earth from the moon",
+   "creator": "Jhmadden",
+   "license": "CC0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Flammarion%27s_Earth_from_the_moon.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Flammarion%27s_Earth_from_the_moon.jpg/1920px-Flammarion%27s_Earth_from_the_moon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Flammarion%27s_Earth_from_the_moon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1736,
+   "h": 2600,
+   "file": "wc-140459305.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "engraving",
+    "flammarion",
+    "moon",
+    "sepia"
+   ]
+  },
+  {
+   "id": "wc-33125349",
+   "source": "commons",
+   "title": "Frontpage - Robert Fludd - Utriusque cosmi Historia - 1617-19",
+   "creator": "Heinz-Josef Lücking",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Frontpage_-_Robert_Fludd_-_Utriusque_cosmi_Historia_-_1617-19.png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Frontpage_-_Robert_Fludd_-_Utriusque_cosmi_Historia_-_1617-19.png/1920px-Frontpage_-_Robert_Fludd_-_Utriusque_cosmi_Historia_-_1617-19.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Frontpage_-_Robert_Fludd_-_Utriusque_cosmi_Historia_-_1617-19.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2474,
+   "file": "wc-33125349.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cosmos",
+    "engraving",
+    "fludd"
+   ]
+  },
+  {
+   "id": "wc-36054490",
+   "source": "commons",
+   "title": "FLUDD; Utriusque cosmi Wellcome L0032582",
+   "creator": "",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:FLUDD;_Utriusque_cosmi_Wellcome_L0032582.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/FLUDD%3B_Utriusque_cosmi_Wellcome_L0032582.jpg/1920px-FLUDD%3B_Utriusque_cosmi_Wellcome_L0032582.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/FLUDD%3B_Utriusque_cosmi_Wellcome_L0032582.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1780,
+   "file": "wc-36054490.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cosmos",
+    "engraving",
+    "fludd"
+   ]
+  },
+  {
+   "id": "wc-96050717",
+   "source": "commons",
+   "title": "Utriusque Cosmi Majoris, plate, pg. 37",
+   "creator": "Robert Fludd",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Utriusque_Cosmi_Majoris,_plate,_pg._37.tif",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Utriusque_Cosmi_Majoris%2C_plate%2C_pg._37.tif/lossy-page1-1920px-Utriusque_Cosmi_Majoris%2C_plate%2C_pg._37.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Utriusque_Cosmi_Majoris%2C_plate%2C_pg._37.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1920,
+   "file": "wc-96050717.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cosmos",
+    "creation",
+    "dark",
+    "engraving",
+    "fludd"
+   ]
+  },
+  {
+   "id": "wc-96050718",
+   "source": "commons",
+   "title": "Utriusque Cosmi Majoris, plate, pg. 29",
+   "creator": "Robert Fludd",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Utriusque_Cosmi_Majoris,_plate,_pg._29.tif",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Utriusque_Cosmi_Majoris%2C_plate%2C_pg._29.tif/lossy-page1-1920px-Utriusque_Cosmi_Majoris%2C_plate%2C_pg._29.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Utriusque_Cosmi_Majoris%2C_plate%2C_pg._29.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1920,
+   "file": "wc-96050718.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cosmos",
+    "creation",
+    "dark",
+    "engraving",
+    "fludd"
+   ],
+   "note": "Fludd: the first light radiating from a ring of cloud"
+  },
+  {
+   "id": "wc-96125544",
+   "source": "commons",
+   "title": "Utriusque cosmi majoris pg. 41 plate01",
+   "creator": "Robert Fludd",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Utriusque_cosmi_majoris_pg._41_plate01.tif",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Utriusque_cosmi_majoris_pg._41_plate01.tif/lossy-page1-1920px-Utriusque_cosmi_majoris_pg._41_plate01.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Utriusque_cosmi_majoris_pg._41_plate01.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1920,
+   "file": "wc-96125544.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cosmos",
+    "creation",
+    "dark",
+    "engraving",
+    "fludd"
+   ]
+  },
+  {
+   "id": "wc-130621939",
+   "source": "commons",
+   "title": "Vajrapani mandala",
+   "creator": "Unknown artistUnknown artist",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Vajrapani_mandala.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Vajrapani_mandala.jpg/1920px-Vajrapani_mandala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Vajrapani_mandala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1765,
+   "h": 2600,
+   "file": "wc-130621939.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "mandala",
+    "red",
+    "thangka"
+   ]
+  },
+  {
+   "id": "wc-13327084",
+   "source": "commons",
+   "title": "Four Mandala Vajravali Thangka - Google Art Project",
+   "creator": "Unknown artistUnknown artist",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Four_Mandala_Vajravali_Thangka_-_Google_Art_Project.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Four_Mandala_Vajravali_Thangka_-_Google_Art_Project.jpg/1920px-Four_Mandala_Vajravali_Thangka_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Four_Mandala_Vajravali_Thangka_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1567,
+   "h": 2600,
+   "file": "wc-13327084.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "mandala",
+    "red",
+    "thangka"
+   ]
+  },
+  {
+   "id": "wc-26080692",
+   "source": "commons",
+   "title": "Iranian Astrolabe 14",
+   "creator": "Jacopo Koushan (User:Jacopo188)\nPhotograph by Masoud Safarniya (User:M.safarniya)",
+   "license": "CC BY-SA 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Iranian_Astrolabe_14.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Iranian_Astrolabe_14.jpg/1920px-Iranian_Astrolabe_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Iranian_Astrolabe_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2438,
+   "file": "wc-26080692.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "astrolabe",
+    "brass",
+    "dark",
+    "gold"
+   ],
+   "note": "Persian astrolabe glowing gold on near-black"
+  },
+  {
+   "id": "wc-17244436",
+   "source": "commons",
+   "title": "Persian astrolabe",
+   "creator": "Jacopo188",
+   "license": "CC BY-SA 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Persian_astrolabe.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Persian_astrolabe.jpg/1920px-Persian_astrolabe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Persian_astrolabe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1898,
+   "h": 2600,
+   "file": "wc-17244436.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "astrolabe",
+    "brass",
+    "gold"
+   ]
+  },
+  {
+   "id": "wc-29127",
+   "source": "commons",
+   "title": "Astrolabe-Persian-18C",
+   "creator": "Andrew Dunn",
+   "license": "CC BY-SA 2.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Astrolabe-Persian-18C.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Astrolabe-Persian-18C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Astrolabe-Persian-18C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1061,
+   "h": 972,
+   "file": "wc-29127.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "astrolabe",
+    "brass",
+    "gold"
+   ]
+  },
+  {
+   "id": "wc-67822620",
+   "source": "commons",
+   "title": "The Armillary Sphere Sundial",
+   "creator": "Sumit Surai",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:The_Armillary_Sphere_Sundial.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/The_Armillary_Sphere_Sundial.jpg/1920px-The_Armillary_Sphere_Sundial.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/The_Armillary_Sphere_Sundial.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1280,
+   "file": "wc-67822620.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "armillary",
+    "brass"
+   ]
+  },
+  {
+   "id": "wc-60126190",
+   "source": "commons",
+   "title": "Armillary sphere-BHM 2094c-P6141299-gradient",
+   "creator": "Rama",
+   "license": "CC BY-SA 3.0 fr",
+   "landing": "https://commons.wikimedia.org/wiki/File:Armillary_sphere-BHM_2094c-P6141299-gradient.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Armillary_sphere-BHM_2094c-P6141299-gradient.jpg/1920px-Armillary_sphere-BHM_2094c-P6141299-gradient.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Armillary_sphere-BHM_2094c-P6141299-gradient.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1920,
+   "file": "wc-60126190.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "armillary",
+    "brass",
+    "dark"
+   ]
+  },
+  {
+   "id": "wc-53515019",
+   "source": "commons",
+   "title": "Armillary sphere-MnM 9 NA 73-IMG 5992-black",
+   "creator": "Rama",
+   "license": "CC BY-SA 3.0 fr",
+   "landing": "https://commons.wikimedia.org/wiki/File:Armillary_sphere-MnM_9_NA_73-IMG_5992-black.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Armillary_sphere-MnM_9_NA_73-IMG_5992-black.jpg/1920px-Armillary_sphere-MnM_9_NA_73-IMG_5992-black.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Armillary_sphere-MnM_9_NA_73-IMG_5992-black.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1920,
+   "file": "wc-53515019.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "armillary",
+    "brass",
+    "dark"
+   ]
+  },
+  {
+   "id": "wc-60126159",
+   "source": "commons",
+   "title": "Armillary sphere-BHM 2094c-P6141298-black",
+   "creator": "Rama",
+   "license": "CC BY-SA 3.0 fr",
+   "landing": "https://commons.wikimedia.org/wiki/File:Armillary_sphere-BHM_2094c-P6141298-black.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Armillary_sphere-BHM_2094c-P6141298-black.jpg/1920px-Armillary_sphere-BHM_2094c-P6141298-black.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Armillary_sphere-BHM_2094c-P6141298-black.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1920,
+   "file": "wc-60126159.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "armillary",
+    "brass",
+    "dark"
+   ]
+  },
+  {
+   "id": "wc-188730264",
+   "source": "commons",
+   "title": "Wheel of Fortune (Rider-Waite Smith tarot deck)",
+   "creator": "Pamela Colman Smith",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Wheel_of_Fortune_(Rider-Waite_Smith_tarot_deck).png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Wheel_of_Fortune_%28Rider-Waite_Smith_tarot_deck%29.png/1920px-Wheel_of_Fortune_%28Rider-Waite_Smith_tarot_deck%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Wheel_of_Fortune_%28Rider-Waite_Smith_tarot_deck%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1517,
+   "h": 2600,
+   "file": "wc-188730264.jpg",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "tags": [
+    "card",
+    "colour",
+    "fate",
+    "rws",
+    "tarot",
+    "wheel"
+   ],
+   "note": "RWS Wheel of Fortune — fate turning; the nightly deal"
+  },
+  {
+   "id": "wc-36284838",
+   "source": "commons",
+   "title": "Image depicting the holy wedding or conjunction Wellcome L0073564",
+   "creator": "",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Image_depicting_the_holy_wedding_or_conjunction_Wellcome_L0073564.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Image_depicting_the_holy_wedding_or_conjunction_Wellcome_L0073564.jpg/1920px-Image_depicting_the_holy_wedding_or_conjunction_Wellcome_L0073564.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Image_depicting_the_holy_wedding_or_conjunction_Wellcome_L0073564.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1643,
+   "h": 2600,
+   "file": "wc-36284838.jpg",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "tags": [
+    "alchemy",
+    "engraving",
+    "heart",
+    "lovers",
+    "rosarium",
+    "two",
+    "union"
+   ],
+   "note": "Rosarium philosophorum 'Coniunctio': the lovers merge — two becoming one"
+  },
+  {
+   "id": "wc-36284814",
+   "source": "commons",
+   "title": "Woodcut depicting the king & queen standing atop a sun & moon Wellcome L0073562",
+   "creator": "",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Woodcut_depicting_the_king_%26_queen_standing_atop_a_sun_%26_moon_Wellcome_L0073562.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Woodcut_depicting_the_king_%26_queen_standing_atop_a_sun_%26_moon_Wellcome_L0073562.jpg/1920px-Woodcut_depicting_the_king_%26_queen_standing_atop_a_sun_%26_moon_Wellcome_L0073562.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Woodcut_depicting_the_king_%26_queen_standing_atop_a_sun_%26_moon_Wellcome_L0073562.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1682,
+   "h": 2600,
+   "file": "wc-36284814.jpg",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "tags": [
+    "alchemy",
+    "engraving",
+    "moon",
+    "rosarium",
+    "sun",
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-36284830",
+   "source": "commons",
+   "title": "Woodcut depicting the king and queen seated in a stone bath Wellcome L0073563",
+   "creator": "",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Woodcut_depicting_the_king_and_queen_seated_in_a_stone_bath_Wellcome_L0073563.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Woodcut_depicting_the_king_and_queen_seated_in_a_stone_bath_Wellcome_L0073563.jpg/1920px-Woodcut_depicting_the_king_and_queen_seated_in_a_stone_bath_Wellcome_L0073563.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Woodcut_depicting_the_king_and_queen_seated_in_a_stone_bath_Wellcome_L0073563.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1548,
+   "h": 2600,
+   "file": "wc-36284830.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "alchemy",
+    "engraving",
+    "rosarium",
+    "two",
+    "union"
+   ]
+  },
+  {
+   "id": "wc-81091865",
+   "source": "commons",
+   "title": "Splendor Solis (British Library)",
+   "creator": "Jl FilpoC",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Splendor_Solis_(British_Library).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Splendor_Solis_%28British_Library%29.jpg/1920px-Splendor_Solis_%28British_Library%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Splendor_Solis_%28British_Library%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2557,
+   "file": "wc-81091865.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "alchemy",
+    "angel",
+    "colour",
+    "splendor-solis"
+   ]
+  },
+  {
+   "id": "wc-31453026",
+   "source": "commons",
+   "title": "Knight standing on fountains - Splendor Solis (1582), f.7 - BL Harley MS 3469",
+   "creator": "",
+   "license": "CC0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Knight_standing_on_fountains_-_Splendor_Solis_(1582),_f.7_-_BL_Harley_MS_3469.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Knight_standing_on_fountains_-_Splendor_Solis_%281582%29%2C_f.7_-_BL_Harley_MS_3469.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Knight_standing_on_fountains_-_Splendor_Solis_%281582%29%2C_f.7_-_BL_Harley_MS_3469.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1350,
+   "h": 1924,
+   "file": "wc-31453026.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "alchemy",
+    "colour",
+    "splendor-solis"
+   ]
+  },
+  {
+   "id": "wc-166884374",
+   "source": "commons",
+   "title": "Harley 3469, f.4",
+   "creator": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.4.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Harley_3469%2C_f.4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Harley_3469%2C_f.4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1074,
+   "h": 1548,
+   "file": "wc-166884374.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "alchemy",
+    "colour",
+    "splendor-solis"
+   ]
+  },
+  {
+   "id": "wc-174622154",
+   "source": "commons",
+   "title": "Michael Maier - Atalanta Fugiens, p. 217",
+   "creator": "Michael Maier",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Michael_Maier_-_Atalanta_Fugiens,_p._217.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Michael_Maier_-_Atalanta_Fugiens%2C_p._217.jpg/1920px-Michael_Maier_-_Atalanta_Fugiens%2C_p._217.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Michael_Maier_-_Atalanta_Fugiens%2C_p._217.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1718,
+   "file": "wc-174622154.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "alchemy",
+    "engraving",
+    "moon",
+    "sun",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-149790164",
+   "source": "commons",
+   "title": "Michael Maier - Atalanta Fugiens - Mother Earth",
+   "creator": "Michael Maier",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Michael_Maier_-_Atalanta_Fugiens_-_Mother_Earth.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Michael_Maier_-_Atalanta_Fugiens_-_Mother_Earth.jpg/1920px-Michael_Maier_-_Atalanta_Fugiens_-_Mother_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Michael_Maier_-_Atalanta_Fugiens_-_Mother_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1778,
+   "file": "wc-149790164.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "alchemy",
+    "earth",
+    "engraving",
+    "mother"
+   ]
+  },
+  {
+   "id": "wc-26578594",
+   "source": "commons",
+   "title": "Musaeum Hermeticum 1678 Duodecima Figura 365 CHF",
+   "creator": "Merian, Matthaeus, 1593-1650",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_1678_Duodecima_Figura_365_CHF.tif",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Musaeum_Hermeticum_1678_Duodecima_Figura_365_CHF.tif/lossy-page1-1920px-Musaeum_Hermeticum_1678_Duodecima_Figura_365_CHF.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Musaeum_Hermeticum_1678_Duodecima_Figura_365_CHF.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2448,
+   "file": "wc-26578594.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "alchemy",
+    "engraving",
+    "night",
+    "stars",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-26991736",
+   "source": "commons",
+   "title": "Musaeum Hermeticum 1678 XI. Clavis AQ39 Key 11",
+   "creator": "Merian, Matthaeus, 1593-1650",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_1678_XI._Clavis_AQ39_Key_11.tif",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Musaeum_Hermeticum_1678_XI._Clavis_AQ39_Key_11.tif/lossy-page1-1280px-Musaeum_Hermeticum_1678_XI._Clavis_AQ39_Key_11.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Musaeum_Hermeticum_1678_XI._Clavis_AQ39_Key_11.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1280,
+   "h": 912,
+   "file": "wc-26991736.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "alchemy",
+    "engraving",
+    "moon",
+    "sun",
+    "two"
+   ]
+  },
+  {
+   "id": "wc-17571415",
+   "source": "commons",
+   "title": "Amitayus Mandala",
+   "creator": "19th century Tibetan school.",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Amitayus_Mandala.jpeg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Amitayus_Mandala.jpeg/1920px-Amitayus_Mandala.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Amitayus_Mandala.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1899,
+   "file": "wc-17571415.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "mandala",
+    "red",
+    "sacred-geometry",
+    "thangka"
+   ]
+  },
+  {
+   "id": "wc-3589258",
+   "source": "commons",
+   "title": "Painted 19th century Tibetan mandala of the Naropa tradition, Vajrayogini stands in the center of two crossed red triangles, Rubin Museum of Art",
+   "creator": "Anonymous, improved by Poke2001",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Painted_19th_century_Tibetan_mandala_of_the_Naropa_tradition,_Vajrayogini_stands_in_the_center_of_two_crossed_red_triangles,_Rubin_Museum_of_Art.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Painted_19th_century_Tibetan_mandala_of_the_Naropa_tradition%2C_Vajrayogini_stands_in_the_center_of_two_crossed_red_triangles%2C_Rubin_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Painted_19th_century_Tibetan_mandala_of_the_Naropa_tradition%2C_Vajrayogini_stands_in_the_center_of_two_crossed_red_triangles%2C_Rubin_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1726,
+   "h": 1726,
+   "file": "wc-3589258.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "mandala",
+    "red",
+    "sacred-geometry",
+    "thangka"
+   ],
+   "note": "Tibetan mandala: red hexagram (two triangles interlocked) — union"
+  },
+  {
+   "id": "wc-21908375",
+   "source": "commons",
+   "title": "Hevajra Mandala - Google Art Project",
+   "creator": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Hevajra_Mandala_-_Google_Art_Project.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Hevajra_Mandala_-_Google_Art_Project.jpg/1920px-Hevajra_Mandala_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Hevajra_Mandala_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2328,
+   "file": "wc-21908375.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "mandala",
+    "red",
+    "sacred-geometry",
+    "thangka"
+   ]
+  },
+  {
+   "id": "wc-3589296",
+   "source": "commons",
+   "title": "Painted 17th century Tibetan 'Five Deity Mandala', in the center is Rakta Yamari (the Red Enemy of Death) embracing his consort Vajra Vetali, in the corners are the Red, Green White and Yellow Yamari",
+   "creator": "AnonymousUnknown author",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Painted_17th_century_Tibetan_%27Five_Deity_Mandala%27,_in_the_center_is_Rakta_Yamari_(the_Red_Enemy_of_Death)_embracing_his_consort_Vajra_Vetali,_in_the_corners_are_the_Red,_Green_White_and_Yellow_Yamari.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Painted_17th_century_Tibetan_%27Five_Deity_Mandala%27%2C_in_the_center_is_Rakta_Yamari_%28the_Red_Enemy_of_Death%29_embracing_his_consort_Vajra_Vetali%2C_in_the_corners_are_the_Red%2C_Green_White_and_Yellow_Yamari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Painted_17th_century_Tibetan_%27Five_Deity_Mandala%27%2C_in_the_center_is_Rakta_Yamari_%28the_Red_Enemy_of_Death%29_embracing_his_consort_Vajra_Vetali%2C_in_the_corners_are_the_Red%2C_Green_White_and_Yellow_Yamari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1599,
+   "h": 2011,
+   "file": "wc-3589296.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "mandala",
+    "red",
+    "sacred-geometry",
+    "thangka"
+   ]
+  },
+  {
+   "id": "wc-21908309",
+   "source": "commons",
+   "title": "Nine-deity Mandala of Two-armed Hevajra - Google Art Project",
+   "creator": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Nine-deity_Mandala_of_Two-armed_Hevajra_-_Google_Art_Project.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Nine-deity_Mandala_of_Two-armed_Hevajra_-_Google_Art_Project.jpg/1920px-Nine-deity_Mandala_of_Two-armed_Hevajra_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Nine-deity_Mandala_of_Two-armed_Hevajra_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2558,
+   "file": "wc-21908309.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "colour",
+    "mandala",
+    "red",
+    "sacred-geometry",
+    "thangka"
+   ]
+  },
+  {
+   "id": "wc-72401057",
+   "source": "commons",
+   "title": "MHS 37530 Astrolabe",
+   "creator": "",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:MHS_37530_Astrolabe.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/MHS_37530_Astrolabe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/MHS_37530_Astrolabe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 999,
+   "h": 1503,
+   "file": "wc-72401057.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "astrolabe",
+    "brass",
+    "dark",
+    "gold"
+   ]
+  }
+ ]
+}

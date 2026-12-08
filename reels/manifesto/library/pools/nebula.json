@@ -1,0 +1,1252 @@
+{
+ "pool": "nebula",
+ "images": [
+  {
+   "id": "wc-23045519",
+   "source": "commons",
+   "title": "The spectacular star-forming Carina Nebula imaged by the VLT Survey Telescope",
+   "creator": "ESO",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:The_spectacular_star-forming_Carina_Nebula_imaged_by_the_VLT_Survey_Telescope.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/The_spectacular_star-forming_Carina_Nebula_imaged_by_the_VLT_Survey_Telescope.jpg/1920px-The_spectacular_star-forming_Carina_Nebula_imaged_by_the_VLT_Survey_Telescope.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/The_spectacular_star-forming_Carina_Nebula_imaged_by_the_VLT_Survey_Telescope.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2061,
+   "file": "wc-23045519.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "glow",
+    "magenta",
+    "nebula",
+    "pink",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-33479317",
+   "source": "commons",
+   "title": "Nebulosa de Eta Carinae o NGC 3372",
+   "creator": "Fedaro (Fernando da Rosa) y Santiago Roland",
+   "license": "CC BY-SA 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Nebulosa_de_Eta_Carinae_o_NGC_3372.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Nebulosa_de_Eta_Carinae_o_NGC_3372.jpg/1920px-Nebulosa_de_Eta_Carinae_o_NGC_3372.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Nebulosa_de_Eta_Carinae_o_NGC_3372.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1980,
+   "file": "wc-33479317.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "glow",
+    "magenta",
+    "nebula",
+    "pink",
+    "space"
+   ],
+   "note": "Carina, magenta/violet wide field"
+  },
+  {
+   "id": "wc-188073106",
+   "source": "commons",
+   "title": "Orion Nebula multiband 2x2 mosaic - HaRGBOIII",
+   "creator": "Brainandforce",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Orion_Nebula_multiband_2x2_mosaic_-_HaRGBOIII.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Orion_Nebula_multiband_2x2_mosaic_-_HaRGBOIII.jpg/1920px-Orion_Nebula_multiband_2x2_mosaic_-_HaRGBOIII.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Orion_Nebula_multiband_2x2_mosaic_-_HaRGBOIII.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1920,
+   "file": "wc-188073106.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "glow",
+    "magenta",
+    "nebula",
+    "pink",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-30759954",
+   "source": "commons",
+   "title": "VST images the Lagoon Nebula",
+   "creator": "ESO/VPHAS+ team",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:VST_images_the_Lagoon_Nebula.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/VST_images_the_Lagoon_Nebula.jpg/1920px-VST_images_the_Lagoon_Nebula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/VST_images_the_Lagoon_Nebula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1313,
+   "file": "wc-30759954.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "glow",
+    "magenta",
+    "nebula",
+    "pink",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-125876697",
+   "source": "commons",
+   "title": "Trifid Nebula Upclose",
+   "creator": "Kjmiller84",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Trifid_Nebula_Upclose.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Trifid_Nebula_Upclose.jpg/1920px-Trifid_Nebula_Upclose.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Trifid_Nebula_Upclose.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1920,
+   "file": "wc-125876697.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "glow",
+    "magenta",
+    "nebula",
+    "pink",
+    "space"
+   ]
+  },
+  {
+   "id": "nasa-GSFC_20171208_Archive_e002075",
+   "source": "nasa",
+   "title": "CTIO Image of Carina Nebula",
+   "creator": "GSFC",
+   "license": "public domain (NASA)",
+   "landing": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002075",
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002075/GSFC_20171208_Archive_e002075~orig.jpg",
+   "alt_url": null,
+   "w": 2036,
+   "h": 2048,
+   "file": "nasa-GSFC_20171208_Archive_e002075.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "fire",
+    "glow",
+    "nebula",
+    "red",
+    "space"
+   ]
+  },
+  {
+   "id": "nasa-PIA03096",
+   "source": "nasa",
+   "title": "Towering Infernos",
+   "creator": "JPL",
+   "license": "public domain (NASA)",
+   "landing": "https://images.nasa.gov/details/PIA03096",
+   "url": "https://images-assets.nasa.gov/image/PIA03096/PIA03096~orig.jpg",
+   "alt_url": null,
+   "w": 2600,
+   "h": 1934,
+   "file": "nasa-PIA03096.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "fire",
+    "glow",
+    "nebula",
+    "red",
+    "space"
+   ],
+   "note": "Towering Infernos: red pillars"
+  },
+  {
+   "id": "wc-31584618",
+   "source": "commons",
+   "title": "Barnard 33",
+   "creator": "Ken Crawford",
+   "license": "CC BY-SA 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Barnard_33.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Barnard_33.jpg/1920px-Barnard_33.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Barnard_33.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1888,
+   "file": "wc-31584618.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "fire",
+    "glow",
+    "nebula",
+    "red",
+    "space"
+   ],
+   "note": "Horsehead silhouette on crimson"
+  },
+  {
+   "id": "wc-198190479",
+   "source": "commons",
+   "title": "IC434 et Barnard 33 Nébuleuse de la tête de cheval 24-10-2024",
+   "creator": "Lviatour",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:IC434_et_Barnard_33_N%C3%A9buleuse_de_la_t%C3%AAte_de_cheval_24-10-2024.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/IC434_et_Barnard_33_N%C3%A9buleuse_de_la_t%C3%AAte_de_cheval_24-10-2024.jpg/1920px-IC434_et_Barnard_33_N%C3%A9buleuse_de_la_t%C3%AAte_de_cheval_24-10-2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/IC434_et_Barnard_33_N%C3%A9buleuse_de_la_t%C3%AAte_de_cheval_24-10-2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1280,
+   "file": "wc-198190479.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "fire",
+    "glow",
+    "nebula",
+    "red",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-139420317",
+   "source": "commons",
+   "title": "M8 Lagoon Nebula (gemini1105a)",
+   "creator": "International Gemini Observatory",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:M8_Lagoon_Nebula_(gemini1105a).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/M8_Lagoon_Nebula_%28gemini1105a%29.jpg/1920px-M8_Lagoon_Nebula_%28gemini1105a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/M8_Lagoon_Nebula_%28gemini1105a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 767,
+   "file": "wc-139420317.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "fire",
+    "glow",
+    "nebula",
+    "red",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-4207432",
+   "source": "commons",
+   "title": "Rosette nebula s",
+   "creator": "Nick Wright (UCL) resp. Nwright6302 on behalf of the IPHAS collaboration.",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Rosette_nebula_s.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Rosette_nebula_s.jpg/1920px-Rosette_nebula_s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Rosette_nebula_s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1757,
+   "file": "wc-4207432.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "fire",
+    "glow",
+    "nebula",
+    "red",
+    "space"
+   ],
+   "note": "Rosette as a burning red rose"
+  },
+  {
+   "id": "wc-153463016",
+   "source": "commons",
+   "title": "Rosette Nebula Captured with DECam (noirlab2424a)",
+   "creator": "CTIO/NOIRLab/DOE/NSF/AURA\n\nImage Processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), D. de Martin & M.",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Rosette_Nebula_Captured_with_DECam_(noirlab2424a).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Rosette_Nebula_Captured_with_DECam_%28noirlab2424a%29.jpg/1920px-Rosette_Nebula_Captured_with_DECam_%28noirlab2424a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Rosette_Nebula_Captured_with_DECam_%28noirlab2424a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1634,
+   "file": "wc-153463016.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "gold",
+    "nebula",
+    "rose",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-137749599",
+   "source": "commons",
+   "title": "Rosette Nebula, NGC 2237 (noao-rosette)",
+   "creator": "N.A.Sharp/NOIRLab/NSF/AURA",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Rosette_Nebula,_NGC_2237_(noao-rosette).tiff",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Rosette_Nebula%2C_NGC_2237_%28noao-rosette%29.tiff/lossy-page1-1920px-Rosette_Nebula%2C_NGC_2237_%28noao-rosette%29.tiff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Rosette_Nebula%2C_NGC_2237_%28noao-rosette%29.tiff?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1920,
+   "file": "wc-137749599.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "nebula",
+    "pink",
+    "rose",
+    "space"
+   ],
+   "note": "Rosette Nebula, pink rose with star heart"
+  },
+  {
+   "id": "wc-146897567",
+   "source": "commons",
+   "title": "Rosette Nebula TB",
+   "creator": "Tbrown2892",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Rosette_Nebula_TB.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Rosette_Nebula_TB.jpg/1920px-Rosette_Nebula_TB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Rosette_Nebula_TB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1282,
+   "file": "wc-146897567.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "nebula",
+    "pink",
+    "rose",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-165083855",
+   "source": "commons",
+   "title": "Rosette Nebula Caldwell 49",
+   "creator": "Chuck Ayoub",
+   "license": "CC0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Rosette_Nebula_Caldwell_49.png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Rosette_Nebula_Caldwell_49.png/1920px-Rosette_Nebula_Caldwell_49.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Rosette_Nebula_Caldwell_49.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1473,
+   "file": "wc-165083855.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "gold",
+    "nebula",
+    "rose",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-112802776",
+   "source": "commons",
+   "title": "Heart Nebula (2020-08-11)",
+   "creator": "Ram samudrala",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Heart_Nebula_(2020-08-11).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Heart_Nebula_%282020-08-11%29.jpg/1920px-Heart_Nebula_%282020-08-11%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Heart_Nebula_%282020-08-11%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1447,
+   "file": "wc-112802776.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "gold",
+    "heart",
+    "nebula",
+    "soul",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-138298515",
+   "source": "commons",
+   "title": "Heart and soul nebula",
+   "creator": "Taavi Niittee",
+   "license": "CC0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Heart_and_soul_nebula.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Heart_and_soul_nebula.jpg/1920px-Heart_and_soul_nebula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Heart_and_soul_nebula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1685,
+   "h": 2600,
+   "file": "wc-138298515.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "gold",
+    "heart",
+    "nebula",
+    "soul",
+    "space"
+   ],
+   "note": "Heart and Soul nebulae together (soul top, heart bottom)"
+  },
+  {
+   "id": "wc-201720200",
+   "source": "commons",
+   "title": "IC 1805, the Heart Nebula (55583254245)",
+   "creator": "Giuseppe Donatiello",
+   "license": "CC0",
+   "landing": "https://commons.wikimedia.org/wiki/File:IC_1805,_the_Heart_Nebula_(55583254245).png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/IC_1805%2C_the_Heart_Nebula_%2855583254245%29.png/1920px-IC_1805%2C_the_Heart_Nebula_%2855583254245%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/IC_1805%2C_the_Heart_Nebula_%2855583254245%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1434,
+   "file": "wc-201720200.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "heart",
+    "nebula",
+    "red",
+    "soul",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-97124844",
+   "source": "commons",
+   "title": "Heart Nebula AF",
+   "creator": "Azhikerdude",
+   "license": "CC BY-SA 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Heart_Nebula_AF.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Heart_Nebula_AF.jpg/1920px-Heart_Nebula_AF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Heart_Nebula_AF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1277,
+   "file": "wc-97124844.jpg",
+   "focus": [
+    0.4,
+    0.45
+   ],
+   "tags": [
+    "heart",
+    "nebula",
+    "red",
+    "soul",
+    "space"
+   ],
+   "note": "Heart Nebula IC 1805 in deep crimson"
+  },
+  {
+   "id": "wc-99492737",
+   "source": "commons",
+   "title": "IC1848 - the soul nebula - Flickr - castro.pic",
+   "creator": "castro pic",
+   "license": "CC BY 2.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:IC1848_-_the_soul_nebula_-_Flickr_-_castro.pic.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/IC1848_-_the_soul_nebula_-_Flickr_-_castro.pic.jpg/1920px-IC1848_-_the_soul_nebula_-_Flickr_-_castro.pic.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/IC1848_-_the_soul_nebula_-_Flickr_-_castro.pic.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1425,
+   "file": "wc-99492737.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "gold",
+    "heart",
+    "nebula",
+    "soul",
+    "space"
+   ],
+   "note": "Soul Nebula IC 1848"
+  },
+  {
+   "id": "nasa-GSFC_20171208_Archive_e002076",
+   "source": "nasa",
+   "title": "Hubble Captures Spectacular \"Landscape\" in the Carina Nebula",
+   "creator": "GSFC",
+   "license": "public domain (NASA)",
+   "landing": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002076",
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002076/GSFC_20171208_Archive_e002076~orig.jpg",
+   "alt_url": null,
+   "w": 2600,
+   "h": 1766,
+   "file": "nasa-GSFC_20171208_Archive_e002076.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cosmic",
+    "dark",
+    "gold",
+    "nebula",
+    "pillars",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-38165284",
+   "source": "commons",
+   "title": "Pillars of creation 2014 HST WFC3-UVIS full-res denoised",
+   "creator": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA)",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg/1920px-Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2002,
+   "file": "wc-38165284.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "cosmic",
+    "glow",
+    "gold",
+    "nebula",
+    "pillars",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-124392974",
+   "source": "commons",
+   "title": "Pillars of Creation (NIRCam Image)",
+   "creator": "SCIENCE: NASA, ESA, CSA, STScI; IMAGE PROCESSING: Joseph DePasquale (STScI), Anton M. Koekemoer (STScI), Alyssa Pagan (S",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Pillars_of_Creation_(NIRCam_Image).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Pillars_of_Creation_%28NIRCam_Image%29.jpg/1920px-Pillars_of_Creation_%28NIRCam_Image%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Pillars_of_Creation_%28NIRCam_Image%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1501,
+   "h": 2600,
+   "file": "wc-124392974.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "cosmic",
+    "glow",
+    "gold",
+    "nebula",
+    "pillars",
+    "space"
+   ],
+   "note": "JWST NIRCam Pillars of Creation"
+  },
+  {
+   "id": "wc-37725617",
+   "source": "commons",
+   "title": "New view of the Pillars of Creation — infrared Heic1501b",
+   "creator": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA)",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:New_view_of_the_Pillars_of_Creation_%E2%80%94_infrared_Heic1501b.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/New_view_of_the_Pillars_of_Creation_%E2%80%94_infrared_Heic1501b.jpg/1920px-New_view_of_the_Pillars_of_Creation_%E2%80%94_infrared_Heic1501b.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/New_view_of_the_Pillars_of_Creation_%E2%80%94_infrared_Heic1501b.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1799,
+   "file": "wc-37725617.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "cosmic",
+    "dark",
+    "nebula",
+    "pillars",
+    "space",
+    "violet"
+   ]
+  },
+  {
+   "id": "nasa-GSFC_20171208_Archive_e002074",
+   "source": "nasa",
+   "title": "Starry-Eyed Hubble Celebrates 20 Years of Awe and Discovery",
+   "creator": "GSFC",
+   "license": "public domain (NASA)",
+   "landing": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002074",
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002074/GSFC_20171208_Archive_e002074~orig.jpg",
+   "alt_url": null,
+   "w": 2104,
+   "h": 1937,
+   "file": "nasa-GSFC_20171208_Archive_e002074.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "cosmic",
+    "glow",
+    "gold",
+    "nebula",
+    "pillars",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-3211862",
+   "source": "commons",
+   "title": "Fairy of Eagle Nebula",
+   "creator": "NASA, ESA, and The Hubble Heritage Team (STScI/AURA)",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Fairy_of_Eagle_Nebula.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Fairy_of_Eagle_Nebula.jpg/1920px-Fairy_of_Eagle_Nebula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Fairy_of_Eagle_Nebula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1285,
+   "h": 2600,
+   "file": "wc-3211862.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cosmic",
+    "gold",
+    "nebula",
+    "pillars",
+    "space"
+   ]
+  },
+  {
+   "id": "nasa-PIA15260",
+   "source": "nasa",
+   "title": "Herschel Sees Through Ghostly Pillars",
+   "creator": "JPL",
+   "license": "public domain (NASA)",
+   "landing": "https://images.nasa.gov/details/PIA15260",
+   "url": "https://images-assets.nasa.gov/image/PIA15260/PIA15260~orig.jpg",
+   "alt_url": null,
+   "w": 1352,
+   "h": 1353,
+   "file": "nasa-PIA15260.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "cosmic",
+    "dark",
+    "nebula",
+    "pillars",
+    "space",
+    "violet"
+   ]
+  },
+  {
+   "id": "wc-120626442",
+   "source": "commons",
+   "title": "NASA’s Webb Reveals Cosmic Cliffs, Glittering Landscape of Star Birth",
+   "creator": "Image: \n\nNational Aeronautics and Space Administration  (a U.S. federal government agency; https://www.nasa.gov/)\nEurope",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs%2C_Glittering_Landscape_of_Star_Birth.jpg/1920px-NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs%2C_Glittering_Landscape_of_Star_Birth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs%2C_Glittering_Landscape_of_Star_Birth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1112,
+   "file": "wc-120626442.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "cosmic",
+    "glow",
+    "gold",
+    "nebula",
+    "pillars",
+    "space"
+   ],
+   "note": "JWST Cosmic Cliffs, gold cliffs under blue sky"
+  },
+  {
+   "id": "wc-196893547",
+   "source": "commons",
+   "title": "Webb opens a Treasure Chest filled with stars ESA524464",
+   "creator": "ESA/Webb, NASA & CSA, M. Reiter",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Webb_opens_a_Treasure_Chest_filled_with_stars_ESA524464.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Webb_opens_a_Treasure_Chest_filled_with_stars_ESA524464.jpg/1920px-Webb_opens_a_Treasure_Chest_filled_with_stars_ESA524464.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Webb_opens_a_Treasure_Chest_filled_with_stars_ESA524464.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1900,
+   "h": 2600,
+   "file": "wc-196893547.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "cosmic",
+    "glow",
+    "gold",
+    "nebula",
+    "pillars",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-122725725",
+   "source": "commons",
+   "title": "Tarantula Nebula by JWST",
+   "creator": "NASA, ESA, CSA, STScI, Webb ERO Production Team",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Tarantula_Nebula_by_JWST.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Tarantula_Nebula_by_JWST.jpg/1920px-Tarantula_Nebula_by_JWST.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Tarantula_Nebula_by_JWST.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1110,
+   "file": "wc-122725725.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cosmic",
+    "dark",
+    "gold",
+    "nebula",
+    "pillars",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-1721117",
+   "source": "commons",
+   "title": "NGC7293 (2004)",
+   "creator": "NASA, ESA, C.R. O'Dell (Vanderbilt University), M. Meixner and P. McCullough (STScI)",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:NGC7293_(2004).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/NGC7293_%282004%29.jpg/1920px-NGC7293_%282004%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/NGC7293_%282004%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2069,
+   "file": "wc-1721117.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "eye",
+    "glow",
+    "gold",
+    "nebula",
+    "space"
+   ],
+   "note": "Helix Nebula, classic Hubble eye"
+  },
+  {
+   "id": "wc-117468137",
+   "source": "commons",
+   "title": "The Helix Nebula (NGC 7293, Caldwell 63) in infrared",
+   "creator": "Joxean Koret",
+   "license": "CC BY-SA 2.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:The_Helix_Nebula_(NGC_7293,_Caldwell_63)_in_infrared.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/The_Helix_Nebula_%28NGC_7293%2C_Caldwell_63%29_in_infrared.jpg/1920px-The_Helix_Nebula_%28NGC_7293%2C_Caldwell_63%29_in_infrared.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/The_Helix_Nebula_%28NGC_7293%2C_Caldwell_63%29_in_infrared.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1648,
+   "file": "wc-117468137.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "dark",
+    "eye",
+    "gold",
+    "nebula",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-170884887",
+   "source": "commons",
+   "title": "The Helix Nebula (NGC7293) (helix)",
+   "creator": "ESO",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:The_Helix_Nebula_(NGC7293)_(helix).tiff",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/The_Helix_Nebula_%28NGC7293%29_%28helix%29.tiff/lossy-page1-1920px-The_Helix_Nebula_%28NGC7293%29_%28helix%29.tiff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/The_Helix_Nebula_%28NGC7293%29_%28helix%29.tiff?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1334,
+   "file": "wc-170884887.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "eye",
+    "nebula",
+    "pink",
+    "red",
+    "space"
+   ],
+   "note": "Helix 'eye of god' as crimson ring"
+  },
+  {
+   "id": "nasa-PIA15817",
+   "source": "nasa",
+   "title": "The Helix Nebula: Unraveling at the Seams",
+   "creator": "JPL",
+   "license": "public domain (NASA)",
+   "landing": "https://images.nasa.gov/details/PIA15817",
+   "url": "https://images-assets.nasa.gov/image/PIA15817/PIA15817~orig.jpg",
+   "alt_url": null,
+   "w": 2600,
+   "h": 2600,
+   "file": "nasa-PIA15817.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "eye",
+    "nebula",
+    "pink",
+    "red",
+    "space"
+   ]
+  },
+  {
+   "id": "nasa-PIA03678",
+   "source": "nasa",
+   "title": "The Mark of a Dying Star",
+   "creator": "JPL",
+   "license": "public domain (NASA)",
+   "landing": "https://images.nasa.gov/details/PIA03678",
+   "url": "https://images-assets.nasa.gov/image/PIA03678/PIA03678~orig.jpg",
+   "alt_url": null,
+   "w": 2323,
+   "h": 2600,
+   "file": "nasa-PIA03678.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "eye",
+    "glow",
+    "gold",
+    "nebula",
+    "space"
+   ]
+  },
+  {
+   "id": "nasa-PIA18164",
+   "source": "nasa",
+   "title": "Iridescent Glory of Nearby Helix Nebula",
+   "creator": "JPL",
+   "license": "public domain (NASA)",
+   "landing": "https://images.nasa.gov/details/PIA18164",
+   "url": "https://images-assets.nasa.gov/image/PIA18164/PIA18164~orig.jpg",
+   "alt_url": null,
+   "w": 2600,
+   "h": 2600,
+   "file": "nasa-PIA18164.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "eye",
+    "nebula",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-120376205",
+   "source": "commons",
+   "title": "Southern Ring Nebula (NIRCam Image)",
+   "creator": "Image: \n\nNational Aeronautics and Space Administration  (a U.S. federal government agency; https://www.nasa.gov/)\nEurope",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Southern_Ring_Nebula_(NIRCam_Image).png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Southern_Ring_Nebula_%28NIRCam_Image%29.png/1920px-Southern_Ring_Nebula_%28NIRCam_Image%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Southern_Ring_Nebula_%28NIRCam_Image%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1788,
+   "file": "wc-120376205.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "eye",
+    "glow",
+    "gold",
+    "nebula",
+    "ring",
+    "space"
+   ],
+   "note": "JWST Southern Ring"
+  },
+  {
+   "id": "nasa-GSFC_20171208_Archive_e001540",
+   "source": "nasa",
+   "title": "Hubble Observes Glowing, Fiery Shells of Gas",
+   "creator": "GSFC",
+   "license": "public domain (NASA)",
+   "landing": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001540",
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001540/GSFC_20171208_Archive_e001540~orig.jpg",
+   "alt_url": null,
+   "w": 1600,
+   "h": 1600,
+   "file": "nasa-GSFC_20171208_Archive_e001540.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "eye",
+    "glow",
+    "nebula",
+    "pink",
+    "red",
+    "ring",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-36064",
+   "source": "commons",
+   "title": "NGC6543",
+   "creator": "J.P. Harrington and K.J. Borkowski (University of Maryland), and NASA",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:NGC6543.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/NGC6543.jpg/1920px-NGC6543.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/NGC6543.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1920,
+   "file": "wc-36064.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "eye",
+    "glow",
+    "nebula",
+    "pink",
+    "red",
+    "ring",
+    "space"
+   ],
+   "note": "Cat's Eye Nebula, red/blue"
+  },
+  {
+   "id": "wc-26269257",
+   "source": "commons",
+   "title": "Hubble image of the Ring Nebula (Messier 57)",
+   "creator": "NASA, ESA, and C. Robert O’Dell (Vanderbilt University)",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Hubble_image_of_the_Ring_Nebula_(Messier_57).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Hubble_image_of_the_Ring_Nebula_%28Messier_57%29.jpg/1920px-Hubble_image_of_the_Ring_Nebula_%28Messier_57%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Hubble_image_of_the_Ring_Nebula_%28Messier_57%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1920,
+   "file": "wc-26269257.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "eye",
+    "glow",
+    "gold",
+    "nebula",
+    "ring",
+    "space"
+   ]
+  },
+  {
+   "id": "nasa-GSFC_20171208_Archive_e000383",
+   "source": "nasa",
+   "title": "Hubble Sees a Star ‘Inflating’ a Giant Bubble",
+   "creator": "GSFC",
+   "license": "public domain (NASA)",
+   "landing": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000383",
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000383/GSFC_20171208_Archive_e000383~orig.jpg",
+   "alt_url": null,
+   "w": 2600,
+   "h": 2469,
+   "file": "nasa-GSFC_20171208_Archive_e000383.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "bubble",
+    "glow",
+    "nebula",
+    "soul",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-1164360",
+   "source": "commons",
+   "title": "Orion Nebula - Hubble 2006 mosaic 18000",
+   "creator": "NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Tea",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg/1920px-Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1920,
+   "file": "wc-1164360.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "nebula",
+    "space",
+    "violet"
+   ]
+  },
+  {
+   "id": "wc-138425687",
+   "source": "commons",
+   "title": "Orion Nebula in NIRCam long-wavelength channel",
+   "creator": "(c) NASA, ESA, CSA / Science leads and image processing: M. McCaughrean, S. Pearson, CC BY-SA 3.0 IGO",
+   "license": "CC BY-SA 3.0 igo",
+   "landing": "https://commons.wikimedia.org/wiki/File:Orion_Nebula_in_NIRCam_long-wavelength_channel.png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Orion_Nebula_in_NIRCam_long-wavelength_channel.png/1920px-Orion_Nebula_in_NIRCam_long-wavelength_channel.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Orion_Nebula_in_NIRCam_long-wavelength_channel.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1307,
+   "file": "wc-138425687.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "nebula",
+    "space",
+    "violet"
+   ],
+   "note": "JWST Orion in violet"
+  },
+  {
+   "id": "wc-25666692",
+   "source": "commons",
+   "title": "Hubble Sees a Horsehead of a Different Color",
+   "creator": "NASA/ESA/Hubble Heritage Team",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Hubble_Sees_a_Horsehead_of_a_Different_Color.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Hubble_Sees_a_Horsehead_of_a_Different_Color.jpg/1920px-Hubble_Sees_a_Horsehead_of_a_Different_Color.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Hubble_Sees_a_Horsehead_of_a_Different_Color.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 2007,
+   "file": "wc-25666692.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "nebula",
+    "space",
+    "violet"
+   ]
+  },
+  {
+   "id": "wc-516106",
+   "source": "commons",
+   "title": "Crab Nebula",
+   "creator": "NASA, ESA, J. Hester and A. Loll (Arizona State University)",
+   "license": "Public domain",
+   "landing": "https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/1920px-Crab_Nebula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Crab_Nebula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1920,
+   "file": "wc-516106.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "cosmic",
+    "glow",
+    "gold",
+    "nebula",
+    "space"
+   ]
+  },
+  {
+   "id": "nasa-GSFC_20171208_Archive_e000054",
+   "source": "nasa",
+   "title": "Observatories Combine to Crack Open the Crab Nebula",
+   "creator": "GSFC",
+   "license": "public domain (NASA)",
+   "landing": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000054",
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000054/GSFC_20171208_Archive_e000054~orig.jpg",
+   "alt_url": null,
+   "w": 1920,
+   "h": 1080,
+   "file": "nasa-GSFC_20171208_Archive_e000054.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cosmic",
+    "glow",
+    "magenta",
+    "nebula",
+    "pink",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-30574320",
+   "source": "commons",
+   "title": "Veil Nebula - NGC6960",
+   "creator": "Ken Crawford",
+   "license": "CC BY-SA 3.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Veil_Nebula_-_NGC6960.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Veil_Nebula_-_NGC6960.jpg/1920px-Veil_Nebula_-_NGC6960.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Veil_Nebula_-_NGC6960.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 788,
+   "file": "wc-30574320.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "cosmic",
+    "dark",
+    "glow",
+    "nebula",
+    "red",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-103184337",
+   "source": "commons",
+   "title": "Return to the Veil Nebula",
+   "creator": "ESA/Hubble & NASA, Z. Levay",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Return_to_the_Veil_Nebula.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Return_to_the_Veil_Nebula.jpg/1920px-Return_to_the_Veil_Nebula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Return_to_the_Veil_Nebula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1345,
+   "file": "wc-103184337.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "cosmic",
+    "glow",
+    "gold",
+    "nebula",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-137748871",
+   "source": "commons",
+   "title": "Veil Nebula (partial) (noao-veile)",
+   "creator": "N.A.Sharp, REU program/NOIRLab/NSF/AURA",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Veil_Nebula_(partial)_(noao-veile).tiff",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Veil_Nebula_%28partial%29_%28noao-veile%29.tiff/lossy-page1-1280px-Veil_Nebula_%28partial%29_%28noao-veile%29.tiff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Veil_Nebula_%28partial%29_%28noao-veile%29.tiff?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1280,
+   "h": 1913,
+   "file": "wc-137748871.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "cosmic",
+    "glow",
+    "magenta",
+    "nebula",
+    "pink",
+    "space"
+   ]
+  },
+  {
+   "id": "wc-173697728",
+   "source": "commons",
+   "title": "Butterfly Nebula NGC 6302 (Optical Hubble image) (weic2517d)",
+   "creator": "ESA/Webb, NASA & CSA, K. Noll, J. Kastner, M. Zamani (ESA/Webb)",
+   "license": "CC BY 4.0",
+   "landing": "https://commons.wikimedia.org/wiki/File:Butterfly_Nebula_NGC_6302_(Optical_Hubble_image)_(weic2517d).tiff",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Butterfly_Nebula_NGC_6302_%28Optical_Hubble_image%29_%28weic2517d%29.tiff/lossy-page1-1920px-Butterfly_Nebula_NGC_6302_%28Optical_Hubble_image%29_%28weic2517d%29.tiff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "alt_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Butterfly_Nebula_NGC_6302_%28Optical_Hubble_image%29_%28weic2517d%29.tiff?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1920,
+   "h": 1830,
+   "file": "wc-173697728.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "blue",
+    "cosmic",
+    "glow",
+    "gold",
+    "nebula",
+    "space",
+    "two"
+   ],
+   "note": "Butterfly Nebula NGC 6302, two wings"
+  }
+ ]
+}
