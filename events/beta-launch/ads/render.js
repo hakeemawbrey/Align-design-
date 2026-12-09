@@ -2,7 +2,8 @@
 //   node render.js                 → all stills and videos
 //   node render.js stills 333      → just the 333 still
 //   node render.js videos 22 33    → just those videos
-// Stills: out/still/invite-N.png (1080 × 1080). Videos: out/video/invite-N.mp4 (1080 × 1080, 30 fps, 8 s, H.264).
+// Stills: out/still/invite-N.png (1080 × 1080). Videos: out/video/invite-N.mp4 (1080 × 1080, 30 fps, 8 s, H.264 + AAC).
+// Videos use the soundtrack in out/sound.wav: run `python3 sound.py` first.
 const { chromium } = require('playwright')
 const { spawn } = require('child_process')
 const fs = require('fs')
@@ -33,11 +34,13 @@ async function still(browser, n) {
 }
 
 async function video(browser, n) {
+  if (!fs.existsSync(path.join(here, 'out/sound.wav'))) throw new Error('run python3 sound.py first (makes out/sound.wav)')
   fs.mkdirSync(path.join(here, 'out/video'), { recursive: true })
   const p = await open(browser, page_url(n))
   const dur = await p.evaluate(() => window.DURATION)
   const out = path.join(here, `out/video/invite-${n}.mp4`)
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
+    '-i', path.join(here, 'out/sound.wav'), '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-shortest',
     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', '-preset', 'slow', '-movflags', '+faststart', out],
     { stdio: ['pipe', 'inherit', 'inherit'] })
   const done = new Promise((res, rej) => ff.on('close', c => c ? rej(new Error('ffmpeg ' + c)) : res()))
