@@ -25,7 +25,11 @@ const L = VERT ? {
   origin: H / 2 - LIFT, glow: 'radial-gradient(40% 45% at 50% 40%, rgba(154,123,224,0.28), rgba(11,6,32,0) 70%)',
   OCY: 500, ORX: 820, ORY: 450, keepY: H / 2 + 400 - LIFT, keepHW: 320, keepHH: 30,
 }
-export function sceneEnd(stage) {
+/** opts (film 2 v5 / Houston beta ending; defaults keep film 1 unchanged):
+ *  sub: sub-line text · cta: a bone pill under the sub-line (e.g. 'Join now') · moonRow: false hides the moon row ·
+ *  hold: extra seconds the finished lockup holds before the fade */
+export function sceneEnd(stage, opts = {}) {
+  const HOLD = opts.hold || 0, MOONS = opts.moonRow !== false
   const root = fill(stage, { background: C.void })
   const stars = makeStars(root, 140, 77)
   // twinkle field + portrait orbit (behind the glow/lockup)
@@ -60,16 +64,20 @@ export function sceneEnd(stage) {
     </svg>`)
   const rings = [...svg.querySelectorAll('.ring')], halos = [...svg.querySelectorAll('.halo')], cores = [...svg.querySelectorAll('.core')]
   const word = el('div', { position: 'absolute', left: 0, width: W + 'px', top: L.wordTop + 'px', textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontSize: L.wordFS + 'px', color: C.bone, textShadow: '0 0 40px rgba(239,230,214,0.25)' }, lock, 'Align')
-  const sub = el('div', { position: 'absolute', left: 0, width: W + 'px', top: L.subTop + 'px', textAlign: 'center', fontFamily: MONO, fontSize: L.subFS + 'px', letterSpacing: '0.2em', textIndent: '0.2em', color: C.bone, ...(VERT ? { lineHeight: L.subLH, whiteSpace: 'pre', textIndent: '0', paddingLeft: '0.2em', boxSizing: 'border-box' } : {}) }, lock, VERT ? 'PUT YOUR FAITH\nIN THE STARS' : 'PUT YOUR FAITH IN THE STARS')
+  const sub = el('div', { position: 'absolute', left: 0, width: W + 'px', top: L.subTop + 'px', textAlign: 'center', fontFamily: MONO, fontSize: L.subFS + 'px', letterSpacing: '0.2em', textIndent: '0.2em', color: C.bone, ...(VERT ? { lineHeight: L.subLH, whiteSpace: 'pre', textIndent: '0', paddingLeft: '0.2em', boxSizing: 'border-box' } : {}) }, lock, opts.sub || (VERT ? 'PUT YOUR FAITH\nIN THE STARS' : 'PUT YOUR FAITH IN THE STARS'))
+  if (opts.subSpacing) { sub.style.letterSpacing = opts.subSpacing; sub.style.textIndent = opts.subSpacing }
+  const cta = opts.cta ? el('div', { position: 'absolute', left: (W / 2 - 110) + 'px', width: '220px', top: (L.subTop + L.subFS + 34) + 'px', height: '64px', lineHeight: '62px', borderRadius: '999px', textAlign: 'center',
+    background: '#efe6d6', color: '#1a0f3a', fontFamily: SERIF, fontStyle: 'italic', fontSize: '34px', boxShadow: '0 0 30px rgba(239,230,214,0.25), 0 10px 26px rgba(4,2,14,0.5)', opacity: 0 }, lock, opts.cta) : null
   // moon row: blind (new) → aligned (full)
   const MR = { n: 9, gap: L.gap, r: L.r, w: 9 * L.gap, h: L.mh }
   const mrow = el('canvas', { position: 'absolute', left: (W / 2 - MR.w / 2) + 'px', top: L.mrTop + 'px', width: MR.w + 'px', height: MR.h + 'px' }, lock)
   mrow.width = MR.w * 2; mrow.height = MR.h * 2
+  if (!MOONS) mrow.style.display = 'none'
   const mctx = mrow.getContext('2d')
   const fadeV = fill(root, { background: C.void, opacity: 0 })
   const black = fill(root, { background: '#000', opacity: 0 })
   return {
-    start: 26.95, end: 30.01, root,
+    start: 26.95, end: 30.01 + HOLD, root,
     update(t) {
       rings.forEach((c, i) => {
         const p = ease.outCubic(prog(t, 26.95 + i * 0.03, 27.34 + i * 0.03))
@@ -93,8 +101,16 @@ export function sceneEnd(stage) {
       word.style.filter = `blur(${lerp(8, 0, wp)}px)`
       word.style.transform = `translateY(${lerp(10, 0, wp)}px)`
       sub.style.opacity = String(ease.outQuad(prog(t, 28.2, 28.6)))
+      if (cta) {
+        const cp = ease.outBack(prog(t, 28.55, 28.95))
+        cta.style.opacity = String(ease.outQuad(prog(t, 28.55, 28.8)))
+        // a soft glint breathes on the pill while it holds
+        const gl = 0.5 + 0.5 * Math.sin((t - 29) * 2.2)
+        cta.style.boxShadow = `0 0 ${24 + 18 * gl}px rgba(239,230,214,${0.18 + 0.16 * gl}), 0 10px 26px rgba(4,2,14,0.5)`
+        cta.style.transform = `translateY(${lerp(12, 0, cp)}px) scale(${lerp(0.9, 1, cp)})`
+      }
       mctx.setTransform(2, 0, 0, 2, 0, 0); mctx.clearRect(0, 0, MR.w, MR.h)
-      for (let i = 0; i < MR.n; i++) {
+      for (let i = 0; MOONS && i < MR.n; i++) {
         const a = ease.outQuad(prog(t, 28.25 + i * 0.03, 28.5 + i * 0.03))
         if (a <= 0) continue
         const on = ease.outCubic(prog(t, 28.45 + i * 0.075, 28.62 + i * 0.075))
@@ -128,18 +144,18 @@ export function sceneEnd(stage) {
         const twk = 0.82 + 0.18 * Math.sin(t * 2.2 + o.ph)
         // keep-out: portraits dissolve where the orbit passes behind the moon row (x 640–1280, y 870–930)
         const kd = Math.hypot(Math.max(0, Math.abs(x - W / 2) - L.keepHW), Math.max(0, Math.abs(y - L.keepY) - L.keepHH))
-        const keep = lerp(1, ease.inOutQuad(clamp(kd / 70)), prog(t, 28.1, 28.4))
+        const keep = MOONS || cta ? lerp(1, ease.inOutQuad(clamp(kd / 70)), prog(t, 28.1, 28.4)) : 1
         o.g.style.opacity = String(ap * lerp(0.28, 0.5, depth) * twk * keep)
         o.g.style.transform = `translate(${x}px, ${y}px) scale(${lerp(0.6, 1, ap) * lerp(0.75, 1, depth)})`
       })
       svg.style.transform = `scale(${lerp(1.08, 1, ease.outCubic(prog(t, 26.95, 27.8)))})`
-      lock.style.transform = `scale(${lerp(1, 1.04, ease.inOutQuad(prog(t, 27.8, 29.6)))})`
+      lock.style.transform = `scale(${lerp(1, 1.04, ease.inOutQuad(prog(t, 27.8, 29.6 + HOLD)))})`
       const gPulse = tw(t, [[28.55, 0], [28.8, 1, ease.outQuad], [29.3, 0, ease.inOutQuad]])
       glow.style.opacity = String(ease.inOutQuad(prog(t, 27.0, 27.9)) * (0.88 + 0.12 * Math.sin((t - 27.9) * 1.9)) + 0.35 * gPulse)
       glow.style.transform = `scale(${1 + 0.05 * gPulse + 0.02 * Math.sin((t - 27.9) * 1.3)})`
-      stars.style.transform = `scale(${lerp(1, 1.02, prog(t, 26.95, 30))})`
-      fadeV.style.opacity = String(ease.inOutQuad(prog(t, 29.5, 29.85)))
-      black.style.opacity = String(prog(t, 29.85, 29.97))
+      stars.style.transform = `scale(${lerp(1, 1.02, prog(t, 26.95, 30 + HOLD))})`
+      fadeV.style.opacity = String(ease.inOutQuad(prog(t, 29.5 + HOLD, 29.85 + HOLD)))
+      black.style.opacity = String(prog(t, 29.85 + HOLD, 29.97 + HOLD))
     },
   }
 }

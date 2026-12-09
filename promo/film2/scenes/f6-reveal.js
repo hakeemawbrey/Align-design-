@@ -57,7 +57,7 @@ const CARD_X = -340                              // card centre offset at rest (
 const CAP1 = { a: 21.55, out: 22.95 }            // fully gone by 23.09
 const T_A = 23.15, T_A_END = 23.6               // match phone lands
 const CAP2 = 23.35, CAP2_OUT = 24.45             // f6 shows ONLY this caption after 24.0 (above f7), gone by 24.55
-const END = 24.55
+const END = 24.0                                 // v5: f7's two-card mutual beat takes over (no phone)
 const MOON_HOME = { a: 23.2, b: 23.95 }          // the full moon travels home, waning to f7's .14 crescent
 const PH = 880, PW = Math.round(PH * 1170 / 2532)
 const PX = 960                                   // phone resting centre x
@@ -159,7 +159,7 @@ export default function build(stage) {
   const world = el('div', { position: 'absolute', left: 0, top: 0, width: 0, height: 0 }, cam)
   const front = el('div', { position: 'absolute', left: 0, top: 0, width: 0, height: 0, opacity: 0 }, world)
   const cardShadow = el('div', { position: 'absolute', left: (64 - REV.w / 2) * D + 'px', top: (123 - REV.h / 2) * D + 'px', width: 1431 * D + 'px', height: 2498 * D + 'px', borderRadius: 100 * D + 'px', boxShadow: '0 0 34px 4px rgba(255,150,232,0.32), 0 30px 80px rgba(5,2,18,0.55)' }, front)
-  const revImg = img(front, A + 'card-reveal.png', { left: -REV.w * D / 2 + 'px', top: -REV.h * D / 2 + 'px', width: REV.w * D + 'px', height: REV.h * D + 'px', clipPath: `inset(${123 * D}px ${65 * D}px ${119 * D}px ${64 * D}px round ${100 * D}px)` })
+  const revImg = img(front, A + 'holo/card-reveal.png', { left: -REV.w * D / 2 + 'px', top: -REV.h * D / 2 + 'px', width: REV.w * D + 'px', height: REV.h * D + 'px', clipPath: `inset(${123 * D}px ${65 * D}px ${119 * D}px ${64 * D}px round ${100 * D}px)` })
   const BODY = { x: 66 * D, y: 123 * D, w: (1494 - 66) * D, h: (2620 - 123) * D, r: 100 * D }
   const bodyBox = (z) => el('div', {
     position: 'absolute', left: (-REV.w * D / 2 + BODY.x) + 'px', top: (-REV.h * D / 2 + BODY.y) + 'px', width: BODY.w + 'px', height: BODY.h + 'px',
@@ -280,7 +280,8 @@ export default function build(stage) {
     fx(ctx, t) {
       drawAmbient(ctx, t, 1 - prog(t, 23.5, 24.0))
       // match phone lands: white/gold pixel ring hugging the phone (clear of the caption)
-      drawBurst(ctx, { t: T_A_END - 0.08, x: PX, y: H / 2, r0: 380, r1: 520, n: 16, px: 4, life: 0.85, pal: ['#ffffff', '#ffe6a0', '#ffffff', '#efe6d6'], centre: '#ffffff', sx: 0.62, sy: 1.08, seed: 7 }, t)
+      // v5: no phone, no landing burst
+      if (false) drawBurst(ctx, { t: T_A_END - 0.08, x: PX, y: H / 2, r0: 380, r1: 520, n: 16, px: 4, life: 0.85, pal: ['#ffffff', '#ffe6a0', '#ffffff', '#efe6d6'], centre: '#ffffff', sx: 0.62, sy: 1.08, seed: 7 }, t)
     },
     update(t) {
       if (!veilDrawn) { const vc = veilCanvas(); if (vc) { veilCvB.getContext('2d').drawImage(vc, 0, 0); veilDrawn = true } }
@@ -289,7 +290,7 @@ export default function build(stage) {
       // from 24.0 f7 (opaque, above) owns sky, moon and phone: f6 keeps only CAP2 (capLayer)
       body.style.display = t >= 24.0 ? 'none' : 'block'
       capStyle(cap1, CAP1.a, CAP1.out, '-50%')
-      capStyle(cap2, CAP2, CAP2_OUT, '0px', 0.1)
+      cap2.style.display = 'none'                // v5: no phone caption
       if (t >= 24.0) return
       paintSkyF5(sky.bx, t, { crescent: 0 })
       const u = t - O                                     // s3 clock
@@ -451,7 +452,7 @@ export default function build(stage) {
       const ryA = (lerp(-26, -6, La) + 1.2 * Math.sin((t - T_A) * 1.1)) * st
       const rzA = lerp(-8, -1.2, La) * st
       const tyA = (lerp(220, 0, La) + 5 * hold) * st
-      phone.style.opacity = String(ease.outQuad(prog(t, T_A, T_A + 0.12)))
+      phone.style.opacity = '0'                  // v5: the match phone is gone (f7's cards say it)
       phone.style.transform = `translate(${PX}px, ${tyA}px) rotateX(${rxA}deg) rotateY(${ryA}deg) rotateZ(${rzA}deg) scale(${sA})`
       const hA = prog(t, T_A_END - 0.06, T_A_END + 0.04) * (1 - prog(t, 23.75, 23.9))
       hs.forEach(h => { h.style.opacity = String(hA) })
@@ -480,9 +481,6 @@ export const cues = [
   ...[1174.66, 1318.51, 1479.98, 1760, 1975.53, 2349.32, 2637.02, 2959.96, 3520].map((f, k) => ['bell', 21.22 + k * 0.045, f, 0.02, 0.6, k / 4 - 1]), // gold-foil sweep
   ['tick', ECHO, 0.05], ['tick', ECHO + 5 / 30, 0.04], ['tick', ECHO + 10 / 30, 0.03],   // cold echo of f1's photo: 3 hits
   ['bell', CAP1.a + 0.02, 587.33, 0.035, 1.4, 0.3],                        // "Then you see each other."
-  ['bell', CAP2 + 0.02, 880, 0.025, 1.4, 0.3],                             // "It's mutual."
-  ['whoosh', T_A - 0.06, 0.5, 0.1],                                       // phone drops in
-  ['boom', T_A_END - 0.06, 0.32], ['tick', T_A_END - 0.06, 0.14],         // phone lands
   ['bell', T_A_END - 0.04, 587.33, 0.05, 2.2, 0], ['bell', T_A_END - 0.03, 880, 0.04, 2.2, -0.2], ['bell', T_A_END - 0.02, 1108.73, 0.03, 2.2, 0.2],
   ['glitter', T_A_END - 0.06, T_A_END + 0.6],
 ]

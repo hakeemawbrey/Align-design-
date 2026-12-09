@@ -24,7 +24,7 @@ import { drawMoon } from '../../src/scenes/fx-moon.js'
 import * as F2 from './f2-flip.js'
 
 export const F3 = { start: 6.5, end: 10.8 }
-export const GRAIN_OPACITY = 0.5
+export const GRAIN_OPACITY = 0.3   // v5: the promo's lighter grain once the sky turns violet
 /** grain-canvas opacity for a plate dimmed to `dim` — keeps the grain reading the same as on the full plate */
 export const grainOpacity = (dim = 1) => Math.min(0.8, GRAIN_OPACITY / Math.sqrt(Math.max(0.05, dim)))
 /** the nebula dim under f4's card sea: starts at 10.4 (still in f3), eases gently to DIM_MIN by 11.6 */
@@ -185,6 +185,29 @@ function buildNebula() {
   nx.globalCompositeOperation = 'source-over'
   return neb
 }
+/** v5: the promo's soft violet sky (S2/S6 'rose' mood): deep indigo top, a violet bloom upper-left, a magenta-rose
+ *  glow lower-right, a faint warm corner. Replaces the S1 nebula plate from 6.6 (skyMix). */
+function buildPlate() {
+  const c = canvas(BGW, BGH), x = c.getContext('2d')
+  const g = x.createLinearGradient(0, 0, 0, BGH)
+  g.addColorStop(0, '#120a2e'); g.addColorStop(1, '#241140')
+  x.fillStyle = g; x.fillRect(0, 0, BGW, BGH)
+  const blob = (r, gg, b, u, v, rad, a) => {
+    const cx = u * BGW, cy = v * BGH, R = rad * 1.25
+    const rg = x.createRadialGradient(cx, cy, 0, cx, cy, R)
+    rg.addColorStop(0, `rgba(${r},${gg},${b},${a})`); rg.addColorStop(0.45, `rgba(${r},${gg},${b},${a * 0.42})`); rg.addColorStop(1, `rgba(${r},${gg},${b},0)`)
+    x.globalCompositeOperation = 'screen'; x.fillStyle = rg; x.fillRect(cx - R, cy - R, R * 2, R * 2)
+  }
+  blob(154, 123, 224, 0.24, 0.28, 1000, 0.5)
+  blob(232, 98, 138, 0.80, 0.78, 900, 0.40)
+  blob(180, 92, 255, 0.60, 0.16, 700, 0.26)
+  blob(242, 154, 74, 0.08, 0.98, 560, 0.12)
+  blob(120, 70, 200, 0.5, 0.55, 900, 0.18)
+  x.globalCompositeOperation = 'source-over'
+  return c
+}
+/** 0 = S1 nebula (f2's flip), 1 = the promo's violet sky; the turn happens as f3's camera settles */
+export const skyMix = t => ease.inOutQuad(prog(t, 6.6, 7.9))
 function buildStars(n, seed, { rMin, rMax, aMin, aMax, band = 0 }) {
   const c = canvas(BGW, BGH), x = c.getContext('2d')
   const r = rng(seed)
@@ -249,7 +272,7 @@ let SKY = null
 /** pre-rendered sky layers, built once and shared by f3–f8 */
 export function getSky() {
   if (SKY) return SKY
-  const neb = buildNebula()
+  const neb = buildNebula(), plate = buildPlate()
   const far = buildStars(7000, 101, { rMin: 0.45, rMax: 1.0, aMin: 0.3, aMax: 0.8, band: 0.45 })
   const mid = buildStars(1600, 202, { rMin: 0.7, rMax: 1.5, aMin: 0.5, aMax: 1 })
   const near = buildStars(160, 303, { rMin: 1.1, rMax: 2.2, aMin: 0.75, aMax: 1 })
@@ -264,7 +287,7 @@ export function getSky() {
   const vg = vx.createRadialGradient(W / 2, H * 0.46, H * 0.3, W / 2, H * 0.5, H * 1.08)
   vg.addColorStop(0, 'rgba(11,6,32,0)'); vg.addColorStop(0.65, 'rgba(11,6,32,0.35)'); vg.addColorStop(1, 'rgba(8,4,24,0.85)')
   vx.fillStyle = vg; vx.fillRect(0, 0, W, H)
-  SKY = { neb, far, mid, near, spriteS, spriteG, bright, vig, grain: buildGrain() }
+  SKY = { neb, plate, far, mid, near, spriteS, spriteG, bright, vig, grain: buildGrain() }
   return SKY
 }
 /** the sky camera: one continuous slow dolly from f3 to the end of the film (zoom, drift).
@@ -287,12 +310,14 @@ export function drawSky(bx, t, { pan = [0, 0], moon = 1, dim = 1 } = {}) {
   const flick = 1 + (noise1(t * 14, 3) - 0.5) * 0.05
   bx.globalCompositeOperation = 'source-over'; bx.globalAlpha = 1
   bx.fillStyle = C.void; bx.fillRect(0, 0, W, H)
-  bx.globalAlpha = flick * clamp(dim)
-  layer(S.neb, zoom, driftX * 0.5, driftY * 0.5)
+  const mx = skyMix(t)
+  if (mx < 1) { bx.globalAlpha = flick * clamp(dim) * (1 - mx); layer(S.neb, zoom, driftX * 0.5, driftY * 0.5) }
+  if (mx > 0) { bx.globalAlpha = mx * lerp(1, clamp(dim), 0.5); layer(S.plate, zoom, driftX * 0.5, driftY * 0.5) }
   bx.globalCompositeOperation = 'lighter'
-  bx.globalAlpha = 0.9; layer(S.far, zoom, driftX * 0.7, driftY * 0.7)
-  bx.globalAlpha = 1
+  bx.globalAlpha = lerp(0.9, 0.22, mx); layer(S.far, zoom, driftX * 0.7, driftY * 0.7)
+  bx.globalAlpha = lerp(1, 0.55, mx)
   layer(S.mid, zoom * 1.01, driftX, driftY)
+  bx.globalAlpha = 1
   layer(S.near, zoom * 1.03, driftX * 1.6, driftY * 1.6)
   for (const b of S.bright) {
     const s = zoom * (1.02 + 0.03 * b.depth)
@@ -355,7 +380,7 @@ export default function build(stage) {
 
   // ── the card (PNG-px coordinate space, transformed as one 3D plane)
   const card = el('div', { position: 'absolute', left: 0, top: 0, width: PNG.w + 'px', height: PNG.h + 'px', transformOrigin: '0 0' }, root)
-  img(card, A + 'card-profile-3.png', { left: 0, top: 0, width: PNG.w + 'px', height: PNG.h + 'px' })
+  img(card, A + 'holo/card-profile-3.png', { left: 0, top: 0, width: PNG.w + 'px', height: PNG.h + 'px' })
   // breathing aura veil: additive light that drifts and swells inside the photo window (the arch stays an aura)
   const win = el('div', { position: 'absolute', left: WIN[0] + 'px', top: WIN[1] + 'px', width: (WIN[2] - WIN[0]) + 'px', height: (WIN[3] - WIN[1]) + 'px', borderRadius: '40px', overflow: 'hidden', mixBlendMode: 'screen',
     maskImage: 'linear-gradient(180deg, #000 0, #000 420px, rgba(0,0,0,0) 495px)', WebkitMaskImage: 'linear-gradient(180deg, #000 0, #000 420px, rgba(0,0,0,0) 495px)' }, card)

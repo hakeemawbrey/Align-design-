@@ -20,7 +20,7 @@ import { W, H, SERIF, MONO, fill } from '../../src/scenes/common.js'
 import { buildStarSprite, drawGrain } from './f3-chart.js'
 import { paintSky, grainCanvas, skyPan, skyZoom } from './f7-talk.js'
 
-const T0 = 26.6, T1 = 30.01
+const T0 = 26.6, T1 = 28.45   // v5: only the line; the promo's end card (s8, Houston beta) follows (see index.js)
 const T_TYPE = 26.68, PER = 0.0175, FADE = 0.12
 const T_SHIM = 27.32, T_RISE = 27.85, T_RINGS = 27.95, T_DOTS = 28.0
 const T_WORD = 28.05, T_SUB = 28.1, T_PULSE = 28.6, T_OUT = 29.5
@@ -214,7 +214,10 @@ export default function build(stage) {
         s.style.color = wv > 0.02 ? mix(p >= 1 ? '#efe6d6' : '#efe6d6', '#ffe6a8', wv) : base
         s.style.textShadow = wv > 0.02 ? `0 0 ${18 * wv}px rgba(242,199,92,${0.8 * wv}), 0 0 30px rgba(11,6,32,0.85)` : ''
       })
-      const rise = ease.inOutCubic(prog(t, T_RISE, T_RISE + 0.3))
+      // v5: the line holds, then dissolves into the end card (no rise, no lockup here)
+      lineBox.style.opacity = String(1 - ease.inOutQuad(prog(t, 27.98, 28.38)))
+      lock.style.display = 'none'
+      const rise = 0
       const ly = lerp(LINE_Y0, LINE_Y1, rise) - LINE_FS * 0.55
       lineBox.style.transform = `translateY(${ly}px) scale(${lerp(1, LINE_S1, rise) * lerp(0.985, 1, ease.outCubic(prog(t, T_TYPE, T_TYPE + 0.56)))})`
 
@@ -248,7 +251,7 @@ export default function build(stage) {
 
       // ── grain + fade to black (content dims through 29.5–30.0; plate reaches 1 exactly at 30.0)
       drawGrain(gx, t)
-      black.style.opacity = String(out)
+      void out   // v5: the end card owns the fade
     },
   }
 }
@@ -260,9 +263,4 @@ export const cues = [
   ['glitter', T_FLARE - 0.02, T_SHIM + 0.45],              // end node flares gold as "stars." lands, shimmer runs on
   ['bell', T_FLARE, 1760, 0.022, 1.4, 0.35],
   ['whoosh', T_STAR - 0.02, 0.45, 0.05],                   // shooting star
-  ['whoosh', T_RISE - 0.02, 0.5, 0.08],                    // line rises, rings draw
-  ...[293.66, 369.99, 440, 554.37, 587.33, 739.99, 880].map((f, i) => ['bell', T_DOTS + i * 0.03, f, 0.06, 2.2, (i - 3) * 0.12]),  // chakra chimes bottom→top
-  ['boom', T_WORD, 0.22],                                  // wordmark lands
-  ['bell', T_WORD + 0.02, 146.83, 0.05, 3.2, 0],
-  ...[293.66, 369.99, 440, 587.33, 739.99, 880, 1174.66].map((f, i) => ['bell', T_PULSE + i * 0.05, f, 0.018, 1.6, (i - 3) * 0.1]),  // soft pulse up the column
 ]

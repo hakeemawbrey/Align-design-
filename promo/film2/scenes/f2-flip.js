@@ -217,7 +217,7 @@ export default function build(stage) {
   const bGlow = el('div', { position: 'absolute', left: -CARD_W / 2 + 'px', top: -CARD_H / 2 + 'px', width: CARD_W + 'px', height: CARD_H + 'px', borderRadius: R + 'px',
     boxShadow: '0 0 46px 8px rgba(190,140,255,0.42), 0 36px 90px rgba(5,2,18,0.6)' }, back)
   const bBody = el('div', { position: 'absolute', left: -CARD_W / 2 + 'px', top: -CARD_H / 2 + 'px', width: CARD_W + 'px', height: CARD_H + 'px', borderRadius: R + 'px', overflow: 'hidden' }, back)
-  img(bBody, A + 'card-profile-3.png', { left: -120 * SC + 'px', top: -114 * SC + 'px', width: 1496 * SC + 'px', height: 2238 * SC + 'px' })
+  img(bBody, A + 'holo/card-profile-3.png', { left: -120 * SC + 'px', top: -114 * SC + 'px', width: 1496 * SC + 'px', height: 2238 * SC + 'px' })
   const bGlint = el('div', { position: 'absolute', left: 0, top: '-25%', width: '34%', height: '150%', mixBlendMode: 'screen',
     background: 'linear-gradient(90deg, rgba(255,220,150,0) 0%, rgba(255,226,170,0.3) 42%, rgba(255,250,235,0.62) 50%, rgba(255,226,170,0.3) 58%, rgba(255,220,150,0) 100%)', opacity: 0 }, bBody)
   const bWash = el('div', { position: 'absolute', inset: 0, background: '#f3e6ff', mixBlendMode: 'screen', opacity: 0 }, bBody)

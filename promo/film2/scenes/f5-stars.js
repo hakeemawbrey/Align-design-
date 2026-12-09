@@ -322,7 +322,7 @@ export function moonState(t) {
 export function mysteryCard(parent) {
   const holder = el('div', { position: 'absolute', left: 0, top: 0, width: 0, height: 0 }, parent)
   const glow = el('div', { position: 'absolute', left: (120 - MYS.w / 2) + 'px', top: (114 - MYS.h / 2) + 'px', width: '1254px', height: '2002px', borderRadius: '84px' }, holder)
-  const card = img(holder, A + 'card-profile-3.png', { left: -MYS.w / 2 + 'px', top: -MYS.h / 2 + 'px', width: MYS.w + 'px', height: MYS.h + 'px', clipPath: 'inset(114px 122px 122px 120px round 84px)' })
+  const card = img(holder, A + 'holo/card-profile-3.png', { left: -MYS.w / 2 + 'px', top: -MYS.h / 2 + 'px', width: MYS.w + 'px', height: MYS.h + 'px', clipPath: 'inset(114px 122px 122px 120px round 84px)' })
   return { holder, glow, card }
 }
 /** rim glow for a card (body-local px, divided by the card's display scale so it reads constant on screen) */

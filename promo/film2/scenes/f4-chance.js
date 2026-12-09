@@ -19,9 +19,9 @@ const T0 = 10.68, T1 = 15.3
 // card art: PNG size + opaque body box [l, t, r, b]
 const PROF = { iw: 1496, ih: 2238, b: [120, 114, 1374, 2116] }
 const ART = {
-  p1: { src: 'card-profile-1.png', ...PROF }, p2: { src: 'card-profile-2.png', ...PROF },
-  p3: { src: 'card-profile-3.png', ...PROF }, p4: { src: 'card-profile-4.png', ...PROF },
-  p5: { src: 'card-profile-5.png', ...PROF }, p6: { src: 'card-profile-6.png', ...PROF },
+  p1: { src: 'holo/card-profile-1.png', ...PROF }, p2: { src: 'holo/card-profile-2.png', ...PROF },
+  p3: { src: 'holo/card-profile-3.png', ...PROF }, p4: { src: 'holo/card-profile-4.png', ...PROF },
+  p5: { src: 'holo/card-profile-5.png', ...PROF }, p6: { src: 'holo/card-profile-6.png', ...PROF },
   back: { src: 'card-back.png', iw: 1528, ih: 2347, b: [120, 119, 1440, 2227] },
   sign: { src: 'card-sign.png', iw: 848, ih: 1152, b: [120, 121, 727, 1032] },
 }
