@@ -12,7 +12,9 @@ const path = require('path')
 const NUMBERS = ['22', '33', '44', '55', '77', '111', '222', '333']
 const FPS = 30
 const here = __dirname
-const page_url = n => 'file://' + path.join(here, 'ad.html') + `?n=${n}`
+const LEN = process.env.LEN === '10' ? 10 : 8 // LEN=10 node render.js videos 333 → the 10 s cut
+const SUFFIX = LEN === 10 ? '-10s' : ''
+const page_url = n => 'file://' + path.join(here, 'ad.html') + `?n=${n}` + (LEN === 10 ? '&len=10' : '')
 
 const [mode = 'all', ...picked] = process.argv.slice(2)
 const nums = picked.length ? picked : NUMBERS
@@ -34,13 +36,13 @@ async function still(browser, n) {
 }
 
 async function video(browser, n) {
-  if (!fs.existsSync(path.join(here, 'out/sound.wav'))) throw new Error('run python3 sound.py first (makes out/sound.wav)')
+  if (!fs.existsSync(path.join(here, `out/sound${SUFFIX}.wav`))) throw new Error('run python3 sound.py first (makes out/sound.wav)')
   fs.mkdirSync(path.join(here, 'out/video'), { recursive: true })
   const p = await open(browser, page_url(n))
   const dur = await p.evaluate(() => window.DURATION)
-  const out = path.join(here, `out/video/invite-${n}.mp4`)
+  const out = path.join(here, `out/video/invite-${n}${SUFFIX}.mp4`)
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
-    '-i', path.join(here, 'out/sound.wav'), '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-shortest',
+    '-i', path.join(here, `out/sound${SUFFIX}.wav`), '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-shortest',
     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', '-preset', 'slow', '-movflags', '+faststart', out],
     { stdio: ['pipe', 'inherit', 'inherit'] })
   const done = new Promise((res, rej) => ff.on('close', c => c ? rej(new Error('ffmpeg ' + c)) : res()))

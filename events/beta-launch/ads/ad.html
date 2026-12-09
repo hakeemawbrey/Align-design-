@@ -11,6 +11,7 @@
     2.8–3.9  flips over
     3.9–6.7  the front: the printed full-art card for that number
     6.7–7.7  fade out
+  ?len=10 makes a 10 s cut: flip at 3.4, front held until 8.6, fade out by 9.6.
   ?still=1 holds the back with a slight tilt (the still ad).
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -221,7 +222,10 @@
   const scene = document.getElementById('scene'), ad = document.getElementById('ad')
   const sheens = [document.getElementById('sheenB'), document.getElementById('sheenF')]
 
-  window.DURATION = 8
+  // timeline: 8 s by default, ?len=10 for the 10 s cut (longer hover and a longer look at the front)
+  const LEN = Number(q.get('len')) === 10 ? 10 : 8
+  const FLIP = LEN === 10 ? 3.4 : 2.8, OUT = LEN === 10 ? 8.6 : 6.7
+  window.DURATION = LEN
   window.setT = t => {
     drawStars(t)
     const float = Math.sin(t * 1.4) * 10
@@ -236,12 +240,12 @@
     // fade in
     const fin = ease(clamp(t / 1.1))
     // fade out
-    const fout = 1 - ease(clamp((t - 6.7) / 1.0))
+    const fout = 1 - ease(clamp((t - OUT) / 1.0))
     opacity = fin * fout
     rise = (1 - fin) * 60 - (1 - fout) * 30
     scale = .94 + .06 * fin
     // flip
-    const fp = clamp((t - 2.8) / 1.1)
+    const fp = clamp((t - FLIP) / 1.1)
     flip = 180 * easeOutBack(ease(fp) * .999 + .001) // slight overshoot then settles
     if (fp >= 1) flip = 180
     const lift = Math.sin(fp * Math.PI) * 40 // card lifts toward you as it turns

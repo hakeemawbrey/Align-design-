@@ -8,14 +8,20 @@ in the spirit of a fantasy RPG menu, timed to ad.html:
   3.9–6.7  the front: twinkles, the drone swells a little
   6.7–7.7  fade out: falling chimes and a whoosh down, everything to silence
 
-    python3 sound.py            → out/sound.wav (48 kHz stereo)
+    python3 sound.py            → out/sound.wav (48 kHz stereo, 8 s)
+    python3 sound.py 10         → out/sound-10s.wav (the 10 s cut: flip at 3.4, fade out at 8.6)
 """
 import os
+import sys
 import wave
 import numpy as np
 
 SR = 48000
-DUR = 8.0
+LEN = 10 if sys.argv[1:] == ['10'] else 8
+DUR = float(LEN)
+# shifts against the 8 s timeline: the flip moves by FS, the fade out by OS (matches ad.html)
+FS = 0.6 if LEN == 10 else 0.0
+OS = 1.9 if LEN == 10 else 0.0
 N = int(SR * DUR)
 t = np.arange(N) / SR
 rng = np.random.default_rng(11)
@@ -126,7 +132,7 @@ breath = 0.75 + 0.25 * np.sin(2 * np.pi * 0.23 * t)
 drone *= breath
 # a slow, uneasy semitone rub (D# against D) that creeps in during the hover, then resolves at the flip
 rub = saw(hz('D#2'), 0.001, 12)
-rub = spectral_filter(rub, 40, 400) * 0.12 * env(1.0, 2.6) * (1 - env(2.8, 3.4))
+rub = spectral_filter(rub, 40, 400) * 0.12 * env(1.0, 2.6 + FS) * (1 - env(2.8 + FS, 3.4 + FS))
 drone += np.array([rub, rub])
 sub = np.sin(2 * np.pi * hz('D1') * t) * 0.35
 drone += np.array([sub, sub])
@@ -140,7 +146,7 @@ for note, a, p in [('A4', 0.018, -0.4), ('D5', 0.014, 0.4), ('F5', 0.010, 0.0)]:
     vib = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * t + p)
     pad = np.sin(2 * np.pi * np.cumsum(f * vib) / SR) * a * env(0.6, 3.0)
     drone += pan(pad, p)
-drone *= env(0.0, 1.2) * (1 - env(6.6, 7.8))
+drone *= env(0.0, 1.2) * (1 - env(6.6 + OS, 7.8 + OS))
 
 # ---------- sound effects ----------
 fx = np.zeros((2, N))
@@ -152,45 +158,47 @@ fx += pan(bell(1.0, 'D6', 0.10, 2.2), 0.2) + pan(bell(1.06, 'A6', 0.07, 2.0), -0
 
 # hover: twinkles in D minor pentatonic, high and sparse, panned around the card
 TWINKLE = ['D6', 'F6', 'G6', 'A6', 'C7', 'D7', 'F7', 'A7']
-for at in [1.35, 1.62, 1.84, 2.1, 2.33, 2.55]:
+for at in np.linspace(1.35, 2.55 + FS, 6 + round(FS / 0.24)):
     fx += pan(bell(at + rng.uniform(-0.03, 0.03), TWINKLE[rng.integers(len(TWINKLE))], 0.045, 0.9, 0.6), rng.uniform(-0.8, 0.8))
-air = spectral_filter(rng.standard_normal(N), 5000, 12000) * 0.018 * env(1.1, 1.6) * (1 - env(6.5, 7.3))
+air = spectral_filter(rng.standard_normal(N), 5000, 12000) * 0.018 * env(1.1, 1.6) * (1 - env(6.5 + OS, 7.3 + OS))
 fx += np.array([air, np.roll(air, 331)])
 
 # flip: whoosh up, then a fast celesta arpeggio climbing as it turns
-fx += pan(sweep_noise(2.72, 3.35, 500, 6500, 0.4) * 0.16, 0.25)
-fx += pan(sweep_noise(2.76, 3.35, 380, 5200, 0.4) * 0.12, -0.25)
+fx += pan(sweep_noise(2.72 + FS, 3.35 + FS, 500, 6500, 0.4) * 0.16, 0.25)
+fx += pan(sweep_noise(2.76 + FS, 3.35 + FS, 380, 5200, 0.4) * 0.12, -0.25)
 ARP = ['D5', 'F5', 'A5', 'D6', 'F6', 'A6', 'D7', 'F7', 'A7']
 for i, note in enumerate(ARP):
-    fx += pan(bell(2.84 + i * 0.048, note, 0.085 - i * 0.004, 1.3), -0.6 + i * 0.15)
+    fx += pan(bell(2.84 + FS + i * 0.048, note, 0.085 - i * 0.004, 1.3), -0.6 + i * 0.15)
 # glitter: a rush of tiny random pings
 for k in range(26):
-    at = 3.05 + k * 0.022 + rng.uniform(0, 0.015)
+    at = 3.05 + FS + k * 0.022 + rng.uniform(0, 0.015)
     fx += pan(bell(at, hz('D7') * 2 ** (rng.integers(0, 12) / 12), 0.018, 0.35, 0.3), rng.uniform(-1, 1))
 # it lands: a bright, warm D-major chime (the reveal lifts out of the minor drone)
 for note, a, p in [('D5', 0.12, 0), ('F#5', 0.09, -0.35), ('A5', 0.09, 0.35), ('D6', 0.08, 0), ('A6', 0.05, 0.2)]:
-    fx += pan(bell(3.72, note, a, 3.2, 0.8), p)
-fx += pan(boom(3.7, 0.28), 0)
+    fx += pan(bell(3.72 + FS, note, a, 3.2, 0.8), p)
+fx += pan(boom(3.7 + FS, 0.28), 0)
 
 # the front: a few slow twinkles while it's read
-for at in [4.6, 5.25, 5.9, 6.4]:
-    fx += pan(bell(at, ['A6', 'F#6', 'D7', 'A6'][[4.6, 5.25, 5.9, 6.4].index(at)], 0.04, 1.2, 0.5), rng.uniform(-0.7, 0.7))
+FRONT = ['A6', 'F#6', 'D7', 'A6', 'F#6', 'D7', 'A6']
+times = np.linspace(4.6 + FS, 6.4 + OS, 4 if LEN == 8 else 7)
+for i, at in enumerate(times):
+    fx += pan(bell(at, FRONT[i], 0.04, 1.2, 0.5), rng.uniform(-0.7, 0.7))
 
 # fade out: three falling chimes and a whoosh down into the dark
 for i, note in enumerate(['A6', 'F6', 'D6']):
-    fx += pan(bell(6.75 + i * 0.16, note, 0.07, 1.8), 0.4 - i * 0.4)
-fx += pan(sweep_noise(6.7, 7.7, 5000, 250) * 0.09, 0)
+    fx += pan(bell(6.75 + OS + i * 0.16, note, 0.07, 1.8), 0.4 - i * 0.4)
+fx += pan(sweep_noise(6.7 + OS, 7.7 + OS, 5000, 250) * 0.09, 0)
 
 # ---------- mix ----------
 mix = reverb(drone, 3.5, 0.25) * 0.32 + reverb(fx, 2.6, 0.38) * 1.6
-mix *= 1 - env(7.75, 8.0)  # last quarter second fully silent-ready
+mix *= 1 - env(DUR - 0.25, DUR)  # last quarter second fully silent-ready
 mix *= 0.89 / np.max(np.abs(mix))  # peak at about -1 dBFS
 
 os.makedirs(os.path.join(here, 'out'), exist_ok=True)
 pcm = (mix.T * 32767).astype('<i2')
-with wave.open(os.path.join(here, 'out', 'sound.wav'), 'wb') as w:
+with wave.open(os.path.join(here, 'out', 'sound.wav' if LEN == 8 else 'sound-10s.wav'), 'wb') as w:
     w.setnchannels(2)
     w.setsampwidth(2)
     w.setframerate(SR)
     w.writeframes(pcm.tobytes())
-print('out/sound.wav', mix.shape, 'peak', float(np.max(np.abs(mix))))
+print('out/sound.wav' if LEN == 8 else 'out/sound-10s.wav', mix.shape, 'peak', float(np.max(np.abs(mix))))
