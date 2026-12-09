@@ -12,6 +12,7 @@ The chords move Em → Cmaj7 → G → D → Em, and the lift to G lands with th
 
     python3 sound.py        → out/sound.wav      (8 s cut: flip 2.8, fade out 6.7)
     python3 sound.py 10     → out/sound-10s.wav  (10 s cut: flip 3.4, fade out 8.6)
+    STYLE=sparkle python3 sound.py 10 → out/sound-10s-sparkle.wav (sound sets: crisp, sparkle, soft)
 """
 import os
 import sys
@@ -149,34 +150,85 @@ music += np.array(sea)
 music *= env(0.0, 1.4) * (1 - env(OUT - 0.1, DUR - 0.15))
 
 # ---------- three UI sounds ----------
+# STYLE picks the sound set (same music under all three):
+#   crisp    short bright menu sounds: a cursor "pip", a quick swish, a metallic "shing" confirm
+#   sparkle  a crystal sweep, a swish, a fast four-note "bling" up the chord
+#   soft     a gentle shimmer, a whoosh, two long crystal notes
+STYLE = os.environ.get('STYLE', 'crisp')
 fx = np.zeros((2, N))
 
-# card appears: a soft upward shimmer, E5 → E6 over 0.22 s
-x, on = note_at(0.85, 0.9)
-f = hz('E5') * 2 ** np.clip(x / 0.22, 0, 1)
-ph = 2 * np.pi * np.cumsum(np.where(on, f, 0)) / SR
-open_ = np.where(on, (np.sin(ph) + 0.3 * np.sin(2 * ph)) * np.exp(-x / 0.32) * np.minimum(1, x / 0.02), 0) * 0.09
-fx += pan(open_, -0.1)
 
-# flip: one quiet whoosh as it turns
-x, on = note_at(FLIP + 0.05, 0.6)
-w = band(rng.standard_normal(N), 700, 5200)
-w = np.where(on, w * np.sin(np.pi * np.clip(x / 0.5, 0, 1)) ** 2, 0) * 0.055
-fx += pan(w, 0.15)
+def swish(at, length=0.32, amp=0.06, f0=900, f1=6500):
+    """quick noise swish whose band rises from f0 to f1"""
+    out = np.zeros(N)
+    n0 = int(at * SR)
+    seg = 1024
+    steps = max(1, int(length * SR / seg))
+    for i in range(steps):
+        fc = f0 * (f1 / f0) ** (i / steps)
+        chunk = band(rng.standard_normal(seg * 2), fc * 0.6, fc * 1.5) * np.hanning(seg * 2)
+        s0 = n0 + i * seg
+        e = min(N, s0 + seg * 2) - s0
+        if e > 0: out[s0:s0 + e] += chunk[:e] * np.sin(np.pi * (i + 0.5) / steps) ** 1.5
+    return out * amp
 
-# it lands: the confirm, two crystal notes and a tiny glint
-fx += pan(crystal(LAND, 'B5', 0.16), -0.12)
-fx += pan(crystal(LAND + 0.065, 'E6', 0.15), 0.12)
-x, on = note_at(LAND, 0.05)
-glint = band(rng.standard_normal(N), 7000, 14000)
-fx += pan(np.where(on, glint * np.exp(-x / 0.012), 0) * 0.05, 0)
+
+def fm_bell(at, f, amp, decay=0.35, ratio=3.5, index=4.0, idx_decay=0.12):
+    """FM bell: bright metallic attack that mellows fast, the classic menu 'shing'"""
+    x, on = note_at(at, decay * 6)
+    I = index * np.exp(-x / idx_decay)
+    s = np.sin(2 * np.pi * f * x + I * np.sin(2 * np.pi * f * ratio * x))
+    s *= np.exp(-x / decay) * np.minimum(1, x / 0.001)
+    return np.where(on, s, 0) * amp
+
+
+def pip(at, f, amp, length=0.07):
+    """cursor blip: a soft triangle-ish tone, very short"""
+    x, on = note_at(at, length * 3)
+    s = np.sin(2 * np.pi * f * x) + np.sin(2 * np.pi * 3 * f * x) / 9 + np.sin(2 * np.pi * 5 * f * x) / 25
+    s *= np.exp(-x / (length / 2.5)) * np.minimum(1, x / 0.002)
+    return np.where(on, s, 0) * amp
+
+
+def glint(at, amp=0.05, length=0.05):
+    x, on = note_at(at, length)
+    g = band(rng.standard_normal(N), 7000, 14000)
+    return np.where(on, g * np.exp(-x / (length / 4)), 0) * amp
+
+
+if STYLE == 'crisp':
+    fx += pan(pip(0.9, hz('B6'), 0.18), 0)
+    fx += pan(swish(FLIP + 0.08, 0.3, 0.10), 0.1)
+    fx += pan(fm_bell(LAND, hz('B6'), 0.24), -0.1)
+    fx += pan(fm_bell(LAND + 0.045, hz('E7'), 0.15, decay=0.3, index=3.0), 0.1)
+    fx += pan(glint(LAND, 0.08), 0)
+elif STYLE == 'sparkle':
+    x, on = note_at(0.85, 0.6)
+    f = hz('E6') * 2 ** np.clip(x / 0.15, 0, 1)
+    ph = 2 * np.pi * np.cumsum(np.where(on, f, 0)) / SR
+    fx += pan(np.where(on, np.sin(ph) * np.exp(-x / 0.18) * np.minimum(1, x / 0.01), 0) * 0.1, -0.1)
+    fx += pan(swish(FLIP + 0.08, 0.3, 0.07), 0.1)
+    for i, nt in enumerate(['E6', 'G6', 'B6', 'E7']):
+        fx += pan(fm_bell(LAND + i * 0.032, hz(nt), 0.11, decay=0.4, ratio=2.0, index=1.5), -0.3 + i * 0.2)
+    fx += pan(glint(LAND + 0.1, 0.05, 0.08), 0)
+else:  # soft
+    x, on = note_at(0.85, 0.9)
+    f = hz('E5') * 2 ** np.clip(x / 0.22, 0, 1)
+    ph = 2 * np.pi * np.cumsum(np.where(on, f, 0)) / SR
+    fx += pan(np.where(on, (np.sin(ph) + 0.3 * np.sin(2 * ph)) * np.exp(-x / 0.32) * np.minimum(1, x / 0.02), 0) * 0.09, -0.1)
+    x, on = note_at(FLIP + 0.05, 0.6)
+    w = band(rng.standard_normal(N), 700, 5200)
+    fx += pan(np.where(on, w * np.sin(np.pi * np.clip(x / 0.5, 0, 1)) ** 2, 0) * 0.055, 0.15)
+    fx += pan(crystal(LAND, 'B5', 0.16), -0.12)
+    fx += pan(crystal(LAND + 0.065, 'E6', 0.15), 0.12)
+    fx += pan(glint(LAND, 0.05), 0)
 
 # ---------- mix ----------
-mix = reverb(music, 3.2, 0.32) * 0.75 + reverb(fx, 2.2, 0.3)
+mix = reverb(music, 3.2, 0.32) * 0.6 + reverb(fx, 2.2, 0.3)
 mix *= 1 - env(DUR - 0.25, DUR)
 mix *= 0.89 / np.max(np.abs(mix))
 
-name = 'sound.wav' if LEN == 8 else 'sound-10s.wav'
+name = ('sound' if LEN == 8 else 'sound-10s') + ('' if STYLE == 'crisp' else f'-{STYLE}') + '.wav'
 os.makedirs(os.path.join(here, 'out'), exist_ok=True)
 with wave.open(os.path.join(here, 'out', name), 'wb') as wv:
     wv.setnchannels(2)
