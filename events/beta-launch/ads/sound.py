@@ -154,6 +154,8 @@ music += np.array(sea)
 #   crisp    short bright menu sounds: a cursor "pip", a quick swish, a metallic "shing" confirm
 #   sparkle  a crystal sweep, a swish, a fast four-note "bling" up the chord
 #   soft     a gentle shimmer, a whoosh, two long crystal notes
+#   gong     only one soft singing-bowl gong as the card lands, no music
+#   hum      the gong over a faint warm hum
 STYLE = os.environ.get('STYLE', 'crisp')
 fx = np.zeros((2, N))
 
@@ -211,6 +213,22 @@ elif STYLE == 'sparkle':
     for i, nt in enumerate(['E6', 'G6', 'B6', 'E7']):
         fx += pan(fm_bell(LAND + i * 0.032, hz(nt), 0.11, decay=0.4, ratio=2.0, index=1.5), -0.3 + i * 0.2)
     fx += pan(glint(LAND + 0.1, 0.05, 0.08), 0)
+elif STYLE in ('gong', 'hum'):
+    # one soft singing-bowl gong as the card lands: inharmonic bowl partials, each a beating pair, felt-mallet attack
+    x, on = note_at(LAND - 0.02, 7.0)
+    f0 = hz('E3')
+    g = np.zeros(N)
+    for ratio, a, d in [(1.0, 1.0, 3.6), (2.71, 0.42, 2.4), (5.02, 0.16, 1.4), (7.9, 0.06, 0.8)]:
+        for det in (-0.35, 0.35):  # two close tones per partial → the slow shimmer of a bowl
+            g += a * np.sin(2 * np.pi * (f0 * ratio + det) * x) * np.exp(-x / d)
+    g *= np.minimum(1, x / 0.012)
+    g = band(np.where(on, g, 0), 60, 3000) * 0.11
+    fx += pan(g, 0)
+    if STYLE == 'hum':
+        # a faint warm hum under everything: E2 and B2, softly beating
+        hum = sum(np.sin(2 * np.pi * (hz(nt) + d) * t) for nt in ('E2', 'B2') for d in (-0.2, 0.25))
+        hum = band(hum, 50, 400) * 0.012 * (1 + 0.15 * np.sin(2 * np.pi * 0.2 * t))
+        fx += pan(hum, 0)
 else:  # soft
     x, on = note_at(0.85, 0.9)
     f = hz('E5') * 2 ** np.clip(x / 0.22, 0, 1)
@@ -224,10 +242,11 @@ else:  # soft
     fx += pan(glint(LAND, 0.05), 0)
 
 # ---------- mix ----------
-mix = reverb(music, 3.2, 0.32) * 0.22 + reverb(fx, 2.2, 0.3)  # music well under the sounds: subtle
+MUSIC = 0.0 if STYLE in ('gong', 'hum') else 0.22  # gong and hum: no music at all
+mix = reverb(music, 3.2, 0.32) * MUSIC + reverb(fx, 2.2, 0.3)  # music well under the sounds: subtle
 mix *= np.minimum(1, t / 0.01) * np.minimum(1, (DUR - t) / 0.03)  # declick only
 mix *= 0.89 / np.max(np.abs(mix))  # provisional; set to TARGET loudness below
-TARGET = -19.0  # LUFS: quiet and subtle; most ad audio sits around -14
+TARGET = -24.0 if STYLE in ('gong', 'hum') else -19.0  # LUFS: quiet and subtle; most ad audio sits around -14
 
 name = ('sound' if LEN == 8 else 'sound-10s') + ('' if STYLE == 'crisp' else f'-{STYLE}') + '.wav'
 os.makedirs(os.path.join(here, 'out'), exist_ok=True)
