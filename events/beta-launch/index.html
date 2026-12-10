@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You're invited · Align beta launch party · Houston</title>
+<meta name="claude:search" content="An event invitation landing page for a beta launch party. A glowing tarot-style card floats over a starry violet night sky; tap it to flip it over and read the city, date and venue. A pearl button links out to RSVP.">
+<meta name="description" content="Come Align: the beta launch party. Houston only. January 9 at Sanman Studios. Only 120 invites.">
+<meta property="og:title" content="You're invited · Align beta launch party">
+<meta property="og:description" content="Houston only. January 9 at Sanman Studios. Only 120 invites.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0620">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400;1,500&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #0b0620;
+    --canvas: #140a2e;
+    --label-1: #efe6d6;
+    --label-2: #b3a6c4;
+    --label-3: #7d6f94;
+    --violet: #9a7be0;
+    --chrome: linear-gradient(100deg, #f8edff 0%, #fff7ec 38%, #eaf4ff 72%, #ffeff7 100%);
+    --chrome-ink: #3a2c4e;
+    --serif: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+    --sans: -apple-system, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+    --mono: 'Space Mono', ui-monospace, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background: var(--void);
+    color: var(--label-1);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ---------- sky ---------- */
+  .sky {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(60% 45% at 50% 38%, rgba(106, 64, 210, 0.45) 0%, rgba(106, 64, 210, 0) 70%),
+      radial-gradient(40% 35% at 18% 78%, rgba(232, 98, 138, 0.16) 0%, rgba(232, 98, 138, 0) 70%),
+      radial-gradient(45% 40% at 85% 18%, rgba(63, 182, 240, 0.12) 0%, rgba(63, 182, 240, 0) 70%),
+      linear-gradient(180deg, #0b0620 0%, #160b38 45%, #0b0620 100%);
+  }
+  .sky::after { /* grain */
+    content: ''; position: absolute; inset: 0; opacity: 0.18; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  canvas.stars, canvas.falling { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  canvas.falling { image-rendering: pixelated; }
+
+  /* ---------- layout ---------- */
+  main {
+    position: relative; z-index: 1;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    justify-items: center;
+    gap: 40px;
+    padding: max(48px, env(safe-area-inset-top)) 24px max(48px, env(safe-area-inset-bottom));
+    max-width: 1120px; margin: 0 auto;
+  }
+  @media (min-width: 900px) {
+    main { grid-template-columns: 1.05fr 1fr; gap: 64px; padding: 64px 48px; }
+    main .copy { order: 0; text-align: left; align-items: flex-start; }
+    .stage { order: 1; }
+  }
+
+  .brand {
+    position: fixed; top: max(20px, env(safe-area-inset-top)); left: 24px; z-index: 2;
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--serif); font-style: italic; font-size: 24px; color: var(--label-1);
+    text-decoration: none;
+  }
+  .brand .mark { width: 34px; height: 34px; overflow: visible; }
+
+  /* ---------- the card ---------- */
+  .stage {
+    perspective: 1400px;
+    display: grid; place-items: center;
+    padding-top: 40px;
+  }
+  .float { animation: float 6s ease-in-out infinite; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-16px) rotate(1.5deg); }
+  }
+  .card {
+    --w: min(300px, 72vw);
+    width: var(--w); aspect-ratio: 300 / 440;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.9s cubic-bezier(.2, .9, .25, 1.15);
+    cursor: pointer;
+    border: 0; background: none; padding: 0; color: inherit; font: inherit;
+  }
+  .card.flipped .card-inner { transform: rotateY(180deg); }
+  .card-inner {
+    position: absolute; inset: 0; transform-style: preserve-3d;
+    transition: transform 0.9s cubic-bezier(.2, .9, .25, 1.12);
+  }
+  .face {
+    position: absolute; inset: 0; border-radius: 24px; padding: 7px;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    background: linear-gradient(160deg, #c8b4ff 0%, #6b4bd0 30%, #f2d784 52%, #6b4bd0 72%, #c8b4ff 100%);
+    box-shadow: 0 0 40px rgba(154, 123, 224, 0.55), 0 30px 60px rgba(5, 2, 15, 0.7);
+  }
+  .face .inner { position: relative; width: 100%; height: 100%; border-radius: 17px; overflow: hidden; }
+  .face svg { display: block; width: 100%; height: 100%; }
+  .sheen {
+    position: absolute; inset: 0; border-radius: 17px; pointer-events: none; mix-blend-mode: screen;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 244, 207, 0.22) 45%, rgba(200, 180, 255, 0.18) 52%, transparent 65%);
+    background-size: 250% 250%;
+    animation: sheen 5.5s ease-in-out infinite;
+  }
+  @keyframes sheen { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 100%; } }
+
+  .front { transform: rotateY(180deg); }
+  .front .inner {
+    background: linear-gradient(160deg, #22104f 0%, #34197a 50%, #170a3e 100%);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 28px 22px; gap: 14px;
+  }
+  .front .eyebrow { color: #d9c9ff; }
+  .front h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 34px; line-height: 1.05; }
+  .front dl { display: grid; gap: 12px; margin-top: 6px; }
+  .front dt { font-family: var(--mono); font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--label-3); }
+  .front dd { font-family: var(--serif); font-size: 21px; color: var(--label-1); }
+  .front .star { color: #f2c75c; font-size: 14px; }
+
+  .hint {
+    margin-top: 26px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--label-3);
+  }
+  .shadow {
+    width: calc(var(--w, 300px) * 0.7); height: 22px; margin-top: 18px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(154, 123, 224, 0.35), rgba(154, 123, 224, 0));
+    animation: shadow 6s ease-in-out infinite;
+  }
+  @keyframes shadow { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(0.82); opacity: 0.55; } }
+
+  /* ---------- copy ---------- */
+  .copy { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; max-width: 520px; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--label-2);
+  }
+  h1 {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(52px, 11vw, 92px); line-height: 0.95; letter-spacing: -0.015em;
+  }
+  h1 .soft { display: block; font-size: 0.46em; color: var(--label-2); margin-top: 14px; letter-spacing: 0; }
+  .lede { font-size: 16px; line-height: 1.5; color: var(--label-2); max-width: 440px; }
+
+  .details { display: flex; flex-wrap: wrap; gap: 8px; justify-content: inherit; margin-top: 4px; }
+  .copy .details { justify-content: center; }
+  @media (min-width: 900px) { .copy .details { justify-content: flex-start; } }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px;
+    background: rgba(40, 26, 78, 0.6); border: 1px solid rgba(179, 166, 196, 0.22);
+    font-size: 14px; color: var(--label-1); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: #e8628a; box-shadow: 0 0 8px #e8628a; }
+
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    height: 56px; padding: 0 30px; margin-top: 10px; border-radius: 999px;
+    background: var(--chrome); color: var(--chrome-ink);
+    font-size: 16px; font-weight: 600; text-decoration: none; letter-spacing: 0.01em;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5) inset, 0 10px 30px rgba(154, 123, 224, 0.45);
+    transition: transform 0.25s cubic-bezier(.2, .9, .3, 1.3), box-shadow 0.25s;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6) inset, 0 16px 40px rgba(154, 123, 224, 0.6); }
+  .cta:active { transform: scale(0.97); }
+  .cta svg { width: 16px; height: 16px; }
+  .fine { font-size: 13px; color: var(--label-3); }
+
+  footer {
+    position: relative; z-index: 1; text-align: center; padding: 0 24px 32px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--label-3);
+  }
+  footer a { color: var(--label-2); text-decoration: none; }
+
+  /* entrance */
+  .rise { opacity: 0; transform: translateY(14px); animation: rise 0.9s cubic-bezier(.2, .8, .2, 1) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .float, .shadow, .sheen { animation: none; }
+    .rise { animation: none; opacity: 1; transform: none; }
+    .card, .card-inner { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<canvas class="stars" aria-hidden="true"></canvas>
+<canvas class="falling" aria-hidden="true"></canvas>
+
+<a class="brand" href="https://comealign.com" aria-label="Align home">
+  <svg class="mark" viewBox="-44 -44 88 88" aria-hidden="true"><defs><radialGradient id="amg0"><stop offset="0%" stop-color="#ff2d3a" stop-opacity=".9"/><stop offset="45%" stop-color="#ff2d3a" stop-opacity=".35"/><stop offset="100%" stop-color="#ff2d3a" stop-opacity="0"/></radialGradient><radialGradient id="amc0" cx="42%" cy="38%"><stop offset="0%" stop-color="#fff"/><stop offset="35%" stop-color="#ff2d3a"/><stop offset="100%" stop-color="#ff2d3a"/></radialGradient><radialGradient id="amg1"><stop offset="0%" stop-color="#ff7a2e" stop-opacity=".9"/><stop offset="45%" stop-color="#ff7a2e" stop-opacity=".35"/><stop offset="100%" stop-color="#ff7a2e" stop-opacity="0"/></radialGradient><radialGradient id="amc1" cx="42%" cy="38%"><stop offset="0%" stop-color="#fff"/><stop offset="35%" stop-color="#ff7a2e"/><stop offset="100%" stop-color="#ff7a2e"/></radialGradient><radialGradient id="amg2"><stop offset="0%" stop-color="#ffd23f" stop-opacity=".9"/><stop offset="45%" stop-color="#ffd23f" stop-opacity=".35"/><stop offset="100%" stop-color="#ffd23f" stop-opacity="0"/></radialGradient><radialGradient id="amc2" cx="42%" cy="38%"><stop offset="0%" stop-color="#fff"/><stop offset="35%" stop-color="#ffd23f"/><stop offset="100%" stop-color="#ffd23f"/></radialGradient><radialGradient id="amg3"><stop offset="0%" stop-color="#5fdc54" stop-opacity=".9"/><stop offset="45%" stop-color="#5fdc54" stop-opacity=".35"/><stop offset="100%" stop-color="#5fdc54" stop-opacity="0"/></radialGradient><radialGradient id="amc3" cx="42%" cy="38%"><stop offset="0%" stop-color="#fff"/><stop offset="35%" stop-color="#5fdc54"/><stop offset="100%" stop-color="#5fdc54"/></radialGradient><radialGradient id="amg4"><stop offset="0%" stop-color="#2fd0e6" stop-opacity=".9"/><stop offset="45%" stop-color="#2fd0e6" stop-opacity=".35"/><stop offset="100%" stop-color="#2fd0e6" stop-opacity="0"/></radialGradient><radialGradient id="amc4" cx="42%" cy="38%"><stop offset="0%" stop-color="#fff"/><stop offset="35%" stop-color="#2fd0e6"/><stop offset="100%" stop-color="#2fd0e6"/></radialGradient><radialGradient id="amg5"><stop offset="0%" stop-color="#4a72ff" stop-opacity=".9"/><stop offset="45%" stop-color="#4a72ff" stop-opacity=".35"/><stop offset="100%" stop-color="#4a72ff" stop-opacity="0"/></radialGradient><radialGradient id="amc5" cx="42%" cy="38%"><stop offset="0%" stop-color="#fff"/><stop offset="35%" stop-color="#4a72ff"/><stop offset="100%" stop-color="#4a72ff"/></radialGradient><radialGradient id="amg6"><stop offset="0%" stop-color="#b45cff" stop-opacity=".9"/><stop offset="45%" stop-color="#b45cff" stop-opacity=".35"/><stop offset="100%" stop-color="#b45cff" stop-opacity="0"/></radialGradient><radialGradient id="amc6" cx="42%" cy="38%"><stop offset="0%" stop-color="#fff"/><stop offset="35%" stop-color="#b45cff"/><stop offset="100%" stop-color="#b45cff"/></radialGradient></defs><g fill="none" stroke="#d9cdf0" stroke-opacity=".7" stroke-width="1.6"><circle cx="0" cy="0" r="20"/><circle cx="0.0" cy="-20.0" r="20"/><circle cx="17.32" cy="-10.0" r="20"/><circle cx="17.32" cy="10.0" r="20"/><circle cx="0.0" cy="20.0" r="20"/><circle cx="-17.32" cy="10.0" r="20"/><circle cx="-17.32" cy="-10.0" r="20"/><circle r="40"/></g><circle cy="31.8" r="11.1" fill="url(#amg0)"/><circle cy="31.8" r="3.7" fill="url(#amc0)"/><circle cy="21.2" r="11.1" fill="url(#amg1)"/><circle cy="21.2" r="3.7" fill="url(#amc1)"/><circle cy="10.6" r="11.1" fill="url(#amg2)"/><circle cy="10.6" r="3.7" fill="url(#amc2)"/><circle cy="0.0" r="11.1" fill="url(#amg3)"/><circle cy="0.0" r="3.7" fill="url(#amc3)"/><circle cy="-10.6" r="11.1" fill="url(#amg4)"/><circle cy="-10.6" r="3.7" fill="url(#amc4)"/><circle cy="-21.2" r="11.1" fill="url(#amg5)"/><circle cy="-21.2" r="3.7" fill="url(#amc5)"/><circle cy="-31.8" r="11.1" fill="url(#amg6)"/><circle cy="-31.8" r="3.7" fill="url(#amc6)"/></svg>
+  Align
+</a>
+
+<main>
+  <!-- the floating card: back says you're invited; tap to turn it over -->
+  <section class="stage rise" style="animation-delay:.15s">
+    <div class="float">
+      <button class="card" id="card" type="button" aria-label="Invitation card. Tap to turn it over.">
+        <div class="card-inner">
+          <div class="face back">
+            <div class="inner">
+              <svg viewBox="0 0 300 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cb-bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#2a1260"/><stop offset=".45" stop-color="#3c1a8a"/><stop offset="1" stop-color="#170a3e"/>
+                  </linearGradient>
+                  <radialGradient id="cb-bloom" cx=".5" cy=".44" r=".55">
+                    <stop offset="0" stop-color="#8a5cf0" stop-opacity=".6"/><stop offset="1" stop-color="#8a5cf0" stop-opacity="0"/>
+                  </radialGradient>
+                  <filter id="cb-glow" x="-200%" y="-200%" width="500%" height="500%">
+                    <feGaussianBlur stdDeviation="3.2" result="b"/>
+                    <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                  <linearGradient id="gilt" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#a9802e"/><stop offset=".22" stop-color="#f2c75c"/><stop offset=".44" stop-color="#fff4cf"/>
+                    <stop offset=".62" stop-color="#f2c75c"/><stop offset=".82" stop-color="#b88a2c"/><stop offset="1" stop-color="#f2d784"/>
+                  </linearGradient>
+                </defs>
+                <rect width="300" height="440" fill="url(#cb-bg)"/>
+                <rect width="300" height="440" fill="url(#cb-bloom)"/>
+                <rect x="12" y="12" width="276" height="416" rx="11" fill="none" stroke="#c8b4ff" stroke-opacity=".26"/>
+
+                <text x="150" y="52" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" letter-spacing="3" fill="#d9c9ff" fill-opacity=".75">ALIGN · BETA LAUNCH</text>
+
+                <!-- seed of life, drawn in by script -->
+                <g id="seed" fill="none" stroke="#d9c9ff" stroke-opacity=".5" stroke-width="1"></g>
+                <g id="chakras" filter="url(#cb-glow)"></g>
+                <g id="glints"></g>
+
+                <text x="150" y="350" text-anchor="middle" font-family="'EB Garamond', Georgia, serif" font-style="italic" font-size="36" fill="#f1e9ff" fill-opacity=".95">You're invited</text>
+                <line x1="104" y1="368" x2="196" y2="368" stroke="url(#gilt)" stroke-width="1"/>
+                <text x="150" y="392" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" letter-spacing="3" fill="url(#gilt)">✦ ONLY 120 INVITES ✦</text>
+              </svg>
+              <div class="sheen"></div>
+            </div>
+          </div>
+
+          <div class="face front">
+            <div class="inner">
+              <span class="eyebrow">Your invite</span>
+              <h3>Come Align</h3>
+              <dl>
+                <div><dt>City</dt><dd>Houston only</dd></div>
+                <div><dt>Date</dt><dd>Saturday, January 9</dd></div>
+                <div><dt>Place</dt><dd>Sanman Studios</dd></div>
+              </dl>
+              <span class="star">✦</span>
+              <span class="eyebrow" style="color:#b3a6c4">One of 120</span>
+            </div>
+          </div>
+        </div>
+      </button>
+    </div>
+    <div class="shadow" aria-hidden="true"></div>
+    <p class="hint">Tap the card</p>
+  </section>
+
+  <section class="copy">
+    <span class="eyebrow rise" style="animation-delay:.3s">Align · Beta launch party</span>
+    <h1 class="rise" style="animation-delay:.4s">You're invited<span class="soft">to Come Align</span></h1>
+    <p class="lede rise" style="animation-delay:.5s">
+      One night to celebrate the Align beta. Meet the people building it, pull your card
+      and see who you align with, in the room.
+    </p>
+    <div class="details rise" style="animation-delay:.6s">
+      <span class="pill"><span class="dot"></span>Houston only</span>
+      <span class="pill">Sat, Jan 9</span>
+      <span class="pill">Sanman Studios</span>
+    </div>
+    <a class="cta rise" style="animation-delay:.7s" id="rsvp" href="#" target="_blank" rel="noopener">
+      Request your invite
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <p class="fine rise" style="animation-delay:.8s">Only 120 invites. RSVP on Luma to hold your spot.</p>
+  </section>
+</main>
+
+<footer><a href="https://comealign.com">comealign.com</a></footer>
+
+<script>
+  // ---- Luma event link: paste the event URL here ----
+  const LUMA_URL = 'https://lu.ma/'
+  document.getElementById('rsvp').href = LUMA_URL
+
+  // ---- card back: seed of life + chakra column (same as the app's card back) ----
+  const NS = 'http://www.w3.org/2000/svg'
+  const cx = 150, cy = 190, r = 44
+  const seed = document.getElementById('seed')
+  const circle = (g, x, y, rad, attrs = {}) => {
+    const c = document.createElementNS(NS, 'circle')
+    c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', rad)
+    for (const k in attrs) c.setAttribute(k, attrs[k])
+    g.appendChild(c); return c
+  }
+  circle(seed, cx, cy, r * 2, { 'stroke-opacity': .35 })
+  circle(seed, cx, cy, r * 2 + 6, { 'stroke-opacity': .18 })
+  circle(seed, cx, cy, r)
+  for (let i = 0; i < 6; i++) {
+    const a = Math.PI / 3 * i - Math.PI / 2
+    circle(seed, cx + r * Math.cos(a), cy + r * Math.sin(a), r)
+  }
+  const line = document.createElementNS(NS, 'line')
+  line.setAttribute('x1', cx); line.setAttribute('x2', cx)
+  line.setAttribute('y1', cy - r * 2); line.setAttribute('y2', cy + r * 2)
+  line.setAttribute('stroke', '#d9c9ff'); line.setAttribute('stroke-opacity', .25)
+  seed.appendChild(line)
+  const CHAKRAS = ['#b06cff', '#5b6cff', '#3fb6f0', '#4fd27a', '#f2cf4a', '#f39a3a', '#f0383a']
+  const ch = document.getElementById('chakras'), gl = document.getElementById('glints')
+  CHAKRAS.forEach((c, i) => {
+    const y = cy - r * 1.5 + i * (r / 2)
+    circle(ch, cx, y, 4.2, { fill: c })
+    circle(gl, cx - 1.2, y - 1.2, 1.3, { fill: '#fff', opacity: .8 })
+  })
+
+  // ---- flip + gentle tilt toward the pointer ----
+  const card = document.getElementById('card')
+  const still = matchMedia('(prefers-reduced-motion: reduce)')
+  card.addEventListener('click', () => {
+    card.classList.toggle('flipped')
+    card.setAttribute('aria-label', card.classList.contains('flipped')
+      ? 'Invitation: Houston only, Saturday January 9, Sanman Studios. Tap to turn it back.'
+      : 'Invitation card. Tap to turn it over.')
+  })
+  addEventListener('pointermove', e => {
+    if (still.matches || e.pointerType !== 'mouse') return
+    const b = card.getBoundingClientRect()
+    const dx = (e.clientX - (b.left + b.width / 2)) / innerWidth
+    const dy = (e.clientY - (b.top + b.height / 2)) / innerHeight
+    card.style.transform = `rotateY(${dx * 18}deg) rotateX(${-dy * 14}deg)`
+  })
+
+  // ---- twinkling starfield ----
+  const sc = document.querySelector('canvas.stars'), sx = sc.getContext('2d')
+  let stars = []
+  const sizeStars = () => {
+    const d = Math.min(devicePixelRatio || 1, 2)
+    sc.width = innerWidth * d; sc.height = innerHeight * d; sx.setTransform(d, 0, 0, d, 0, 0)
+    const n = Math.round(innerWidth * innerHeight / 5200)
+    stars = Array.from({ length: n }, () => ({
+      x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+      r: Math.random() < .08 ? 1.4 : Math.random() * .9 + .3,
+      p: Math.random() * Math.PI * 2, s: .4 + Math.random() * 1.2,
+      four: Math.random() < .035,
+    }))
+  }
+  const drawStars = t => {
+    sx.clearRect(0, 0, innerWidth, innerHeight)
+    for (const s of stars) {
+      const a = still.matches ? .7 : .35 + .65 * (.5 + .5 * Math.sin(t / 1000 * s.s + s.p))
+      sx.globalAlpha = a; sx.fillStyle = '#f1e9ff'
+      if (s.four) {
+        const L = 5 + s.r * 2
+        sx.beginPath()
+        sx.moveTo(s.x, s.y - L); sx.quadraticCurveTo(s.x + .6, s.y - .6, s.x + L, s.y)
+        sx.quadraticCurveTo(s.x + .6, s.y + .6, s.x, s.y + L); sx.quadraticCurveTo(s.x - .6, s.y + .6, s.x - L, s.y)
+        sx.quadraticCurveTo(s.x - .6, s.y - .6, s.x, s.y - L); sx.fill()
+      } else { sx.beginPath(); sx.arc(s.x, s.y, s.r, 0, Math.PI * 2); sx.fill() }
+    }
+    sx.globalAlpha = 1
+    if (!still.matches) requestAnimationFrame(drawStars)
+  }
+  sizeStars(); requestAnimationFrame(drawStars)
+  addEventListener('resize', sizeStars)
+
+  // ---- shooting stars (same timing as comealign.com) ----
+  const fc = document.querySelector('canvas.falling'), fx = fc.getContext('2d')
+  const SCALE = 3, FPS = 15, MAX = 5
+  const TAIL = ['#ffffff', '#f8edff', '#ddd0ff', '#c9b6f0', '#9a7be0', '#6b4bd0']
+  let fw = 0, fh = 0, falling = [], raf = 0, last = 0
+  const sizeFall = () => { fw = fc.width = Math.ceil(innerWidth / SCALE); fh = fc.height = Math.ceil(innerHeight / SCALE); falling = [] }
+  const frame = now => {
+    raf = 0
+    if (now - last >= 1000 / FPS) {
+      last = now; fx.clearRect(0, 0, fw, fh)
+      for (const s of falling) {
+        const x = s.x + s.dx * s.age, y = s.y + s.dy * s.age
+        const fade = s.age > s.life - 5 ? (s.life - s.age) / 5 : 1
+        for (let k = s.len; k >= 0; k--) {
+          const t = k / s.len; if (t > fade) continue
+          fx.fillStyle = TAIL[Math.min(TAIL.length - 1, Math.floor(t * TAIL.length))]
+          fx.globalAlpha = (1 - t) * .9 + .1
+          fx.fillRect(Math.round(x - s.ux * k * 1.6), Math.round(y - s.uy * k * 1.6), 1, 1)
+        }
+        if (fade > .4) { fx.globalAlpha = 1; fx.fillStyle = TAIL[0]; fx.fillRect(Math.round(x) - 1, Math.round(y), 3, 1); fx.fillRect(Math.round(x), Math.round(y) - 1, 1, 3) }
+        fx.globalAlpha = 1; s.age++
+      }
+      falling = falling.filter(s => s.age <= s.life)
+      if (!falling.length) fx.clearRect(0, 0, fw, fh)
+    }
+    if (falling.length) raf = requestAnimationFrame(frame)
+  }
+  const launch = () => {
+    if (still.matches || document.hidden || falling.length >= MAX) return
+    const dir = Math.random() < .5 ? 1 : -1, speed = 4 + Math.random() * 3, slope = .35 + Math.random() * .3, l = Math.hypot(1, slope)
+    falling.push({ x: dir > 0 ? Math.random() * fw * .6 : fw * .4 + Math.random() * fw * .6, y: Math.random() * fh * .4,
+      dx: dir * speed / l, dy: speed * slope / l, ux: dir / l, uy: slope / l, age: 0,
+      life: 12 + Math.floor(Math.random() * 8), len: 9 + Math.floor(Math.random() * 7) })
+    raf ||= requestAnimationFrame(frame)
+  }
+  const loop = () => { launch(); setTimeout(loop, 4000 + Math.random() * 6000) }
+  sizeFall(); addEventListener('resize', sizeFall); setTimeout(loop, 2500)
+</script>
+</body>
+</html>
