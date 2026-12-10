@@ -1,0 +1,90 @@
+<title>Houston Beta Cards</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: a review table. The back first, then the twelve fronts in zodiac order, then what changed. */
+  :root {
+    --bg: #f2f0f7; --panel: #ffffff; --ink: #1c1430; --ink-2: #5a5170; --ink-3: #887f9b; --line: #ddd7ea;
+    --accent: #6a4cc4; --spark: #2f8f68; --clash: #c03e68; --align: #a07818;
+    --display: 'EB Garamond', Georgia, serif; --label: 'Space Mono', ui-monospace, Menlo, monospace;
+    --body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #0d0a1a; --panel: #161127; --ink: #efe6d6; --ink-2: #b3a6c4; --ink-3: #7d6f94; --line: #2b2343;
+    --accent: #9a7be0; --spark: #7fd8b0; --clash: #e8628a; --align: #f2c75c; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #0d0a1a; --panel: #161127; --ink: #efe6d6; --ink-2: #b3a6c4; --ink-3: #7d6f94; --line: #2b2343;
+    --accent: #9a7be0; --spark: #7fd8b0; --clash: #e8628a; --align: #f2c75c; color-scheme: dark }
+  @font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400; src: url(fonts/eb-garamond-latin-400-italic.woff2) format('woff2'); }
+  @font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 400; src: url(fonts/space-mono-latin-400-normal.woff2) format('woff2'); }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding-block: 28px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .eyebrow { font-family: var(--label); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+  h1 { font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(32px, 5vw, 44px); line-height: 1.05; margin: 4px 0 8px; text-wrap: balance; }
+  .lede { margin: 0; color: var(--ink-2); max-width: 64ch; }
+  h2 { font-family: var(--label); font-weight: 400; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 14px; }
+  section { margin-top: 30px; }
+
+  .lead { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .card { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .card img { display: block; width: 100%; height: auto; aspect-ratio: 750 / 1050; border-radius: 4px; box-shadow: 0 12px 26px rgba(10, 6, 30, 0.25); }
+  .card figcaption { font-family: var(--label); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .lead .card { width: min(280px, 100%); }
+  .notes { flex: 1 1 320px; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .notes ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; color: var(--ink-2); }
+  .notes b { color: var(--ink); font-weight: 600; }
+  .k { font-family: var(--label); font-size: 12px; letter-spacing: 0.08em; font-weight: 700; }
+  .k.spark { color: var(--spark); } .k.clash { color: var(--clash); } .k.align { color: var(--align); }
+  .ask { border-top: 1px solid var(--line); padding-top: 14px; }
+  .ask p { margin: 0 0 6px; color: var(--ink-2); }
+  .ask p:first-child { color: var(--ink); font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 18px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Align · trading-card business cards</div>
+  <h1>Houston Beta-1</h1>
+  <p class="lede">The SF cards updated to the beta app card: element badge in the corner, Spark / Clash / Align with strength dots, a beta invite with a QR code on the back, and Houston Beta-1 serials out of 125. Card size and print setup are the same as SF.</p>
+
+  <section>
+    <h2>Back · every card</h2>
+    <div class="lead">
+      <figure class="card"><img src="img/back.jpg" alt="Card back: the Align logo inside a thick pearl border, You’ve been invited to the Align beta, and a QR code to comealign.com"><figcaption>Back</figcaption></figure>
+      <div class="notes">
+        <ul>
+          <li><b>Back:</b> an invite, not a business card. The Align logo, “You’ve been invited to the Align beta”, and a QR code to comealign.com, inside the same thick pearl border as the fronts with comealign.com’s card-back look (violet ground, centre glow, hairline frame). No name or phone number.</li>
+          <li><b>Corner badge:</b> each front shows its element in the app’s badge: a flame, mountains, wind or a water drop. The element tag under the sign name is gone, as in the beta app.</li>
+          <li><b>Readings:</b> <span class="k spark">SPARK</span>, <span class="k clash">CLASH</span>, <span class="k align">ALIGN</span>, each with three dots for strength (light, medium, strong). Same copy as SF.</li>
+          <li><b>Footer:</b> ALIGN · HOUSTON BETA-1, with the serial on the right, № 001/125 to № 125/125.</li>
+        </ul>
+        <div class="ask">
+          <p>One thing to confirm before printing</p>
+          <p>Is it 125 of each sign (1,500 cards), or 125 cards in total (about 10 of each sign)? The fronts below show sample numbers either way.</p>
+          <p>The dot strengths are my picks per sign, for example Libra: Spark strong, Clash medium, Align strong. Tell me any you want changed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fronts · 12 signs</h2>
+    <div class="grid">
+      <figure class="card"><img src="img/front-aries.jpg" alt="Aries front"><figcaption>Aries · fire · № 001</figcaption></figure>
+      <figure class="card"><img src="img/front-taurus.jpg" alt="Taurus front"><figcaption>Taurus · earth · № 012</figcaption></figure>
+      <figure class="card"><img src="img/front-gemini.jpg" alt="Gemini front"><figcaption>Gemini · air · № 025</figcaption></figure>
+      <figure class="card"><img src="img/front-cancer.jpg" alt="Cancer front"><figcaption>Cancer · water · № 040</figcaption></figure>
+      <figure class="card"><img src="img/front-leo.jpg" alt="Leo front"><figcaption>Leo · fire · № 057</figcaption></figure>
+      <figure class="card"><img src="img/front-virgo.jpg" alt="Virgo front"><figcaption>Virgo · earth · № 063</figcaption></figure>
+      <figure class="card"><img src="img/front-libra.jpg" alt="Libra front"><figcaption>Libra · air · № 077</figcaption></figure>
+      <figure class="card"><img src="img/front-scorpio.jpg" alt="Scorpio front"><figcaption>Scorpio · water · № 088</figcaption></figure>
+      <figure class="card"><img src="img/front-sagittarius.jpg" alt="Sagittarius front"><figcaption>Sagittarius · fire · № 099</figcaption></figure>
+      <figure class="card"><img src="img/front-capricorn.jpg" alt="Capricorn front"><figcaption>Capricorn · earth · № 104</figcaption></figure>
+      <figure class="card"><img src="img/front-aquarius.jpg" alt="Aquarius front"><figcaption>Aquarius · air · № 118</figcaption></figure>
+      <figure class="card"><img src="img/front-pisces.jpg" alt="Pisces front"><figcaption>Pisces · water · № 125</figcaption></figure>
+    </div>
+  </section>
+</div>
