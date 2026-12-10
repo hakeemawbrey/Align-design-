@@ -12,7 +12,8 @@ The chords move Em → Cmaj7 → G → D → Em, and the lift to G lands with th
 
     python3 sound.py        → out/sound.wav      (8 s cut: flip 2.8, fade out 6.7)
     python3 sound.py 10     → out/sound-10s.wav  (10 s cut: flip 3.4, fade out 8.6)
-    STYLE=sparkle python3 sound.py 10 → out/sound-10s-sparkle.wav (sound sets: crisp, sparkle, soft)
+    STYLE=sparkle python3 sound.py 10 → out/sound-10s-sparkle.wav (other sets: crisp, sparkle, soft, gong, hum;
+                                          the default, final, is the approved one)
 """
 import os
 import sys
@@ -157,7 +158,7 @@ music += np.array(sea)
 #   gong     only one soft singing-bowl gong as the card lands, no music
 #   hum      the gong over a faint warm hum
 #   final    the faint hum underneath, the crisp pip / swish / shing, and the gong under the landing
-STYLE = os.environ.get('STYLE', 'crisp')
+STYLE = os.environ.get('STYLE', 'final')  # final is the approved sound
 fx = np.zeros((2, N))
 
 
@@ -249,7 +250,7 @@ mix *= np.minimum(1, t / 0.01) * np.minimum(1, (DUR - t) / 0.03)  # declick only
 mix *= 0.89 / np.max(np.abs(mix))  # provisional; set to TARGET loudness below
 TARGET = -22.0 if STYLE == 'final' else -24.0 if STYLE in ('gong', 'hum') else -19.0  # LUFS: quiet and subtle; most ad audio sits around -14
 
-name = ('sound' if LEN == 8 else 'sound-10s') + ('' if STYLE == 'crisp' else f'-{STYLE}') + '.wav'
+name = ('sound' if LEN == 8 else 'sound-10s') + ('' if STYLE == 'final' else f'-{STYLE}') + '.wav'
 os.makedirs(os.path.join(here, 'out'), exist_ok=True)
 with wave.open(os.path.join(here, 'out', name), 'wb') as wv:
     wv.setnchannels(2)
