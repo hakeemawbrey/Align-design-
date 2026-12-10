@@ -224,9 +224,10 @@ else:  # soft
     fx += pan(glint(LAND, 0.05), 0)
 
 # ---------- mix ----------
-mix = reverb(music, 3.2, 0.32) * 0.6 + reverb(fx, 2.2, 0.3)
+mix = reverb(music, 3.2, 0.32) * 0.22 + reverb(fx, 2.2, 0.3)  # music well under the sounds: subtle
 mix *= 1 - env(DUR - 0.25, DUR)
-mix *= 0.89 / np.max(np.abs(mix))
+mix *= 0.89 / np.max(np.abs(mix))  # provisional; set to TARGET loudness below
+TARGET = -19.0  # LUFS: quiet and subtle; most ad audio sits around -14
 
 name = ('sound' if LEN == 8 else 'sound-10s') + ('' if STYLE == 'crisp' else f'-{STYLE}') + '.wav'
 os.makedirs(os.path.join(here, 'out'), exist_ok=True)
@@ -235,4 +236,15 @@ with wave.open(os.path.join(here, 'out', name), 'wb') as wv:
     wv.setsampwidth(2)
     wv.setframerate(SR)
     wv.writeframes((mix.T * 32767).astype('<i2').tobytes())
-print('out/' + name)
+# measure with ffmpeg's EBU R128 meter and scale the whole track to TARGET
+import re, subprocess
+path = os.path.join(here, 'out', name)
+meas = subprocess.run(['ffmpeg', '-nostats', '-i', path, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+lufs = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', meas)[-1])
+mix *= 10 ** ((TARGET - lufs) / 20)
+with wave.open(path, 'wb') as wv:
+    wv.setnchannels(2)
+    wv.setsampwidth(2)
+    wv.setframerate(SR)
+    wv.writeframes((np.clip(mix, -1, 1).T * 32767).astype('<i2').tobytes())
+print('out/' + name, f'{TARGET} LUFS, peak {20 * np.log10(np.max(np.abs(mix))):.1f} dBFS')
