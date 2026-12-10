@@ -11,10 +11,11 @@ import f6 from './f6-reveal.js'
 import f7 from './f7-talk.js'
 import f8 from './f8-end.js'
 import { sceneEnd } from '../../src/scenes/s8-end.js'
+import { VERT } from '../../src/scenes/common.js'
 import { shifted } from './shift.js'
 export const F8_OFF = 2.6          // f8 authored at 26.6 → plays from 29.2
 export const END_OFF = 3.6         // s8 authored at 26.95 → plays from 30.55
 export const END_HOLD = 1.4
 export const DURATION = 35
-const end = (stage) => sceneEnd(stage, { sub: 'HOUSTON BETA  ·  JAN 9TH', subSpacing: '0.3em', cta: 'Join now', moonRow: false, hold: END_HOLD })
+const end = (stage) => sceneEnd(stage, { sub: VERT ? 'HOUSTON BETA\nJAN 9TH' : 'HOUSTON BETA  ·  JAN 9TH', subSpacing: '0.3em', cta: 'Join now', moonRow: false, hold: END_HOLD })
 export const SCENES = [f1, f2, f3, f4, f5, f6, f7, shifted(f8, F8_OFF), shifted(end, END_OFF, { fadeIn: 0.35 })]

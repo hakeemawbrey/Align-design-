@@ -20,7 +20,7 @@
 //   23.35–24.55  "It’s mutual." (right, capLayer above f7) · 23.60–23.90 phone settles to f7's
 //                opening state (centred 960,540, 880 tall, no tilt); from 24.0 f7 owns sky, moon and phone
 import { clamp, lerp, prog, ease, rng, el, C } from '../../src/lib.js'
-import { W, H, A, IMG, SERIF, MONO, SANS, fill, img } from '../../src/scenes/common.js'
+import { W, H, VERT, A, IMG, SERIF, MONO, SANS, fill, img } from '../../src/scenes/common.js'
 import { veilCanvas } from '../../src/scenes/s3-veil.js'
 import { CC, skyCanvas, paintSkyF5, grainCanvas, drawOneMoon, homeMoon, lerpLog, R_BIG, mysteryCard, rimGlow, JUL_RIM, julPose, drawAmbient, drawBurst, litOf, F6_GRAIN } from './f5-stars.js'
 import { COLD_FILTER } from './f1-old.js'
@@ -53,7 +53,7 @@ const FACE = { a: 21.0, b: 21.6 }                 // the face hold: grain thinne
 const ECHO = 21.04                               // 3 hits of f1's cold photo in the photo window
 // film-2 clock beats
 const SHIFT = { a: 20.98, b: 21.42 }              // card drifts left during/after the pull back
-const CARD_X = -340                              // card centre offset at rest (screen x ≈ 620)
+const CARD_X = VERT ? 0 : -340, CARD_Y = VERT ? -190 : 0                              // card centre offset at rest (screen x ≈ 620)
 const CAP1 = { a: 21.55, out: 22.95 }            // fully gone by 23.09
 const T_A = 23.15, T_A_END = 23.6               // match phone lands
 const CAP2 = 23.35, CAP2_OUT = 24.45             // f6 shows ONLY this caption after 24.0 (above f7), gone by 24.55
@@ -253,7 +253,7 @@ export default function build(stage) {
     el('div', { fontFamily: SERIF, fontStyle: 'italic', fontSize: size + 'px', lineHeight: 1.02, color: C.bone, whiteSpace: 'nowrap', textShadow: '0 0 26px rgba(8,4,24,0.75), 0 0 8px rgba(8,4,24,0.6), 0 2px 3px rgba(4,2,14,0.5)' }, box, lineHtml)
     return box
   }
-  const cap1 = caption(1010, H / 2, '✦&nbsp;&nbsp;The veil lifts', 'Then you see<br>each other.', 104)
+  const cap1 = caption(VERT ? 250 : 1010, VERT ? 1470 : H / 2, '✦&nbsp;&nbsp;The veil lifts', 'Then you see<br>each other.', 104)
   // CAP2: one line, no eyebrow (the phone's own headline already says "You both aligned."), centred on the frame,
   // clear of the phone headline's baseline (y≈668)
   const CAP2_TOP = 488
@@ -399,7 +399,7 @@ export default function build(stage) {
       const sh = ease.inOutCubic(prog(t, SHIFT.a, SHIFT.b))
       const life = lerp(1, 0.97, ease.inOutQuad(prog(t, SHIFT.b, T_A)))
       const S = life * lerp(1, 0.78, rec)
-      const wx = CARD_X * sh + lerp(0, -170, rec), wy = lerp(0, 30, rec)
+      const wx = CARD_X * sh + lerp(0, VERT ? 0 : -170, rec), wy = CARD_Y * sh + lerp(0, 30, rec)
       world.style.transform = `translate(${wx}px, ${wy}px) scale(${S})`
       world.style.opacity = String(1 - ease.inOutQuad(prog(t, 23.45, 23.92)))
 

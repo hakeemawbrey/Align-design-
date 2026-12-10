@@ -16,7 +16,7 @@
 //   28.05–29.50 lockup reads clean (slow breathe) · 28.60 one soft chakra pulse up the column · 28.75 the moon brightens
 //   fade to black 29.50 → 30.00 (a black plate reaches 1.0 exactly at 30.0)
 import { clamp, lerp, prog, ease, tw, rng, noise1, el, mix, C } from '../../src/lib.js'
-import { W, H, SERIF, MONO, fill } from '../../src/scenes/common.js'
+import { W, H, VERT, SERIF, MONO, fill } from '../../src/scenes/common.js'
 import { buildStarSprite, drawGrain } from './f3-chart.js'
 import { paintSky, grainCanvas, skyPan, skyZoom } from './f7-talk.js'
 
@@ -28,7 +28,7 @@ const T_HOLD = T_RINGS + 0.45                                   // lockup settle
 const T_STAR = 27.38                                            // shooting star
 const CON_IN = 26.8, CON_OUT = 27.6, CON_A = 0.22               // constellation callback (f4)
 const T_FLARE = T_TYPE + 26 * PER + FADE                        // "stars." fully typed (≈27.255)
-const LINE = 'Take a chance on the stars.'
+const LINE = VERT ? 'Take a chance\non the stars.' : 'Take a chance on the stars.'
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c }
 
 // pixel-art star sprites (S1 / fx-stars language)
@@ -46,7 +46,7 @@ function drawPixelStar(ctx, cx, cy, px, kind, color, centre, a) {
 }
 
 // ── layout (1920×1080): line rises to y≈250; lockup block beneath, centred on the frame
-const LINE_Y0 = H / 2, LINE_Y1 = 250, LINE_FS = 104, LINE_S1 = 0.93   // ≥96px after the rise
+const LINE_Y0 = H / 2 - (VERT ? 55 : 0), LINE_Y1 = VERT ? 520 : 250, LINE_FS = 104, LINE_S1 = 0.93   // ≥96px after the rise
 const MARK = 250, MARK_CY = 492, WORD_TOP = 632, WORD_FS = 118, SUB_TOP = 806, SUB_FS = 30
 const MOON = { x: 1590, y: 214, r: 58 }
 
@@ -163,7 +163,7 @@ export default function build(stage) {
       bx.globalAlpha = ease.inOutQuad(prog(t, T0, T0 + 0.7)); bx.drawImage(pocket, 0, 0); bx.globalAlpha = 1
 
       // ── constellation callback (behind the line, ≈0.22), gone by T_RISE
-      if (!lineMeasured && lineE.offsetWidth > 0) { lineMeasured = true; END.x = W / 2 + lineE.offsetWidth / 2 + 46; END.y = LINE_Y0 - 30; END.t = T_FLARE }
+      if (!lineMeasured && lineE.offsetWidth > 0) { lineMeasured = true; END.x = W / 2 + lineE.offsetWidth / 2 + 46; END.y = LINE_Y0 - 30 + (VERT ? LINE_FS : 0); END.t = T_FLARE }
       const conK = CON_A * ease.outQuad(prog(t, CON_IN, CON_IN + 0.2)) * (1 - ease.inOutQuad(prog(t, CON_OUT, T_RISE)))
       if (conK > 0.003) {
         bx.save(); bx.lineCap = 'round'; bx.lineWidth = 2; bx.strokeStyle = 'rgb(255,236,205)'

@@ -1,5 +1,5 @@
 import { clamp, lerp, prog, ease, tw, rng, noise1, el, mix, C, PIXEL_PALETTE, TypeLine } from '../lib.js'
-import { VERT, W, H, A, IMG, PEOPLE, SANS, SERIF, MONO, fill, img, Ticks, makeCard, makeStars, spaceBackdrop } from "./common.js"
+import { VERT, BETA, W, H, A, IMG, PEOPLE, SANS, SERIF, MONO, fill, img, Ticks, makeCard, makeStars, spaceBackdrop } from "./common.js"
 
 // ──────────────────────────────────────── S6 · a new deck, every night
 // Real Align card art (each PNG is a complete card with its own frame + glow).
@@ -118,7 +118,7 @@ export function sceneDeck(stage) {
   const REV_SHADOW = CARD_SHADOW
 
   const word = (txt) => el('div', { position: 'absolute', fontFamily: SANS, fontSize: '84px', color: C.bone, whiteSpace: 'nowrap', letterSpacing: '-0.015em', opacity: 0, lineHeight: 1 }, root, txt)
-  const wTop = word('every night'), wBot = word('a new deck'), wYou = word('come'), wAlign = word('Align')
+  const wTop = word('every night'), wBot = word('a new deck'), wYou = word(BETA ? 'you' : 'come'), wAlign = word(BETA ? 'align' : 'Align')
   wYou.style.fontSize = '84px'
   wAlign.style.fontFamily = SERIF; wAlign.style.fontStyle = 'italic'; wAlign.style.fontSize = '104px'; wAlign.style.letterSpacing = '0'
   if (VERT) {

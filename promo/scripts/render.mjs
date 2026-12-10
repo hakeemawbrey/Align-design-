@@ -30,8 +30,9 @@ const FILM = arg('film')   // --film=<name> → promo/films/<name>
 const FPS = Number(arg('fps', 30)), FROM = Number(arg('from', 0)), WORKERS = Number(arg('workers', 4))
 let TO = Number(arg('to', 0))
 const VERT = !!arg('vertical') || !!TEASER
+const BETA = !!arg('beta')   // promo: the v13 / Houston beta cut (?beta)
 const [VW, VH] = VERT ? [1080, 1920] : [1920, 1080]
-const OUT = path.resolve(arg('out', path.join(ROOT, FILM ? `promo/out/films/${FILM}/align-${FILM}.mp4` : FILM3 ? 'promo/out/film3/align-rigged.mp4' : FILM2 ? 'promo/out/film2/align-flip-it.mp4' : TEASER ? `promo/out/teasers/${TEASER}.mp4` : VERT ? 'promo/out/align-promo-vertical.mp4' : 'promo/out/align-promo.mp4')))
+const OUT = path.resolve(arg('out', path.join(ROOT, FILM ? `promo/out/films/${FILM}/align-${FILM}.mp4` : FILM3 ? 'promo/out/film3/align-rigged.mp4' : FILM2 ? (VERT ? 'promo/out/film2/align-flip-it-vertical.mp4' : 'promo/out/film2/align-flip-it.mp4') : TEASER ? `promo/out/teasers/${TEASER}.mp4` : VERT ? `promo/out/align-promo${BETA ? '-beta' : ''}-vertical.mp4` : `promo/out/align-promo${BETA ? '-beta' : ''}.mp4`)))
 
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.json': 'application/json' }
 const server = createServer(async (req, res) => {
@@ -40,7 +41,7 @@ const server = createServer(async (req, res) => {
   catch { res.writeHead(404); res.end() }
 }).listen(0)
 const port = server.address().port
-const URL_ = FILM ? `http://127.0.0.1:${port}/promo/film.html?render&f=${FILM}${VERT ? '&v' : ''}` : FILM3 ? `http://127.0.0.1:${port}/promo/film3.html?render` : FILM2 ? `http://127.0.0.1:${port}/promo/film2.html?render` : TEASER ? `http://127.0.0.1:${port}/promo/teaser.html?render&v&t=${TEASER}` : `http://127.0.0.1:${port}/promo/index.html?render${VERT ? '&v' : ''}`
+const URL_ = FILM ? `http://127.0.0.1:${port}/promo/film.html?render&f=${FILM}${VERT ? '&v' : ''}` : FILM3 ? `http://127.0.0.1:${port}/promo/film3.html?render` : FILM2 ? `http://127.0.0.1:${port}/promo/film2.html?render${VERT ? '&v' : ''}` : TEASER ? `http://127.0.0.1:${port}/promo/teaser.html?render&v&t=${TEASER}` : `http://127.0.0.1:${port}/promo/index.html?render${VERT ? '&v' : ''}${BETA ? '&beta' : ''}`
 
 const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--force-color-profile=srgb', '--disable-lcd-text'] }).catch(() => chromium.launch())
 async function newPage() {

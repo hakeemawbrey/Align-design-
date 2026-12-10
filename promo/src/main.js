@@ -1,7 +1,7 @@
 import { prog, ease } from './lib.js'
 import { EXTRA, DURATION as TOTAL, late, warp } from './timing.js'
 import * as S from './scenes/index.js'
-import { W, H, VERT } from './scenes/common.js'
+import { W, H, VERT, BETA } from './scenes/common.js'
 
 export const DURATION = TOTAL
 window.DURATION = TOTAL
@@ -41,7 +41,7 @@ async function boot() {
     [S.sceneReading, { circle: 0.5 }],
     [S.sceneDeck, {}],
     [S.sceneTagline, {}],
-    [S.sceneEnd, {}],
+    [BETA ? (st) => S.sceneEnd(st, { sub: VERT ? 'HOUSTON BETA\nJAN 9TH' : 'HOUSTON BETA  ·  JAN 9TH', subSpacing: '0.3em', cta: 'Join now', moonRow: false }) : S.sceneEnd, {}],
   ]
   const scenes = mk.map(([f, o], i) => { const s = f(stage, assets); s.root.style.zIndex = String(10 + i); stage.appendChild(fx); return Object.assign(s, o) })
   stage.appendChild(fx)

@@ -1,5 +1,5 @@
 import { clamp, lerp, prog, ease, tw, rng, el, C, TypeLine } from '../lib.js'
-import { W, H, VERT, A, IMG, PEOPLE, SANS, SERIF, MONO, fill, img, Ticks, spaceBackdrop } from "./common.js"
+import { W, H, VERT, BETA, A, IMG, PEOPLE, SANS, SERIF, MONO, fill, img, Ticks, spaceBackdrop } from "./common.js"
 
 // ──────────────────────────────────────── S7 · deep-space aurora tagline + payoff beats
 // Timing (sound): nebula blooms up from the bottom 22.40–23.00 · ticks + typing 22.56, perChar 0.016, fade 0.12
@@ -243,11 +243,21 @@ export function sceneTagline(stage, assets) {
   const TW_ = VERT ? 640 : 470, TK = TW_ / TC.bw, TH_ = TC.bh * TK
   const pB = (() => {
     const g = el('div', { position: 'absolute', left: -TW_ / 2 + 'px', top: (PCY - TH_ / 2) + 'px', width: TW_ + 'px', height: TH_ + 'px', opacity: 0, zIndex: 4, willChange: 'transform' }, persp)
-    el('div', { position: 'absolute', inset: '-6px', borderRadius: (VERT ? 34 : 26) + 'px', boxShadow: '0 60px 120px rgba(4,2,14,0.7), 0 0 80px rgba(242,199,92,0.28)' }, g)
-    img(g, A + 'card-talk-daily.png', { left: -TC.bx * TK + 'px', top: -TC.by * TK + 'px', width: TC.iw * TK + 'px', height: TC.ih * TK + 'px' })
+    if (!BETA) {
+      el('div', { position: 'absolute', inset: '-6px', borderRadius: (VERT ? 34 : 26) + 'px', boxShadow: '0 60px 120px rgba(4,2,14,0.7), 0 0 80px rgba(242,199,92,0.28)' }, g)
+      img(g, A + 'card-talk-daily.png', { left: -TC.bx * TK + 'px', top: -TC.by * TK + 'px', width: TC.iw * TK + 'px', height: TC.ih * TK + 'px' })
+    }
     const sp = [[TW_ + 56, TH_ * 0.14, 44], [-52, TH_ * 0.82, 32]].map(([x, y, s]) => el('div', { position: 'absolute', left: x + 'px', top: y + 'px', width: '60px', height: '60px', marginLeft: '-30px', marginTop: '-30px', textAlign: 'center', lineHeight: '60px', fontSize: s + 'px', color: C.gold, textShadow: '0 0 16px rgba(242,199,92,0.9), 0 0 3px rgba(120,60,10,0.6)', opacity: 0 }, g, '✦'))
     return { g, hs: [], sp }
   })()
+  // beta (v13): a fan of five gold talk cards instead of the one big card; the Star lifts out
+  const FW = VERT ? 330 : 240, FH = Math.round(FW * 1194 / 744), FR = VERT ? 1100 : 800
+  const fan = BETA ? [['card-talk-2.png', -16], ['card-talk-4.png', -8], ['card-talk-5.png', 8], ['card-talk-6.png', 16], ['card-talk-3.png', 0, true]].map(([src, a, hero]) => {
+    const c = el('div', { position: 'absolute', left: (TW_ / 2 - FW / 2) + 'px', top: (TH_ / 2 - FH / 2) + 'px', width: FW + 'px', height: FH + 'px', transformOrigin: `50% ${FH / 2 + FR}px` }, pB.g)
+    const ring = hero ? el('div', { position: 'absolute', inset: '-40px', borderRadius: '40px', background: 'radial-gradient(closest-side, rgba(242,199,92,0.6), rgba(242,199,92,0.16) 60%, rgba(242,199,92,0) 100%)', opacity: 0 }, c) : null
+    img(c, A + src, { left: 0, top: 0, width: '100%', height: '100%', filter: 'drop-shadow(0 26px 34px rgba(4,2,14,0.65))' })
+    return { c, a, hero, ring }
+  }) : []
 
   function caption(x, align, eyebrow, line, scrim) {
     // vertical: centred above the phone (x/align ignored)
@@ -397,6 +407,12 @@ export function sceneTagline(stage, assets) {
         s.style.transform = `translateY(${Math.sin(t * 1.4 + i) * 6}px) rotate(${(t - T_B0) * 40 * (i ? 1 : -1)}deg) scale(${lerp(0.4, 1, ease.outBack(prog(t, T_B_END + i * 0.1, T_B_END + 0.3 + i * 0.1)))})`
       })
       capStyle(capB, t, CAP_B, 99, -1)
+      fan.forEach(f => {
+        const sp = ease.outCubic(prog(t, T_B0 + 0.12, T_B_END + 0.3))
+        const l = f.hero ? ease.outBack(prog(t, T_B_END + 0.1, T_B_END + 0.45)) : 0
+        f.c.style.transform = `rotate(${f.a * sp}deg) translateY(${-60 * l}px) scale(${1 + 0.08 * l})`
+        if (f.ring) f.ring.style.opacity = String(tw(t, [[T_B_END + 0.1, 0], [T_B_END + 0.5, 0.85, ease.outQuad], [T_B_END + 1.1, 0.35, ease.inOutQuad]]))
+      })
     },
   }
 }

@@ -19,7 +19,7 @@
 //   plateDim(t)                    → the f3→f4 nebula dim (1 → DIM_MIN, gentle, 10.4–11.6)
 //   skyPan(cx, cy)                 → the parallax pan f3 applies for a card centred at (cx, cy) (f4 continues it)
 import { clamp, lerp, prog, ease, tw, rng, noise1, el, C, PIXEL_PALETTE, TypeLine } from '../../src/lib.js'
-import { W, H, A, SERIF, MONO, SANS, fill, img } from '../../src/scenes/common.js'
+import { W, H, VERT, A, SERIF, MONO, SANS, fill, img } from '../../src/scenes/common.js'
 import { drawMoon } from '../../src/scenes/fx-moon.js'
 import * as F2 from './f2-flip.js'
 
@@ -42,12 +42,22 @@ function f2End() {
   return { cx: e.cx, cy: e.cy, h: e.bodyH || e.bodyW * PNG.bh / PNG.bw }
 }
 /** f4 picks Juniper up here: body height 220 centred at (960, 430), flat, at t = 10.75 */
-export const HANDOFF = { t: 10.75, cx: 960, cy: 430, bodyH: 220 }
+/** the crescent's resting spot after f3's 7.5 move (f5–f8 draw it here too) */
+export const MOON_HOME = VERT ? { x: 900, y: 120 } : { x: 1716, y: 122 }
+export const HANDOFF = VERT ? { t: 10.75, cx: 540, cy: 860, bodyH: 230 } : { t: 10.75, cx: 960, cy: 430, bodyH: 220 }
 const SHRINK = { a: 10.15, b: HANDOFF.t }
 // camera keys: [t, cx, cy, bodyH(screen px), yawDeg]  (whole card in frame: body ≤ 905px tall, top ≥ 90px)
 let CAM = null
 function camKeys() {
   const e = f2End()
+  if (VERT) return [
+    [6.5, e.cx, e.cy, e.h, 0],
+    [6.62, e.cx, e.cy, e.h * 1.008, 0],
+    [7.5, 540, 1190, 1080, 4],
+    [8.9, 536, 1186, 1096, 3],
+    [9.4, 540, 1196, 1120, 1.2],
+    [SHRINK.a, 540, 1196, 1124, 0.8],
+  ]
   return [
     [6.5, e.cx, e.cy, e.h, 0],
     [6.62, e.cx, e.cy, e.h * 1.008, 0],
@@ -75,7 +85,7 @@ function camAt(t) {
   return CAM[CAM.length - 1].slice(1)
 }
 /** the sky parallax pan for a card centred at (cx, cy) */
-export const skyPan = (cx, cy) => [(cx - 960) * -0.04, (cy - 470) * -0.03]
+export const skyPan = (cx, cy) => [(cx - W / 2) * -0.04, (cy - (VERT ? 900 : 470)) * -0.03]
 /** Juniper's full card pose in f3 (body centre, body height, yaw/pitch deg, bob px) — f4 matches it frame-exactly */
 export function cardPose(t) {
   const [cx, cy, h, yaw] = camAt(t)
@@ -97,7 +107,7 @@ const DB_TEXT = 'One-word texts. Refusing to talk it out the same night.\nHating
 const DB_PER = 0.0095
 
 // ─────────────────────────────────────────────── shared sky (copied from S1, 16:9)
-const BGW = 2304, BGH = 1296, NEB_RES = 2, GRAIN_N = 6, GRAIN_TILE = 512, BAND_A = -0.42
+const BGW = 2304, BGH = 1296, COV = VERT ? H / BGH : 1, NEB_RES = 2, GRAIN_N = 6, GRAIN_TILE = 512, BAND_A = -0.42
 function hash2(x, y, seed) {
   let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(seed, 982451653)
   h = Math.imul(h ^ (h >>> 13), 1274126177)
@@ -280,7 +290,7 @@ export function getSky() {
   const rb = rng(404), bright = []
   while (bright.length < 30) {           // same field as f2's sky (seamless cut)
     const x = rb() * W, y = rb() * H
-    if (x > 620 && x < 1300) continue
+    if (VERT ? (x > 160 && x < 920 && y > 400 && y < 1440) : (x > 620 && x < 1300)) continue
     bright.push({ x, y, size: 26 + Math.pow(rb(), 2.5) * 110, spike: bright.length < 7, seed: 500 + bright.length, sp: 1.6 + rb() * 3, depth: rb() })
   }
   const vig = canvas(W, H), vx = vig.getContext('2d')
@@ -306,7 +316,7 @@ export function drawSky(bx, t, { pan = [0, 0], moon = 1, dim = 1 } = {}) {
   const S = getSky()
   const { zoom, dx: dX, dy: dY } = skyCam(t)
   const driftX = dX + pan[0], driftY = dY + pan[1]
-  const layer = (im, s, ox, oy) => { const w = BGW * s, h = BGH * s; bx.drawImage(im, W / 2 - w / 2 + ox, H / 2 - h / 2 + oy, w, h) }
+  const layer = (im, s, ox, oy) => { const w = BGW * s * COV, h = BGH * s * COV; bx.drawImage(im, W / 2 - w / 2 + ox, H / 2 - h / 2 + oy, w, h) }
   const flick = 1 + (noise1(t * 14, 3) - 0.5) * 0.05
   bx.globalCompositeOperation = 'source-over'; bx.globalAlpha = 1
   bx.fillStyle = C.void; bx.fillRect(0, 0, W, H)
@@ -333,7 +343,7 @@ export function drawSky(bx, t, { pan = [0, 0], moon = 1, dim = 1 } = {}) {
     // the waxing crescent rides upper-right, as in S1 (a touch fuller: the story has moved on)
     // starts on f2's moon (1575, 262, r64·cam, phase .09); the camera move carries it up-right, clear of the copy
     const mv = ease.inOutCubic(prog(t, 6.62, 7.5))
-    const mx = lerp(1575, 1716, mv), my = lerp(262, 122, mv), mr = lerp(64, 52, mv) * zoom
+    const mx = lerp(VERT ? 850 : 1575, MOON_HOME.x, mv), my = lerp(VERT ? 210 : 262, MOON_HOME.y, mv), mr = lerp(64, 52, mv) * zoom
     drawMoon(bx, mx + driftX * 1.3, my + driftY * 1.3, mr, lerp(0.09, 0.14, prog(t, 6.5, 15.2)),
       { alpha: moon, glow: 3, earthshine: 1, darkAlpha: 0.62 })
   }
@@ -429,11 +439,11 @@ export default function build(stage) {
 
   // ── right column copy (card's right edge sits at x≈990; the copy column starts at 1080)
   const COLX = 1080
-  const pocket = el('div', { position: 'absolute', left: (COLX - 160) + 'px', top: '200px', width: '1000px', height: '600px', background: 'radial-gradient(50% 50% at 50% 50%, rgba(11,6,32,0.6), rgba(11,6,32,0.28) 60%, rgba(11,6,32,0) 100%)', opacity: 0 }, root)
-  const eyebrow = el('div', { position: 'absolute', left: COLX + 'px', top: '318px', fontFamily: MONO, fontSize: '28px', letterSpacing: '0.28em', color: 'rgba(239,230,214,0.94)', textShadow: '0 1px 12px rgba(11,6,32,0.8)', whiteSpace: 'nowrap', opacity: 0 }, root, '✦&nbsp;&nbsp;BLIND BY DESIGN')
-  const stmtStyle = { left: (COLX - 6) + 'px', fontFamily: SERIF, fontStyle: 'italic', fontSize: '136px', lineHeight: '1', letterSpacing: '-0.01em', color: C.bone, textShadow: '0 2px 30px rgba(11,6,32,0.85), -0.6px 0 0 rgba(232,98,138,0.3), 0.6px 0 0 rgba(140,170,255,0.25)' }
-  const chart = new TypeLine(root, 'Chart first.', { ...stmtStyle, top: '378px' }, { perChar: 0.035, fade: 0.32, accent: [C.rub, C.gold, C.violet] })
-  const face = new TypeLine(root, 'Face last.', { ...stmtStyle, top: '548px' }, { perChar: 0.04, fade: 0.34, accent: [C.violet, C.plum, C.rub] })
+  const pocket = el('div', { position: 'absolute', left: (VERT ? 40 : COLX - 160) + 'px', top: (VERT ? 90 : 200) + 'px', width: '1000px', height: (VERT ? 460 : 600) + 'px', background: 'radial-gradient(50% 50% at 50% 50%, rgba(11,6,32,0.6), rgba(11,6,32,0.28) 60%, rgba(11,6,32,0) 100%)', opacity: 0 }, root)
+  const eyebrow = el('div', { position: 'absolute', ...(VERT ? { left: 0, width: W + 'px', textAlign: 'center', top: '170px' } : { left: COLX + 'px', top: '318px' }), fontFamily: MONO, fontSize: '28px', letterSpacing: '0.28em', color: 'rgba(239,230,214,0.94)', textShadow: '0 1px 12px rgba(11,6,32,0.8)', whiteSpace: 'nowrap', opacity: 0 }, root, '✦&nbsp;&nbsp;BLIND BY DESIGN')
+  const stmtStyle = { ...(VERT ? { left: 0, width: W + 'px', textAlign: 'center' } : { left: (COLX - 6) + 'px' }), fontFamily: SERIF, fontStyle: 'italic', fontSize: (VERT ? 118 : 136) + 'px', lineHeight: '1', letterSpacing: '-0.01em', color: C.bone, textShadow: '0 2px 30px rgba(11,6,32,0.85), -0.6px 0 0 rgba(232,98,138,0.3), 0.6px 0 0 rgba(140,170,255,0.25)' }
+  const chart = new TypeLine(root, 'Chart first.', { ...stmtStyle, top: (VERT ? 222 : 378) + 'px' }, { perChar: 0.035, fade: 0.32, accent: [C.rub, C.gold, C.violet] })
+  const face = new TypeLine(root, 'Face last.', { ...stmtStyle, top: (VERT ? 352 : 548) + 'px' }, { perChar: 0.04, fade: 0.34, accent: [C.violet, C.plum, C.rub] })
 
   // grain on top of everything in the scene (shared look: overlay @ 0.5)
   const grainC = el('canvas', { position: 'absolute', left: 0, top: 0, width: W + 'px', height: H + 'px', mixBlendMode: 'overlay', opacity: GRAIN_OPACITY, pointerEvents: 'none' }, root)

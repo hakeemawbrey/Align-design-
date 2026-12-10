@@ -22,11 +22,11 @@
 // Sky camera: skyCam (f3) until 15.2, then skyPanF5 loops once (constant speed, never stops) and lands on f7's
 // skyPan/skyZoom at 24.0 exactly — f6 paints the same sky, so f5→f6→f7 drift is one continuous move.
 import { clamp, lerp, prog, ease, rng, noise1, el, C } from '../../src/lib.js'
-import { W, H, A, SERIF, MONO, fill, img } from '../../src/scenes/common.js'
-import { getSky, drawSky, drawGrain, skyCam, skyPan, HANDOFF, GRAIN_OPACITY } from './f3-chart.js'
+import { W, H, VERT, A, SERIF, MONO, fill, img } from '../../src/scenes/common.js'
+import { getSky, drawSky, drawGrain, skyCam, skyPan, HANDOFF, GRAIN_OPACITY, MOON_HOME } from './f3-chart.js'
 import { drawMoon } from '../../src/scenes/fx-moon.js'
 
-export const CC = { x: 960, y: 440 }                // column centre / moon centre / Juniper's final card centre
+export const CC = VERT ? { x: 540, y: 900 } : { x: 960, y: 440 }                // column centre / moon centre / Juniper's final card centre
 export const LOCK = 18.45
 const STAR_IN = 17.08
 const GLIDE = 17.68
@@ -34,19 +34,21 @@ const STAR_LOCK = Array.from({ length: 7 }, (_, i) => 18.09 + i * 0.055)
 export const CHAKRA_HEX = ['#ff2d3a', '#ff7a2e', '#ffd23f', '#5fdc54', '#2fd0e6', '#4a72ff', '#b45cff']
 const CHAKRA = CHAKRA_HEX.map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)))
 const COL_Y = (i) => CC.y + 264 - i * 88
-const ANCHOR = [[300, 650], [1590, 250], [500, 170], [1430, 720], [230, 330], [1700, 560], [1260, 110]]
+const ANCHOR = VERT ? [[150, 1420], [950, 520], [260, 380], [880, 1480], [110, 720], [990, 1180], [720, 300]]
+  : [[300, 650], [1590, 250], [500, 170], [1430, 720], [230, 330], [1700, 560], [1260, 110]]
 const ENTER_ORDER = [3, 0, 5, 2, 6, 1, 4]
 const SQ = 0.62
 
 // ── cards ─────────────────────────────────────────────────────────────────────
 // card-profile-3.png 1496×2238 (Juniper, veiled) opaque body x 120..1373, y 114..2115
 export const MYS = { w: 1496, h: 2238 }
-export const M_END = 0.33                             // Juniper's card scale at the hand-off (= first film's S3)
-const M5 = 0.30                                       // both cards while they sit side by side
+export const M_END = VERT ? 0.40 : 0.33                             // Juniper's card scale at the hand-off (= first film's S3)
+const M5 = VERT ? 0.26 : 0.30                                       // both cards while they sit side by side
 // card-sign.png 848×1152 (Hakeem · Taurus, "you") opaque body x 121..726, y 121..1030 → same body height as Juniper's
 const SGN = { w: 848, h: 1152 }
 const S5 = 2002 * M5 / 910
-const L_X = 610, R_X = 1300, CARD_Y = 440
+const L_X = VERT ? 270 : 610, R_X = VERT ? 810 : 1300, CARD_Y = CC.y
+const IN0 = VERT ? { j: [900, 940], y: [180, 950], out: -230 } : { j: [1540, 480], y: [380, 490], out: -260 }
 const CARD_IN = { a: 15.0, b: 15.95 }
 const MOVE = { a: 19.45, b: 19.95 }
 
@@ -56,7 +58,7 @@ export function julPose(t) {
   const mv = ease.inOutCubic(prog(t, MOVE.a, MOVE.b))
   const bobA = 1 - mv
   const bob = Math.sin((t - 15) * 2.1 + 1.3) * 6 * e * bobA
-  let x = lerp(1540, R_X, e), y = lerp(480, CARD_Y, e) + bob
+  let x = lerp(IN0.j[0], R_X, e), y = lerp(IN0.j[1], CARD_Y, e) + bob
   let s = lerp(0.22, M5, e), ry = lerp(-24, -9, e), rz = lerp(5, 1.2, e)
   x = lerp(x, CC.x, mv); y = lerp(y, CC.y, mv); s = lerp(s, M_END, mv); ry = lerp(ry, 0, mv); rz = lerp(rz, 0, mv)
   s *= 1 + APPROACH(t)
@@ -70,7 +72,7 @@ export function youPose(t) {
   const out = ease.inCubic(prog(t, MOVE.a - 0.02, MOVE.b - 0.05))
   const bob = Math.sin((t - 15) * 2.0) * 6 * e
   return {
-    x: lerp(lerp(380, L_X, e), -260, out), y: lerp(490, CARD_Y, e) + bob + 40 * out,
+    x: lerp(lerp(IN0.y[0], L_X, e), IN0.out, out), y: lerp(IN0.y[1], CARD_Y, e) + bob + 40 * out,
     s: lerp(0.22, M5, e) * (S5 / M5) * lerp(1, 0.86, out), ry: lerp(24, 9, e) + 20 * out, rz: lerp(-5, -1.2, e) - 6 * out, op: 1 - ease.inQuad(prog(t, MOVE.a + 0.15, MOVE.b)),
   }
 }
@@ -100,7 +102,7 @@ function dimPlate() {
   DIMP = document.createElement('canvas'); DIMP.width = W; DIMP.height = H
   const x = DIMP.getContext('2d')
   x.fillStyle = 'rgba(11,6,32,0.34)'; x.fillRect(0, 0, W, H)
-  x.save(); x.translate(W / 2, H / 2); x.scale(1, 0.6)
+  x.save(); x.translate(W / 2, VERT ? CC.y : H / 2); if (VERT) x.scale(0.62, 0.9); else x.scale(1, 0.6)
   const g = x.createRadialGradient(0, 0, 0, 0, 0, 1000)
   g.addColorStop(0, 'rgba(11,6,32,0.5)'); g.addColorStop(0.55, 'rgba(11,6,32,0.32)'); g.addColorStop(1, 'rgba(11,6,32,0)')
   x.fillStyle = g; x.fillRect(-1100, -1100, 2200, 2200); x.restore()
@@ -116,7 +118,7 @@ export function paintSkyF5(bx, t, { moon = 0, dimK = 1, crescent = 0 } = {}) {
   if (dimK > 0.001) { bx.globalAlpha = clamp(dimK); bx.drawImage(dimPlate(), 0, 0); bx.globalAlpha = 1 }
   if (crescent > 0.001) {
     const { zoom, dx, dy } = skyCam(t)
-    zt(); drawMoon(bx, 1716 + (dx + pan[0]) * 1.3, 122 + (dy + pan[1]) * 1.3, 52 * zoom, 0.14, { alpha: crescent, glow: 3, earthshine: 1, darkAlpha: 0.62 })
+    zt(); drawMoon(bx, MOON_HOME.x + (dx + pan[0]) * 1.3, MOON_HOME.y + (dy + pan[1]) * 1.3, 52 * zoom, 0.14, { alpha: crescent, glow: 3, earthshine: 1, darkAlpha: 0.62 })
     bx.setTransform(1, 0, 0, 1, 0, 0)
   }
 }
@@ -290,7 +292,7 @@ export function drawOneMoon(bx, x, y, R, p, { alpha = 1, glow = 3 } = {}) {
 /** the crescent's home on screen at t (drawSky's / f7 paintSky's spot under f5's sky camera) */
 export function homeMoon(t) {
   const { zoom, dx, dy } = skyCam(t), pan = skyPanF5(t), z = skyZoomF5(t)
-  const x = 1716 + (dx + pan[0]) * 1.3, y = 122 + (dy + pan[1]) * 1.3
+  const x = MOON_HOME.x + (dx + pan[0]) * 1.3, y = MOON_HOME.y + (dy + pan[1]) * 1.3
   return { x: W / 2 + (x - W / 2) * z, y: H / 2 + (y - H / 2) * z, r: 52 * zoom * z }
 }
 let VIG = null
@@ -386,12 +388,12 @@ export function drawAmbient(ctx, t, alpha = 1) {
 
 // ── readings ──────────────────────────────────────────────────────────────────
 const READ = [
-  { k: 'Spark', col: '#7fd8b0', rgb: '127,216,176', n: 3, t: 15.72, y: 318 },
-  { k: 'Rub', col: '#e8628a', rgb: '232,98,138', n: 2, t: 16.12, y: 446 },
-  { k: 'Align', col: '#f2c75c', rgb: '242,199,92', n: 3, t: 16.52, y: 574 },
+  { k: 'Spark', col: '#7fd8b0', rgb: '127,216,176', n: 3, t: 15.72, y: CC.y - 122 },
+  { k: 'Rub', col: '#e8628a', rgb: '232,98,138', n: 2, t: 16.12, y: CC.y + 6 },
+  { k: 'Align', col: '#f2c75c', rgb: '242,199,92', n: 3, t: 16.52, y: CC.y + 134 },
 ]
 const READ_OUT = { a: 17.02, b: 17.28 }
-const GAP = { x0: 800, x1: 1124 }   // beams run under the cards' inner edges
+const GAP = VERT ? { x0: 433, x1: 647 } : { x0: 800, x1: 1124 }   // beams run under the cards' inner edges
 
 function starState(i, t) {
   const L = STAR_LOCK[i]
@@ -461,12 +463,12 @@ export default function build(stage) {
   const bigFlash = el('div', { position: 'absolute', inset: 0, pointerEvents: 'none', mixBlendMode: 'screen', opacity: 0,
     background: `radial-gradient(55% 75% at 50% ${CC.y / H * 100}%, rgba(255,253,248,1) 0%, rgba(255,246,232,0.62) 34%, rgba(240,226,255,0.25) 100%)` }, body)
   // captions
-  const scrim = el('div', { position: 'absolute', left: 0, right: 0, bottom: 0, height: '400px', background: 'linear-gradient(180deg, rgba(11,6,32,0) 0%, rgba(11,6,32,0.08) 20%, rgba(11,6,32,0.28) 40%, rgba(11,6,32,0.52) 60%, rgba(11,6,32,0.72) 80%, rgba(11,6,32,0.8) 100%)', opacity: 0 }, capLayer)
-  const capBox = el('div', { position: 'absolute', left: '50%', bottom: '70px', transform: 'translateX(-50%)', textAlign: 'center', whiteSpace: 'nowrap' }, capLayer)
+  const scrim = el('div', { position: 'absolute', left: 0, right: 0, bottom: 0, height: (VERT ? 820 : 400) + 'px', background: 'linear-gradient(180deg, rgba(11,6,32,0) 0%, rgba(11,6,32,0.08) 20%, rgba(11,6,32,0.28) 40%, rgba(11,6,32,0.52) 60%, rgba(11,6,32,0.72) 80%, rgba(11,6,32,0.8) 100%)', opacity: 0 }, capLayer)
+  const capBox = el('div', { position: 'absolute', left: '50%', bottom: (VERT ? 400 : 70) + 'px', transform: 'translateX(-50%)', textAlign: 'center', whiteSpace: 'nowrap' }, capLayer)
   const eyebrow = el('div', { fontFamily: MONO, fontSize: '26px', letterSpacing: '0.28em', textIndent: '0.28em', color: BONE, textShadow: '0 1px 12px rgba(11,6,32,0.8)', marginBottom: '12px', textTransform: 'uppercase', opacity: 0 }, capBox, '✦&nbsp;&nbsp;You&nbsp;&nbsp;×&nbsp;&nbsp;Juniper&nbsp;&nbsp;✦')
   const capLine = el('div', { fontFamily: SERIF, fontStyle: 'italic', fontSize: '80px', lineHeight: 1.05, color: C.bone, textShadow: '0 2px 30px rgba(11,6,32,0.85), 0 1px 3px rgba(11,6,32,0.7)', opacity: 0 }, capBox, 'Two charts meet.')
-  const lockBox = el('div', { position: 'absolute', left: '50%', bottom: '64px', transform: 'translateX(-50%)', textAlign: 'center', whiteSpace: 'nowrap' }, capLayer)
-  const lockLine = el('div', { fontFamily: SERIF, fontStyle: 'italic', fontSize: '116px', lineHeight: 1, color: C.bone, opacity: 0,
+  const lockBox = el('div', { position: 'absolute', left: '50%', bottom: (VERT ? 400 : 64) + 'px', transform: 'translateX(-50%)', textAlign: 'center', whiteSpace: 'nowrap' }, capLayer)
+  const lockLine = el('div', { fontFamily: SERIF, fontStyle: 'italic', fontSize: (VERT ? 104 : 116) + 'px', lineHeight: 1, color: C.bone, opacity: 0,
     textShadow: '0 0 40px rgba(255,236,200,0.45), 0 2px 34px rgba(11,6,32,0.9), 0 1px 3px rgba(11,6,32,0.7)' }, lockBox, 'The stars aligned.')
   const grain = grainCanvas(body, 0.55)
 
@@ -575,7 +577,7 @@ export default function build(stage) {
       if (cg > 0.01) {
         const g = bx.createLinearGradient(CC.x - 50, 0, CC.x + 50, 0)
         g.addColorStop(0, 'rgba(255,240,214,0)'); g.addColorStop(0.5, `rgba(255,236,200,${(0.35 * cg).toFixed(3)})`); g.addColorStop(1, 'rgba(255,240,214,0)')
-        bx.fillStyle = g; bx.fillRect(CC.x - 50, 260, 100, 380)
+        bx.fillStyle = g; bx.fillRect(CC.x - 50, CC.y - 180, 100, 380)
       }
       bx.globalCompositeOperation = 'source-over'
 

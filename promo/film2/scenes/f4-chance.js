@@ -11,7 +11,7 @@
 // constellation (from 14.2) onto f5's own entry motion (julPose / youPose from f5-stars.js), position AND velocity
 // continuous across the cut; f4 keeps drawing them until 15.3 under f5's fade-in.
 import { clamp, lerp, prog, ease, rng, noise1, el, C, PIXEL_PALETTE, TypeLine } from '../../src/lib.js'
-import { W, H, A, SERIF, MONO, fill } from '../../src/scenes/common.js'
+import { W, H, VERT, A, SERIF, MONO, fill } from '../../src/scenes/common.js'
 import { getSky, drawSky, drawGrain, drawPixelStar, canvas, HANDOFF, cardPose, skyPan, GRAIN_OPACITY, plateDim, grainOpacity } from './f3-chart.js'
 import * as F5 from './f5-stars.js'
 
@@ -30,8 +30,9 @@ const SEA = ['p1', 'p2', 'p4', 'p5', 'p6', 'p1h', 'p2h', 'p4h', 'p5h', 'p6h']   
 
 // ── the arc: three gently bowed rows (6 · 5 · 6). Juniper = middle row centre (f3's HANDOFF), you = middle row #1.
 const J = { x: HANDOFF.cx, y: HANDOFF.cy, h: HANDOFF.bodyH }
-const ROWS = [{ y: J.y - 210, n: 6, h: 180 }, { y: J.y, n: 5, h: 200 }, { y: J.y + 210, n: 6, h: 190 }]
-const COL = 250                                    // column spacing (rows of 6 sit half a step off the row of 5)
+const RY = VERT ? 270 : 210
+const ROWS = [{ y: J.y - RY, n: 6, h: VERT ? 200 : 180 }, { y: J.y, n: 5, h: VERT ? 215 : 200 }, { y: J.y + RY, n: 6, h: VERT ? 205 : 190 }]
+const COL = VERT ? 172 : 250                                    // column spacing (rows of 6 sit half a step off the row of 5)
 const DEAL0 = 10.7, DEAL_STEP = 0.034, FLY = 0.5
 const PULSE0 = 12.6, PULSE_STEP = 0.0235, PULSE_LEN = 0.36, PULSE_SCALE = 0.1   // sweep spans the 0.4s of typing
 // "chance": every card at once — rim glow + lift, held, then settles before the fold
@@ -48,7 +49,7 @@ function makeArc() {
     for (let i = 0; i < row.n; i++) {
       const dx = (i - (row.n - 1) / 2) * COL
       const isJ = ri === 1 && i === 2, isYou = ri === 1 && i === 1
-      const x = J.x + dx + (isJ ? 0 : (r() - 0.5) * 30)
+      const x = J.x + dx + (isJ ? 0 : (r() - 0.5) * (VERT ? 14 : 30))
       const y = row.y + 0.00008 * dx * dx + (isJ ? 0 : (r() - 0.5) * 20)
       cards.push({ ri, i, x, y, h: isJ ? J.h : row.h + (r() - 0.5) * 12, art: isJ ? 'p3' : isYou ? 'sign' : SEA[Math.floor(r() * SEA.length)],
         roll: isJ ? 0 : (r() - 0.5) * 0.09, ph: r() * 6.28, isJ, isYou, col: PIXEL_PALETTE[Math.floor(r() * PIXEL_PALETTE.length)] })
@@ -134,10 +135,11 @@ export default async function build(stage) {
   const pick = (B, screenW) => { let c = B.mips[0]; for (const m of B.mips) if (m.width >= screenW * 1.4) c = m; return c }
 
   // copy (lower third)
-  const pocket = el('div', { position: 'absolute', left: '260px', top: '770px', width: '1400px', height: '290px', background: 'radial-gradient(50% 50% at 50% 50%, rgba(11,6,32,0.75), rgba(11,6,32,0.38) 60%, rgba(11,6,32,0) 100%)', opacity: 0 }, root)
-  const stmt = { left: '50%', top: '836px', transform: 'translateX(-50%)', fontFamily: SERIF, fontStyle: 'italic', fontSize: '112px', lineHeight: '1', letterSpacing: '-0.01em', color: C.bone, textShadow: '0 2px 30px rgba(11,6,32,0.9), -0.6px 0 0 rgba(232,98,138,0.3), 0.6px 0 0 rgba(140,170,255,0.25)' }
-  const lineA = new TypeLine(root, 'No snap judgements.', stmt, { perChar: 0.03, fade: 0.3, accent: [C.rub, C.gold, C.violet] })
-  const lineB = new TypeLine(root, 'Everyone gets a chance.', stmt, { perChar: COPY.perB, fade: COPY.fadeB, accent: [C.violet, C.gold, C.rub] })
+  const pocket = el('div', { position: 'absolute', left: (VERT ? -160 : 260) + 'px', top: (VERT ? 1330 : 770) + 'px', width: '1400px', height: (VERT ? 380 : 290) + 'px', background: 'radial-gradient(50% 50% at 50% 50%, rgba(11,6,32,0.75), rgba(11,6,32,0.38) 60%, rgba(11,6,32,0) 100%)', opacity: 0 }, root)
+  const stmt = VERT ? { left: '50%', top: '1420px', transform: 'translateX(-50%)', textAlign: 'center', whiteSpace: 'pre', fontFamily: SERIF, fontStyle: 'italic', fontSize: '104px', lineHeight: '1.05', letterSpacing: '-0.01em', color: C.bone, textShadow: '0 2px 30px rgba(11,6,32,0.9), -0.6px 0 0 rgba(232,98,138,0.3), 0.6px 0 0 rgba(140,170,255,0.25)' }
+    : { left: '50%', top: '836px', transform: 'translateX(-50%)', fontFamily: SERIF, fontStyle: 'italic', fontSize: '112px', lineHeight: '1', letterSpacing: '-0.01em', color: C.bone, textShadow: '0 2px 30px rgba(11,6,32,0.9), -0.6px 0 0 rgba(232,98,138,0.3), 0.6px 0 0 rgba(140,170,255,0.25)' }
+  const lineA = new TypeLine(root, VERT ? 'No snap\njudgements.' : 'No snap judgements.', stmt, { perChar: 0.03, fade: 0.3, accent: [C.rub, C.gold, C.violet] })
+  const lineB = new TypeLine(root, VERT ? 'Everyone gets\na chance.' : 'Everyone gets a chance.', stmt, { perChar: COPY.perB, fade: COPY.fadeB, accent: [C.violet, C.gold, C.rub] })
 
   const grainC = el('canvas', { position: 'absolute', left: 0, top: 0, width: W + 'px', height: H + 'px', mixBlendMode: 'overlay', opacity: GRAIN_OPACITY, pointerEvents: 'none' }, root)
   grainC.width = W; grainC.height = H

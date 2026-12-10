@@ -2,6 +2,13 @@ import { clamp, lerp, prog, ease, tw, rng, noise1, el, mix, C, PIXEL_PALETTE, Ty
 
 /** vertical 9:16 mode (render with ?v): scenes branch on VERT for their tall layouts */
 export const VERT = typeof location !== 'undefined' && new URLSearchParams(location.search).has('v')
+/** v13 / Houston beta cut (render with ?beta): holo-bordered cards, "you align", the talk-card fan,
+ *  and the HOUSTON BETA · JAN 9TH end card with a Join now pill */
+export const BETA = typeof location !== 'undefined' && new URLSearchParams(location.search).has('beta')
+const HOLO = new Set(['card-profile-1', 'card-profile-2', 'card-profile-3', 'card-profile-4', 'card-profile-5', 'card-profile-6', 'card-profile-marcus',
+  'card-reveal', 'card-reveal-marcus', 'card-match-me', 'card-match-them', 'card-match-back', 'card-reveal-facedown'].map(n => n + '.png'))
+/** in the beta cut, swap a card asset for its holo-border version (promo/scripts/holo-borders.py) */
+export const holo = (src) => { if (!BETA) return src; const m = /(^|\/)assets\/([^/]+)$/.exec(src); return m && HOLO.has(m[2]) ? src.replace(/assets\/([^/]+)$/, 'assets/holo/$1') : src }
 export const W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080
 export const IMG = '../app/public/img/'
 /** captured app assets (see promo/assets/MANIFEST.md) */
@@ -17,7 +24,7 @@ export function fill(parent, style = {}) {
 }
 export function img(parent, src, style = {}) {
   const i = el('img', { position: 'absolute', display: 'block', ...style }, parent)
-  i.src = src
+  i.src = holo(src)
   i.decoding = 'sync'
   return i
 }

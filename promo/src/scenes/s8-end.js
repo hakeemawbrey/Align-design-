@@ -65,9 +65,10 @@ export function sceneEnd(stage, opts = {}) {
   const rings = [...svg.querySelectorAll('.ring')], halos = [...svg.querySelectorAll('.halo')], cores = [...svg.querySelectorAll('.core')]
   const word = el('div', { position: 'absolute', left: 0, width: W + 'px', top: L.wordTop + 'px', textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontSize: L.wordFS + 'px', color: C.bone, textShadow: '0 0 40px rgba(239,230,214,0.25)' }, lock, 'Align')
   const sub = el('div', { position: 'absolute', left: 0, width: W + 'px', top: L.subTop + 'px', textAlign: 'center', fontFamily: MONO, fontSize: L.subFS + 'px', letterSpacing: '0.2em', textIndent: '0.2em', color: C.bone, ...(VERT ? { lineHeight: L.subLH, whiteSpace: 'pre', textIndent: '0', paddingLeft: '0.2em', boxSizing: 'border-box' } : {}) }, lock, opts.sub || (VERT ? 'PUT YOUR FAITH\nIN THE STARS' : 'PUT YOUR FAITH IN THE STARS'))
-  if (opts.subSpacing) { sub.style.letterSpacing = opts.subSpacing; sub.style.textIndent = opts.subSpacing }
-  const cta = opts.cta ? el('div', { position: 'absolute', left: (W / 2 - 110) + 'px', width: '220px', top: (L.subTop + L.subFS + 34) + 'px', height: '64px', lineHeight: '62px', borderRadius: '999px', textAlign: 'center',
-    background: '#efe6d6', color: '#1a0f3a', fontFamily: SERIF, fontStyle: 'italic', fontSize: '34px', boxShadow: '0 0 30px rgba(239,230,214,0.25), 0 10px 26px rgba(4,2,14,0.5)', opacity: 0 }, lock, opts.cta) : null
+  if (opts.subSpacing) { sub.style.letterSpacing = opts.subSpacing; if (VERT) sub.style.paddingLeft = opts.subSpacing; else sub.style.textIndent = opts.subSpacing }
+  const PW_ = VERT ? 300 : 220, PH_ = VERT ? 86 : 64
+  const cta = opts.cta ? el('div', { position: 'absolute', left: (W / 2 - PW_ / 2) + 'px', width: PW_ + 'px', top: (L.subTop + (VERT ? L.subFS * L.subLH * 2 + 50 : L.subFS + 34)) + 'px', height: PH_ + 'px', lineHeight: (PH_ - 2) + 'px', borderRadius: '999px', textAlign: 'center',
+    background: '#efe6d6', color: '#1a0f3a', fontFamily: SERIF, fontStyle: 'italic', fontSize: (VERT ? 46 : 34) + 'px', boxShadow: '0 0 30px rgba(239,230,214,0.25), 0 10px 26px rgba(4,2,14,0.5)', opacity: 0 }, lock, opts.cta) : null
   // moon row: blind (new) → aligned (full)
   const MR = { n: 9, gap: L.gap, r: L.r, w: 9 * L.gap, h: L.mh }
   const mrow = el('canvas', { position: 'absolute', left: (W / 2 - MR.w / 2) + 'px', top: L.mrTop + 'px', width: MR.w + 'px', height: MR.h + 'px' }, lock)

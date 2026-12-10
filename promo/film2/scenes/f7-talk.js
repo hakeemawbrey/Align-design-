@@ -8,9 +8,9 @@
 //   26.50 "THE TALK DECK / Then you talk in cards." (left) · 26.55 + i·0.09 five gold talk cards deal into a fan (right)
 //   27.40–27.80 the Star lifts out of the fan (gold ring + glint 27.8) · hold · 28.95–29.45 drift down + fade (f8 types)
 import { clamp, lerp, prog, ease, tw, rng, el, C } from '../../src/lib.js'
-import { W, H, A, SERIF, MONO, fill, img } from '../../src/scenes/common.js'
+import { W, H, VERT, A, SERIF, MONO, fill, img } from '../../src/scenes/common.js'
 import { drawMoon } from '../../src/scenes/fx-moon.js'
-import { drawSky, skyCam, drawGrain } from './f3-chart.js'
+import { drawSky, skyCam, drawGrain, MOON_HOME } from './f3-chart.js'
 
 const T0 = 23.85, T1 = 29.45
 const T_IN = 23.82, T_FLIP = [24.5, 24.6], CAP_A = 24.75, A_OUT = 26.15
@@ -27,7 +27,7 @@ function dimPlate() {
   DIM = document.createElement('canvas'); DIM.width = W; DIM.height = H
   const x = DIM.getContext('2d')
   x.fillStyle = 'rgba(11,6,32,0.34)'; x.fillRect(0, 0, W, H)
-  x.save(); x.translate(W / 2, H / 2); x.scale(1, 0.6)
+  x.save(); x.translate(W / 2, H / 2); if (VERT) x.scale(0.62, 1.05); else x.scale(1, 0.6)
   const g = x.createRadialGradient(0, 0, 0, 0, 0, 1000)
   g.addColorStop(0, 'rgba(11,6,32,0.5)'); g.addColorStop(0.55, 'rgba(11,6,32,0.32)'); g.addColorStop(1, 'rgba(11,6,32,0)')
   x.fillStyle = g; x.fillRect(-1100, -1100, 2200, 2200); x.restore()
@@ -44,7 +44,7 @@ export function paintSky(bx, t, { moonAlpha = 1, moonGlow = 3 } = {}) {
   const { zoom, dx, dy } = skyCam(t)
   const driftX = dx + pan[0], driftY = dy + pan[1]
   // same placement as drawSky's moon after its 7.5 move (1716, 122, r52·zoom, phase .14) — f3–f6 moon spot
-  drawMoon(bx, 1716 + driftX * 1.3, 122 + driftY * 1.3, 52 * zoom, 0.14, { alpha: moonAlpha, glow: moonGlow, earthshine: 1, darkAlpha: 0.62 })
+  drawMoon(bx, MOON_HOME.x + driftX * 1.3, MOON_HOME.y + driftY * 1.3, 52 * zoom, 0.14, { alpha: moonAlpha, glow: moonGlow, earthshine: 1, darkAlpha: 0.62 })
   bx.setTransform(1, 0, 0, 1, 0, 0)
 }
 /** shared grain look (≥0.5, overlay) */
@@ -54,10 +54,10 @@ export function grainCanvas(parent, op = 0.55) {
   return c.getContext('2d')
 }
 
-const MW = 400, MH = Math.round(MW * 1548 / 1152)                 // match cards (holo backs / fronts) 400 × 538
-const MX = [560, 990], MY = H / 2 - 10
+const MW = VERT ? 420 : 400, MH = Math.round(MW * 1548 / 1152)                 // match cards (holo backs / fronts) 400 × 538
+const MX = VERT ? [300, 780] : [560, 990], MY = VERT ? 800 : H / 2 - 10
 const CW = 290, CH = Math.round(CW * 1194 / 744)                    // talk cards 290 × 465
-const FAN_C = { x: 1430, y: 560 + 900 }, FAN_R = 900               // fan pivot well below the hand
+const FAN_C = VERT ? { x: 540, y: 1180 + 900 } : { x: 1430, y: 560 + 900 }, FAN_R = 900               // fan pivot well below the hand
 const FAN = [{ src: 'card-talk-2.png', a: -16 }, { src: 'card-talk-4.png', a: -8 }, { src: 'card-talk-3.png', a: 0, hero: true }, { src: 'card-talk-5.png', a: 8 }, { src: 'card-talk-6.png', a: 16 }]
 
 export default function build(stage) {
@@ -197,8 +197,8 @@ export default function build(stage) {
   // ── captions (S7 style): mono eyebrow + serif italic line, soft indigo scrim; above the grain
   const gx = grainCanvas(root, 0.3)
   const capLayer = fill(root, { background: 'transparent' })
-  function caption(left, right, eyebrow, words) {
-    const box = el('div', { position: 'absolute', top: (H / 2 - 70) + 'px', ...(right != null ? { right: right + 'px', textAlign: 'right' } : { left: left + 'px', textAlign: 'left' }), opacity: 0, isolation: 'isolate' }, capLayer)
+  function caption(left, right, eyebrow, words, vtop) {
+    const box = el('div', { position: 'absolute', top: (VERT ? vtop : H / 2 - 70) + 'px', ...(VERT ? { left: 0, width: W + 'px', textAlign: 'center' } : right != null ? { right: right + 'px', textAlign: 'right' } : { left: left + 'px', textAlign: 'left' }), opacity: 0, isolation: 'isolate' }, capLayer)
     el('div', { position: 'absolute', left: '-300px', right: '-300px', top: '-130px', bottom: '-130px', zIndex: -1,
       background: `radial-gradient(closest-side, ${[[0, 1], [25, 0.95], [48, 0.76], [66, 0.48], [82, 0.2], [100, 0]].map(([o, k]) => `rgba(11,6,32,${(0.6 * k).toFixed(3)}) ${o}%`).join(', ')})` }, box)
     el('div', { fontFamily: MONO, fontSize: '28px', letterSpacing: '0.24em', color: C.bone, textShadow: '0 0 16px rgba(8,4,24,0.85)', marginBottom: '14px' }, box, eyebrow)
@@ -206,12 +206,12 @@ export default function build(stage) {
     const sp = words.map((w, i) => el('span', { display: 'inline-block', opacity: 0, marginRight: i < words.length - 1 ? '0.24em' : '0' }, line, w))
     return { box, sp }
   }
-  const capA = caption(MX[1] + MW / 2 + 80, null, 'IT’S MUTUAL', ['You', 'both', 'aligned.'])
-  const capB = caption(null, W - 930, 'THE TALK DECK', ['Then', 'you', 'talk', 'in', 'cards.'])
+  const capA = caption(MX[1] + MW / 2 + 80, null, 'IT’S MUTUAL', ['You', 'both', 'aligned.'], 1230)
+  const capB = caption(null, W - 930, 'THE TALK DECK', ['Then', 'you', 'talk', 'in', 'cards.'], 640)
   function showCap(c, t, a, out) {
     const ci = ease.outCubic(prog(t, a, a + 0.32)), co = ease.inQuad(prog(t, out, out + 0.3))
     c.box.style.opacity = String(Math.min(prog(t, a, a + 0.12), 1 - co))
-    c.box.style.transform = `translateX(${lerp(c.box.style.textAlign === 'right' ? -36 : 36, 0, ci)}px)`
+    c.box.style.transform = VERT ? `translateY(${lerp(24, 0, ci)}px)` : `translateX(${lerp(c.box.style.textAlign === 'right' ? -36 : 36, 0, ci)}px)`
     c.sp.forEach((s, i) => {
       const p = ease.outCubic(prog(t, a + 0.05 + i * 0.055, a + 0.3 + i * 0.055))
       s.style.opacity = String(p); s.style.transform = `translateY(${lerp(18, 0, p)}px)`; s.style.filter = p < 1 ? `blur(${(1 - p) * 6}px)` : 'none'
