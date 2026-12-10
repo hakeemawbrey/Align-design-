@@ -129,7 +129,7 @@ for c, (a, b) in enumerate(zip(cuts[:-1], cuts[1:])):
 # choir pad: stacked, slightly detuned sines, slow swell per chord, darker underneath
 pad = np.zeros((2, N))
 for c, (a, b) in enumerate(zip(cuts[:-1], cuts[1:])):
-    shape = env(a - 0.25, a + 0.6) * (1 - env(b - 0.2, b + 0.6))
+    shape = (1.0 if c == 0 else env(a - 0.25, a + 0.6)) * (1 - env(b - 0.2, b + 0.6))
     for i, nt in enumerate(PADS[c]):
         f = hz(nt)
         for side, det in ((0, -0.0025), (1, 0.0025)):
@@ -147,7 +147,7 @@ for ch in range(2):
     sea.append(n * (0.012 + 0.03 * swell ** 2))
 music += np.array(sea)
 
-music *= env(0.0, 1.4) * (1 - env(OUT - 0.1, DUR - 0.15))
+# no fade in or out: the music plays at its level from the first frame to the last
 
 # ---------- three UI sounds ----------
 # STYLE picks the sound set (same music under all three):
@@ -225,7 +225,7 @@ else:  # soft
 
 # ---------- mix ----------
 mix = reverb(music, 3.2, 0.32) * 0.22 + reverb(fx, 2.2, 0.3)  # music well under the sounds: subtle
-mix *= 1 - env(DUR - 0.25, DUR)
+mix *= np.minimum(1, t / 0.01) * np.minimum(1, (DUR - t) / 0.03)  # declick only
 mix *= 0.89 / np.max(np.abs(mix))  # provisional; set to TARGET loudness below
 TARGET = -19.0  # LUFS: quiet and subtle; most ad audio sits around -14
 
