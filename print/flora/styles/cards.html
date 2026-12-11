@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flora directions</title>
+<!-- Six new directions for the Flora set. One card per URL: ?d=wild|fleurs|noir|paper|sun|field &t=C|R|FA (&lit=0 for the sun card indoors).
+     198 x 270 pt with 9 pt bleed (2.75 x 3.75 in); trim 180 x 252 pt. -->
+<style>
+@font-face { font-family:Fraktur; src:url(fonts/unifrakturmaguntia-latin-400-normal.woff2); }
+@font-face { font-family:Fell; src:url(fonts/im-fell-english-latin-400-normal.woff2); }
+@font-face { font-family:Fell; font-style:italic; src:url(fonts/im-fell-english-latin-400-italic.woff2); }
+@font-face { font-family:FellSC; src:url(fonts/im-fell-english-sc-latin-400-normal.woff2); }
+@font-face { font-family:Typed; src:url(fonts/special-elite-latin-400-normal.woff2); }
+@font-face { font-family:Cinzel; src:url(fonts/cinzel-decorative-latin-400-normal.woff2); }
+@font-face { font-family:Cinzel; font-weight:700; src:url(fonts/cinzel-decorative-latin-700-normal.woff2); }
+@font-face { font-family:Corm; font-weight:300; src:url(fonts/cormorant-garamond-latin-300-normal.woff2); }
+@font-face { font-family:Corm; font-weight:300; font-style:italic; src:url(fonts/cormorant-garamond-latin-300-italic.woff2); }
+@font-face { font-family:Corm; font-weight:500; src:url(fonts/cormorant-garamond-latin-500-normal.woff2); }
+@font-face { font-family:Garamond; src:url(fonts/eb-garamond-latin-400-normal.woff2); }
+@font-face { font-family:Garamond; font-style:italic; src:url(fonts/eb-garamond-latin-400-italic.woff2); }
+@font-face { font-family:Garamond; font-weight:500; src:url(fonts/eb-garamond-latin-500-normal.woff2); }
+@font-face { font-family:Mono; src:url(fonts/space-mono-latin-400-normal.woff2); }
+@font-face { font-family:Mono; font-weight:700; src:url(fonts/space-mono-latin-700-normal.woff2); }
+@font-face { font-family:Glyph; src:url(fonts/zodiac-glyphs.woff2); }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { background:#1b1530; }
+body { padding:20px; }
+.card { position:relative; width:198pt; height:270pt; overflow:hidden; }
+.abs { position:absolute; }
+.fill { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.trim { position:absolute; left:9pt; top:9pt; width:180pt; height:252pt; }
+.g { font-family:Glyph; font-style:normal; }
+.dots { letter-spacing:0.12em; white-space:nowrap; }
+.stat { display:grid; grid-template-columns:30pt 1fr; column-gap:6pt; align-items:start; }
+.stat + .stat { margin-top:3.6pt; }
+.paper-tex::after { content:''; position:absolute; inset:0; pointer-events:none; mix-blend-mode:multiply; opacity:.55;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .32  0 0 0 .22 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); background-size:120pt; }
+
+/* ---------- 1 WILD: an incunable herbal, 1485 ---------- */
+.d-wild { --ink:#24180f; --red:#a3241b; --vel:#efe2c4; background:var(--vel); color:var(--ink); font-family:Fell; }
+.d-wild .bg { position:absolute; inset:0; background: radial-gradient(120% 90% at 50% 40%, #f4e9cf 0%, #ead9b4 70%, #d9c193 100%); }
+.d-wild .rule { position:absolute; left:17pt; right:17pt; top:17pt; bottom:17pt; border:0.7pt solid var(--ink); }
+.d-wild .rule::after { content:''; position:absolute; inset:1.6pt; border:0.35pt solid var(--ink); }
+.d-wild.t-R .rule, .d-wild.t-R .rule::after { border-color:var(--red); }
+.d-wild .cap { left:24pt; top:23pt; right:24pt; display:flex; justify-content:space-between; font-family:FellSC; font-size:6pt; letter-spacing:.12em; }
+.d-wild .cap .g { font-size:9pt; }
+.d-wild.t-R .cap, .d-wild.t-R .cap .g { color:var(--red); }
+.d-wild h1 { left:22pt; right:22pt; top:31pt; text-align:center; font-family:Fraktur; font-weight:400; font-size:30pt; line-height:1; }
+.d-wild.t-R h1 b { color:var(--red); font-weight:400; }
+.d-wild .sub { left:22pt; right:22pt; top:62pt; text-align:center; font-style:italic; font-size:6.8pt; }
+.d-wild .win { left:26pt; right:26pt; top:74pt; height:84pt; overflow:hidden; border:0.5pt solid var(--ink); }
+.d-wild .win img { width:100%; height:100%; object-fit:cover; object-position:50% 18%; mix-blend-mode:multiply; }
+.d-wild.t-R .win { border-color:var(--red); }
+.d-wild.t-R .win img { object-position:50% 8%; }
+.d-wild .q { left:25pt; right:25pt; top:163pt; font-style:italic; font-size:7.3pt; line-height:1.18; text-align:center; }
+.d-wild .stats { left:25pt; right:25pt; top:188pt; font-size:6.15pt; line-height:1.16; }
+.d-wild .stat b { font-family:Fraktur; font-weight:400; font-size:8.4pt; line-height:.9; display:block; }
+.d-wild .stat .dots { font-size:5pt; display:block; margin-top:.8pt; }
+.d-wild.t-R .stat .dots, .d-wild.t-R .pil { color:var(--red); }
+.d-wild .foot { left:24pt; right:24pt; bottom:22pt; display:flex; justify-content:space-between; font-family:FellSC; font-size:5.6pt; letter-spacing:.1em; }
+.d-wild .dropq::first-letter { font-family:Fraktur; font-style:normal; font-size:14pt; float:left; line-height:.8; margin:1pt 2pt 0 0; color:var(--red); }
+/* FA: the wild man, tooled in gold on oxblood leather */
+.d-wild.t-FA { background:#2a0d0b; color:#f0d690; }
+.d-wild.t-FA .bg { background: radial-gradient(90% 70% at 50% 35%, #5a1a14 0%, #3a100d 55%, #1c0706 100%); }
+.d-wild.t-FA .leather { position:absolute; inset:0; opacity:.5; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='5'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.4 -.3'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>"); background-size:200pt; }
+.d-wild.t-FA .man { position:absolute; left:4pt; top:2pt; width:190pt; height:auto; filter:drop-shadow(0 .6pt .4pt rgba(0,0,0,.7)); }
+.d-wild.t-FA .gframe { position:absolute; inset:13pt; border:1.4pt solid transparent; border-radius:2pt;
+  border-image:linear-gradient(135deg,#9a6a22,#f6dc94,#b07c2a,#ffeebb,#9a6a22) 1; }
+.d-wild.t-FA .shade { position:absolute; left:0; right:0; bottom:0; height:168pt; background:linear-gradient(to bottom, rgba(28,7,6,0), rgba(28,7,6,.9) 26%, rgba(24,6,5,.97) 45%, rgba(20,5,4,.98)); }
+.d-wild.t-FA h1 { top:auto; bottom:103pt; font-size:24pt; text-align:left; left:24pt; }
+.gold { background:linear-gradient(120deg,#b9862f,#f7e1a0 30%,#c79a40 55%,#fff0c4 75%,#b9862f); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.d-wild.t-FA .sub { top:auto; bottom:94pt; text-align:left; left:24pt; color:#e2c27a; }
+.d-wild.t-FA .q { top:auto; bottom:75pt; text-align:left; color:#f1dfae; font-size:6.8pt; }
+.d-wild.t-FA .stats { top:auto; bottom:29pt; color:#f1dfae; font-size:5.7pt; }
+.d-wild.t-FA .stat + .stat { margin-top:2.2pt; }
+.d-wild.t-FA .stat b { font-size:7.4pt; color:#f0cf7c; }
+.d-wild.t-FA .stat .dots { color:#f0cf7c; }
+.d-wild.t-FA .foot { color:#d9b465; bottom:19pt; }
+.d-wild.t-FA .cap { color:#d9b465; top:20pt; }
+
+/* ---------- 2 FLEURS ANIMEES: Grandville, 1847 ---------- */
+.d-fleurs { --teal:#2f6b67; --rose:#b0506a; --ink:#2b2520; background:#f3ead8; color:var(--ink); font-family:Fell; }
+.d-fleurs .bg { position:absolute; inset:0; background:
+  repeating-linear-gradient(90deg, rgba(47,107,103,.07) 0 6pt, rgba(0,0,0,0) 6pt 16pt), linear-gradient(#f6eedd,#efe3c8); }
+.d-fleurs .frame { position:absolute; inset:15pt; border:0.6pt solid var(--teal); }
+.d-fleurs .frame::before { content:''; position:absolute; inset:2pt; border:0.3pt solid var(--teal); }
+.d-fleurs .ribbon { left:30pt; right:30pt; top:20pt; height:22pt; text-align:center; }
+.d-fleurs .ribbon svg { position:absolute; inset:0; width:100%; height:100%; }
+.d-fleurs .ribbon span { position:relative; display:block; font-family:FellSC; font-size:12.5pt; line-height:20pt; letter-spacing:.08em; color:#fbf4e4; }
+.d-fleurs .sub { left:20pt; right:20pt; top:45pt; text-align:center; font-style:italic; font-size:6.6pt; color:#5a4b3c; }
+.d-fleurs .cameo { left:50%; top:56pt; width:96pt; height:104pt; transform:translateX(-50%); border-radius:50%; overflow:hidden; box-shadow:0 0 0 1.2pt var(--teal), 0 0 0 2.6pt #f3ead8, 0 0 0 3.1pt var(--teal); }
+.d-fleurs .cameo img { width:100%; height:100%; object-fit:cover; object-position:50% 22%; }
+.d-fleurs .sprig { top:96pt; font-size:9pt; color:var(--rose); }
+.d-fleurs .q { left:24pt; right:24pt; top:168pt; text-align:center; font-style:italic; font-size:7.2pt; line-height:1.18; }
+.d-fleurs .stats { left:24pt; right:24pt; top:190pt; font-size:6.1pt; line-height:1.17; }
+.d-fleurs .stat { grid-template-columns:31pt 1fr; }
+.d-fleurs .stat b { font-family:FellSC; font-weight:400; font-size:7pt; letter-spacing:.06em; color:var(--teal); display:block; line-height:1; }
+.d-fleurs .stat .dots { font-size:4.8pt; color:var(--rose); }
+.d-fleurs .foot { left:22pt; right:22pt; bottom:19pt; display:flex; justify-content:space-between; font-family:FellSC; font-size:5.4pt; letter-spacing:.1em; color:#5a4b3c; }
+.d-fleurs.t-R { background:#163634; color:#f3e7cc; }
+.d-fleurs.t-R .bg { background: repeating-linear-gradient(90deg, rgba(232,200,120,.10) 0 1pt, rgba(0,0,0,0) 1pt 9pt), radial-gradient(90% 70% at 50% 35%, #245451, #12302e 70%, #0c2221); }
+.d-fleurs.t-R .frame, .d-fleurs.t-R .frame::before { border-color:#d6ae5c; }
+.d-fleurs.t-R .cameo { box-shadow:0 0 0 1.6pt #e6c477, 0 0 0 3pt #163634, 0 0 0 3.6pt #b98b3a, 0 0 9pt 4pt rgba(0,0,0,.45); }
+.d-fleurs.t-R .sub, .d-fleurs.t-R .foot { color:#d8c49a; }
+.d-fleurs.t-R .stat b { color:#e8c67c; }
+.d-fleurs.t-R .stat .dots, .d-fleurs.t-R .sprig { color:#e79ab0; }
+/* FA: the whole Grandville scene */
+.d-fleurs.t-FA .scene { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:56% 0%; }
+.d-fleurs.t-FA .panel { position:absolute; left:15pt; right:15pt; bottom:15pt; height:96pt; background:rgba(246,238,221,.94); border:0.6pt solid var(--teal); box-shadow:0 -2pt 10pt rgba(60,40,20,.18); }
+.d-fleurs.t-FA .panel::before { content:''; position:absolute; inset:2pt; border:0.3pt solid var(--teal); }
+.d-fleurs.t-FA .ribbon { top:16pt; left:40pt; right:40pt; }
+.d-fleurs.t-FA .sub { top:41pt; color:#3c3228; text-shadow:0 0 3pt #f6eedd, 0 0 3pt #f6eedd; }
+.d-fleurs.t-FA .q { top:auto; bottom:84pt; font-size:6.6pt; left:22pt; right:22pt; }
+.d-fleurs.t-FA .stats { top:auto; bottom:27pt; left:22pt; right:22pt; font-size:5.75pt; }
+.d-fleurs.t-FA .stat + .stat { margin-top:2.4pt; }
+.d-fleurs.t-FA .foot { bottom:18.5pt; }
+
+/* ---------- 3 NOIR: Blery 1843, Redon 1891 ---------- */
+.d-noir { background:#0b0b0c; color:#cfcfd2; font-family:Corm; font-weight:300; }
+.d-noir .bg { position:absolute; inset:0; background:radial-gradient(100% 80% at 50% 30%, #1a1a1d, #0b0b0c 70%); }
+.d-noir .hair { position:absolute; inset:16pt; border:0.35pt solid rgba(210,210,215,.45); }
+.d-noir .top { left:24pt; right:24pt; top:24pt; display:flex; justify-content:space-between; align-items:baseline; font-family:Mono; font-size:4.6pt; letter-spacing:.3em; color:#8d8d93; }
+.d-noir .top .g { font-size:8pt; color:#cfcfd2; letter-spacing:0; }
+.d-noir h1 { left:22pt; right:22pt; top:33pt; text-align:center; font-family:Corm; font-weight:300; font-size:20pt; letter-spacing:.3em; line-height:1; padding-left:.32em; }
+.d-noir .sub { left:22pt; right:22pt; top:60pt; text-align:center; font-style:italic; font-size:7.4pt; color:#a6a6ab; }
+.d-noir .win { left:24pt; right:24pt; top:72pt; height:84pt; overflow:hidden; }
+.d-noir .win img { width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
+.d-noir.t-C .win img { filter:grayscale(1) contrast(1.15) brightness(.95); }
+.d-noir.t-C .win::after { content:''; position:absolute; inset:0; box-shadow:inset 0 0 14pt 5pt #0b0b0c; }
+.d-noir .q { left:26pt; right:26pt; top:162pt; text-align:center; font-style:italic; font-size:8pt; line-height:1.15; color:#e4e4e7; }
+.d-noir .stats { left:26pt; right:26pt; top:185pt; font-size:6.4pt; line-height:1.12; font-weight:500; color:#bdbdc2; }
+.d-noir .stat b { font-family:Mono; font-weight:400; font-size:4.6pt; letter-spacing:.24em; color:#e9e9ec; display:block; padding-top:1.2pt; }
+.d-noir .stat .dots { font-size:4.2pt; color:#8d8d93; display:block; margin-top:1pt; }
+.d-noir .foot { left:24pt; right:24pt; bottom:22pt; display:flex; justify-content:space-between; font-family:Mono; font-size:4.4pt; letter-spacing:.26em; color:#77777c; }
+.silver { background:linear-gradient(115deg,#8d9099,#f4f5f8 28%,#a3a6ae 48%,#ffffff 66%,#8d9099); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.d-noir.t-R .hair { border:0.6pt solid transparent; border-image:linear-gradient(135deg,#7d8089,#f0f1f4,#8f929b,#ffffff,#7d8089) 1; }
+.d-noir.t-R .win img { object-fit:contain; }
+/* FA: Redon full bleed */
+.d-noir.t-FA .redon { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.08); }
+.d-noir.t-FA .shade { position:absolute; left:0; right:0; bottom:0; height:138pt; background:linear-gradient(to bottom, rgba(10,10,11,0), rgba(10,10,11,.88) 34%, rgba(10,10,11,.97)); }
+.d-noir.t-FA .topshade { position:absolute; left:0; right:0; top:0; height:56pt; background:linear-gradient(rgba(10,10,11,.75), rgba(10,10,11,0)); }
+.d-noir.t-FA h1 { top:auto; bottom:104pt; font-size:18pt; }
+.d-noir.t-FA .sub { top:auto; bottom:93pt; }
+.d-noir.t-FA .q { top:auto; bottom:73pt; font-size:7.2pt; }
+.d-noir.t-FA .stats { top:auto; bottom:27pt; font-size:6pt; }
+.d-noir.t-FA .stat + .stat { margin-top:2.4pt; }
+.d-noir.t-FA .foot { bottom:19pt; }
+
+/* ---------- 4 WALLPAPER: Milesi for Grasset, 1896 ---------- */
+.d-paper { --plum:#5b2346; --olive:#6d7340; --gold:#b9913e; --cream:#f4ead6; background:var(--cream); color:#2c2226; font-family:Garamond; }
+.d-paper .bg { position:absolute; inset:0; background:linear-gradient(#f6eedc,#eee1c6); }
+.d-paper .strip { position:absolute; left:0; top:0; bottom:0; width:34pt; background-size:cover; background-position:center; box-shadow:1pt 0 0 var(--gold), 2.2pt 0 0 var(--cream), 2.7pt 0 0 var(--gold); }
+.d-paper .body { position:absolute; left:46pt; right:19pt; top:19pt; bottom:19pt; }
+.d-paper .no { font-family:Mono; font-size:4.6pt; letter-spacing:.22em; color:#7c6a5a; display:flex; justify-content:space-between; }
+.d-paper h1 { font-family:Cinzel; font-weight:700; font-size:18pt; line-height:1; margin-top:5pt; color:var(--plum); letter-spacing:.02em; }
+.d-paper .sub { font-style:italic; font-size:6.6pt; color:#6b5c52; margin-top:2pt; }
+.d-paper .swatch { margin-top:6pt; height:78pt; background-size:150%; background-position:30% 20%; box-shadow:0 0 0 .5pt var(--gold), 0 0 0 1.8pt var(--cream), 0 0 0 2.2pt var(--gold); }
+.d-paper .q { margin-top:8pt; font-style:italic; font-size:7pt; line-height:1.18; }
+.d-paper .stats { margin-top:7pt; font-size:6pt; line-height:1.16; }
+.d-paper .stat { grid-template-columns:27pt 1fr; }
+.d-paper .stat b { font-family:Mono; font-weight:700; font-size:4.6pt; letter-spacing:.16em; color:var(--plum); display:block; padding-top:1pt; }
+.d-paper .stat .dots { font-size:4.4pt; color:var(--olive); display:block; }
+.d-paper .foot { position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:space-between; font-family:Mono; font-size:4.4pt; letter-spacing:.2em; color:#7c6a5a; }
+/* R: the plum colourway is the card; a label hangs on it */
+.d-paper .ground { position:absolute; inset:0; background-size:118% auto; background-position:20% 0; }
+.d-paper .label { position:absolute; left:22pt; right:22pt; bottom:22pt; height:132pt; background:var(--cream); padding:11pt 13pt 0; box-shadow:0 2pt 8pt rgba(30,10,20,.35), 0 0 0 .6pt var(--gold), 0 0 0 2.4pt var(--cream), 0 0 0 3pt var(--gold); }
+.d-paper .label h1 { margin-top:3pt; font-size:16pt; }
+.d-paper .label .q { margin-top:5pt; font-size:6.5pt; }
+.d-paper .label .stats { margin-top:5pt; font-size:5.7pt; }
+.d-paper .label .stat + .stat { margin-top:2.6pt; }
+.d-paper .label .foot { left:13pt; right:13pt; bottom:6pt; }
+.d-paper .title-top { position:absolute; left:22pt; right:22pt; top:20pt; display:flex; justify-content:space-between; font-family:Mono; font-size:4.6pt; letter-spacing:.24em; color:#fbf1dc; text-shadow:0 0 3pt rgba(0,0,0,.6); }
+/* FA: the gold repeat, full bleed, under an arched cartouche */
+.d-paper.t-FA .sheen { position:absolute; inset:0; mix-blend-mode:soft-light; background:linear-gradient(120deg, rgba(255,255,255,0) 20%, rgba(255,246,210,.75) 40%, rgba(255,255,255,0) 55%, rgba(255,236,170,.5) 75%, rgba(255,255,255,0) 90%); }
+.d-paper .arch { position:absolute; left:24pt; right:24pt; bottom:24pt; height:160pt; background:#102335; border-radius:70pt 70pt 3pt 3pt; padding:28pt 14pt 0; color:#efe3c4; text-align:center;
+  box-shadow:0 0 0 1pt #e4c271, 0 0 0 3pt #102335, 0 0 0 3.8pt #c89b45, 0 4pt 12pt rgba(0,0,0,.45); }
+.d-paper .arch .no { color:#c7ad74; justify-content:center; gap:8pt; }
+.d-paper .arch h1 { color:#f0d58e; font-size:17pt; }
+.d-paper .arch .sub { color:#cbb98f; }
+.d-paper .arch .q { font-size:6.4pt; margin-top:4pt; }
+.d-paper .arch .stats { text-align:left; margin-top:5pt; font-size:5.5pt; }
+.d-paper .arch .stat + .stat { margin-top:2.4pt; }
+.d-paper .arch .stat b { color:#f0d58e; }
+.d-paper .arch .stat .dots { color:#8fb7c9; }
+.d-paper .arch .foot { left:14pt; right:14pt; bottom:6pt; color:#a89466; }
+
+/* ---------- 5 SUN PRINT: a cyanotype photogram ---------- */
+.d-sun { --blue:#14347a; background:#f3efe4; color:#1d2230; font-family:Typed; }
+.d-sun .bg { position:absolute; inset:0; background:linear-gradient(#f6f3ea,#ece6d6); }
+.d-sun .head { left:22pt; right:22pt; top:22pt; display:flex; justify-content:space-between; font-size:5.4pt; letter-spacing:.06em; color:#555b6a; }
+.d-sun h1 { left:22pt; right:22pt; top:30pt; font-family:Typed; font-weight:400; font-size:22pt; letter-spacing:.1em; line-height:1; color:var(--blue); }
+.d-sun .sub { left:22pt; right:22pt; top:53pt; font-size:5.6pt; color:#555b6a; }
+.d-sun .print { left:22pt; right:22pt; top:64pt; height:104pt; overflow:hidden; box-shadow:0 .5pt 2pt rgba(0,0,0,.25); transform:rotate(-1.2deg); }
+.d-sun .print img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; }
+.d-sun .tape { width:30pt; height:9pt; background:rgba(232,224,196,.82); box-shadow:0 .3pt .8pt rgba(0,0,0,.15); }
+.d-sun .q { left:24pt; right:22pt; top:174pt; font-size:6.4pt; line-height:1.25; }
+.d-sun .stats { left:24pt; right:22pt; top:195pt; font-size:5.5pt; line-height:1.22; }
+.d-sun .stat { grid-template-columns:28pt 1fr; }
+.d-sun .stat b { font-weight:400; color:var(--blue); display:block; letter-spacing:.06em; }
+.d-sun .stat .dots { font-family:Mono; font-size:4.6pt; color:var(--blue); display:block; }
+.d-sun .foot { left:22pt; right:22pt; bottom:21pt; display:flex; justify-content:space-between; font-size:5pt; color:#555b6a; }
+/* R and FA: the print is the card; a typed specimen tag pinned to it */
+.d-sun .sheet { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.d-sun .tag { position:absolute; left:24pt; right:24pt; bottom:22pt; background:#f4efe1; padding:10pt 11pt 15pt; transform:rotate(1.4deg); box-shadow:0 1.5pt 5pt rgba(0,0,30,.35); }
+.d-sun .tag::before { content:''; position:absolute; left:0; right:0; top:0; height:100%; background:repeating-linear-gradient(transparent 0 9.4pt, rgba(20,52,122,.10) 9.4pt 9.8pt); pointer-events:none; }
+.d-sun .tag .hole { position:absolute; left:7pt; top:7pt; width:6pt; height:6pt; border-radius:50%; background:#cfc6ae; box-shadow:inset 0 0 0 1.2pt #b8ac8c; }
+.d-sun .tag h2 { font-family:Typed; font-weight:400; font-size:13pt; color:var(--blue); letter-spacing:.08em; margin-left:10pt; line-height:1; }
+.d-sun .tag .s { font-size:5pt; color:#555b6a; margin:2pt 0 0 10pt; }
+.d-sun .tag .q { position:static; margin-top:5pt; font-size:5.8pt; }
+.d-sun .tag .stats { position:static; margin-top:4pt; font-size:5.1pt; }
+.d-sun .tag .stat + .stat { margin-top:2.2pt; }
+.d-sun .tag .foot { left:11pt; right:11pt; bottom:6pt; font-size:4.6pt; }
+.d-sun .corner { position:absolute; left:22pt; top:22pt; color:#f4efe1; font-size:5.2pt; text-align:left; line-height:1.4; letter-spacing:.08em; }
+.d-sun .corner .g { font-size:12pt; display:block; }
+.d-sun.t-FA .tag { box-shadow:0 1.5pt 5pt rgba(0,0,30,.35), 0 0 0 .8pt #d8b35a; }
+.d-sun.t-FA .uv { display:inline-block; font-family:Mono; font-size:4.2pt; letter-spacing:.2em; padding:1pt 3pt; border:0.4pt solid var(--blue); color:var(--blue); margin-left:10pt; margin-top:3pt; }
+.d-sun.lit-0 .corner { color:#a9a69c; }
+
+/* ---------- 6 FIELD: Sargent, 1880s ---------- */
+.d-field { background:#f5f1ea; color:#22201c; font-family:Garamond; }
+.d-field .bg { position:absolute; inset:0; background:#f5f1ea; }
+.d-field .art { left:9pt; right:9pt; top:9pt; height:140pt; overflow:hidden; }
+.d-field .art img { width:100%; height:100%; object-fit:cover; object-position:42% 40%; }
+.d-field .tl { left:22pt; top:22pt; right:22pt; display:flex; justify-content:space-between; font-family:Mono; font-size:4.8pt; letter-spacing:.26em; color:#fff; text-shadow:0 0 3pt rgba(0,0,0,.5); }
+.d-field h1 { left:22pt; top:157pt; font-family:Garamond; font-weight:400; font-size:21pt; line-height:1; letter-spacing:-.01em; }
+.d-field h1 i { font-size:8pt; color:#8a6a46; letter-spacing:.02em; margin-left:4pt; }
+.d-field .q { left:22pt; right:22pt; top:177pt; font-style:italic; font-size:6.8pt; line-height:1.18; color:#4a453d; }
+.d-field .stats { left:22pt; right:22pt; top:195pt; font-size:5.8pt; line-height:1.17; }
+.d-field .stat { grid-template-columns:27pt 1fr; }
+.d-field .stat b { font-family:Mono; font-weight:700; font-size:4.4pt; letter-spacing:.18em; color:#8a3b1e; display:block; padding-top:1pt; }
+.d-field .stat .dots { font-size:4.2pt; color:#8a3b1e; display:block; }
+.d-field .stat + .stat { margin-top:2.4pt; }
+.d-field .foot { left:22pt; right:22pt; bottom:20pt; display:flex; justify-content:space-between; font-family:Mono; font-size:4.4pt; letter-spacing:.22em; color:#8d867a; }
+/* R: borderless, frosted panel */
+.d-field .full { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:40% 50%; }
+.d-field .glass { position:absolute; left:17pt; right:17pt; bottom:17pt; height:108pt; border-radius:5pt; background:rgba(40,24,14,.38); backdrop-filter:blur(7pt) saturate(1.2); -webkit-backdrop-filter:blur(7pt) saturate(1.2); box-shadow:inset 0 0 0 .5pt rgba(255,255,255,.35); }
+.d-field.t-R, .d-field.t-FA { color:#fff; }
+.d-field.t-R h1 { top:auto; bottom:95pt; left:26pt; color:#fff; }
+.d-field.t-R h1 i, .d-field.t-FA h1 i { color:#f2d3a6; }
+.d-field.t-R .q { top:auto; bottom:77pt; left:26pt; right:26pt; color:#f3ece2; font-size:6.3pt; }
+.d-field.t-R .stats { top:auto; bottom:30pt; left:26pt; right:26pt; color:#fff; font-size:5.5pt; }
+.d-field.t-R .stat b, .d-field.t-R .stat .dots, .d-field.t-FA .stat b, .d-field.t-FA .stat .dots { color:#ffd9a0; }
+.d-field.t-R .foot { bottom:21pt; left:26pt; right:26pt; color:#efe3d0; }
+/* FA: the painting carries the text */
+.d-field.t-FA .shade { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(30,14,6,.25), rgba(30,14,6,0) 22%, rgba(30,14,6,0) 45%, rgba(30,14,6,.72) 72%, rgba(22,10,4,.9)); }
+.d-field.t-FA .vt { position:absolute; left:10pt; top:20pt; width:206pt; transform-origin:0 0; transform:rotate(90deg) translate(0,-176pt); font-family:Garamond; font-size:38pt; line-height:1; letter-spacing:.18em; color:rgba(255,255,255,.9); text-shadow:0 1pt 6pt rgba(0,0,0,.35); text-align:right; }
+.d-field.t-FA .q { top:auto; bottom:80pt; right:50pt; color:#fff; font-size:7.2pt; text-shadow:0 1pt 3pt rgba(0,0,0,.5); }
+.d-field.t-FA .stats { top:auto; bottom:30pt; right:50pt; color:#fff; font-size:5.7pt; text-shadow:0 .5pt 2pt rgba(0,0,0,.6); }
+.d-field.t-FA .foot { color:#f1e6d2; }
+.d-field.t-FA .badge { position:absolute; left:22pt; bottom:104pt; font-family:Mono; font-size:4.6pt; letter-spacing:.26em; color:#fff; padding:2pt 4pt; border:.5pt solid rgba(255,255,255,.7); }
+</style>
+</head>
+<body>
+<script>
+const Q = new URLSearchParams(location.search)
+const D = Q.get('d') || 'wild', T = Q.get('t') || 'C', LIT = Q.get('lit') !== '0'
+const P = {
+  name: 'Thistle', latin: 'Carduus benedictus', sign: 'Aries', glyph: '♈', dates: 'Mar 21 – Apr 19', mode: 'Cardinal', element: 'Fire', ruler: 'Mars',
+  general: 'Armour outside, a purple crown on top. You never back down.',
+  stats: [['Spark', 3, 'Someone brave enough to get close. You open up for anyone who doesn’t flinch.'],
+          ['Clash', 3, 'The spikes go up before anyone swings. Not every hand is reaching to pick you.'],
+          ['Align', 2, 'Leo, Sagittarius, Gemini. People bold enough to grow right beside you.']],
+  edition: 'Houston · Flora', run: 50,
+}
+const SERIAL = { C: 31, R: 12, FA: 1 }
+const n = +(Q.get('n') || SERIAL[T]), pad = String(n).padStart(2, '0')
+const roman = (x) => [[50,'l'],[40,'xl'],[10,'x'],[9,'ix'],[5,'v'],[4,'iv'],[1,'i']].reduce((s, [v, r]) => { while (x >= v) { s += r; x -= v } return s }, '')
+const dots = (k, on, off) => on.repeat(k) + off.repeat(3 - k)
+const stats = (lab, on, off, pre = '') => P.stats.map(([l, k, t]) => `<div class="stat"><div><b>${pre}${lab(l)}</b><span class="dots">${dots(k, on, off)}</span></div><div>${t}</div></div>`).join('')
+const G = `<i class="g">${P.glyph}</i>`
+const ART = 'art/'
+
+const BUILD = {
+  wild() {
+    const TIER = { C: 'Woodcut', R: 'Rubric', FA: 'Gilt' }[T]
+    const foot = `<div class="abs foot"><span>${P.edition} · ${TIER}</span><span>fo. ${roman(n)} · ${roman(P.run)}</span></div>`
+    if (T === 'FA') return `<div class="bg"></div><div class="leather"></div>
+      <img class="man" src="${ART}wild-mes-gold.png" alt="">
+      <div class="shade"></div><div class="gframe"></div>
+      <div class="abs cap"><span>Capitulum I · Aries</span><span>${G}</span></div>
+      <h1 class="abs"><span class="gold">The Wild Thistle</span></h1>
+      <div class="abs sub">${P.latin} · ${P.dates} · ruled by ${P.ruler}</div>
+      <div class="abs q">“${P.general}”</div>
+      <div class="abs stats">${stats(l => l, '◆', '◇')}</div>${foot}`
+    const R = T === 'R'
+    return `<div class="bg"></div><div class="paper-tex" style="position:absolute;inset:0"></div><div class="rule"></div>
+      <div class="abs cap"><span>Capitulum I · ${P.sign}</span><span>${P.dates}</span><span>${G}</span></div>
+      <h1 class="abs">${R ? '<b>T</b>histle' : 'Thistle'}</h1>
+      <div class="abs sub">${P.latin} · an herb of ${P.ruler}, under the sign of ${P.sign}</div>
+      <div class="abs win"><img src="${ART}${R ? 'wild-gart-page.jpg' : 'wild-gart-plant.jpg'}" alt=""></div>
+      <div class="abs q ${R ? 'dropq' : ''}">${R ? '' : '“'}${P.general}${R ? '' : '”'}</div>
+      <div class="abs stats">${stats(l => l, '◆', '◇', R ? '<span class="pil">¶</span>' : '')}</div>${foot}`
+  },
+  fleurs() {
+    const TIER = { C: 'Cameo', R: 'Gilt Cameo', FA: 'Full Scene' }[T]
+    const ribbon = (c) => `<div class="abs ribbon"><svg viewBox="0 0 140 22" preserveAspectRatio="none"><path d="M0 4 L10 11 L0 18 L14 18 L14 22 L126 22 L126 18 L140 18 L130 11 L140 4 L126 4 L126 0 L14 0 L14 4 Z" fill="${c}"/><path d="M14 0 L14 22 M126 0 L126 22" stroke="rgba(0,0,0,.25)" stroke-width=".6"/></svg><span>The Thistle</span></div>`
+    const foot = `<div class="abs foot"><span>${P.edition} · ${TIER}</span><span>No. ${pad} / ${P.run}</span></div>`
+    const st = `<div class="abs stats">${stats(l => l, '❦', '·')}</div>`
+    if (T === 'FA') return `<img class="scene" src="${ART}fleurs-scene.jpg" alt="">${ribbon('#2f6b67')}
+      <div class="abs sub">${P.sign} ${G} ${P.dates} · she came armed; he brought flowers anyway</div>
+      <div class="panel"></div><div class="abs q">“${P.general}”</div>${st}${foot}`
+    return `<div class="bg"></div><div class="frame"></div>${ribbon(T === 'R' ? '#9b2f4a' : '#2f6b67')}
+      <div class="abs sub">${P.sign} ${G} ${P.dates} · ${P.mode} ${P.element}</div>
+      <div class="abs cameo"><img src="${ART}fleurs-lady.jpg" alt=""></div>
+      <div class="abs sprig" style="left:34pt">❧</div><div class="abs sprig" style="right:34pt;transform:scaleX(-1)">❧</div>
+      <div class="abs q">“${P.general}”</div>${st}${foot}`
+  },
+  noir() {
+    const TIER = { C: 'Etching', R: 'Silver', FA: 'Redon' }[T]
+    const foot = `<div class="abs foot"><span>${P.edition.toUpperCase()} · ${TIER.toUpperCase()}</span><span>${pad}/${P.run}</span></div>`
+    const st = `<div class="abs stats">${stats(l => l.toUpperCase(), '●', '○')}</div>`
+    if (T === 'FA') return `<img class="redon" src="${ART}noir-redon.jpg" alt=""><div class="topshade"></div><div class="shade"></div><div class="hair"></div>
+      <div class="abs top"><span>${P.sign.toUpperCase()} · ${P.dates.toUpperCase()}</span>${G}</div>
+      <h1 class="abs"><span class="silver">THISTLE</span></h1><div class="abs sub">the saint and the thistle · after Redon, 1891</div>
+      <div class="abs q">“${P.general}”</div>${st}${foot}`
+    const R = T === 'R'
+    return `<div class="bg"></div><div class="hair"></div>
+      <div class="abs top"><span>${P.sign.toUpperCase()} · ${P.dates.toUpperCase()}</span>${G}</div>
+      <h1 class="abs">${R ? '<span class="silver">THISTLE</span>' : 'THISTLE'}</h1><div class="abs sub">${P.latin} · ruled by ${P.ruler}</div>
+      <div class="abs win"><img src="${ART}${R ? 'noir-blery-silver.png' : 'noir-blery.jpg'}" alt=""></div>
+      <div class="abs q">“${P.general}”</div>${st}${foot}`
+  },
+  paper() {
+    const TIER = { C: 'Sample', R: 'Colourway', FA: 'Gold Repeat' }[T]
+    const foot = `<div class="foot"><span>${T === 'FA' ? 'FLORA' : P.edition.toUpperCase()}</span><span>${TIER.toUpperCase()} · ${pad}/${P.run}</span></div>`
+    const st = `<div class="stats">${stats(l => l.toUpperCase(), '◆', '◇')}</div>`
+    const no = `<div class="no"><span>PATTERN NO. 60</span><span>${P.sign.toUpperCase()} ${G}</span></div>`
+    if (T === 'FA') return `<div class="ground" style="background-image:url(${ART}paper-gold.jpg);background-size:160% auto;background-position:10% 0"></div><div class="sheen"></div>
+      <div class="arch">${no}<h1>Thistle</h1><div class="sub">${P.latin} · ${P.dates}</div><div class="q">“${P.general}”</div>${st}${foot}</div>`
+    if (T === 'R') return `<div class="ground" style="background-image:url(${ART}paper-plum.jpg)"></div>
+      <div class="title-top"><span>ALIGN · WALLPAPERS</span><span>${P.dates.toUpperCase()}</span></div>
+      <div class="label">${no}<h1>Thistle</h1><div class="sub">${P.latin} · ${P.mode} ${P.element}</div><div class="q">“${P.general}”</div>${st}${foot}</div>`
+    return `<div class="bg"></div><div class="paper-tex" style="position:absolute;inset:0"></div>
+      <div class="strip" style="background-image:url(${ART}paper-strip.jpg)"></div>
+      <div class="body">${no}<h1>Thistle</h1><div class="sub">${P.latin} · ${P.dates}</div>
+      <div class="swatch" style="background-image:url(${ART}paper-plum.jpg)"></div>
+      <div class="q">“${P.general}”</div>${st}${foot}</div>`
+  },
+  sun() {
+    const TIER = { C: 'Cyanotype', R: 'Full Sheet', FA: 'Sun-Activated' }[T]
+    const st = `<div class="abs stats">${stats(l => l.toUpperCase(), '■', '□')}</div>`
+    if (T === 'C') return `<div class="bg"></div><div class="paper-tex" style="position:absolute;inset:0"></div>
+      <div class="abs head"><span>ALIGN · SUN PRINTS</span><span>${P.sign.toUpperCase()} ${G}</span></div>
+      <h1 class="abs">THISTLE</h1><div class="abs sub">${P.latin} · photogram, 12 min, Houston sun</div>
+      <div class="abs print"><img src="${ART}sun-cyan.jpg" alt=""></div>
+      <div class="abs tape" style="left:30pt;top:59pt;transform:rotate(-8deg)"></div><div class="abs tape" style="right:30pt;top:162pt;transform:rotate(-6deg)"></div>
+      <div class="abs q">“${P.general}”</div>${st}
+      <div class="abs foot"><span>${P.edition.toUpperCase()} · ${TIER.toUpperCase()}</span><span>NO. ${pad}/${P.run}</span></div>`
+    const sheet = T === 'FA' && !LIT ? 'sun-ghost.jpg' : 'sun-cyan.jpg'
+    return `<img class="sheet" src="${ART}${sheet}" alt="">
+      <div class="corner">${G}${P.sign.toUpperCase()}<br>${P.dates.toUpperCase()}</div>
+      <div class="tag"><span class="hole"></span><h2>THISTLE</h2><div class="s">${P.latin} · ${T === 'FA' ? (LIT ? 'in the sun' : 'indoors — take me outside') : 'photogram, full sheet'}</div>
+      ${T === 'FA' ? '<span class="uv">PHOTOCHROMIC · BLOOMS IN UV</span>' : ''}
+      <div class="q">“${P.general}”</div>${st.replace('abs stats', 'stats')}
+      <div class="abs foot"><span>${P.edition.toUpperCase()} · ${TIER.toUpperCase()}</span><span>NO. ${pad}/${P.run}</span></div></div>`
+  },
+  field() {
+    const TIER = { C: 'Study', R: 'Borderless', FA: 'Painted' }[T]
+    const foot = `<div class="abs foot"><span>${P.edition.toUpperCase()} · ${TIER.toUpperCase()}</span><span>${pad}/${P.run}</span></div>`
+    const st = `<div class="abs stats">${stats(l => l.toUpperCase(), '●', '○')}</div>`
+    const tl = `<div class="abs tl"><span>${P.sign.toUpperCase()} · ${P.dates.toUpperCase()}</span>${G}</div>`
+    if (T === 'FA') return `<img class="full" src="${ART}field-tall.jpg" alt=""><div class="shade"></div>${tl}
+      <div class="vt">THISTLE</div><div class="badge">${P.mode.toUpperCase()} ${P.element.toUpperCase()} · ${P.ruler.toUpperCase()}</div>
+      <div class="abs q">“${P.general}”</div>${st}${foot}`
+    if (T === 'R') return `<img class="full" src="${ART}field-tall.jpg" alt="">${tl}<div class="glass"></div>
+      <h1 class="abs">Thistle<i>${P.latin}</i></h1><div class="abs q">“${P.general}”</div>${st}${foot}`
+    return `<div class="bg"></div><div class="abs art"><img src="${ART}field-wide.jpg" alt=""></div>${tl}
+      <h1 class="abs">Thistle<i>${P.latin}</i></h1><div class="abs q">“${P.general}”</div>${st}${foot}`
+  },
+}
+const card = document.createElement('div')
+card.className = `card d-${D} t-${T} lit-${LIT ? 1 : 0}`
+card.innerHTML = BUILD[D]()
+document.body.appendChild(card)
+</script>
+</body>
+</html>
