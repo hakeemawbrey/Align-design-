@@ -145,5 +145,475 @@
   "licence": "CC0",
   "signs": [],
   "note": "Open-book spreads, small woodcuts."
+ },
+ {
+  "id": "herbal-fuchs-oak-bw",
+  "title": "Quercus (oak)",
+  "series": "Leonhart Fuchs, De historia stirpium commentarii insignes (Basel: Isingrin, 1542) — uncoloured outline woodcuts",
+  "plant": "oak",
+  "signs": [
+   "sagittarius"
+  ],
+  "tier_idea": "MR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3ALeonhart_Fuchs_Eiche_1542.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Uncoloured oak tree with acorns; grey scan, 717x1200 only. Culpeper: oak under Jupiter."
+ },
+ {
+  "id": "herbal-fuchs-col-chamaeleon",
+  "title": "Chamaeleon albus",
+  "series": "Leonhart Fuchs, De historia stirpium commentarii insignes (Basel: Isingrin, 1542) — hand-coloured copy",
+  "plant": "carline thistle",
+  "signs": [
+   "aries"
+  ],
+  "tier_idea": "GR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AAlbrecht_Meyer05.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Coloured: spiky thistle head on a huge carrot root — bizarre and gorgeous. LOW RES (500 px wide source)."
+ },
+ {
+  "id": "herbal-fuchs-col-iris",
+  "title": "Iris",
+  "series": "Leonhart Fuchs, De historia stirpium commentarii insignes (Basel: Isingrin, 1542) — hand-coloured copy",
+  "plant": "purple iris",
+  "signs": [
+   "aquarius",
+   "gemini"
+  ],
+  "tier_idea": "GR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AAlbrecht_Meyer17.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Coloured purple iris with rhizome. LOW RES (500 px)."
+ },
+ {
+  "id": "herbal-fuchs-col-oak",
+  "title": "Quercus",
+  "series": "Leonhart Fuchs, De historia stirpium commentarii insignes (Basel: Isingrin, 1542) — hand-coloured copy",
+  "plant": "oak",
+  "signs": [
+   "sagittarius"
+  ],
+  "tier_idea": "MR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AAlbrecht_Meyer18.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Coloured oak. LOW RES (500 px)."
+ },
+ {
+  "id": "herbal-fuchs-col-poppy",
+  "title": "Papaver erraticum",
+  "series": "Leonhart Fuchs, De historia stirpium commentarii insignes (Basel: Isingrin, 1542) — hand-coloured copy",
+  "plant": "red corn poppy",
+  "signs": [
+   "taurus",
+   "cancer",
+   "pisces"
+  ],
+  "tier_idea": "GR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AAlbrecht_Meyer19.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Coloured red poppies. LOW RES (500 px)."
+ },
+ {
+  "id": "herbal-fuchs-col-rose",
+  "title": "Rosa",
+  "series": "Leonhart Fuchs, De historia stirpium commentarii insignes (Basel: Isingrin, 1542) — hand-coloured copy",
+  "plant": "rose (white and red)",
+  "signs": [
+   "taurus",
+   "libra"
+  ],
+  "tier_idea": "GR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AAlbrecht_Meyer20.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Coloured rose bush with red & white blooms. LOW RES (500 px). Culpeper: red rose Jupiter, damask Venus, white Moon."
+ },
+ {
+  "id": "herbal-fuchs-col-acanthus",
+  "title": "Acanthus",
+  "series": "Leonhart Fuchs, De historia stirpium commentarii insignes (Basel: Isingrin, 1542) — hand-coloured copy",
+  "plant": "bear's breeches",
+  "signs": [
+   "cancer"
+  ],
+  "tier_idea": "GR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AAlbrecht_Meyer21.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Coloured acanthus spike. LOW RES (500 px). Acanthus is on the Cancer list."
+ },
+ {
+  "id": "herbal-fuchs-col-peony",
+  "title": "Paeonia foemina",
+  "series": "Leonhart Fuchs, De historia stirpium commentarii insignes (Basel: Isingrin, 1542) — hand-coloured copy",
+  "plant": "peony",
+  "signs": [
+   "leo",
+   "scorpio"
+  ],
+  "tier_idea": "GR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AAlbrecht_Meyer24.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Coloured peony with seed pod. LOW RES (500 px). Culpeper: peony 'a medicinal plant under the Sun... in Leo'."
+ },
+ {
+  "id": "herbal-fuchs-col-chilli",
+  "title": "Siliquastrum (Langer Indianischer Pfeffer) — from New Kreüterbuch 1543",
+  "series": "Leonhart Fuchs, De historia stirpium commentarii insignes (Basel: Isingrin, 1542) — hand-coloured copy",
+  "plant": "chilli pepper",
+  "signs": [
+   "aries"
+  ],
+  "tier_idea": "UR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3ALanger_Indianischer_Pfeffer_Leonhart_Fuchs_1543.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Coloured fiery red chillies — one of the earliest European chilli images. Mars/Aries fire. 1074x1890."
+ },
+ {
+  "id": "herbal-fuchs-col-lily",
+  "title": "Lilium bulbiferum (fire lily) — New Kreüterbuch 1543",
+  "series": "Leonhart Fuchs, De historia stirpium commentarii insignes (Basel: Isingrin, 1542) — hand-coloured copy",
+  "plant": "orange / tiger-type lily",
+  "signs": [
+   "aries",
+   "leo"
+  ],
+  "tier_idea": "UR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3ALilium_bulbiferum_Leonhart_Fuchs_1543.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Coloured orange lily — stand-in for tiger lily (Aries). 604x1436, narrow."
+ },
+ {
+  "id": "herbal-dodoens-belladonna",
+  "title": "Solanum lethale — Groote Nascaye",
+  "series": "Rembert Dodoens, Cruÿdeboeck (Antwerp: Jan van der Loe, 1554), hand-coloured woodcuts (many blocks after Fuchs)",
+  "plant": "deadly nightshade / belladonna",
+  "signs": [
+   "scorpio",
+   "capricorn"
+  ],
+  "tier_idea": "SR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AGroote_Nascaye_478_Dodoens_1554.png",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Very dark near-black coloured woodcut of 'lethal nightshade' — sinister, perfect Scorpio/Capricorn. Culpeper: deadly nightshade under Saturn."
+ },
+ {
+  "id": "herbal-dodoens-tomato",
+  "title": "Poma amoris — Gulden appelen (love apples)",
+  "series": "Rembert Dodoens, Cruÿdeboeck (Antwerp: Jan van der Loe, 1554), hand-coloured woodcuts (many blocks after Fuchs)",
+  "plant": "tomato ('love apple')",
+  "signs": [
+   "taurus",
+   "libra"
+  ],
+  "tier_idea": "GR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AGulden_appelen_471_Dodoens_1554.png",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Early European tomato; 'poma amoris' = apples of love → Venus signs."
+ },
+ {
+  "id": "herbal-dodoens-henbane",
+  "title": "Hyoscyamus luteus — Geele Bilsen",
+  "series": "Rembert Dodoens, Cruÿdeboeck (Antwerp: Jan van der Loe, 1554), hand-coloured woodcuts (many blocks after Fuchs)",
+  "plant": "yellow henbane (wild tobacco)",
+  "signs": [
+   "scorpio"
+  ],
+  "tier_idea": "MR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AGeele_Bilsen_481_Dodoens_1554.png",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Poison plant. Culpeper: henbane under Saturn."
+ },
+ {
+  "id": "herbal-dodoens-sorghum",
+  "title": "Milium Indicum — Torcksch Coren",
+  "series": "Rembert Dodoens, Cruÿdeboeck (Antwerp: Jan van der Loe, 1554), hand-coloured woodcuts (many blocks after Fuchs)",
+  "plant": "sorghum ('Turkish corn')",
+  "signs": [
+   "virgo"
+  ],
+  "tier_idea": "MR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3ATorcksch_Coren_506_Dodoens_1554.png",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Grain with red/yellow plumes — harvest/Virgo."
+ },
+ {
+  "id": "herbal-dodoens-gourd",
+  "title": "Cucurbita camerariae maior — Groote Cauwoorden",
+  "series": "Rembert Dodoens, Cruÿdeboeck (Antwerp: Jan van der Loe, 1554), hand-coloured woodcuts (many blocks after Fuchs)",
+  "plant": "gourd",
+  "signs": [
+   "cancer"
+  ],
+  "tier_idea": "C",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AGroote_Cauwoorden_630_Dodoens_1554.png",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Coloured gourd vine."
+ },
+ {
+  "id": "herbal-dodoens-barberry",
+  "title": "Oxyacantha — Sauseboom",
+  "series": "Rembert Dodoens, Cruÿdeboeck (Antwerp: Jan van der Loe, 1554), hand-coloured woodcuts (many blocks after Fuchs)",
+  "plant": "barberry",
+  "signs": [
+   "aries"
+  ],
+  "tier_idea": "C",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3ASauseboom_740_Dodoens_1554.png",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Thorny shrub; Culpeper: barberry under Mars."
+ },
+ {
+  "id": "herbal-zippel-cotton",
+  "title": "Krautige Baumwolle (herbaceous cotton), Tafel 1",
+  "series": "Hermann Zippel & Carl Bollmann, Ausländische Kulturpflanzen in farbigen Wandtafeln (Braunschweig: Vieweg, 1876–97 teaching wall charts)",
+  "plant": "cotton",
+  "signs": [
+   "virgo",
+   "gemini"
+  ],
+  "tier_idea": "SR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AAusl%C3%A4ndische_Kulturpflanzen00.png",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Black-ground chromolithograph chart — the boldest, most graphic image in the set (yellow flowers, cut fruit, cotton boll on black). Only 640x901 on Commons — LOW RES, look for a better scan. RIGHTS FLAG: Zippel d. 1902; Carl Bollmann's death date not confirmed — published pre-1931 so US-safe; Commons tags PD."
+ },
+ {
+  "id": "herbal-kniphof-title-thistle",
+  "title": "Title page with thistle (Centuria)",
+  "series": "Johann Hieronymus Kniphof, Botanica in originali seu herbarium vivum (Halle: Trampe, 1757–64; nature prints, hand-coloured)",
+  "plant": "thistle",
+  "signs": [
+   "aries"
+  ],
+  "tier_idea": "SR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AHerbarium_vivum03.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Title page: printed title framed by coloured nature-printed thistle and plants — bold and unusual."
+ },
+ {
+  "id": "herbal-kniphof-inula",
+  "title": "Inula (elecampane)",
+  "series": "Johann Hieronymus Kniphof, Botanica in originali seu herbarium vivum (Halle: Trampe, 1757–64; nature prints, hand-coloured)",
+  "plant": "elecampane (yellow aster)",
+  "signs": [
+   "virgo"
+  ],
+  "tier_idea": "UR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AKniphof6.JPG",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Big yellow aster-like flower — Virgo's aster. Culpeper: elecampane under Mercury. Book photo, 668x1024 LOW RES."
+ },
+ {
+  "id": "herbal-kniphof-lychnis-red",
+  "title": "Lychnis / red campion type",
+  "series": "Johann Hieronymus Kniphof, Botanica in originali seu herbarium vivum (Halle: Trampe, 1757–64; nature prints, hand-coloured)",
+  "plant": "red campion (Lychnis)",
+  "signs": [
+   "aries"
+  ],
+  "tier_idea": "MR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AKniphof7.JPG",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Red flowers, nature-printed leaves. Book photo, LOW RES."
+ },
+ {
+  "id": "herbal-kniphof-aquilegia-1747",
+  "title": "Aquilegia sylvestris, pl. 488 (1747 edition)",
+  "series": "Johann Hieronymus Kniphof, Botanica in originali seu herbarium vivum (Halle: Trampe, 1757–64; nature prints, hand-coloured)",
+  "plant": "columbine",
+  "signs": [
+   "taurus",
+   "libra"
+  ],
+  "tier_idea": "MR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AKniphof_1747_Aquilegia_sylvestris_pl_488.png",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Uncoloured grey nature print — ghostly real-leaf texture."
+ },
+ {
+  "id": "herbal-bradbury-cystoseira",
+  "title": "Cystoseira (nature print)",
+  "series": "Henry Bradbury / William Grosart Johnstone & Alexander Croall, The Nature-Printed British Sea-Weeds (London: Bradbury & Evans, 1859–60)",
+  "plant": "seaweed (alga)",
+  "signs": [
+   "pisces"
+  ],
+  "tier_idea": "UR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3ACystoseyra.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Fine black lacy seaweed; 755x1200. Commons date says 'edition 1868'."
+ },
+ {
+  "id": "herbal-bradbury-laminaria",
+  "title": "Laminaria (nature print)",
+  "series": "Henry Bradbury / William Grosart Johnstone & Alexander Croall, The Nature-Printed British Sea-Weeds (London: Bradbury & Evans, 1859–60)",
+  "plant": "seaweed (alga)",
+  "signs": [
+   "pisces"
+  ],
+  "tier_idea": "UR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3ALaminaria_-Nature_print.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Olive kelp ribbons; 676x1200."
+ },
+ {
+  "id": "herbal-blossfeldt-adiantum",
+  "title": "Adiantum pedatum (maidenhair fern), 1928",
+  "series": "Karl Blossfeldt, Urformen der Kunst (Berlin: Wasmuth, 1928) / related prints",
+  "plant": "maidenhair fern",
+  "signs": [
+   "gemini"
+  ],
+  "tier_idea": "SR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AKarl_Blossfeldt_Adiantum_pedatum_1928.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Unfurling maidenhair fronds like a hand/crozier; maidenhair is on Gemini's list. Culpeper: maidenhair under Mercury. 900x1206. RIGHTS: Blossfeldt d. 1932 → EU/life+70 PD since 2003; Urformen published 1928 → US PD since 1 Jan 2024. Commons tags PD."
+ },
+ {
+  "id": "herbal-blossfeldt-eryngium",
+  "title": "Eryngium bourgatii (sea holly)",
+  "series": "Karl Blossfeldt, Urformen der Kunst (Berlin: Wasmuth, 1928) / related prints",
+  "plant": "sea holly",
+  "signs": [
+   "aries",
+   "pisces"
+  ],
+  "tier_idea": "UR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3ABlossfeldt_-_Eryngium_bourgatii%2C_16095.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Spiny thistle-like star — Aries; 'sea' holly can double for Pisces. 957x1200. RIGHTS: Blossfeldt d. 1932 → EU/life+70 PD since 2003; Urformen published 1928 → US PD since 1 Jan 2024. Commons tags PD."
+ },
+ {
+  "id": "herbal-blossfeldt-equisetum",
+  "title": "Equisetum hyemale (rough horsetail)",
+  "series": "Karl Blossfeldt, Urformen der Kunst (Berlin: Wasmuth, 1928) / related prints",
+  "plant": "horsetail",
+  "signs": [
+   "capricorn"
+  ],
+  "tier_idea": "MR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3ABlossfeldt_-_Equisetum_hyemale%2C_16168.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Segmented columns like architecture; Saturnine. 952x1200. RIGHTS: Blossfeldt d. 1932 → EU/life+70 PD since 2003; Urformen published 1928 → US PD since 1 Jan 2024. Commons tags PD."
+ },
+ {
+  "id": "herbal-apuleius-leiden-nymphaea",
+  "title": "Nymphaea",
+  "series": "Pseudo-Apuleius, Herbarius (manuscript herbal) — Leiden, Universiteitsbibliotheek, MS Voss. Lat. Q. 9",
+  "plant": "water lily",
+  "signs": [
+   "cancer",
+   "pisces"
+  ],
+  "tier_idea": "SR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3ALeiden_Nymphea.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. One of the oldest surviving herbal pictures; flat stylised water lily painted in an uncial manuscript. Culpeper: water lily under the Moon. 814x1220. Manuscript painting (tempera/ink on parchment)."
+ },
+ {
+  "id": "herbal-apuleius-leiden-dragontea",
+  "title": "Dracontea",
+  "series": "Pseudo-Apuleius, Herbarius (manuscript herbal) — Leiden MS Voss. Lat. Q. 9",
+  "plant": "dragon arum",
+  "signs": [
+   "scorpio"
+  ],
+  "tier_idea": "SR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3ALeiden_Dragontea.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. 'Dragon herb' painted with a serpent — snake + plant = perfect Scorpio. 897x1119. Manuscript painting (tempera/ink on parchment)."
+ },
+ {
+  "id": "herbal-apuleius-leiden-celandine",
+  "title": "Caelidonia",
+  "series": "Pseudo-Apuleius, Herbarius (manuscript herbal) — Leiden MS Voss. Lat. Q. 9",
+  "plant": "greater celandine",
+  "signs": [
+   "leo"
+  ],
+  "tier_idea": "GR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3ALeiden_Caelidonia.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Celandine (Culpeper: 'an herb of the Sun, and under the celestial Lion'). 783x1070. Manuscript painting (tempera/ink on parchment)."
+ },
+ {
+  "id": "herbal-apuleius-leiden-leontopodium",
+  "title": "Leontopodium",
+  "series": "Pseudo-Apuleius, Herbarius (manuscript herbal) — Leiden MS Voss. Lat. Q. 9",
+  "plant": "'lion's foot' (edelweiss/lady's mantle type)",
+  "signs": [
+   "leo"
+  ],
+  "tier_idea": "MR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3ALeontipodium_Leiden.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. 'Lion's-foot' — name pun for Leo. 945x1335. Manuscript painting (tempera/ink on parchment)."
+ },
+ {
+  "id": "herbal-apuleius-kassel-mandragora",
+  "title": "Mandragora",
+  "series": "Pseudo-Apuleius, Herbarius (manuscript herbal) — Kassel, Universitätsbibliothek, 2° Ms. phys. et hist. nat. 10",
+  "plant": "mandrake",
+  "signs": [
+   "scorpio",
+   "capricorn"
+  ],
+  "tier_idea": "GR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AKassel_Mandragora.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Carolingian mandrake drawing. 584x854 LOW RES. Manuscript painting (tempera/ink on parchment)."
+ },
+ {
+  "id": "herbal-apuleius-kassel-millefolium",
+  "title": "Millefolium",
+  "series": "Pseudo-Apuleius, Herbarius (manuscript herbal) — Kassel 2° Ms. phys. et hist. nat. 10",
+  "plant": "yarrow",
+  "signs": [
+   "gemini"
+  ],
+  "tier_idea": "MR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AKassel_millefolium.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Yarrow (Gemini list); Culpeper: yarrow under Venus. 655x1038 LOW RES. Manuscript painting (tempera/ink on parchment)."
+ },
+ {
+  "id": "herbal-gerard-narcissus",
+  "title": "Narcissus serotinus",
+  "series": "John Gerard, The Herball, or Generall Historie of Plantes (London: John Norton, 1597)",
+  "plant": "late narcissus",
+  "signs": [
+   "pisces",
+   "sagittarius"
+  ],
+  "tier_idea": "MR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3ANarcissus_serotinus_-_Gerard.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Small woodcut on text page, 685x1165. Culpeper gives daffodil to Mars."
+ },
+ {
+  "id": "herbal-gerard-willow",
+  "title": "Of sweete Willow, or Gaule",
+  "series": "John Gerard, The Herball, or Generall Historie of Plantes (London: John Norton, 1597)",
+  "plant": "sweet gale (bog myrtle) / willow",
+  "signs": [
+   "pisces",
+   "cancer"
+  ],
+  "tier_idea": "C",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AOf_sweete_Willow%2C_or_Gaule_-_The_Herball%2C_or%2C_Generall_Historie_of_Plantes_%C2%B7_1597.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. Woodcut with text, 819x1076. Culpeper: willow is under the Moon."
+ },
+ {
+  "id": "herbal-fuchs-col-maize",
+  "title": "Turcicum frumentum (Türkisch Korn)",
+  "series": "Leonhart Fuchs, De historia stirpium commentarii insignes (Basel: Isingrin, 1542) — hand-coloured copy",
+  "plant": "maize ('Turkish corn')",
+  "signs": [
+   "virgo"
+  ],
+  "tier_idea": "GR",
+  "page_url": "https://commons.wikimedia.org/wiki/File%3AAlbrecht_Meyer16.jpg",
+  "licence": "Wikimedia Commons: Public domain / PD tag seen via API during research (see page)",
+  "note": "NOT DOWNLOADED: upload.wikimedia.org returned 429 (retry-after 600) for original files during the build. Fully researched & catalogued metadata — just download later. One of the first European images of maize, coloured. LOW RES (500 px)."
  }
 ]
