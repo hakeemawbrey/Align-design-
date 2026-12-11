@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flora Art Board</title>
+<meta name="claude:search" content="An art library for a plant-themed zodiac trading card set: a proposed five-rarity ladder for all twelve signs shown as finished cards, the plant chosen for each sign with old herbal quotes, a searchable catalog of several hundred public-domain botanical prints, and ideas for card finishes. Looks like a lightbox of cards on a lavender table, in the style of a herbarium.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* VOICE everyday studio tool, calm and precise: the Pantheon art board's sibling
+   IDEA a herbarium cabinet on the lightbox: every print laid out as a finished card with a specimen label
+   PICTURE the 12 x 5 ladder of real cards at the top, tier finishes on their edges
+   COLOUR lavender table, deep ink, Align violet; tier materials silver, gold, pearl, cream
+   TYPE EB Garamond italic display + system text, Space Mono for codes
+   LAYOUT ladder first (scrolls sideways on phones), then the twelve plants, the catalog, ideas, rights */
+:root{color-scheme:light dark;
+ --bg:light-dark(#e9e6ee,#121019);--panel:light-dark(#fff,#191623);--ink:light-dark(#1d1628,#efe9f6);--ink2:light-dark(#554c66,#b5abc6);--ink3:light-dark(#6f6682,#8f86a3);
+ --line:light-dark(#d6d0e0,#2d2840);--accent:light-dark(#5b3fb0,#a58ef0);--chip:light-dark(#1d1628,#efe9f6);--chipink:light-dark(#f7f5fa,#121019);--warn:light-dark(#a3501f,#f0a070);
+ --display:'EB Garamond',Georgia,serif;--mono:'Space Mono',ui-monospace,Menlo,monospace;--body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+ --paper:#efe6d4;--cream:#ebe1cb;
+ --silver:linear-gradient(120deg,#8a919c,#c9d0d9 16%,#fff 28%,#a3abb6 40%,#9aa2ad 52%,#e8edf3 66%,#fff 75%,#b8c0ca 88%,#8a919c);
+ --gold:linear-gradient(120deg,#a87b26,#e2b450 16%,#fff0bd 28%,#e8bd5a 40%,#b5862e 52%,#f6d784 66%,#fff7d6 75%,#d09e3c 88%,#a87b26);
+ --pearl:linear-gradient(125deg,#c9b6ef,#f1e3ff 10%,#ffd9ec 20%,#fff1df 30%,#d5e6ff 42%,#fff 50%,#e6d4ff 60%,#ffdcef 70%,#fff3e3 80%,#cfe0ff 90%,#c6b3ee);
+ --goldrich:linear-gradient(118deg,#4a2e06,#8a5a14 12%,#c08a2c 22%,#f2d27e 27%,#b07a22 33%,#74490e 44%,#5a3808 50%,#9c6a1c 60%,#d9aa4a 69%,#fbe6a6 73%,#b4802a 80%,#7a4e10 91%,#4a2e06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:32px 18px}
+h1{font:italic 400 clamp(36px,5.5vw,52px)/1.05 var(--display);letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h2{font:400 clamp(28px,3.6vw,36px)/1.1 var(--display);margin:0 0 6px;text-wrap:balance}
+h3{font:italic 400 22px/1.15 var(--display);margin:0}
+.lede{margin:0;color:var(--ink2);max-width:74ch}
+.facts{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:16px;color:var(--ink2);font-size:14px}
+.facts b{font:italic 400 26px/1 var(--display);color:var(--ink);margin-right:6px}
+.nav{position:sticky;top:0;z-index:5;background:var(--panel);border-block:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.nav a{flex:none;font:600 14px/1 var(--body);color:var(--ink2);text-decoration:none;padding:10px 12px;border-radius:8px}
+.nav a:hover{background:color-mix(in srgb,var(--chip) 8%,transparent)}
+section{padding-block:40px 8px}
+.sub{color:var(--ink2);max-width:76ch;margin:0 0 18px}
+.code{font:700 11px/1 var(--mono);background:var(--chip);color:var(--chipink);border-radius:4px;padding:3px 6px;white-space:nowrap}
+.sw{display:inline-block;width:22px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px;border:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink2);margin-bottom:14px}
+.legend b{color:var(--ink);font-weight:600}
+/* ladder */
+.ladwrap{overflow-x:auto;padding-bottom:10px}
+.lad{display:grid;grid-template-columns:120px repeat(5,minmax(118px,1fr));gap:12px 10px;min-width:760px}
+.lad .hd{font-size:13px;color:var(--ink2);align-self:end;padding-bottom:2px}
+.lad .hd b{display:block;color:var(--ink);font-size:14px}
+.rowlab{align-self:center}
+.rowlab h3{font-size:20px}
+.rowlab span{display:block;font-size:13px;color:var(--ink2);line-height:1.3}
+.card{position:relative;aspect-ratio:5/7;border-radius:9px;padding:5px;background:var(--paper);box-shadow:0 1px 2px rgb(0 0 0/.18);cursor:pointer;border:0;width:100%;display:block}
+.card .win{position:absolute;inset:5px;border-radius:5px;overflow:hidden;background:#d9d1c0}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .cap{position:absolute;left:5px;right:5px;bottom:5px;padding:14px 6px 5px;font-size:11.5px;line-height:1.25;color:#fff;background:linear-gradient(transparent,rgb(20 12 30/.78));border-radius:0 0 5px 5px;text-align:left}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.t-MR{background:var(--silver)}.t-GR{background:var(--gold)}.t-UR{background:var(--pearl)}.t-SR{background:var(--goldrich)}.t-C{background:var(--paper)}
+.t-SR .win{background:var(--cream)}
+.t-SR img{filter:sepia(.35) contrast(1.05)}
+.t-MR img{filter:grayscale(1) contrast(1.15) brightness(1.05)}
+.card:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}}
+.note{font-size:14px;color:var(--ink2);margin-top:10px;max-width:90ch}
+/* plants */
+.plants{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:14px}
+.pl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 14px}
+.pl .thumb{grid-row:span 3;aspect-ratio:5/7;border-radius:6px;overflow:hidden;background:var(--line)}
+.pl .thumb img{width:100%;height:100%;object-fit:cover}
+.pl .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.pl .top span{font-size:13px;color:var(--ink3)}
+.pl h3{font-size:24px}
+.pl .line{font:italic 400 18px/1.3 var(--display);margin:2px 0 4px}
+.pl .q{grid-column:1/-1;font-size:14px;color:var(--ink2);border-left:2px solid var(--line);padding-left:10px;margin:8px 0 4px}
+.pl .q a{font-size:13px}
+.pl dl{grid-column:1/-1;margin:4px 0 0;font-size:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px}
+.pl dt{color:var(--ink3)}.pl dd{margin:0}
+.supply{display:inline-block;font-size:12.5px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink)}
+.supply.low{background:color-mix(in srgb,var(--warn) 22%,transparent)}
+.call{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;margin-bottom:16px;max-width:90ch}
+.call ul{margin:6px 0 0;padding-left:20px}
+/* catalog */
+.filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:500 13px/1 var(--body);color:var(--ink2);background:transparent;border:0;border-right:1px solid var(--line);padding:9px 10px;cursor:pointer;min-height:36px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--chip);color:var(--chipink)}
+.filters input[type=search]{font:16px var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(100%,260px)}
+.filters label{font-size:14px;color:var(--ink2);display:inline-flex;gap:6px;align-items:center}
+.count{font-size:14px;color:var(--ink2);margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit}
+.tile .im{aspect-ratio:5/7;background:var(--line)}
+.spr{display:block;width:100%;height:100%;background-size:1000% 1000%;background-repeat:no-repeat;background-color:#f3efe6}
+.big{aspect-ratio:5/7;max-height:74vh;border-radius:8px;overflow:hidden}
+.tile .tx{padding:7px 8px 9px;font-size:13px;line-height:1.3}
+.tile .tx b{display:block;font-weight:600;font-size:13.5px}
+.tile .tx span{color:var(--ink3)}
+.tile .flag{color:var(--warn)}
+.more{display:block;margin:18px auto 0;font:600 15px var(--body);padding:12px 20px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+/* ideas */
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.idea{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.idea h3{font-size:21px;margin-bottom:6px}
+.idea p{margin:0 0 6px;font-size:15px;color:var(--ink2)}
+.idea p b{color:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;background:var(--panel)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink2)}
+/* detail */
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:0;width:min(940px,94vw);max-height:92vh}
+dialog::backdrop{background:rgb(10 6 20/.6)}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:18px}
+.dl img{width:100%;max-height:74vh;object-fit:contain;background:#f3efe6;border-radius:8px}
+.dl h3{font-size:26px;margin:0 0 4px}
+.dl dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;margin:10px 0}
+.dl dt{color:var(--ink3)}.dl dd{margin:0;overflow-wrap:anywhere}
+.dl .n{font-size:14px;color:var(--ink2)}
+.x{position:sticky;top:0;float:right;margin:8px;font:600 14px var(--body);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:10px 14px;cursor:pointer}
+footer{padding-block:30px 50px;color:var(--ink2);font-size:14px}
+@media(max-width:700px){.dl{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 6px}.stack td::before{content:attr(data-l);color:var(--ink3);flex:none}.lad{grid-template-columns:96px repeat(5,118px)}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Flora: the plant set art library</h1>
+  <p class="lede">Twelve signs, twelve plants, and every usable old print we could find for them. The ladder below is a first pass at five rarities per sign, picked from the catalog; tap any card to see its source, date and rights. Every image is from a public-domain or CC0 scan, checked one by one; the few with a rights question are marked.</p>
+  <div class="facts" id="facts"></div>
+</header>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <a href="#ladder">Ladder</a><a href="#plants">Twelve plants</a><a href="#catalog">Catalog</a><a href="#ideas">Card ideas</a><a href="#pairs">Pantheon pairs</a><a href="#rights">Rights</a>
+</div></nav>
+<main>
+<section id="ladder" class="wrap">
+  <h2>Five cards for every sign</h2>
+  <p class="sub">One source series per rarity, so each tier looks like one set, the way Pantheon used one engraver per tier. The card edge previews the finish; the silver tier is shown as line art in grey because it prints the engraving's lines in foil.</p>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--paper)"></span><b>C</b> Verneuil, Étude de la plante, 1903 · full colour print</span>
+    <span><span class="sw" style="background:var(--silver)"></span><b>MR</b> de Passe, Hortus Floridus, 1614–17 · silver foil</span>
+    <span><span class="sw" style="background:var(--gold)"></span><b>GR</b> Walter Crane, Flowers from Shakespeare's Garden, 1906 · gold foil</span>
+    <span><span class="sw" style="background:var(--pearl)"></span><b>UR</b> Hiroshige bird-and-flower prints, 1830s · pearl foil</span>
+    <span><span class="sw" style="background:var(--goldrich)"></span><b>SR</b> Grandville, Les Fleurs animées, 1847 · gold on cream</span>
+  </div>
+  <div class="ladwrap"><div class="lad" id="lad"></div></div>
+  <p class="note">Crops are previews. The Hortus Floridus and Verneuil scans are photos of open books, so each needs one flower cut out to fill the card window; Hiroshige's tall prints fit best. Strong alternates for any tier: Thornton's Temple of Flora (gold or pearl), Redouté (pearl), Kamisaka Sekka's Momoyogusa (a Secret Rare), Hokusai's Large Flowers (gold), and Anna Atkins's blue cyanotypes (a water-sign special).</p>
+</section>
+
+<section id="plants" class="wrap">
+  <h2>The plant for each sign</h2>
+  <p class="sub">Picked by weighing Culpeper's Complete Herbal (1652), Lilly (1647) and Agrippa's plants of the planets against today's zodiac flower lists, the Japanese and Chinese flower calendars, and how much art exists. The badge counts catalog images of the main plant.</p>
+  <div class="call"><b>Three picks worth changing, because the art is thin.</b>
+    <ul>
+      <li><b>Scorpio:</b> there is almost no old art of the anemone. Pomegranate (Hades and Persephone, strong in Verneuil, Grandville and Morris) or chrysanthemum (Hokusai, Hiroshige, Sekka) both have deep supply.</li>
+      <li><b>Gemini:</b> lavender has only three prints. Iris has dozens, and its Victorian meaning is "Message", which suits Hermes.</li>
+      <li><b>Libra:</b> apple blossom has one usable plate. Hydrangea (Hokusai, Hiroshige, Sekka, Grandville) is a common modern Libra flower with lots of art.</li>
+    </ul></div>
+  <div class="plants" id="plantlist"></div>
+</section>
+
+<section id="catalog" class="wrap">
+  <h2>The catalog</h2>
+  <p class="sub">Everything the research found and downloaded. Filter by sign, by family, or to line art that would work as a foil layer. Tap a print for its full record and a link to the museum's page.</p>
+  <div class="filters">
+    <div class="seg" id="fsign" aria-label="Sign"></div>
+    <div class="seg" id="ffam" aria-label="Family"></div>
+    <input type="search" id="q" placeholder="Search plant, artist, book" aria-label="Search">
+    <label><input type="checkbox" id="fline"> Line art only</label>
+    <label><input type="checkbox" id="fflag"> Rights questions only</label>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <button class="more" id="more" type="button">Show more</button>
+</section>
+
+<section id="ideas" class="wrap">
+  <h2>Ideas to make the cards better</h2>
+  <p class="sub">Cheapest first. MakePlayingCards sells foil, emboss, gilded edges, clear cards, lenticular and scented cards with no minimum order, so every one of these can be proofed before a real run. Costs are rough, from vendor pages; get quotes.</p>
+  <div class="ideas">
+    <div class="idea"><h3>A herbarium label on every card</h3><p>Real specimen sheets carry a collector, number, place and date. Print one: <b>Coll.</b> the person who got the card, <b>Locality</b> the event city, <b>Date</b> the night. It turns each card into a dated find, and the blank collector line doubles as a place two people sign.</p></div>
+    <div class="idea"><h3>Seed-packet backs</h3><p>The back becomes a vintage seed packet: "Sow: Mar–Apr" for the sign's dates, "Companions: Leo, Sagittarius" for the signs you align with, and Culpeper's real 1652 line, like "It is an herb of Mars, and under the sign of Aries."</p></div>
+    <div class="idea"><h3>Named holo patterns</h3><p>Collectors name Pokémon holo patterns. Make ours: <b>leaf-vein</b> from a real skeleton leaf for silver, <b>pollen</b> dots, <b>petal-sheen</b> radiating from the flower's centre for gold, <b>rain</b> lines for the water signs.</p></div>
+    <div class="idea"><h3>Plate mark and edges</h3><p>A blind-embossed copper-plate edge around the art makes the gold and secret cards feel like real engravings. Give each tier a coloured or gilded edge so a stack shows its rarity from the side, like gilt-edged herbals on a shelf.</p></div>
+    <div class="idea"><h3>Scent on the bloom</h3><p>Scented varnish prints like a fifth colour and wakes when rubbed. Rose for Taurus, lavender or iris for Gemini, basil for Scorpio, rosemary for Aries. Ultra Rare only, on the flower only. Minimums found were around 3,000, so quote it.</p></div>
+    <div class="idea"><h3>Night bloomers that glow</h3><p>Glow ink over a white underprint: the water lily or moonflower card shows a closed bud by day and opens in the dark. Heat-reveal ink can show a bloom when you hold it. Both need screen printing and cold lamination.</p></div>
+    <div class="idea"><h3>Plant the tab</h3><p>A perforated seed-paper tab on the Secret Rare: keep the card, plant the tab. About CAD 1.16 each at 100–249 from Botanical PaperWorks, minimum 100. Topps did plantable cards in 2019 at about 1 in 2,327 packs. Use a native seed mix for each event city.</p></div>
+    <div class="idea"><h3>Clear cards and pressed petals</h3><p>Print the plant on clear plastic so it floats like a pressed specimen; two clear cards stacked make bud plus bloom. The top tier could seal a real pressed petal, hand-numbered 1 to 25. Garden flowers only, never wild orchids.</p></div>
+    <div class="idea"><h3>A plant native to each city</h3><p>A 13th card at every event: for Houston, the Texas bluebonnet or the magnolia. Stamp the venue and date at the door. Other cities have obvious picks, like the California poppy for LA or cherry blossom for Tokyo.</p></div>
+    <div class="idea"><h3>Your plant grows in the app</h3><p>Scan a card and its plant grows through five stages that match the five rarities: seed, bud, bloom, seed head, pressed. Meeting a compatible sign is sunlight, meeting your own sign is water. Bloom unlocks a code for a physical rare; seed heads gift starter plants to three people you met.</p></div>
+    <div class="idea"><h3>Combos, like hanafuda</h3><p>Japan's flower cards are already a 12-month plant deck with combos. Print combos on the backs, like Fire garden (thistle, sunflower, carnation) or Three waters (water lily, pomegranate, lotus), and unlock something when people who met complete one.</p></div>
+    <div class="idea"><h3>Victorian meanings, with a wink</h3><p>Each flower had a meaning: iris "Message", apple blossom "Preference". Some are harsh (lavender "Distrust", narcissus "Egotism"), so print them as "The Victorians said: Distrust. We say: ..." to make it a joke, not an insult.</p></div>
+  </div>
+</section>
+
+<section id="pairs" class="wrap">
+  <h2>Pantheon pairs</h2>
+  <p class="sub">Ovid turned many of the gods' loves into flowers, so a god card and a plant card can be made to sit side by side as one scene: a two-card diptych that rewards owning both sets.</p>
+  <div class="scroll"><table class="stack" id="pairtbl"><thead><tr><th>Sign</th><th>Pantheon god</th><th>Plant and myth</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="rights" class="wrap">
+  <h2>Rights</h2>
+  <p class="sub">The rule used: the artist died before 1955 and the work was published before 1931, and the scan itself is released as public domain or CC0 by the holder (The Met, Art Institute of Chicago, Cleveland, Rijksmuseum, Wellcome, Smithsonian, Library of Congress, Getty, Wikimedia Commons PD files). The records below have a question to settle before print; the rest are clear.</p>
+  <div class="scroll"><table class="stack" id="flagtbl"><thead><tr><th>Print</th><th>Holder and licence</th><th>The question</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">Two to drop outright: Grandville's "Soleil" (sunflower) plate shows a racial caricature, and the Grasset plates scanned by INHA on Wikimedia Commons are CC BY-SA 4.0, which needs credit and share-alike; the Smithsonian copy of the same book is public domain, so use that one.</p>
+</section>
+</main>
+<footer class="wrap"><p>Built from five research passes: botanical books, herbals and nature prints, Japanese and Chinese prints, decorative art, and the sign-to-plant lore. Full records, source links and the research notes live in the repo under print/flora.</p></footer>
+
+<dialog id="dlg" aria-label="Print details"><button class="x" id="dx" type="button">Close</button><div class="dl" id="dlbody"></div></dialog>
+
+<script>
+{
+const SIGNS=['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
+const GLYPH={aries:'♈',taurus:'♉',gemini:'♊',cancer:'♋',leo:'♌',virgo:'♍',libra:'♎',scorpio:'♏',sagittarius:'♐',capricorn:'♑',aquarius:'♒',pisces:'♓'};
+const TIERS=['C','MR','GR','UR','SR'];
+const FAM={folio:'Botanical books',herbal:'Herbals and nature prints',east:'Japan and China',ornament:'Decorative art'};
+const KEY={aries:/thistle|carduus|chardon/i,taurus:/\brose|rosa\b/i,gemini:/lavend/i,cancer:/water.?lil|nymph|nenuphar|nuphar/i,leo:/sunflower|helianth|soleil/i,virgo:/wheat|triticum|\bble\b/i,libra:/apple|malus/i,scorpio:/anemone/i,sagittarius:/carnation|dianthus|pink|illet|nadeshiko/i,capricorn:/pansy|heartsease|viola tricolor|pens[ée]e/i,aquarius:/orchid|cypripedium|limodor/i,pisces:/lotus|nelumbo/i};
+const PAN={aries:'Ares',taurus:'Aphrodite',gemini:'Hermes',cancer:'Artemis',leo:'Apollo',virgo:'Demeter',libra:'Athena',scorpio:'Hades',sagittarius:'Zeus',capricorn:'Kronos',aquarius:'Hera',pisces:'Poseidon'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const T=id=>'L/'+encodeURIComponent(id)+'.jpg';
+const spr=e=>e?`<span class="spr" style="background-image:url(s/${Number(e.sp)}.jpg);background-position:${(e.k%10)/9*100}% ${Math.floor(e.k/10)/9*100}%"></span>`:'';
+let CAT=[],BY={},LORE=null;
+const state={sign:'all',fam:'all',q:'',line:false,flag:false,shown:60};
+
+function card(e,tier){
+  if(!e) return '<div></div>';
+  return `<button class="card t-${tier}" type="button" data-id="${esc(e.id)}" aria-label="${esc(e.p)}, ${esc(e.s)}"><span class="win"><img loading="lazy" src="${T(e.id)}" alt=""></span><span class="cap">${esc(cap(e.p))}</span></button>`;
+}
+function ladder(){
+  const L=LORE.ladder;
+  let h='<div></div>'+TIERS.map(t=>`<div class="hd"><span class="code">${t}</span><b>${{C:'Print',MR:'Silver foil',GR:'Gold foil',UR:'Pearl foil',SR:'Gold on cream'}[t]}</b></div>`).join('');
+  SIGNS.forEach((s,i)=>{
+    const sg=LORE.signs.find(x=>x.sign===s);
+    h+=`<div class="rowlab"><h3>${GLYPH[s]} ${cap(s)}</h3><span>${esc(sg?sg.plant.split(' (')[0]:'')}</span></div>`;
+    h+=TIERS.map(t=>card(BY[L[t][i]],t)).join('');
+  });
+  document.getElementById('lad').innerHTML=h;
+}
+function plants(){
+  document.getElementById('plantlist').innerHTML=LORE.signs.map(s=>{
+    const n=CAT.filter(e=>KEY[s.sign].test(e.p+' '+e.t+' '+e.l)).length;
+    const pick=CAT.find(e=>KEY[s.sign].test(e.p+' '+e.t+' '+e.l)&&e.c)||BY[LORE.ladder.C[SIGNS.indexOf(s.sign)]];
+    return `<article class="pl">
+      <div class="thumb">${spr(pick)}</div>
+      <div class="top"><span>${GLYPH[s.sign]} ${cap(s.sign)} · ${esc(s.dates)} · ${esc(s.ruler.split(' (')[0])}</span><span class="supply${n<5?' low':''}">${n} prints</span></div>
+      <h3>${esc(s.plant)}</h3>
+      <p class="line">${esc(s.line)}</p>
+      ${s.quote?`<p class="q">“${esc(s.quote)}” <a href="${esc(s.qurl)}">${esc(s.qsrc.split(',')[0])}</a></p>`:''}
+      <dl><dt>Meaning</dt><dd>${esc(s.meaning)}</dd>
+      <dt>Also</dt><dd>${s.alts.map(a=>esc(a.p.split(' (')[0])).join(', ')}</dd>
+      <dt>Ladder</dt><dd>${s.ladder.map((x,i)=>`<span class="code">${TIERS[i]}</span> ${esc((x.split(/:\s*/)[1]||x).split(/[,(;]/)[0].trim())}`).join('<br>')}</dd></dl>
+    </article>`}).join('');
+}
+function segs(){
+  const mk=(el,opts,key)=>{el.innerHTML=opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${state[key]===v}">${l}</button>`).join('');
+    el.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;state[key]=b.dataset.v;state.shown=60;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));grid();});};
+  mk(document.getElementById('fsign'),[['all','All signs'],...SIGNS.map(s=>[s,GLYPH[s]+' '+cap(s).slice(0,3)])],'sign');
+  mk(document.getElementById('ffam'),[['all','All'],...Object.entries(FAM)],'fam');
+}
+function filtered(){
+  const q=state.q.trim().toLowerCase();
+  return CAT.filter(e=>(state.sign==='all'||e.sg.includes(state.sign))&&(state.fam==='all'||e.f===state.fam)&&(!state.line||e.la)&&(!state.flag||e.fl)
+    &&(!q||(e.p+' '+e.l+' '+e.t+' '+e.s+' '+e.a+' '+e.i).toLowerCase().includes(q)));
+}
+function grid(){
+  const r=filtered();
+  document.getElementById('count').textContent=`${r.length} of ${CAT.length} prints`;
+  document.getElementById('grid').innerHTML=r.slice(0,state.shown).map(e=>`<button class="tile" type="button" data-id="${esc(e.id)}">
+    <div class="im">${spr(e)}</div>
+    <div class="tx"><b>${esc(cap(e.p))}</b><span>${esc(e.s.split(/[,(]/)[0].slice(0,48))} · ${esc(e.d)}</span>${e.fl?' <span class="flag">· rights note</span>':''}</div></button>`).join('');
+  document.getElementById('more').hidden=r.length<=state.shown;
+}
+function detail(id){
+  const e=BY[id];if(!e)return;
+  document.getElementById('dlbody').innerHTML=`<div class="big">${spr(e)}</div><div>
+    <h3>${esc(cap(e.p))}</h3><p class="n">${esc(e.t)}</p>
+    <dl><dt>Latin</dt><dd>${esc(e.l)}</dd><dt>Series</dt><dd>${esc(e.s)}</dd><dt>Artist</dt><dd>${esc(e.a)}</dd><dt>Date</dt><dd>${esc(e.d)}</dd>
+    <dt>Medium</dt><dd>${esc(e.m)}${e.la?' · line art for foil':''}</dd><dt>Signs</dt><dd>${e.sg.map(s=>GLYPH[s]+' '+cap(s)).join(', ')||'none'}</dd>
+    <dt>Suggested</dt><dd>${esc(e.ti)}</dd><dt>Holder</dt><dd>${esc(e.i)}</dd><dt>Licence</dt><dd>${esc(e.lic)}</dd>
+    <dt>Full size</dt><dd>${e.w&&e.h?esc(e.w+' × '+e.h+' px downloaded'):''}</dd><dt>Code</dt><dd><span class="code">${esc(e.id)}</span></dd></dl>
+    <p class="n">${esc(e.n)}</p>
+    <p>${e.u?`<a href="${esc(e.u)}">Museum page</a>`:''}${e.iu?` · <a href="${esc(e.iu)}">Full-resolution image</a>`:''}</p></div>`;
+  const d=document.getElementById('dlg'); if(d.showModal) d.showModal();
+}
+function tables(){
+  document.querySelector('#pairtbl tbody').innerHTML=LORE.signs.map(s=>`<tr><td data-l="Sign">${GLYPH[s.sign]} ${cap(s.sign)}</td><td data-l="God">${PAN[s.sign]}</td><td data-l="Plant">${esc(s.pan)}</td></tr>`).join('');
+  document.querySelector('#flagtbl tbody').innerHTML=CAT.filter(e=>e.fl).map(e=>`<tr><td data-l="Print"><a href="#" data-id="${esc(e.id)}">${esc(cap(e.p))}</a> · ${esc(e.s.split(/[,(]/)[0])}</td><td data-l="Licence">${esc(e.i)}: ${esc(e.lic)}</td><td data-l="Question">${esc((e.n.match(/[^.]*(FLAG|SENSITIVE|CC BY|no rights|borderline|unverified|believed not)[^.]*\.?/i)||[e.n])[0].trim().slice(0,220))}</td></tr>`).join('');
+}
+function facts(){
+  const fams=Object.keys(FAM).map(k=>[k,CAT.filter(e=>e.f===k).length]);
+  const inst=new Set(CAT.map(e=>e.i.split(/[,(;]/)[0].trim())).size;
+  document.getElementById('facts').innerHTML=`<span><b>${CAT.length}</b>prints checked</span><span><b>${CAT.filter(e=>e.la).length}</b>usable as foil line art</span>`+
+    fams.map(([k,n])=>`<span><b>${n}</b>${esc(FAM[k].toLowerCase())}</span>`).join('');
+}
+document.addEventListener('click',ev=>{
+  const c=ev.target.closest('[data-id]'); if(c&&!ev.target.closest('#dlg')){ev.preventDefault();detail(c.dataset.id);}
+});
+document.getElementById('dx').addEventListener('click',()=>document.getElementById('dlg').close());
+document.getElementById('dlg').addEventListener('click',ev=>{if(ev.target.id==='dlg')ev.currentTarget.close();});
+document.getElementById('more').addEventListener('click',()=>{state.shown+=90;grid();});
+document.getElementById('q').addEventListener('input',ev=>{state.q=ev.target.value;state.shown=60;grid();});
+document.getElementById('fline').addEventListener('change',ev=>{state.line=ev.target.checked;state.shown=60;grid();});
+document.getElementById('fflag').addEventListener('change',ev=>{state.flag=ev.target.checked;state.shown=60;grid();});
+Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('lore.json').then(r=>r.json())]).then(([c,l])=>{
+  CAT=c;LORE=l;CAT.forEach(e=>BY[e.id]=e);
+  facts();ladder();plants();segs();grid();tables();
+}).catch(err=>{document.getElementById('facts').textContent='The catalog did not load: '+err.message;});
+}
+</script>
+</body>
+</html>

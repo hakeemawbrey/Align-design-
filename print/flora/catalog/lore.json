@@ -1,0 +1,2351 @@
+{
+ "meta": {
+  "key": "lore",
+  "built": "2026-12-10",
+  "method": "For each sign we weighed: (1) traditional astro-botany: Culpeper's exact planet and sign lines, Lilly's and Agrippa's planet lists, Apuleius's sign herbs (via Agrippa I.32), and the decan plants of the Sacred Book of Hermes and Picatrix; (2) today's florist and astrology lists (they disagree with each other); (3) calendar traditions: birth-month flowers, hanafuda, the Chinese twelve flower months, Vedic rashi trees; (4) art supply and the fit with the Pantheon set. The primary is the best combined score. Where it is an editorial pick (Scorpio anemone, Aquarius orchid, Pisces lotus), the note says so.",
+  "modern_lists_inconsistency": {
+   "summary": "Florist and astrology sites agree on only a few signs: Leo sunflower, Aquarius orchid, Sagittarius carnation, Capricorn pansy, Pisces water lily. For the rest they disagree.",
+   "examples": {
+    "taurus": {
+     "Almanac": "Poppy, Lily of the Valley",
+     "LoveToKnow": "Foxglove (primary)",
+     "Homes & Gardens": "Poppy",
+     "Sunset": "Rose and poppy"
+    },
+    "gemini": {
+     "Almanac": "Lavender, Lilac",
+     "LoveToKnow": "Lily-of-the-valley",
+     "Homes & Gardens": "Lavender"
+    },
+    "virgo": {
+     "Almanac": "Buttercup, Chrysanthemum",
+     "LoveToKnow": "Buttercup",
+     "Sunset": "Chrysanthemum, morning glory, aster"
+    },
+    "libra": {
+     "Almanac": "Rose, Dahlia, Peony",
+     "LoveToKnow": "Bluebells",
+     "Homes & Gardens": "Rose",
+     "Sunset": "Rose and narcissus"
+    },
+    "scorpio": {
+     "Almanac": "Geranium, Gardenia",
+     "LoveToKnow": "Red geranium",
+     "brief candidates": "chrysanthemum, peony, basil"
+    },
+    "aries": {
+     "Almanac": "Honeysuckle, Tulip",
+     "LoveToKnow": "Honeysuckle (thistle secondary)",
+     "Sunset": "Honeysuckle and tiger lily"
+    }
+   },
+   "note": "The modern lists seem to copy one 20th-century chain: Culpeper planets moved onto the modern sign rulers, plus florist favourites. Several of their picks clash with Culpeper. Honeysuckle (Culpeper: Mercury/Cancer) is called Aries, and lily of the valley (Culpeper: Mercury) is called Taurus by some and Gemini by others.",
+   "urls": [
+    "https://www.almanac.com/best-flowers-your-zodiac-sign",
+    "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers",
+    "https://www.homesandgardens.com/gardens/whats-your-zodiac-flower",
+    "https://www.sunset.com/home-garden/flowers-plants/perfect-flower-for-every-astrology-sign/"
+   ]
+  },
+  "primary_sources": {
+   "culpeper": {
+    "url": "https://www.gutenberg.org/ebooks/49513",
+    "note": "Project Gutenberg #49513 (19th-c. edition of Culpeper's Complete Herbal / English Physitian). Quotes are from each herb's \"Government and virtues\" paragraph."
+   },
+   "lilly": {
+    "url": "https://archive.org/details/ca-william-lilly",
+    "note": "Christian Astrology 1647 (archive.org OCR, ca-william-lilly). Planet chapters list \"Hearbs\", \"Plants\", \"Trees\"."
+   },
+   "agrippa": {
+    "url": "http://www.esotericarchives.com/agrippa/op1.htm",
+    "note": "Book I chs 23-29 (plants of each planet), ch 32 (Apuleius's sign herbs); Book II ch 37 (images of the 36 faces), at http://www.esotericarchives.com/agrippa/op2.htm"
+   },
+   "hermes_decans": {
+    "url": "https://grbs.library.duke.edu/index.php/grbs/article/download/15727/6977/18691",
+    "note": "Spyros Piperakis, \"Decanal Iconography and Natural Materials in the Sacred Book of Hermes to Asclepius\", GRBS 57 (2017) 136-161. Only some decans have plants named in the article. The full list is in Ruelle's Greek edition (Revue de philologie 32, 1908) and Piperakis's two-part \"Plants Full of Signs\" (doi 10.1086/717566 and 10.1086/720286)."
+   },
+   "picatrix": {
+    "url": "https://archive.org/details/Grimoires_201812",
+    "note": "Atallah English translation of the Ghayat al-Hakim (archive.org Grimoires_201812). The OCR is rough. Its planet plant lists overlap with Agrippa, who drew on it."
+   },
+   "floriography": {
+    "url": "https://www.gutenberg.org/ebooks/31591",
+    "note": "Kate Greenaway, Language of Flowers (1884), Gutenberg #31591. Also Henrietta Dumont, The Language of Flowers (1851), Gutenberg #71779 (Cactus: Ardent love; Peony: Anger)."
+   },
+   "birth_month": {
+    "url": "https://www.almanac.com/content/birth-month-flowers-and-their-meanings"
+   },
+   "hanafuda": {
+    "url": "https://en.wikipedia.org/wiki/Hanafuda"
+   },
+   "chinese_12_months": {
+    "url": "https://en.wikipedia.org/wiki/Twelve_Flower_Fairies",
+    "note": "Lunar months, so they run about one month behind the Gregorian ones. Our sign matches are approximate."
+   },
+   "vedic_rashi_trees": {
+    "url": "https://lists.advaita-vedanta.org/archives/advaita-l/2019-October/053453.html",
+    "note": "A traditional folk list. Not authoritative, and versions differ (Gemini, Leo)."
+   },
+   "greek_plant_myths": {
+    "url": "https://www.theoi.com/Flora1.html",
+    "also": "https://www.theoi.com/Flora2.html"
+   }
+  },
+  "apuleius_sign_herbs_quote": "To Aries the Hearb Sange [sage], to Taurus Vervine that growes straight, to Gemini Vervine that growes bending, to Cancer Comfrey, to Leo Sowbread, to Virgo Calamint, to Libra Mug-wort, to Scorpio Scorpion-grass, to Sagittarius Pimpernell, to Capricorn the Dock, to Aquarius Dragon-wort, to Pisces Hart-wort. (Agrippa I.32)",
+  "planet_plant_quick_ref": {
+   "Sun (Lilly)": "Saffron, Laurel, Vine, St John's wort, Balm, Marigold, Rosemary, Rosa solis, Celandine, Eyebright, Peony; trees Ash, Palm, Laurel",
+   "Moon (Lilly)": "Colewort, Cabbage, Melon, Gourd, Pumpkin, Onion, Mandrake, Poppy, Lettuce, Rape, Linden, Mushrooms, Endive",
+   "Mars (Lilly)": "Nettle, all manner of Thistles, Rest-harrow, white and red Brambles, Onions, Garlic, Mustard-seed, Ginger, Leeks, Hemlock",
+   "Venus (Lilly)": "Myrtle; white & yellow Lily, Lily of the valley and of the water; Satyrion, Maidenhair, Violet, white & yellow Daffodil, Sweet Apples, White Rose, Fig, Olive, Mugwort, Vervain, Valerian, Thyme",
+   "Jupiter (Lilly)": "Clove-gillyflowers, Strawberry, Betony, Borage, Wheat, Violets, Basil, Pomegranates, Peony, Liquorice, Mint, the Daisy, Feverfew, Saffron; trees Cherry, Birch, Mulberry, Oak, Olive, Ivy(?), Vine, Fig, Pear, Hazel, Beech, Pine",
+   "Saturn (Lilly)": "Bearsfoot, Wolfsbane, Hemlock, Fern, Hellebore white & black, Henbane, Mandrake, Poppy, Moss, Nightshade, Angelica, Sage, Box, Rue, Willow, Yew, Cypress, Hemp, Pine",
+   "Mercury (Lilly)": "Beans, Trefoil, Walnut, Filbert, Elder, Adder's-tongue, Lungwort, Aniseed, Marjoram; Vervain and the Reed for divination"
+  }
+ },
+ "top12": [
+  {
+   "sign": "aries",
+   "primary": "Thistle (blessed thistle / spear thistle)",
+   "line": "Armour outside, a purple crown on top. You never back down.",
+   "alternates": [
+    "Honeysuckle (woodbine)",
+    "Rosemary",
+    "Wild rose / sweet briar and bramble",
+    "Cherry blossom",
+    "Nettle"
+   ]
+  },
+  {
+   "sign": "taurus",
+   "primary": "Rose (damask / red rose)",
+   "line": "You take the slow road to love, and it smells better.",
+   "alternates": [
+    "Violet",
+    "Poppy",
+    "Lily of the valley",
+    "Wisteria",
+    "Figwort"
+   ]
+  },
+  {
+   "sign": "gemini",
+   "primary": "Lavender",
+   "line": "Calm on the outside, buzzing with ideas underneath.",
+   "alternates": [
+    "Iris (flag)",
+    "Lily of the valley",
+    "Honeysuckle (paired flowers)",
+    "Fern / maidenhair fern",
+    "Orchis (wild orchid)"
+   ]
+  },
+  {
+   "sign": "cancer",
+   "primary": "Water lily",
+   "line": "You close up at night and open fully for the right light.",
+   "alternates": [
+    "White rose",
+    "Moonflower",
+    "Honeysuckle",
+    "Daisy",
+    "Acanthus (bear's breeches)"
+   ]
+  },
+  {
+   "sign": "leo",
+   "primary": "Sunflower",
+   "line": "You turn to the light, and the light turns to you.",
+   "alternates": [
+    "Marigold (pot marigold)",
+    "Peony",
+    "Bay laurel",
+    "Heliotrope",
+    "Celandine"
+   ]
+  },
+  {
+   "sign": "virgo",
+   "primary": "Wheat (ear of wheat)",
+   "line": "You do the careful work, and the harvest is yours.",
+   "alternates": [
+    "Fennel",
+    "Aster",
+    "Morning glory",
+    "Buttercup",
+    "Valerian"
+   ]
+  },
+  {
+   "sign": "libra",
+   "primary": "Apple (blossom and fruit)",
+   "line": "You weigh every choice, then pick the sweetest one.",
+   "alternates": [
+    "Rose",
+    "Sea holly (eryngo)",
+    "Bluebell",
+    "Mugwort",
+    "Chrysanthemum / cosmos"
+   ]
+  },
+  {
+   "sign": "scorpio",
+   "primary": "Anemone (red, black-hearted poppy anemone)",
+   "line": "Blood-red outside, a dark heart inside, and back every spring.",
+   "alternates": [
+    "Basil",
+    "Chrysanthemum",
+    "Pomegranate",
+    "Geranium (red)",
+    "Wormwood"
+   ]
+  },
+  {
+   "sign": "sagittarius",
+   "primary": "Carnation (clove pink, Dianthus)",
+   "line": "Fringed, fearless, and the life of the party.",
+   "alternates": [
+    "Oak",
+    "Dandelion",
+    "Sage",
+    "Holly",
+    "Narcissus (paperwhite)"
+   ]
+  },
+  {
+   "sign": "capricorn",
+   "primary": "Pansy / heartsease",
+   "line": "Serious face, soft heart, you think it through.",
+   "alternates": [
+    "Pine",
+    "Ivy",
+    "Christmas rose (black hellebore)",
+    "Snowdrop",
+    "Comfrey"
+   ]
+  },
+  {
+   "sign": "aquarius",
+   "primary": "Orchid",
+   "line": "Strange, rare, and on your own wavelength.",
+   "alternates": [
+    "Plum blossom",
+    "Snowdrop",
+    "Solomon's seal",
+    "Passionflower",
+    "Bird of paradise"
+   ]
+  },
+  {
+   "sign": "pisces",
+   "primary": "Lotus",
+   "line": "You rise out of deep water and still come up clean.",
+   "alternates": [
+    "Water lily",
+    "Poppy",
+    "Seaweed / algae",
+    "Willow",
+    "Narcissus"
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "sign": "aries",
+   "dates": "Mar 21 - Apr 19",
+   "ruler": "Mars",
+   "primary": {
+    "plant": "Thistle (blessed thistle / spear thistle)",
+    "latin": "Centaurea benedicta (Cnicus benedictus); Cirsium vulgare",
+    "sources": [
+     {
+      "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+      "quote": "It is an herb of Mars, and under the sign of Aries.",
+      "citation": "Carduus Benedictus, Government and virtues",
+      "url": "https://www.gutenberg.org/ebooks/49513"
+     },
+     {
+      "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+      "quote": "Surely Mars rules it, it is such a prickly business.",
+      "citation": "Thistles, Government and virtues",
+      "url": "https://www.gutenberg.org/ebooks/49513"
+     },
+     {
+      "source": "Lilly, Christian Astrology (1647), Book I, planet chapters",
+      "quote": "The Hearbs which we attribute to Mars are such as come neare to a rednesse, whose leaves are pointed and sharp ... The Nettle, all manner of Thistles ...",
+      "citation": "Of Mars, Hearbs (p. 67-68 of the 1647 ed.)",
+      "url": "https://archive.org/details/ca-william-lilly"
+     },
+     {
+      "source": "Agrippa, Three Books of Occult Philosophy (1533; J.F. English tr. 1651)",
+      "quote": "those which are beset round about with prickles, or by touching the skin, burn it, prick it, or make it swell, as Cardis, the Nettle, Crow-foot",
+      "citation": "Book I ch. 27, Martial things",
+      "url": "http://www.esotericarchives.com/agrippa/op1.htm"
+     },
+     {
+      "source": "Modern lists",
+      "quote": "Thistle listed as a secondary Aries flower (LoveToKnow); not the usual pick on florist sites, which favour honeysuckle",
+      "citation": "LoveToKnow zodiac flowers",
+      "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+     }
+    ],
+    "floriography": {
+     "meaning": "Common thistle: Austerity. Scotch thistle: Retaliation.",
+     "source": "Kate Greenaway, Language of Flowers (1884)",
+     "url": "https://www.gutenberg.org/ebooks/31591"
+    },
+    "align_line": "Armour outside, a purple crown on top. You never back down.",
+    "note": "Pick reason: the only candidate that three early-modern authorities (Culpeper, Lilly, Agrippa) all put under Mars, and Culpeper names Aries outright. Crisp spines and a radial head foil well."
+   },
+   "alternates": [
+    {
+     "plant": "Honeysuckle (woodbine)",
+     "latin": "Lonicera periclymenum",
+     "sources": [
+      {
+       "source": "Modern lists",
+       "quote": "Aries: Honeysuckle (primary) / Honeysuckle, Tulip",
+       "citation": "LoveToKnow; Almanac; Homes & Gardens; Sunset (honeysuckle and tiger lily)",
+       "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+      },
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "It is an herb of Mercury, and appropriated to the lungs; Crab claims dominion over it; neither is it a foe to the Lion",
+       "citation": "Woodbine, or Honey-suckles",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      }
+     ],
+     "floriography": {
+      "meaning": "Generous and devoted affection. (Woodbine: Fraternal love.)",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Sweet first, then it climbs over everything in its way.",
+     "note": "Most popular modern Aries flower, but Culpeper gives it to Mercury and Cancer. It is a modern pick, not a traditional one. It also suits Gemini (see there)."
+    },
+    {
+     "plant": "Rosemary",
+     "latin": "Salvia rosmarinus",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "The Sun claims privilege in it, and it is under the celestial Ram.",
+       "citation": "Rosemary",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Lilly, Christian Astrology (1647), Book I, planet chapters",
+       "quote": "... Marigold, Rosemary, Rosa solis ...",
+       "citation": "Of the Sun, Hearbs",
+       "url": "https://archive.org/details/ca-william-lilly"
+      }
+     ],
+     "floriography": {
+      "meaning": "Remembrance.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "You arrive like a spark and nobody forgets it."
+    },
+    {
+     "plant": "Wild rose / sweet briar and bramble",
+     "latin": "Rosa rubiginosa; Rubus fruticosus",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "It is a plant of Venus in Aries. If any ask the reason why Venus is so prickly? Tell them it is because she is in the house of Mars.",
+       "citation": "The Bramble, or Black-berry Bush",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Lilly, Christian Astrology (1647), Book I, planet chapters",
+       "quote": "the white and red Brambles",
+       "citation": "Of Mars, Hearbs",
+       "url": "https://archive.org/details/ca-william-lilly"
+      }
+     ],
+     "floriography": {
+      "meaning": "Sweetbrier, European: I wound to heal. Dog rose: Pleasure and pain. Bramble: Lowliness. Envy. Remorse.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Love with thorns. You protect what you like."
+    },
+    {
+     "plant": "Cherry blossom",
+     "latin": "Prunus serrulata",
+     "sources": [
+      {
+       "source": "Hanafuda",
+       "quote": "March suit = cherry blossom (sakura), with the Curtain bright card",
+       "citation": "Hanafuda, 12 monthly suits",
+       "url": "https://en.wikipedia.org/wiki/Hanafuda"
+      },
+      {
+       "source": "Chinese twelve flower months",
+       "quote": "3rd lunar month = peach blossom (Aries falls in lunar months 2-3: apricot, peach)",
+       "citation": "Twelve Flower Fairies",
+       "url": "https://en.wikipedia.org/wiki/Twelve_Flower_Fairies"
+      }
+     ],
+     "floriography": {
+      "meaning": "Greenaway: Cherry tree: Good education. (In Japan it stands for the beauty of things that pass fast; no Victorian source for that.)",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "First to bloom and loud about it."
+    },
+    {
+     "plant": "Nettle",
+     "latin": "Urtica dioica",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "This is also an herb Mars claims dominion over.",
+       "citation": "Nettles",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Agrippa, Three Books of Occult Philosophy (1533; J.F. English tr. 1651)",
+       "quote": "... the Nettle, Crow-foot ...",
+       "citation": "Book I ch. 27",
+       "url": "http://www.esotericarchives.com/agrippa/op1.htm"
+      }
+     ],
+     "floriography": {
+      "meaning": "Nettle, Burning: Slander.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Brush past wrong and you will feel it."
+    }
+   ],
+   "cross_tradition": {
+    "apuleius_sign_herb": "Sage (Agrippa I.32: \"To Aries the Hearb Sange [sage]\"; also \"Asparagus is under Aries\")",
+    "hanafuda": "March cherry blossom / April wisteria",
+    "chinese_month_flowers": "lunar 2nd-3rd months: apricot, peach blossom",
+    "birth_month_flowers": "March daffodil (jonquil); April daisy, sweet pea",
+    "vedic_rashi_tree": "Mesha: red sanders (Pterocarpus santalinus)"
+   },
+   "pantheon_pairing": "Ares. Thistle is Mars's plant in every source. Myth link: Ares the boar kills Adonis, and the anemone grows from his blood (Servius/Nonnus tradition). That gives a three-card chain: Ares, Aphrodite, anemone.",
+   "rarity_ladder": [
+    "C - Whole plant, plain print: a 16th-c. herbal woodcut (Fuchs/Mattioli style) of the full thistle, root to crown",
+    "MR - Silver foil: the closed spiny bud, all bracts and spines as foil lines",
+    "GR - Gold foil: the open flower head seen from above as a gold starburst",
+    "UR - Pearl: the seed head going to thistledown, the pappus as pearl fibres",
+    "SR - Gold stamped on cream: a pressed thistle specimen with an herbarium label (\"Coll. no. 001, locality: <event city>\")"
+   ]
+  },
+  {
+   "sign": "taurus",
+   "dates": "Apr 20 - May 20",
+   "ruler": "Venus",
+   "primary": {
+    "plant": "Rose (damask / red rose)",
+    "latin": "Rosa x damascena; Rosa gallica",
+    "sources": [
+     {
+      "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+      "quote": "red Roses are under Jupiter, Damask under Venus, White under the Moon, and Provence under the King of France.",
+      "citation": "Roses",
+      "url": "https://www.gutenberg.org/ebooks/49513"
+     },
+     {
+      "source": "Agrippa, Three Books of Occult Philosophy (1533; J.F. English tr. 1651)",
+      "quote": "Also the Rose of Lucifer was dedicated to her, also the Myrtle tree of Hesperus.",
+      "citation": "Book I ch. 28, Venereal things",
+      "url": "http://www.esotericarchives.com/agrippa/op1.htm"
+     },
+     {
+      "source": "Lilly, Christian Astrology (1647), Book I, planet chapters",
+      "quote": "all hearbs which she governeth have a sweet savour, a pleasant smell ... the white Rose ...",
+      "citation": "Of Venus, Hearbs",
+      "url": "https://archive.org/details/ca-william-lilly"
+     },
+     {
+      "source": "Modern lists",
+      "quote": "Taurus: rose and poppy (Sunset); rose among secondaries (LoveToKnow); Almanac & Homes & Gardens instead give poppy",
+      "citation": "florist/astrology lists",
+      "url": "https://www.sunset.com/home-garden/flowers-plants/perfect-flower-for-every-astrology-sign/"
+     },
+     {
+      "source": "Greek myth",
+      "quote": "The rose is reddened by Adonis's blood / Aphrodite's",
+      "citation": "Theoi, Flora (Rose)",
+      "url": "https://www.theoi.com/Flora2.html"
+     }
+    ],
+    "floriography": {
+     "meaning": "Rose: Love. Damask rose: Brilliant complexion. Cabbage rose: Ambassador of love.",
+     "source": "Kate Greenaway, Language of Flowers (1884)",
+     "url": "https://www.gutenberg.org/ebooks/31591"
+    },
+    "align_line": "You take the slow road to love, and it smells better.",
+    "note": "Pick reason: Venus rules Taurus, and the rose is the Venus flower in Culpeper, Agrippa and Lilly. It pairs directly with Aphrodite, Taurus's Pantheon card. Art is plentiful (Redouté, Besler, Thornton). Keep it apart from Libra by giving Libra the apple."
+   },
+   "alternates": [
+    {
+     "plant": "Violet",
+     "latin": "Viola odorata",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "They are a fine pleasing plant of Venus, of a mild nature, no way harmful.",
+       "citation": "Violets",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Agrippa, Three Books of Occult Philosophy (1533; J.F. English tr. 1651)",
+       "quote": "amongst Plants and Trees the Vervin, Violet, Maidenhaire, Valerian",
+       "citation": "Book I ch. 28",
+       "url": "http://www.esotericarchives.com/agrippa/op1.htm"
+      },
+      {
+       "source": "Lilly, Christian Astrology (1647), Book I, planet chapters",
+       "quote": "... Maidenhaire, Violet, the white and yellow Daffadil ...",
+       "citation": "Of Venus",
+       "url": "https://archive.org/details/ca-william-lilly"
+      }
+     ],
+     "floriography": {
+      "meaning": "Sweet violet: Modesty. Blue violet: Faithfulness.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Low to the ground and you smell it first."
+    },
+    {
+     "plant": "Poppy",
+     "latin": "Papaver rhoeas / P. somniferum",
+     "sources": [
+      {
+       "source": "Modern lists",
+       "quote": "Taurus: Poppy, Lily of the Valley (Almanac); Poppy (Homes & Gardens)",
+       "citation": "florist lists",
+       "url": "https://www.almanac.com/best-flowers-your-zodiac-sign"
+      },
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "The herb is Lunar",
+       "citation": "Poppy",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      }
+     ],
+     "floriography": {
+      "meaning": "Red poppy: Consolation. White poppy: Sleep. My bane. My antidote.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Red, unhurried, and very good at a nap.",
+     "note": "Modern pick only; traditionally a Moon plant (also fits Pisces)."
+    },
+    {
+     "plant": "Lily of the valley",
+     "latin": "Convallaria majalis",
+     "sources": [
+      {
+       "source": "Birth month",
+       "quote": "May: Lily-of-the-valley, Hawthorn",
+       "citation": "Old Farmer's Almanac birth flowers",
+       "url": "https://www.almanac.com/content/birth-month-flowers-and-their-meanings"
+      },
+      {
+       "source": "Lilly, Christian Astrology (1647), Book I, planet chapters",
+       "quote": "She governeth the Lilly white and yellow, and the Lilly of the valley",
+       "citation": "Of Venus",
+       "url": "https://archive.org/details/ca-william-lilly"
+      }
+     ],
+     "floriography": {
+      "meaning": "Return of happiness.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Small bells, big scent, worth the wait."
+    },
+    {
+     "plant": "Wisteria",
+     "latin": "Wisteria floribunda",
+     "sources": [
+      {
+       "source": "Hanafuda",
+       "quote": "April suit = wisteria (fuji), with the lesser cuckoo",
+       "citation": "Hanafuda",
+       "url": "https://en.wikipedia.org/wiki/Hanafuda"
+      }
+     ],
+     "floriography": {
+      "meaning": "No Greenaway entry.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "You hang on, gorgeously, for years."
+    },
+    {
+     "plant": "Figwort",
+     "latin": "Scrophularia nodosa",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "Venus owns the herb, and the Celestial Bull will not deny it",
+       "citation": "Fig-wort, or Throat-wort",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      }
+     ],
+     "floriography": {
+      "meaning": "No Greenaway entry.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Plain to look at, a great listener.",
+     "note": "The only plain-English Taurus line in Culpeper besides lovage (\"an herb of the Sun, under the sign Taurus\"). Useful for the lore, but the art is weak."
+    }
+   ],
+   "cross_tradition": {
+    "apuleius_sign_herb": "Vervain that grows straight (Agrippa I.32)",
+    "hanafuda": "April wisteria / May iris",
+    "chinese_month_flowers": "lunar 3rd-4th: peach blossom, tree peony",
+    "birth_month_flowers": "April daisy, sweet pea; May lily of the valley, hawthorn",
+    "vedic_rashi_tree": "Vrishabha: saptaparni (Alstonia scholaris)"
+   },
+   "pantheon_pairing": "Aphrodite: the rose, plus her myrtle (Agrippa) and the anemone from Adonis.",
+   "rarity_ladder": [
+    "C - Rosehip and leaf study (a plain engraving of the fruit)",
+    "MR - Silver foil: the tight bud with its sepals",
+    "GR - Gold foil: the full-blown cabbage rose (Redouté-style line)",
+    "UR - Pearl: falling petals, or a rose in a glass of water",
+    "SR - Gold on cream: a dried rose with a \"pot-pourri\" label, or a scented-varnish card"
+   ]
+  },
+  {
+   "sign": "gemini",
+   "dates": "May 21 - Jun 20",
+   "ruler": "Mercury",
+   "primary": {
+    "plant": "Lavender",
+    "latin": "Lavandula angustifolia",
+    "sources": [
+     {
+      "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+      "quote": "Mercury owns the herb; and it carries his effects very potently.",
+      "citation": "Lavender",
+      "url": "https://www.gutenberg.org/ebooks/49513"
+     },
+     {
+      "source": "Modern lists",
+      "quote": "Gemini: Lavender, Lilac (Almanac); Lavender (Homes & Gardens); Lily-of-the-valley and lavender (Sunset); lavender secondary (LoveToKnow)",
+      "citation": "florist lists",
+      "url": "https://www.almanac.com/best-flowers-your-zodiac-sign"
+     }
+    ],
+    "floriography": {
+     "meaning": "Distrust. (Mixed: the Victorian meaning is not kind. Do not use it on the card.)",
+     "source": "Kate Greenaway, Language of Flowers (1884)",
+     "url": "https://www.gutenberg.org/ebooks/31591"
+    },
+    "align_line": "Calm on the outside, buzzing with ideas underneath.",
+    "note": "Pick reason: the one plant where the traditional source (Culpeper: Mercury) and today's lists agree. The many-flowered spike suits a busy mind. The art is less showy than iris, so consider iris for the foil tiers."
+   },
+   "alternates": [
+    {
+     "plant": "Iris (flag)",
+     "latin": "Iris germanica; I. laevigata (kakitsubata)",
+     "sources": [
+      {
+       "source": "Hanafuda",
+       "quote": "May suit = water iris (ayame/kakitsubata), with the eight-plank bridge",
+       "citation": "Hanafuda",
+       "url": "https://en.wikipedia.org/wiki/Hanafuda"
+      },
+      {
+       "source": "Greek myth",
+       "quote": "Iris is the rainbow messenger goddess (pairs with Hermes)",
+       "citation": "Theoi Flora (Iris)",
+       "url": "https://www.theoi.com/Flora1.html"
+      },
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "The herb is Luner.",
+       "citation": "Flower-de-luce",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      }
+     ],
+     "floriography": {
+      "meaning": "Iris: Message.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "You always carry the news first.",
+     "note": "Best art of any Gemini option: Redouté, Besler, Hokusai and Hiroshige irises. The \"Message\" meaning fits a messenger sign perfectly."
+    },
+    {
+     "plant": "Lily of the valley",
+     "latin": "Convallaria majalis",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "It is under the dominion of Mercury, and therefore it strengthens the brain, recruits a weak memory",
+       "citation": "Lily of the Valley",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Modern lists",
+       "quote": "Gemini primary: Lily-of-the-valley (LoveToKnow)",
+       "citation": "LoveToKnow",
+       "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+      },
+      {
+       "source": "Birth month",
+       "quote": "May",
+       "citation": "Almanac",
+       "url": "https://www.almanac.com/content/birth-month-flowers-and-their-meanings"
+      }
+     ],
+     "floriography": {
+      "meaning": "Return of happiness.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "A dozen little bells, all talking at once."
+    },
+    {
+     "plant": "Honeysuckle (paired flowers)",
+     "latin": "Lonicera spp.",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "It is an herb of Mercury",
+       "citation": "Woodbine, or Honey-suckles",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Birth month",
+       "quote": "June: Rose, Honeysuckle",
+       "citation": "Almanac",
+       "url": "https://www.almanac.com/content/birth-month-flowers-and-their-meanings"
+      }
+     ],
+     "floriography": {
+      "meaning": "Woodbine: Fraternal love. Honeysuckle: Generous and devoted affection.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Two of everything, wound together.",
+     "note": "Many honeysuckles bloom in pairs, and the woodbine meaning (\"Fraternal love\") is a ready twins story."
+    },
+    {
+     "plant": "Fern / maidenhair fern",
+     "latin": "Dryopteris filix-mas; Adiantum capillus-veneris",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "It is under the dominion of Mercury, both Male and Female.",
+       "citation": "Fern",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "Both this and the former are under the dominion of Mercury",
+       "citation": "Wall Rue, or White Maiden-hair",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      }
+     ],
+     "floriography": {
+      "meaning": "Fern: Fascination.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Endless forks in the road, and you take all of them.",
+     "note": "Ferns suit nature prints (Bradbury, 1855) and cyanotypes (Anna Atkins) very well."
+    },
+    {
+     "plant": "Orchis (wild orchid)",
+     "latin": "Orchis spp.",
+     "sources": [
+      {
+       "source": "Sacred Book of Hermes to Asclepius (decans)",
+       "quote": "First decan of Gemini (Seth figure): adamant set in a ring with the plant orchis",
+       "citation": "Piperakis, GRBS 57 (2017) 142",
+       "url": "https://grbs.library.duke.edu/index.php/grbs/article/download/15727/6977/18691"
+      }
+     ],
+     "floriography": {
+      "meaning": "Orchis: A belle.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Two-faced in the nicest way.",
+     "note": "Ancient decan source. Better kept for Aquarius."
+    }
+   ],
+   "cross_tradition": {
+    "apuleius_sign_herb": "Vervain that grows bending",
+    "decan_plants": "Gemini I: orchis; Gemini III: libanotis (rosemary/frankincense) under heliotrope stone (Sacred Book of Hermes, per Piperakis 2017)",
+    "hanafuda": "May iris / June peony",
+    "chinese_month_flowers": "lunar 4th-5th: tree peony, pomegranate",
+    "birth_month_flowers": "May lily of the valley, hawthorn; June rose, honeysuckle",
+    "vedic_rashi_tree": "Mithuna: jackfruit (Artocarpus heterophyllus); another list gives Wrightia tinctoria"
+   },
+   "pantheon_pairing": "Hermes, with Iris as his fellow messenger. Myth: Krokos, Hermes's friend, killed by a discus and turned into the crocus (Ovid, Pliny). Hebe is also Gemini.",
+   "rarity_ladder": [
+    "C - Seed: a lavender sprig in plain print",
+    "MR - Silver foil: twin spikes crossed (the twins)",
+    "GR - Gold foil: a bee on the flower spike",
+    "UR - Pearl: a field of rows at dusk (iris variant: Hiroshige-style woodblock)",
+    "SR - Gold on cream: a dried bundle tied with string, scent-varnished"
+   ]
+  },
+  {
+   "sign": "cancer",
+   "dates": "Jun 21 - Jul 22",
+   "ruler": "Moon",
+   "primary": {
+    "plant": "Water lily",
+    "latin": "Nymphaea alba",
+    "sources": [
+     {
+      "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+      "quote": "The herb is under the dominion of the Moon, and therefore cools and moistens like the former.",
+      "citation": "Water Lily",
+      "url": "https://www.gutenberg.org/ebooks/49513"
+     },
+     {
+      "source": "Picatrix (Ghayat al-Hakim)",
+      "quote": "the image of a beautiful woman ... wearing a wreath made of green basil on her head and holding a rod of nenuphar [water-lily] in her hand ... This image appears in its second phase [decan]",
+      "citation": "Book II, decan images of Cancer (Atallah tr.)",
+      "url": "https://archive.org/details/Grimoires_201812"
+     },
+     {
+      "source": "Lilly, Christian Astrology (1647), Book I, planet chapters",
+      "quote": "She governeth the Lilly white and yellow, and the Lilly of the valley, and of the water",
+      "citation": "Of Venus (sic: Lilly puts the water lily under Venus)",
+      "url": "https://archive.org/details/ca-william-lilly"
+     },
+     {
+      "source": "Birth month",
+      "quote": "July: Larkspur, Water lily",
+      "citation": "Old Farmer's Almanac",
+      "url": "https://www.almanac.com/content/birth-month-flowers-and-their-meanings"
+     },
+     {
+      "source": "Modern lists",
+      "quote": "Cancer: Water lily and magnolia (Sunset); water lilies, lotus (LoveToKnow secondaries)",
+      "citation": "florist lists",
+      "url": "https://www.sunset.com/home-garden/flowers-plants/perfect-flower-for-every-astrology-sign/"
+     }
+    ],
+    "floriography": {
+     "meaning": "Water lily: Purity of heart.",
+     "source": "Kate Greenaway, Language of Flowers (1884)",
+     "url": "https://www.gutenberg.org/ebooks/31591"
+    },
+    "align_line": "You close up at night and open fully for the right light.",
+    "note": "Pick reason: the Moon's flower (Culpeper), named in the Picatrix image for Cancer's second decan, and July's birth flower. It shuts at night like a shell. Watch out: it looks a lot like the Pisces lotus, so keep their art styles apart."
+   },
+   "alternates": [
+    {
+     "plant": "White rose",
+     "latin": "Rosa alba",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "White under the Moon",
+       "citation": "Roses",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Modern lists",
+       "quote": "Cancer: White rose (primary on LoveToKnow, Almanac, Homes & Gardens)",
+       "citation": "florist lists",
+       "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+      }
+     ],
+     "floriography": {
+      "meaning": "White rose: I am worthy of you.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Soft petals, firm thorns, home first.",
+     "note": "Two strong sources, but a clash if Taurus takes the rose."
+    },
+    {
+     "plant": "Moonflower",
+     "latin": "Ipomoea alba",
+     "sources": [
+      {
+       "source": "Modern lists",
+       "quote": "Cancer: White Rose, Moonflower",
+       "citation": "Almanac zodiac",
+       "url": "https://www.almanac.com/best-flowers-your-zodiac-sign"
+      }
+     ],
+     "floriography": {
+      "meaning": "Night convolvulus: Night.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "You bloom when everyone else goes home.",
+     "note": "Night bloomer: an ideal glow-in-the-dark card."
+    },
+    {
+     "plant": "Honeysuckle",
+     "latin": "Lonicera periclymenum",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "Crab claims dominion over it",
+       "citation": "Woodbine, or Honey-suckles",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      }
+     ],
+     "floriography": {
+      "meaning": "Generous and devoted affection.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "You hold on, sweetly, for good."
+    },
+    {
+     "plant": "Daisy",
+     "latin": "Bellis perennis",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "The herb is under the sign Cancer, and under the dominion of Venus",
+       "citation": "Daisies",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      }
+     ],
+     "floriography": {
+      "meaning": "Daisy: Innocence.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Opens with the day, shuts when the day is unkind."
+    },
+    {
+     "plant": "Acanthus (bear's breeches)",
+     "latin": "Acanthus mollis",
+     "sources": [
+      {
+       "source": "Modern lists",
+       "quote": "Cancer secondary: Bear's breeches",
+       "citation": "LoveToKnow",
+       "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+      }
+     ],
+     "floriography": {
+      "meaning": "Acanthus: The fine arts. Artifice.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Leaves like armour, flowers like a crown.",
+     "note": "Strong line art (the classical capital leaf)."
+    }
+   ],
+   "cross_tradition": {
+    "apuleius_sign_herb": "Comfrey",
+    "decan_plants": "Picatrix Cancer II: wreath of basil and a water-lily stalk",
+    "hanafuda": "June peony / July bush clover",
+    "chinese_month_flowers": "lunar 5th-6th: pomegranate, lotus",
+    "birth_month_flowers": "June rose, honeysuckle; July larkspur, water lily",
+    "vedic_rashi_tree": "Karka: palash / flame of the forest (Butea monosperma)"
+   },
+   "pantheon_pairing": "Artemis, with mugwort/Artemisia: Pliny (Natural History bk 25) says the plant is named for Artemis or for Queen Artemisia. Also a Moon plant in Lilly's and Culpeper's sense.",
+   "rarity_ladder": [
+    "C - Leaf pad and bud on still water (simple engraving)",
+    "MR - Silver foil: the closed night bud",
+    "GR - Gold foil: the open bloom seen from above",
+    "UR - Pearl: the bloom by moonlight (pearl foil = moonlight; glow ink option)",
+    "SR - Gold on cream: the seed pod / a Picatrix-style decan figure holding the lily"
+   ]
+  },
+  {
+   "sign": "leo",
+   "dates": "Jul 23 - Aug 22",
+   "ruler": "Sun",
+   "primary": {
+    "plant": "Sunflower",
+    "latin": "Helianthus annuus",
+    "sources": [
+     {
+      "source": "Agrippa, Three Books of Occult Philosophy (1533; J.F. English tr. 1651)",
+      "quote": "Amongst plants also and trees, those are Solary, which turn towards the Sun, as the Marygold",
+      "citation": "Book I ch. 23, Solary things (the rule that sun-turning plants are solar)",
+      "url": "http://www.esotericarchives.com/agrippa/op1.htm"
+     },
+     {
+      "source": "Greek myth",
+      "quote": "Klytie, scorned by Helios, became the sun-gazing heliotrope (Ovid, Met. IV); later art often paints her as a sunflower",
+      "citation": "Theoi Flora (Heliotrope)",
+      "url": "https://www.theoi.com/Flora1.html"
+     },
+     {
+      "source": "Modern lists",
+      "quote": "Leo: Sunflower (primary on LoveToKnow, Almanac, Homes & Gardens, Sunset)",
+      "citation": "florist lists",
+      "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+     },
+     {
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "quote": "Sunflower, Dwarf: Adoration. Sunflower, Tall: Haughtiness.",
+      "citation": "Language of Flowers",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     }
+    ],
+    "floriography": {
+     "meaning": "Dwarf sunflower: Adoration. Tall sunflower: Haughtiness.",
+     "source": "Kate Greenaway, Language of Flowers (1884)",
+     "url": "https://www.gutenberg.org/ebooks/31591"
+    },
+    "align_line": "You turn to the light, and the light turns to you.",
+    "note": "Pick reason: every modern list agrees, and it follows Agrippa's rule for sun plants. It is an American plant, so not in Culpeper. Besler's 1613 Hortus Eystettensis plate is a famous engraving for the foil tiers."
+   },
+   "alternates": [
+    {
+     "plant": "Marigold (pot marigold)",
+     "latin": "Calendula officinalis",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "It is an herb of the Sun, and under Leo.",
+       "citation": "Marigolds",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Agrippa, Three Books of Occult Philosophy (1533; J.F. English tr. 1651)",
+       "quote": "as the Marygold",
+       "citation": "Book I ch. 23",
+       "url": "http://www.esotericarchives.com/agrippa/op1.htm"
+      },
+      {
+       "source": "Apuleius via Agrippa",
+       "quote": "to the Sun Marygold",
+       "citation": "Book I ch. 32",
+       "url": "http://www.esotericarchives.com/agrippa/op1.htm"
+      },
+      {
+       "source": "Birth month",
+       "quote": "October: Marigold, Cosmos",
+       "citation": "Almanac",
+       "url": "https://www.almanac.com/content/birth-month-flowers-and-their-meanings"
+      }
+     ],
+     "floriography": {
+      "meaning": "Marigold: Grief. Prophetic marigold: Prediction.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Gold all day, and you follow the sun.",
+     "note": "The strongest traditional evidence of any Leo plant (Culpeper, Lilly, Agrippa)."
+    },
+    {
+     "plant": "Peony",
+     "latin": "Paeonia officinalis",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "It is an herb of the Sun, and under the Lion.",
+       "citation": "Male and Female Peony",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Agrippa, Three Books of Occult Philosophy (1533; J.F. English tr. 1651)",
+       "quote": "So also Piony, Sallendine, Balme ...",
+       "citation": "Book I ch. 23",
+       "url": "http://www.esotericarchives.com/agrippa/op1.htm"
+      },
+      {
+       "source": "Hanafuda",
+       "quote": "June suit = peony, with butterflies",
+       "citation": "Hanafuda",
+       "url": "https://en.wikipedia.org/wiki/Hanafuda"
+      }
+     ],
+     "floriography": {
+      "meaning": "Peony: Shame. Bashfulness (Greenaway); Anger (Dumont 1851).",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Big, lush, and not sorry about it."
+    },
+    {
+     "plant": "Bay laurel",
+     "latin": "Laurus nobilis",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "it is a tree of the sun, and under the celestial sign Leo",
+       "citation": "The Bay Tree",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Greek myth",
+       "quote": "Daphne becomes the laurel fleeing Apollo",
+       "citation": "Theoi Flora (Laurel)",
+       "url": "https://www.theoi.com/Flora1.html"
+      }
+     ],
+     "floriography": {
+      "meaning": "Bay tree / Laurel: Glory. Bay wreath: Reward of merit.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "You were born for the crown."
+    },
+    {
+     "plant": "Heliotrope",
+     "latin": "Heliotropium arborescens",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "It is an herb of the Sun, and a good one too.",
+       "citation": "Turnsole, or Heliotropium",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      }
+     ],
+     "floriography": {
+      "meaning": "Heliotrope: Devotion. Faithfulness.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Always facing the light, always loyal."
+    },
+    {
+     "plant": "Celandine",
+     "latin": "Chelidonium majus",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "This is an herb of the Sun, and under the Celestial Lion",
+       "citation": "Celandine",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      }
+     ],
+     "floriography": {
+      "meaning": "Lesser celandine: Joys to come.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Small gold, big shine."
+    }
+   ],
+   "cross_tradition": {
+    "apuleius_sign_herb": "Sowbread (cyclamen)",
+    "decan_plants": "Leo I (Chnoumos, lion-headed serpent): agate with the plant leontopodion, \"lion's-foot\" (Sacred Book of Hermes; Piperakis 2017). The modern name Leontopodium belongs to edelweiss.",
+    "hanafuda": "July bush clover / August pampas grass under the full moon",
+    "chinese_month_flowers": "lunar 6th-7th: lotus, hollyhock",
+    "birth_month_flowers": "July larkspur, water lily; August gladiolus, poppy",
+    "vedic_rashi_tree": "Simha: patala (Stereospermum); another list gives ber (Ziziphus mauritiana)"
+   },
+   "pantheon_pairing": "Apollo: Daphne/laurel, Hyacinthus/hyacinth, Klytie/heliotrope (via Helios). Heracles (also Leo): white poplar.",
+   "rarity_ladder": [
+    "C - Seed: the spiral seed-head close-up (Fibonacci) as a plain line print",
+    "MR - Silver foil: the young head turning, with leaves",
+    "GR - Gold foil: the full bloom as a sun disc (a natural gold-foil subject)",
+    "UR - Pearl: a field of sunflowers at sunset",
+    "SR - Gold on cream: the dried head after the harvest, its seeds as a gold-stamped pattern"
+   ]
+  },
+  {
+   "sign": "virgo",
+   "dates": "Aug 23 - Sep 22",
+   "ruler": "Mercury",
+   "primary": {
+    "plant": "Wheat (ear of wheat)",
+    "latin": "Triticum aestivum",
+    "sources": [
+     {
+      "source": "Star lore",
+      "quote": "The bright star of Virgo is Spica, the \"ear of grain\" the Maiden holds (Aratus, Phaenomena 96-98; Eratosthenes, Catasterismi 9)",
+      "citation": "cited in Piperakis, GRBS 57 (2017) n.41-42",
+      "url": "https://grbs.library.duke.edu/index.php/grbs/article/download/15727/6977/18691"
+     },
+     {
+      "source": "Agrippa, Three Books of Occult Philosophy (1533; J.F. English tr. 1651)",
+      "quote": "In the first face of Virgo ascendeth the figure of a good maide, and a man casting seeds; it signifieth getting of wealth, ordering of diet, plowing, sowing",
+      "citation": "Book II ch. 37, images of the faces",
+      "url": "http://www.esotericarchives.com/agrippa/op2.htm"
+     },
+     {
+      "source": "Picatrix (Ghayat al-Hakim)",
+      "quote": "The image of a Virgin maid ... appears plowing and planting, grass and plants, buildings and wealth",
+      "citation": "decan images of Virgo (Atallah tr.)",
+      "url": "https://archive.org/details/Grimoires_201812"
+     },
+     {
+      "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+      "quote": "It is under Venus.",
+      "citation": "Wheat (Culpeper gives wheat to Venus, so the Virgo link is through the star, not the herbal)",
+      "url": "https://www.gutenberg.org/ebooks/49513"
+     }
+    ],
+    "floriography": {
+     "meaning": "Wheat stalk: Riches. Corn: Riches. Corn straw: Agreement.",
+     "source": "Kate Greenaway, Language of Flowers (1884)",
+     "url": "https://www.gutenberg.org/ebooks/31591"
+    },
+    "align_line": "You do the careful work, and the harvest is yours.",
+    "note": "Pick reason: the oldest and clearest Virgo plant. The constellation is a maiden holding an ear of grain. It pairs directly with Demeter, Virgo's Pantheon card. The bearded ear is clean line art that foils well."
+   },
+   "alternates": [
+    {
+     "plant": "Fennel",
+     "latin": "Foeniculum vulgare",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "it is an herb of Mercury, and under Virgo, and therefore bears antipathy to Pisces.",
+       "citation": "Fennel",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Greek myth",
+       "quote": "Prometheus hides stolen fire in a giant fennel stalk",
+       "citation": "Theoi Flora (Giant fennel)",
+       "url": "https://www.theoi.com/Flora1.html"
+      }
+     ],
+     "floriography": {
+      "meaning": "Fennel: Worthy all praise. Strength.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Fine detail, strong backbone.",
+     "note": "Culpeper names Virgo outright for this one."
+    },
+    {
+     "plant": "Aster",
+     "latin": "Callistephus chinensis / Symphyotrichum",
+     "sources": [
+      {
+       "source": "Birth month",
+       "quote": "September: Aster, Morning glory",
+       "citation": "Almanac",
+       "url": "https://www.almanac.com/content/birth-month-flowers-and-their-meanings"
+      },
+      {
+       "source": "Modern lists",
+       "quote": "Virgo: Chrysanthemum, blue morning glory, and aster (Sunset); asters (LoveToKnow)",
+       "citation": "florist lists",
+       "url": "https://www.sunset.com/home-garden/flowers-plants/perfect-flower-for-every-astrology-sign/"
+      }
+     ],
+     "floriography": {
+      "meaning": "China aster: Variety. Afterthought. Michaelmas daisy: Farewell.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Neat little stars, all in order."
+    },
+    {
+     "plant": "Morning glory",
+     "latin": "Ipomoea purpurea",
+     "sources": [
+      {
+       "source": "Birth month",
+       "quote": "September",
+       "citation": "Almanac",
+       "url": "https://www.almanac.com/content/birth-month-flowers-and-their-meanings"
+      },
+      {
+       "source": "Modern lists",
+       "quote": "Virgo: blue morning glory (Sunset); Cancer secondary (LoveToKnow)",
+       "citation": "florist lists",
+       "url": "https://www.sunset.com/home-garden/flowers-plants/perfect-flower-for-every-astrology-sign/"
+      }
+     ],
+     "floriography": {
+      "meaning": "Morning glory: Affectation. Small bindweed: Humility.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Up early, done by noon, perfect."
+    },
+    {
+     "plant": "Buttercup",
+     "latin": "Ranunculus acris",
+     "sources": [
+      {
+       "source": "Modern lists",
+       "quote": "Virgo: Buttercup (LoveToKnow primary, Almanac, Homes & Gardens)",
+       "citation": "florist lists",
+       "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+      }
+     ],
+     "floriography": {
+      "meaning": "Buttercup: Ingratitude. Childishness.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Simple, bright, and spotless.",
+     "note": "Popular modern pick with no traditional backing."
+    },
+    {
+     "plant": "Valerian",
+     "latin": "Valeriana officinalis",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "This is under the influence of Mercury.",
+       "citation": "Garden Valerian",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      }
+     ],
+     "floriography": {
+      "meaning": "Valerian: An accommodating disposition.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "You calm the room without trying."
+    }
+   ],
+   "cross_tradition": {
+    "apuleius_sign_herb": "Calamint",
+    "hanafuda": "August pampas grass / September chrysanthemum",
+    "chinese_month_flowers": "lunar 7th-8th: hollyhock, osmanthus",
+    "birth_month_flowers": "August gladiolus, poppy; September aster, morning glory",
+    "vedic_rashi_tree": "Kanya: mango (Mangifera indica)"
+   },
+   "pantheon_pairing": "Demeter with wheat and poppy (Mekon, Servius); Persephone with narcissus and pomegranate (Homeric Hymn to Demeter).",
+   "rarity_ladder": [
+    "C - Seed: a single grain and the sprout",
+    "MR - Silver foil: a green ear of wheat",
+    "GR - Gold foil: the ripe bearded ear, gold on gold",
+    "UR - Pearl: a sheaf bound with a corn-dolly knot",
+    "SR - Gold on cream: the Spica star chart (Virgo holding the ear) gold-stamped"
+   ]
+  },
+  {
+   "sign": "libra",
+   "dates": "Sep 23 - Oct 22",
+   "ruler": "Venus",
+   "primary": {
+    "plant": "Apple (blossom and fruit)",
+    "latin": "Malus domestica",
+    "sources": [
+     {
+      "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+      "quote": "The Tree belongs to Venus, and so doth the Apple tree.",
+      "citation": "The Pear Tree",
+      "url": "https://www.gutenberg.org/ebooks/49513"
+     },
+     {
+      "source": "Lilly, Christian Astrology (1647), Book I, planet chapters",
+      "quote": "... Sweet Apples, the white Rose, the Fig ...",
+      "citation": "Of Venus",
+      "url": "https://archive.org/details/ca-william-lilly"
+     },
+     {
+      "source": "Greek myth",
+      "quote": "Paris awards the golden apple to Aphrodite (the Judgment of Paris, with Hera and Athena)",
+      "citation": "Theoi Flora (Apple)",
+      "url": "https://www.theoi.com/Flora1.html"
+     },
+     {
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "quote": "Apple (Blossom): Preference. Fame speaks him great and good.",
+      "citation": "Language of Flowers",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     }
+    ],
+    "floriography": {
+     "meaning": "Apple blossom: Preference. Apple: Temptation.",
+     "source": "Kate Greenaway, Language of Flowers (1884)",
+     "url": "https://www.gutenberg.org/ebooks/31591"
+    },
+    "align_line": "You weigh every choice, then pick the sweetest one.",
+    "note": "Pick reason: Libra's ruler is Venus and the apple is a Venus tree (Culpeper, Lilly). The Judgment of Paris is a story about weighing a choice, and Athena, Libra's Pantheon card, is one of the three goddesses. \"Preference\" is the flower meaning, and Libra season is apple harvest. Blossom-to-fruit gives a natural rarity ladder."
+   },
+   "alternates": [
+    {
+     "plant": "Rose",
+     "latin": "Rosa",
+     "sources": [
+      {
+       "source": "Modern lists",
+       "quote": "Libra: Rose, Dahlia, Peony (Almanac); Rose (Homes & Gardens); Rose and narcissus (Sunset)",
+       "citation": "florist lists",
+       "url": "https://www.almanac.com/best-flowers-your-zodiac-sign"
+      }
+     ],
+     "floriography": {
+      "meaning": "Rose: Love.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Balanced, beautiful, and a little bit sharp.",
+     "note": "Avoid if Taurus takes the rose."
+    },
+    {
+     "plant": "Sea holly (eryngo)",
+     "latin": "Eryngium maritimum",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "The plant is venereal ... and under the celestial Balance.",
+       "citation": "Eringo, or Sea-holly",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      }
+     ],
+     "floriography": {
+      "meaning": "No Greenaway entry.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Silver-blue, symmetrical, and harder than it looks.",
+     "note": "Culpeper's one clear Libra flower, and a striking symmetrical, metallic plant for a silver or pearl foil."
+    },
+    {
+     "plant": "Bluebell",
+     "latin": "Hyacinthoides non-scripta / Campanula",
+     "sources": [
+      {
+       "source": "Modern lists",
+       "quote": "Libra primary: Bluebells (LoveToKnow)",
+       "citation": "LoveToKnow",
+       "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+      }
+     ],
+     "floriography": {
+      "meaning": "Bluebell: Constancy.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Steady, gentle, and always in tune."
+    },
+    {
+     "plant": "Mugwort",
+     "latin": "Artemisia vulgaris",
+     "sources": [
+      {
+       "source": "Apuleius via Agrippa",
+       "quote": "to Libra Mug-wort",
+       "citation": "Book I ch. 32",
+       "url": "http://www.esotericarchives.com/agrippa/op1.htm"
+      },
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "remedies the diseases of the parts that are under her signs, Taurus and Libra",
+       "citation": "Mugwort",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      }
+     ],
+     "floriography": {
+      "meaning": "Mugwort: Happiness.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "You keep the peace and the dreams."
+    },
+    {
+     "plant": "Chrysanthemum / cosmos",
+     "latin": "Chrysanthemum morifolium; Cosmos bipinnatus",
+     "sources": [
+      {
+       "source": "Hanafuda",
+       "quote": "September suit = chrysanthemum, with the sake cup",
+       "citation": "Hanafuda",
+       "url": "https://en.wikipedia.org/wiki/Hanafuda"
+      },
+      {
+       "source": "Birth month",
+       "quote": "October: Marigold, Cosmos",
+       "citation": "Almanac",
+       "url": "https://www.almanac.com/content/birth-month-flowers-and-their-meanings"
+      }
+     ],
+     "floriography": {
+      "meaning": "White chrysanthemum: Truth.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Every petal in its place."
+    }
+   ],
+   "cross_tradition": {
+    "apuleius_sign_herb": "Mugwort",
+    "hanafuda": "September chrysanthemum / October maple",
+    "chinese_month_flowers": "lunar 8th-9th: osmanthus, chrysanthemum",
+    "birth_month_flowers": "September aster, morning glory; October marigold, cosmos",
+    "vedic_rashi_tree": "Tula: bakula (Mimusops elengi)"
+   },
+   "pantheon_pairing": "Athena (and Aphrodite, Hera) through the golden apple; Athena's olive as a sister card. Hephaestus (also Libra): no flower myth.",
+   "rarity_ladder": [
+    "C - Seed: the cut apple showing its five-point star of seeds",
+    "MR - Silver foil: a blossom spray (pink and white)",
+    "GR - Gold foil: the golden apple of discord",
+    "UR - Pearl: the full branch with blossom on one side and fruit on the other (the balance)",
+    "SR - Gold on cream: the Judgment of Paris scene, or a pressed blossom specimen"
+   ]
+  },
+  {
+   "sign": "scorpio",
+   "dates": "Oct 23 - Nov 21",
+   "ruler": "Mars (traditional), Pluto (modern)",
+   "primary": {
+    "plant": "Anemone (red, black-hearted poppy anemone)",
+    "latin": "Anemone coronaria",
+    "sources": [
+     {
+      "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+      "quote": "It is under the dominion of Mars, being supposed to be a kind of Crow-foot.",
+      "citation": "Anemone",
+      "url": "https://www.gutenberg.org/ebooks/49513"
+     },
+     {
+      "source": "Greek myth",
+      "quote": "Aphrodite made the red anemone from the blood of Adonis (Ovid, Met. X), and Adonis spent part of each year in the underworld with Persephone (Apollodorus 3.14.4)",
+      "citation": "Theoi Flora (Anemone)",
+      "url": "https://www.theoi.com/Flora1.html"
+     },
+     {
+      "source": "Modern lists",
+      "quote": "Scorpio secondaries include anemones (LoveToKnow); geranium is the usual primary",
+      "citation": "LoveToKnow",
+      "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+     }
+    ],
+    "floriography": {
+     "meaning": "Garden anemone: Forsaken. Zephyr flower: Sickness. Expectation.",
+     "source": "Kate Greenaway, Language of Flowers (1884)",
+     "url": "https://www.gutenberg.org/ebooks/31591"
+    },
+    "align_line": "Blood-red outside, a dark heart inside, and back every spring.",
+    "note": "Pick reason: a Mars plant (Culpeper), and Mars is Scorpio's traditional ruler. Its myth is death and return, Scorpio's main theme, and it links to the underworld (Hades, Persephone). The red petals and black centre look the part. It is an editorial pick: the textbook herbal Scorpio plant is basil (next)."
+   },
+   "alternates": [
+    {
+     "plant": "Basil",
+     "latin": "Ocimum basilicum",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "it was an herb of Mars, and under the Scorpion, and perhaps therefore called Basilicon",
+       "citation": "Garden Bazil, or Sweet Bazil",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Agrippa, Three Books of Occult Philosophy (1533; J.F. English tr. 1651)",
+       "quote": "We also know by experience that ... Garden-basill under Scorpio; For ... Garden Basill rubbed betwixt two stones, produceth Scorpions.",
+       "citation": "Book I ch. 32",
+       "url": "http://www.esotericarchives.com/agrippa/op1.htm"
+      },
+      {
+       "source": "Literature",
+       "quote": "Boccaccio, Decameron IV.5: Lisabetta keeps her murdered lover's head in a pot of basil (Keats, \"Isabella, or the Pot of Basil\", 1818)",
+       "citation": "well known",
+       "url": "https://en.wikipedia.org/wiki/Isabella,_or_the_Pot_of_Basil"
+      }
+     ],
+     "floriography": {
+      "meaning": "Basil: Hatred. Sweet basil: Good wishes.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Sweet to most, and you keep secrets in the pot.",
+     "note": "Best traditional evidence: Culpeper and Agrippa both name Scorpio. The pot of basil gives the obsessive-love story. Visually modest."
+    },
+    {
+     "plant": "Chrysanthemum",
+     "latin": "Chrysanthemum morifolium",
+     "sources": [
+      {
+       "source": "Birth month",
+       "quote": "November: Chrysanthemum",
+       "citation": "Almanac",
+       "url": "https://www.almanac.com/content/birth-month-flowers-and-their-meanings"
+      },
+      {
+       "source": "Chinese twelve flower months",
+       "quote": "9th lunar month = chrysanthemum (Scorpio falls in lunar months 9-10)",
+       "citation": "Twelve Flower Fairies",
+       "url": "https://en.wikipedia.org/wiki/Twelve_Flower_Fairies"
+      },
+      {
+       "source": "Hanafuda",
+       "quote": "September suit = chrysanthemum",
+       "citation": "Hanafuda",
+       "url": "https://en.wikipedia.org/wiki/Hanafuda"
+      }
+     ],
+     "floriography": {
+      "meaning": "Red chrysanthemum: I love. White: Truth. Yellow: Slighted love.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Layer after layer, and you only show the last one.",
+     "note": "Strongest cross-cultural autumn flower; superb Japanese woodblock art."
+    },
+    {
+     "plant": "Pomegranate",
+     "latin": "Punica granatum",
+     "sources": [
+      {
+       "source": "Greek myth",
+       "quote": "Persephone eats the pomegranate seed in the underworld (Homeric Hymn to Demeter)",
+       "citation": "Theoi Flora (Pomegranate)",
+       "url": "https://www.theoi.com/Flora2.html"
+      },
+      {
+       "source": "Lilly, Christian Astrology (1647), Book I, planet chapters",
+       "quote": "... Bazil, Pomegranets, Pyony ...",
+       "citation": "Of Jupiter",
+       "url": "https://archive.org/details/ca-william-lilly"
+      }
+     ],
+     "floriography": {
+      "meaning": "Pomegranate: Foolishness. Pomegranate flower: Mature elegance.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "One taste and you are bound for good.",
+     "note": "The direct Hades cross-set card."
+    },
+    {
+     "plant": "Geranium (red)",
+     "latin": "Pelargonium",
+     "sources": [
+      {
+       "source": "Modern lists",
+       "quote": "Scorpio: Geranium, Gardenia (Almanac); Red geranium (LoveToKnow); Geranium (Homes & Gardens)",
+       "citation": "florist lists",
+       "url": "https://www.homesandgardens.com/gardens/whats-your-zodiac-flower"
+      }
+     ],
+     "floriography": {
+      "meaning": "Dark geranium: Melancholy. Scarlet geranium: given as \"Contorting [Comforting?]. Stupidity.\"",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Bright on the windowsill, steely underneath.",
+     "note": "Today's florist consensus. Little history behind it."
+    },
+    {
+     "plant": "Wormwood",
+     "latin": "Artemisia absinthium",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "Wormwood is an herb of Mars, and if Pontanus say otherwise, he is beside the bridge",
+       "citation": "Wormwood",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      }
+     ],
+     "floriography": {
+      "meaning": "Wormwood: Absence.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Bitter first, then it heals."
+    }
+   ],
+   "cross_tradition": {
+    "apuleius_sign_herb": "Scorpion-grass",
+    "decan_plants": "Scorpio II (man over a scorpion holding a snake, i.e. Ophiuchus): skorpiouron, \"scorpion-tail\" = heliotrope (Sacred Book of Hermes; Piperakis 2017)",
+    "hanafuda": "October maple / November willow",
+    "chinese_month_flowers": "lunar 9th-10th: chrysanthemum, cotton rose (Hibiscus mutabilis)",
+    "birth_month_flowers": "October marigold, cosmos; November chrysanthemum",
+    "vedic_rashi_tree": "Vrischika: khadira / cutch (Acacia catechu)"
+   },
+   "pantheon_pairing": "Hades: pomegranate, asphodel (the underworld meadow, Homer), mint (Minthe, Strabo/Ovid), and the narcissus that lured Persephone.",
+   "rarity_ladder": [
+    "C - Root/tuber: the corm with its first leaves (the underground part)",
+    "MR - Silver foil: the bud, still hanging its head",
+    "GR - Gold foil: the open bloom, black centre printed in deep black under gold",
+    "UR - Pearl: the wind-blown seed head (\"windflower\")",
+    "SR - Gold on cream: the Adonis myth scene (Aphrodite and the dying hunter)"
+   ]
+  },
+  {
+   "sign": "sagittarius",
+   "dates": "Nov 22 - Dec 21",
+   "ruler": "Jupiter",
+   "primary": {
+    "plant": "Carnation (clove pink, Dianthus)",
+    "latin": "Dianthus caryophyllus",
+    "sources": [
+     {
+      "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+      "quote": "They are gallant, fine, temperate flowers, of the nature and under the dominion of Jupiter",
+      "citation": "Clove Gilliflowers",
+      "url": "https://www.gutenberg.org/ebooks/49513"
+     },
+     {
+      "source": "Lilly, Christian Astrology (1647), Book I, planet chapters",
+      "quote": "Cloves and Clove-Gilly-flowers, Mace, Nutmeg ...",
+      "citation": "Of Jupiter, Hearbs",
+      "url": "https://archive.org/details/ca-william-lilly"
+     },
+     {
+      "source": "Etymology",
+      "quote": "Dianthus = Greek dios anthos, \"the flower of Zeus/the god\" (name taken from Theophrastus by Linnaeus)",
+      "citation": "standard botanical etymology",
+      "url": "https://en.wikipedia.org/wiki/Dianthus"
+     },
+     {
+      "source": "Modern lists",
+      "quote": "Sagittarius: Carnation (LoveToKnow primary, Almanac, Homes & Gardens)",
+      "citation": "florist lists",
+      "url": "https://www.almanac.com/best-flowers-your-zodiac-sign"
+     }
+    ],
+    "floriography": {
+     "meaning": "Pink carnation: Woman's love. Deep red: Alas! for my poor heart. Pink: Boldness.",
+     "source": "Kate Greenaway, Language of Flowers (1884)",
+     "url": "https://www.gutenberg.org/ebooks/31591"
+    },
+    "align_line": "Fringed, fearless, and the life of the party.",
+    "note": "Pick reason: the cleanest match in the whole set. The early herbals put it under Jupiter, today's lists name it for Sagittarius, and the genus name means \"Zeus's flower\", which pairs with Zeus, Sagittarius's Pantheon card."
+   },
+   "alternates": [
+    {
+     "plant": "Oak",
+     "latin": "Quercus robur",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "Jupiter owns the tree.",
+       "citation": "The Oak",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Agrippa, Three Books of Occult Philosophy (1533; J.F. English tr. 1651)",
+       "quote": "those which are called lucky trees, as the Oke",
+       "citation": "Book I ch. 26, Jovial things",
+       "url": "http://www.esotericarchives.com/agrippa/op1.htm"
+      },
+      {
+       "source": "Lilly, Christian Astrology (1647), Book I, planet chapters",
+       "quote": "the Oake",
+       "citation": "Of Jupiter, Trees",
+       "url": "https://archive.org/details/ca-william-lilly"
+      }
+     ],
+     "floriography": {
+      "meaning": "Oak leaves: Bravery. Oak tree: Hospitality.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Big-hearted, wide-armed, here for the long trip.",
+     "note": "Zeus's oracle oak at Dodona."
+    },
+    {
+     "plant": "Dandelion",
+     "latin": "Taraxacum officinale",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "It is under the dominion of Jupiter.",
+       "citation": "Dandelion, vulgarly called Piss-a-beds",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Modern lists",
+       "quote": "Sagittarius secondary: Dandelions",
+       "citation": "LoveToKnow",
+       "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+      }
+     ],
+     "floriography": {
+      "meaning": "Dandelion: Rustic oracle.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Make a wish, then follow the seeds wherever they go.",
+     "note": "The seed clock gives the best travel image of any plant here."
+    },
+    {
+     "plant": "Sage",
+     "latin": "Salvia officinalis",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "Jupiter claims this",
+       "citation": "Sage",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      }
+     ],
+     "floriography": {
+      "meaning": "Sage: Domestic virtue. Garden sage: Esteem.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "You give advice like a philosopher on a road trip."
+    },
+    {
+     "plant": "Holly",
+     "latin": "Ilex aquifolium",
+     "sources": [
+      {
+       "source": "Birth month",
+       "quote": "December: Holly, Narcissus",
+       "citation": "Almanac",
+       "url": "https://www.almanac.com/content/birth-month-flowers-and-their-meanings"
+      },
+      {
+       "source": "Modern lists",
+       "quote": "Scorpio secondary: Holly (LoveToKnow)",
+       "citation": "LoveToKnow",
+       "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+      },
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "The tree is Saturnine.",
+       "citation": "Holly",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      }
+     ],
+     "floriography": {
+      "meaning": "Holly: Foresight.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Bright in the cold, and you bring the party."
+    },
+    {
+     "plant": "Narcissus (paperwhite)",
+     "latin": "Narcissus papyraceus",
+     "sources": [
+      {
+       "source": "Birth month",
+       "quote": "December: Holly, Narcissus (paperwhite)",
+       "citation": "Almanac",
+       "url": "https://www.almanac.com/content/birth-month-flowers-and-their-meanings"
+      }
+     ],
+     "floriography": {
+      "meaning": "Narcissus: Egotism.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "You bloom in winter and think that is normal."
+    }
+   ],
+   "cross_tradition": {
+    "apuleius_sign_herb": "Pimpernel",
+    "hanafuda": "November willow (with Ono no Michikaze) / December paulownia (with the phoenix)",
+    "chinese_month_flowers": "lunar 10th-11th: cotton rose, camellia",
+    "birth_month_flowers": "November chrysanthemum; December holly, narcissus",
+    "vedic_rashi_tree": "Dhanu: peepal (Ficus religiosa); the list writes the Sanskrit name as \"Asoka\" (sic)"
+   },
+   "pantheon_pairing": "Zeus: Dianthus (\"Zeus's flower\") and the Dodona oak.",
+   "rarity_ladder": [
+    "C - Seed: a slender bud",
+    "MR - Silver foil: the fringed petals, the serrated edges as fine foil lines",
+    "GR - Gold foil: a full double carnation",
+    "UR - Pearl: a buttonhole carnation with ribbon",
+    "SR - Gold on cream: oak leaf and acorn crest (the Zeus emblem) framing the carnation"
+   ]
+  },
+  {
+   "sign": "capricorn",
+   "dates": "Dec 22 - Jan 19",
+   "ruler": "Saturn",
+   "primary": {
+    "plant": "Pansy / heartsease",
+    "latin": "Viola tricolor; Viola x wittrockiana",
+    "sources": [
+     {
+      "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+      "quote": "The herb is really saturnine, something cold, viscous, and slimy.",
+      "citation": "Heart's-ease",
+      "url": "https://www.gutenberg.org/ebooks/49513"
+     },
+     {
+      "source": "Modern lists",
+      "quote": "Capricorn: Pansy (LoveToKnow primary, with heartsease and ivy as secondaries; Almanac; Homes & Gardens)",
+      "citation": "florist lists",
+      "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+     },
+     {
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "quote": "Pansy: Thoughts.",
+      "citation": "Language of Flowers",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     }
+    ],
+    "floriography": {
+     "meaning": "Pansy: Thoughts. (French pensée)",
+     "source": "Kate Greenaway, Language of Flowers (1884)",
+     "url": "https://www.gutenberg.org/ebooks/31591"
+    },
+    "align_line": "Serious face, soft heart, you think it through.",
+    "note": "Pick reason: Culpeper puts heartsease under Saturn, Capricorn's ruler, and today's lists agree. The pansy face suits the sign's thoughtfulness. It is hardy and blooms through the cold."
+   },
+   "alternates": [
+    {
+     "plant": "Pine",
+     "latin": "Pinus",
+     "sources": [
+      {
+       "source": "Hanafuda",
+       "quote": "January suit = pine, with the crane and the sun",
+       "citation": "Hanafuda",
+       "url": "https://en.wikipedia.org/wiki/Hanafuda"
+      },
+      {
+       "source": "Lilly, Christian Astrology (1647), Book I, planet chapters",
+       "quote": "... Yew-tree, Cypresse-tree, Hemp, Pine-tree",
+       "citation": "Of Saturn",
+       "url": "https://archive.org/details/ca-william-lilly"
+      }
+     ],
+     "floriography": {
+      "meaning": "Pine: Pity. Spruce pine: Hope in adversity.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Evergreen. You outlast every season.",
+     "note": "The January hanafuda card is the most famous plant card in the world."
+    },
+    {
+     "plant": "Ivy",
+     "latin": "Hedera helix",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "It is under the dominion of Saturn.",
+       "citation": "Ivy",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Modern lists",
+       "quote": "Capricorn secondary: Ivy",
+       "citation": "LoveToKnow",
+       "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+      }
+     ],
+     "floriography": {
+      "meaning": "Ivy: Fidelity. Marriage.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "You climb slowly and you never let go."
+    },
+    {
+     "plant": "Christmas rose (black hellebore)",
+     "latin": "Helleborus niger",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "It is an herb of Saturn, and therefore no marvel if it has some sullen conditions with it",
+       "citation": "Black Hellebore",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Lilly, Christian Astrology (1647), Book I, planet chapters",
+       "quote": "Hellebor the white and black",
+       "citation": "Of Saturn",
+       "url": "https://archive.org/details/ca-william-lilly"
+      },
+      {
+       "source": "Agrippa, Three Books of Occult Philosophy (1533; J.F. English tr. 1651)",
+       "quote": "Daffodill, Dragon-wort, Rue, Cummin, Hellebor",
+       "citation": "Book I ch. 25, Saturnine things",
+       "url": "http://www.esotericarchives.com/agrippa/op1.htm"
+      }
+     ],
+     "floriography": {
+      "meaning": "Hellebore: Scandal. Calumny. Christmas rose: Tranquillize my anxiety.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "You bloom in the dead of winter, on schedule.",
+     "note": "Blooms right on Capricorn's birthday season, with three traditional sources."
+    },
+    {
+     "plant": "Snowdrop",
+     "latin": "Galanthus nivalis",
+     "sources": [
+      {
+       "source": "Birth month",
+       "quote": "January: Carnation, Snowdrop",
+       "citation": "Almanac",
+       "url": "https://www.almanac.com/content/birth-month-flowers-and-their-meanings"
+      }
+     ],
+     "floriography": {
+      "meaning": "Snowdrop: Hope.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "First up through the frost, no fuss."
+    },
+    {
+     "plant": "Comfrey",
+     "latin": "Symphytum officinale",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "This is an herb of Saturn, and I suppose under the sign Capricorn, cold, dry, and earthy in quality.",
+       "citation": "Comfrey",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      }
+     ],
+     "floriography": {
+      "meaning": "No Greenaway entry.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Knits broken things back together.",
+     "note": "Culpeper's explicit Capricorn herb. Weak art."
+    }
+   ],
+   "cross_tradition": {
+    "apuleius_sign_herb": "Dock",
+    "decan_plants": "Capricorn faces: none with plants in Agrippa II.37",
+    "hanafuda": "December paulownia / January pine",
+    "chinese_month_flowers": "lunar 11th-12th: camellia, narcissus (daffodil)",
+    "birth_month_flowers": "December holly, narcissus; January carnation, snowdrop",
+    "vedic_rashi_tree": "Makara: shisham/simsupa (Dalbergia sissoo)"
+   },
+   "pantheon_pairing": "Kronos/Saturn: the sickle and the harvest; the evergreen pine (Pitys fled Pan and became a pine). Ops: wheat and the Saturnalia greens.",
+   "rarity_ladder": [
+    "C - Seed: the wild heartsease (small tricolour) as a plain woodcut",
+    "MR - Silver foil: the pansy face, line only",
+    "GR - Gold foil: a frosted pansy with ice crystals",
+    "UR - Pearl: a pansy under snow",
+    "SR - Gold on cream: a pressed pansy, the classic Victorian album flower, in a herbarium frame"
+   ]
+  },
+  {
+   "sign": "aquarius",
+   "dates": "Jan 20 - Feb 18",
+   "ruler": "Saturn (traditional), Uranus (modern)",
+   "primary": {
+    "plant": "Orchid",
+    "latin": "Orchidaceae (e.g. Cattleya, Paphiopedilum; native Orchis)",
+    "sources": [
+     {
+      "source": "Modern lists",
+      "quote": "Aquarius: Orchid (LoveToKnow primary, Almanac with tiger lily, Homes & Gardens)",
+      "citation": "florist lists",
+      "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+     },
+     {
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "quote": "Orchis: A belle.",
+      "citation": "Language of Flowers",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     {
+      "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+      "quote": "They are hot and moist in operation, under the dominion of Dame Venus",
+      "citation": "Orchis (no Saturn link: a modern pick)",
+      "url": "https://www.gutenberg.org/ebooks/49513"
+     },
+     {
+      "source": "Sacred Book of Hermes (decans)",
+      "quote": "orchis set with adamant for the Seth decan (Gemini I); adamant is the stone of Kronos/Saturn, Aquarius's traditional ruler",
+      "citation": "Piperakis, GRBS 57 (2017) 141-142",
+      "url": "https://grbs.library.duke.edu/index.php/grbs/article/download/15727/6977/18691"
+     }
+    ],
+    "floriography": {
+     "meaning": "Orchis: A belle.",
+     "source": "Kate Greenaway, Language of Flowers (1884)",
+     "url": "https://www.gutenberg.org/ebooks/31591"
+    },
+    "align_line": "Strange, rare, and on your own wavelength.",
+    "note": "Pick reason: today's lists agree, and the orchid stands for the odd and the original. Its Victorian history (orchid hunters, \"orchidelirium\") matches the inventor-and-oddball image of Aquarius. The traditional link is weak and the decan link is indirect; we say so plainly. Lithographs to use: Bateman 1837-43, Warner, Sander's Reichenbachia."
+   },
+   "alternates": [
+    {
+     "plant": "Plum blossom",
+     "latin": "Prunus mume",
+     "sources": [
+      {
+       "source": "Hanafuda",
+       "quote": "February suit = plum blossom, with the bush warbler",
+       "citation": "Hanafuda",
+       "url": "https://en.wikipedia.org/wiki/Hanafuda"
+      },
+      {
+       "source": "Chinese twelve flower months",
+       "quote": "1st lunar month = plum blossom (falls Jan 21-Feb 20, i.e. Aquarius season)",
+       "citation": "Twelve Flower Fairies",
+       "url": "https://en.wikipedia.org/wiki/Twelve_Flower_Fairies"
+      }
+     ],
+     "floriography": {
+      "meaning": "Plum tree: Fidelity. Wild plum: Independence.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "You bloom in the snow because you felt like it.",
+     "note": "The best fit by season, and two traditions agree. Great woodblock and ink-painting art."
+    },
+    {
+     "plant": "Snowdrop",
+     "latin": "Galanthus nivalis",
+     "sources": [
+      {
+       "source": "Birth month",
+       "quote": "January: Snowdrop",
+       "citation": "Almanac",
+       "url": "https://www.almanac.com/content/birth-month-flowers-and-their-meanings"
+      }
+     ],
+     "floriography": {
+      "meaning": "Snowdrop: Hope.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "First one out, and you were right."
+    },
+    {
+     "plant": "Solomon's seal",
+     "latin": "Polygonatum multiflorum",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "Saturn owns the plant, for he loves his bones well.",
+       "citation": "Solomon's Seal",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Modern lists",
+       "quote": "Aquarius secondary: Solomon's seal",
+       "citation": "LoveToKnow",
+       "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+      }
+     ],
+     "floriography": {
+      "meaning": "No Greenaway entry.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Quiet bells in a neat row, all your own."
+    },
+    {
+     "plant": "Passionflower",
+     "latin": "Passiflora caerulea",
+     "sources": [
+      {
+       "source": "Modern lists",
+       "quote": "Leo secondary: Passion flowers (LoveToKnow); usual in the brief's Aquarius list",
+       "citation": "LoveToKnow",
+       "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+      }
+     ],
+     "floriography": {
+      "meaning": "Passion flower: Religious superstition.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "A flower that looks like a machine. Very you."
+    },
+    {
+     "plant": "Bird of paradise",
+     "latin": "Strelitzia reginae",
+     "sources": [
+      {
+       "source": "Modern lists",
+       "quote": "Aquarius secondary (LoveToKnow); Sagittarius (Almanac)",
+       "citation": "florist lists",
+       "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+      }
+     ],
+     "floriography": {
+      "meaning": "No Victorian entry.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Built differently and proud of it."
+    }
+   ],
+   "cross_tradition": {
+    "apuleius_sign_herb": "Dragon-wort",
+    "hanafuda": "January pine / February plum blossom",
+    "chinese_month_flowers": "lunar 12th-1st: narcissus, plum blossom",
+    "birth_month_flowers": "January carnation, snowdrop; February violet, primrose (iris)",
+    "vedic_rashi_tree": "Kumbha: shami (Prosopis cineraria)"
+   },
+   "pantheon_pairing": "Hera: the lily, said to come from Hera's spilled milk (Geoponica 11.19), and the pomegranate in her hand at Argos (Pausanias 2.17.4). The orchid has no Greek myth, so a Hera's lily variant card could bridge the two sets.",
+   "rarity_ladder": [
+    "C - Seed: orchid \"dust\" seed and a protocorm (microscope-plate style)",
+    "MR - Silver foil: the aerial roots and pseudobulb",
+    "GR - Gold foil: a single slipper orchid in strict symmetry",
+    "UR - Pearl: an epiphyte spray on a branch (Victorian lithograph colour)",
+    "SR - Gold on cream: an orchid hunter's shipping label / Wardian case"
+   ]
+  },
+  {
+   "sign": "pisces",
+   "dates": "Feb 19 - Mar 20",
+   "ruler": "Jupiter (traditional), Neptune (modern)",
+   "primary": {
+    "plant": "Lotus",
+    "latin": "Nelumbo nucifera",
+    "sources": [
+     {
+      "source": "Modern lists",
+      "quote": "Pisces: Water Lily, Lotus (Almanac); water lilies (LoveToKnow, Homes & Gardens)",
+      "citation": "florist lists",
+      "url": "https://www.almanac.com/best-flowers-your-zodiac-sign"
+     },
+     {
+      "source": "Agrippa, Three Books of Occult Philosophy (1533; J.F. English tr. 1651)",
+      "quote": "The Lote-tree also is Solary, as is manifest by the figure of the fruit & leaves.",
+      "citation": "Book I ch. 23",
+      "url": "http://www.esotericarchives.com/agrippa/op1.htm"
+     },
+     {
+      "source": "Greek myth",
+      "quote": "The Lotus-Eaters, whose fruit made men forget home (Homer, Od. IX); Lotis becomes a lotus (Ovid)",
+      "citation": "Theoi Flora (Lotus)",
+      "url": "https://www.theoi.com/Flora2.html"
+     },
+     {
+      "source": "Chinese twelve flower months",
+      "quote": "6th lunar month = lotus",
+      "citation": "Twelve Flower Fairies",
+      "url": "https://en.wikipedia.org/wiki/Twelve_Flower_Fairies"
+     }
+    ],
+    "floriography": {
+     "meaning": "Lotus: Eloquence. Lotus flower: Estranged love. Lotus leaf: Recantation.",
+     "source": "Kate Greenaway, Language of Flowers (1884)",
+     "url": "https://www.gutenberg.org/ebooks/31591"
+    },
+    "align_line": "You rise out of deep water and still come up clean.",
+    "note": "Pick reason: the main mystical water flower across cultures (Egypt, India, China). The Lotus-Eaters story gives Pisces's dreamy, drifting side, and it ties to Poseidon's Odyssey. Today's lists pair it with the water lily, and the water lily is used for Cancer here. Draw the two very differently: the lotus stands up out of the water on stalks, with a seed pod like a shower head."
+   },
+   "alternates": [
+    {
+     "plant": "Water lily",
+     "latin": "Nymphaea",
+     "sources": [
+      {
+       "source": "Modern lists",
+       "quote": "Pisces primary: Water lily (LoveToKnow, Almanac, Homes & Gardens)",
+       "citation": "florist lists",
+       "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+      }
+     ],
+     "floriography": {
+      "meaning": "Water lily: Purity of heart.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "You float, and you feel everything.",
+     "note": "Use here if Cancer takes the white rose."
+    },
+    {
+     "plant": "Poppy",
+     "latin": "Papaver somniferum",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "The herb is Lunar",
+       "citation": "Poppy",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Lilly, Christian Astrology (1647), Book I, planet chapters",
+       "quote": "... Mandrake, Poppy ...",
+       "citation": "Of the Moon and of Saturn",
+       "url": "https://archive.org/details/ca-william-lilly"
+      },
+      {
+       "source": "Modern lists",
+       "quote": "Pisces secondary: Poppies",
+       "citation": "LoveToKnow",
+       "url": "https://www.lovetoknow.com/life/astrology/zodiac-sign-flowers"
+      }
+     ],
+     "floriography": {
+      "meaning": "White poppy: Sleep. My bane. My antidote.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "Half dreaming, fully feeling."
+    },
+    {
+     "plant": "Seaweed / algae",
+     "latin": "e.g. Dictyota, Delesseria",
+     "sources": [
+      {
+       "source": "Art",
+       "quote": "Anna Atkins, Photographs of British Algae: Cyanotype Impressions (1843-53), the first photographically illustrated book",
+       "citation": "Public Domain Review",
+       "url": "https://publicdomainreview.org/collection/cyanotypes-of-british-algae-by-anna-atkins-1843/"
+      }
+     ],
+     "floriography": {
+      "meaning": "Greenaway: Moss: Maternal love (no seaweed entry).",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "No roots, all flow.",
+     "note": "A ready-made blue rarity tier (Atkins cyanotypes) and a Poseidon link."
+    },
+    {
+     "plant": "Willow",
+     "latin": "Salix",
+     "sources": [
+      {
+       "source": "Culpeper, The Complete Herbal (1652; Gutenberg ed. of the 19th-c. Kelly text)",
+       "quote": "The Moon owns it.",
+       "citation": "The Willow Tree",
+       "url": "https://www.gutenberg.org/ebooks/49513"
+      },
+      {
+       "source": "Hanafuda",
+       "quote": "November suit = willow in rain",
+       "citation": "Hanafuda",
+       "url": "https://en.wikipedia.org/wiki/Hanafuda"
+      }
+     ],
+     "floriography": {
+      "meaning": "Weeping willow: Mourning. Water willow: Freedom.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "You bend with every feeling and never break."
+    },
+    {
+     "plant": "Narcissus",
+     "latin": "Narcissus poeticus",
+     "sources": [
+      {
+       "source": "Greek myth",
+       "quote": "Narkissos pines for his reflection in the water and becomes the flower (Ovid, Met. III)",
+       "citation": "Theoi Flora (Narcissus)",
+       "url": "https://www.theoi.com/Flora2.html"
+      },
+      {
+       "source": "Chinese twelve flower months",
+       "quote": "12th lunar month = narcissus (shuixian, \"water immortal\")",
+       "citation": "Twelve Flower Fairies",
+       "url": "https://en.wikipedia.org/wiki/Twelve_Flower_Fairies"
+      }
+     ],
+     "floriography": {
+      "meaning": "Narcissus: Egotism.",
+      "source": "Kate Greenaway, Language of Flowers (1884)",
+      "url": "https://www.gutenberg.org/ebooks/31591"
+     },
+     "align_line": "You see yourself in every pool.",
+     "note": "Its Chinese name means \"water immortal\". Note the poor Victorian meaning."
+    }
+   ],
+   "cross_tradition": {
+    "apuleius_sign_herb": "Hart-wort",
+    "decan_plants": "Pisces II (Harpocrates): libanotis (rosemary/frankincense); Pisces III (Agathodaimon serpent): jacinth with anthemis = chamomile (Sacred Book of Hermes; Piperakis 2017). Agrippa II.37 Pisces III: \"a beautiful maide, whose head is adorned with flowers\".",
+    "hanafuda": "February plum blossom / March cherry blossom",
+    "chinese_month_flowers": "lunar 1st-2nd: plum, apricot",
+    "birth_month_flowers": "February violet, primrose; March daffodil",
+    "vedic_rashi_tree": "Meena: banyan (Ficus benghalensis)"
+   },
+   "pantheon_pairing": "Poseidon: the Isthmian Games pine wreath, the sea and its weed, and the Odyssey Lotus-Eaters. Thetis (also Pisces): a shape-shifting sea nymph, so seaweed or algae fits.",
+   "rarity_ladder": [
+    "C - Seed: the lotus seed pod (a pattern of holes)",
+    "MR - Silver foil: the leaf, with water beading on it",
+    "GR - Gold foil: the open flower on its stalk above the water",
+    "UR - Pearl: a reflection card, the flower and its upside-down twin (two fish)",
+    "SR - Gold on cream: an ancient lotus capital or sacred motif, or a cyanotype (Atkins) seaweed card"
+   ]
+  }
+ ]
+}

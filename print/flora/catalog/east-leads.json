@@ -1,0 +1,72 @@
+[
+ {
+  "lead": "Seitei kachō gafu (Watanabe Seitei, 1890-91), 82 colour woodblock pages",
+  "page_url": "https://www.metmuseum.org/art/collection/search/78817",
+  "licence": "Met Open Access PD",
+  "notes": "bird-and-flower book; pages not yet screened"
+ },
+ {
+  "lead": "Bairei hyakuchō gafu (Kōno Bairei, 1881-84), 85 pages",
+  "page_url": "https://www.metmuseum.org/art/collection/search/57539",
+  "licence": "Met Open Access PD",
+  "notes": "mainly birds with plants"
+ },
+ {
+  "lead": "Meika gafu (1814), 77 pages",
+  "page_url": "https://www.metmuseum.org/art/collection/search/78683",
+  "licence": "Met Open Access PD"
+ },
+ {
+  "lead": "Jakuchū gajō (woodblock album, c.1900), 50 images",
+  "page_url": "https://www.metmuseum.org/art/collection/search/78643",
+  "licence": "Met Open Access PD"
+ },
+ {
+  "lead": "Mustard Seed Garden Manual, Japanese reprint 1763, 166 images incl. flower/orchid/bamboo volumes",
+  "page_url": "https://www.metmuseum.org/art/collection/search/78648",
+  "licence": "Met Open Access PD"
+ },
+ {
+  "lead": "Mustard Seed Garden Manual, 3rd Chinese ed. part 2 (c.1800), 219 images",
+  "page_url": "https://www.metmuseum.org/art/collection/search/78649",
+  "licence": "Met Open Access PD"
+ },
+ {
+  "lead": "Shikunshi (Four Worthies: plum, bamboo, orchid, chrysanthemum), Nakabayashi Chikutō 1853, 38 images",
+  "page_url": "https://www.metmuseum.org/art/collection/search/78589",
+  "licence": "Met Open Access PD",
+  "notes": "ink line - foil candidates"
+ },
+ {
+  "lead": "Met katagami stencils: ~60 more 'Stencil' objects (ids 69142-70708) with floral motifs",
+  "page_url": "https://www.metmuseum.org/art/collection/search/69336",
+  "licence": "Met Open Access PD"
+ },
+ {
+  "lead": "Cleveland Momoyogusa 1909 original Sekka drawings (155073-155095) and remaining 1910 plates",
+  "page_url": "https://www.clevelandart.org/art/1983.142",
+  "licence": "Cleveland CC0",
+  "notes": "ids from openaccess-api q=Momoyogusa"
+ },
+ {
+  "lead": "Rijksmuseum Koson prints dated 1925-1936 (peony with butterfly RP-P-1999-384, chrysanthemums & water RP-P-2005-480, begonia RP-P-1999-475, irises RP-P-1999-553)",
+  "page_url": "https://commons.wikimedia.org/wiki/Category:Prints_by_Ohara_Koson_in_the_Rijksmuseum_Amsterdam",
+  "licence": "CC0 (Rijksmuseum)",
+  "notes": "EXCLUDED: publication may be after 1930 (US risk)"
+ },
+ {
+  "lead": "Yokohama Nursery 1909-10 catalogue p.46 Magnolia plate (download failed - archive.org truncated)",
+  "page_url": "https://archive.org/details/descriptivecatal1909yoko/page/n46/mode/1up",
+  "licence": "BHL: public domain"
+ },
+ {
+  "lead": "Yokohama Nursery 'Japanese lily bulbs' 1915 (NAL)",
+  "page_url": "https://archive.org/details/CAT31333475",
+  "licence": "NAL: believed not in copyright"
+ },
+ {
+  "lead": "AIC Hokusai Shashin gafu and Isoda Koryusai/Hiroshige further bird-and-flower prints (aic_cands.json in scripts-east)",
+  "page_url": "https://www.artic.edu",
+  "licence": "AIC CC0"
+ }
+]

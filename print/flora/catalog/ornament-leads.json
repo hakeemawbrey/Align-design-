@@ -1,0 +1,77 @@
+[
+ {
+  "series": "Grasset, La Plante et ses applications ornementales — remaining plates (buttercup, wild rose, chrysanthemum, jonquil, periwinkle, wisteria, chestnut, cyclamen, arrowhead, Solomon's seal plant studies) — PD-marked rescan needed",
+  "page_url": "https://archive.org/details/planteetsesappl00Gras",
+  "notes": "Smithsonian copy is partial; Commons INHA uploads (Category:La plante et ses applications ornementales) carry an uploader CC BY-SA 4.0 tag. NYPL Digital Collections also holds this title (public domain) — not checked (Commons API rate-limited)."
+ },
+ {
+  "series": "Commons: Category:La plante et ses applications ornementales (INHA uploads, 70+ plates)",
+  "page_url": "https://commons.wikimedia.org/wiki/Category:La_plante_et_ses_applications_ornementales",
+  "notes": "Licence on file pages: CC BY-SA 4.0 (scan of PD work)."
+ },
+ {
+  "series": "Verneuil, Étude de la plante (1903) — ~120 further plates (borders, stencils, wallpapers, lace, ceramics, jewellery, e.g. n56 Bordures, n58, n72, n230, n260 frame, n290 border)",
+  "page_url": "https://archive.org/details/gri_33125005959479",
+  "notes": "NOT_IN_COPYRIGHT (Getty). Lots of border/frame plates for a frame system."
+ },
+ {
+  "series": "Seder, Die Pflanze in Kunst und Gewerbe vol. 1 (more plates) and vol. 2",
+  "page_url": "https://archive.org/details/diepflanzeinkuns02sede",
+  "notes": "Clark Art Institute scans; no rights statement on IA. Vol.2 thumbnails partly fetched."
+ },
+ {
+  "series": "Walter Crane, A Floral Fantasy in an Old English Garden (1899) — ~40 flower-figure plates not yet identified per plant",
+  "page_url": "https://archive.org/details/floralfantasyino00cranrich",
+  "notes": "No IA rights statement; work PD. Strong second character-tier source."
+ },
+ {
+  "series": "Walter Crane, Flora's Feast (1889/1892)",
+  "page_url": "https://commons.wikimedia.org/wiki/Category:Flora's_feast_:_a_masque_of_flowers_(1902)",
+  "notes": "Only modern reprint scans (1980/2002) found on IA — avoid those; Commons category (1902 printing) not inspected due to rate limiting."
+ },
+ {
+  "series": "Grandville, Les Fleurs animées — 1867 edition (Toronto) both volumes, and Commons 'Rés. 4794' set (Chardon, Dahlia, Soleil, Tabac etc.)",
+  "page_url": "https://archive.org/details/lesfleursanime01gran",
+  "notes": "Alternative scans; 1867 edition has extra plates."
+ },
+ {
+  "series": "Mucha, Documents décoratifs (1902) — Commons category",
+  "page_url": "https://commons.wikimedia.org/wiki/Category:Documents_Decoratifs_(1901)",
+  "notes": "Commons rate-limited during session; Cleveland holds 5 CC0 plates (catalogued)."
+ },
+ {
+  "series": "Mucha, Zodiac (1896) — other impressions/variants (Champenois calendar)",
+  "page_url": "https://www.artic.edu/artworks/111986",
+  "notes": "AIC impression catalogued."
+ },
+ {
+  "series": "Owen Jones, The Grammar of Ornament (1856 and 1868 editions) at The Met (library scans)",
+  "page_url": "https://www.metmuseum.org/art/collection/search/814025",
+  "notes": "Met objects 814025 (1856) and 700091 (1868), plus individual plates 891631/891632; leaf plates (Leaves and Flowers from Nature, pl. XCI–C) not located yet."
+ },
+ {
+  "series": "Kate Greenaway, Language of Flowers (1884) — remaining pages",
+  "page_url": "https://archive.org/details/languageflowers00gree",
+  "notes": "Smithsonian, BHL PD. Small vignettes."
+ },
+ {
+  "series": "Kate Greenaway valentines (Met, ~40 CC0 items, 1874–83)",
+  "page_url": "https://www.metmuseum.org/art/collection/search/765035",
+  "notes": "Many are floral-framed — possible frame sources; not reviewed."
+ },
+ {
+  "series": "Lewis F. Day, Christopher Dresser, F. E. Hulme 'Plant Form', Koloman Moser 'Flächenschmuck' (1902)",
+  "page_url": "https://archive.org/advancedsearch.php",
+  "notes": "Not searched for lack of time. Moser d.1918 OK."
+ },
+ {
+  "series": "US seed catalogue covers pre-1925 (Smithsonian Seed and Nursery Catalogs, LoC)",
+  "page_url": "https://library.si.edu/digital-library/book/seed-and-nursery-catalogs",
+  "notes": "collections.si.edu blocked in this sandbox; archive.org mirrors exist (contributor Smithsonian Libraries, 'seed catalog' collection) — not processed."
+ },
+ {
+  "series": "V&A Morris & Co. wallpapers",
+  "page_url": "https://api.vam.ac.uk/v2/objects/search?q=morris%20wallpaper",
+  "notes": "Not used: V&A terms are NOT CC0."
+ }
+]
