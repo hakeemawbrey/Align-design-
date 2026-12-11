@@ -15,6 +15,20 @@ Published as an artifact: https://claude.ai/artifact/4Xctf3s4vTX99PsaC1mUms
 4. People say "I agree" by liking, sharing and reposting to story, so it gets
    fewer comments. Write statements, not questions.
 
+## What the inspo shows
+
+Two layouts go viral, and the studio makes both:
+
+- **Published card**: rounded thumbnail with a duration badge, bold title,
+  "Month D, YYYY • Published". The image is cropped tight, a little wider than tall.
+- **Description sheet**: full-width photo, then a dark sheet with a drag handle,
+  a heavy title, a close mark, the channel name and a Likes / Views / Ago row.
+
+Across 13 posts in the inspo, the typical one got about 3 comments per 1,000
+likes and far more shares and reposts than comments. The one title that called
+the reader out ("You're not a misunderstood 135-IQ…") got 94 per 1,000. Write
+titles with the reader, not at them. The page shows the table.
+
 ## What the page does
 
 - **Title** with a live checklist from those rules (length, statement, speaks
@@ -23,7 +37,9 @@ Published as an artifact: https://claude.ai/artifact/4Xctf3s4vTX99PsaC1mUms
   Taurus. **Write 8 new with Claude** adds fresh lines on the viewer's Claude account.
 - **Photo**: add your own, drag on the thumbnail to frame it, zoom, and set a
   mood (natural, late night, lamp, faded), darkness and grain.
-- **Card**: dark or light, 4:5 / 1:1 / tight, duration, date or "views · days ago".
-- **Audio ideas** per vibe, to search in Instagram's audio picker.
+- **Layout**: published card or description sheet; tight / 4:5 / 1:1; title case
+  (as typed, lowercase, Sentence, Title Case); duration, date, menu dots, channel
+  name and stats row.
+- **Audio ideas** per vibe, mostly tracks seen on the viral posts in the inspo.
 - **Posting queue**: batch a week of lines.
 - **Save PNG** at 1080 px wide.
