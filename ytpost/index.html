@@ -367,10 +367,15 @@ const S = Object.assign({
 }, store.get('state', {}))
 S.date = S.date || ymd(today)
 // your photos, shipped beside the page: face height (0-1) and a zoom that frames head and shoulders
-const MINE = [['me/1.jpg', 0.47], ['me/2.jpg', 0.45], ['me/3.jpg', 0.47], ['me/4.jpg', 0.56], ['me/5.jpg', 0.36]]
+// [file, face y, zoom, face x]: indoor webcam shots first (they match the inspo), then daylight selfies
+const MINE = [
+  ['me/w1.jpg', 0.5, 1, 0.5], ['me/w2.jpg', 0.5, 1, 0.5], ['me/w3.jpg', 0.45, 1, 0.5], ['me/w4.jpg', 0.45, 1, 0.5], ['me/w5.jpg', 0.45, 1, 0.5],
+  ['me/w6.jpg', 0.58, 1.1, 0.55], ['me/w7.jpg', 0.62, 1.25, 0.5], ['me/w8.jpg', 0.62, 1.25, 0.62], ['me/w9.jpg', 0.48, 1, 0.5],
+  ['me/1.jpg', 0.47, 0.62, 0.5], ['me/2.jpg', 0.45, 0.62, 0.5], ['me/3.jpg', 0.47, 0.62, 0.5], ['me/4.jpg', 0.56, 0.62, 0.5], ['me/5.jpg', 0.36, 0.62, 0.5],
+]
 const photos = []
 let pick = -1, cam = { zoom: 1, x: 0, y: 0 }, lastLines = 1
-const frame = (p) => p ? { zoom: p.zoom, x: 0, y: 0, fy: p.fy } : { zoom: 1, x: 0, y: 0 }
+const frame = (p) => p ? { zoom: p.zoom, x: 0, y: 0, fy: p.fy, fx: p.fx ?? 0.5 } : { zoom: 1, x: 0, y: 0 }
 const extra = store.get('extra', {})
 const queue = store.get('queue', [])
 
@@ -443,7 +448,11 @@ function drawPhoto(x, y, w, h, r) {
   ctx.save(); rr(x, y, w, h, r); ctx.clip()
   const s = src(), iw = s.naturalWidth || s.width, ih = s.naturalHeight || s.height
   const sc = Math.max(w / iw, h / ih) * cam.zoom, dw = iw * sc, dh = ih * sc, ox = (dw - w) / 2, oy = (dh - h) / 2
-  if (cam.fy != null) { cam.y = oy > 0 ? Math.max(-1, Math.min(1, dh * (0.5 - cam.fy) / oy)) : 0; cam.fy = null }
+  if (cam.fy != null) {
+    cam.y = oy > 0 ? Math.max(-1, Math.min(1, dh * (0.5 - cam.fy) / oy)) : 0
+    cam.x = ox > 0 ? Math.max(-1, Math.min(1, dw * (0.5 - cam.fx) / ox)) : 0
+    cam.fy = null
+  }
   if (dw < w || dh < h) {
     // zoomed out past the frame: fill the sides with a soft, dark copy, like a vertical video in a wide player
     const bs = Math.max(w / iw, h / ih) * 1.1
@@ -722,10 +731,10 @@ Reply with only JSON: [{"text": "...", "vibe": "..."}]`
 $('write').addEventListener('click', writeLines)
 $('stop').addEventListener('click', () => ctl?.abort())
 
-Promise.all(MINE.map(([url, fy]) => new Promise((res) => { const img = new Image(); img.onload = () => res({ img, url, zoom: 0.62, fy }); img.onerror = () => res(null); img.src = url }))).then((list) => {
+Promise.all(MINE.map(([url, fy, zoom, fx]) => new Promise((res) => { const img = new Image(); img.onload = () => res({ img, url, zoom, fy, fx }); img.onerror = () => res(null); img.src = url }))).then((list) => {
   const got = list.filter(Boolean); if (!got.length) return
   photos.unshift(...got); pick = 0; cam = frame(photos[0]); $('zoom').value = cam.zoom
-  if (S.mood === 'lamp') { S.mood = 'day'; seg('mood', Object.entries(MOODS).map(([k, v]) => [k, v[0]]), 'mood') }
+  if (S.mood === 'lamp' || S.mood === 'day') { S.mood = 'natural'; seg('mood', Object.entries(MOODS).map(([k, v]) => [k, v[0]]), 'mood') }
   renderThumbs(); render()
 })
 syncFmt(); renderBank(); renderAudio(); renderThumbs(); renderQueue(); renderProof(); render()

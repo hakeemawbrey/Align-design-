@@ -7,7 +7,7 @@ under it. Posted as a **photo, not a reel**, with an **audio**, and **no caption
 Published as an artifact: https://claude.ai/artifact/4Xctf3s4vTX99PsaC1mUms
 (private until shared). `index.html` is the page; republish it after editing.
 
-Your photos live in `ytpost/me/1-5.jpg` beside the page in the artifact, and are
+Your photos live in `ytpost/me/` (`w1-9.jpg` indoor webcam, `1-5.jpg` daylight) beside the page in the artifact, and are
 kept out of git (`.gitignore`). Each is framed on your face; zooming below 1 fits a
 portrait selfie into the 16:9 frame with soft blurred sides.
 
