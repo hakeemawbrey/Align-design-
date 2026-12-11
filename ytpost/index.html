@@ -162,7 +162,7 @@ td.t small{display:block;color:var(--mute);font-size:12px}
         <div id="cardOnly1"><span class="lbl">Look</span><div class="seg" id="theme"></div></div>
       </div>
       <div class="two" id="cardOnly2">
-        <div><label for="dur">Duration</label><div class="row"><input type="text" id="dur" style="flex:1;width:auto" inputmode="numeric"><button type="button" id="rdur">Roll</button></div></div>
+        <div><label for="dur">Duration</label><div class="row"><input type="text" id="dur" style="flex:1;width:auto" inputmode="numeric"><button type="button" id="rdur">Roll</button></div><p class="sub" id="durHint" style="margin:6px 0 0"></p></div>
         <div><label for="date">Date</label><input type="date" id="date"></div>
       </div>
       <div id="cardOnly3" class="two">
@@ -358,12 +358,25 @@ const FRESH = '0 Likes, 1 Views, 10m Ago', BIG = '38K Likes, 3.1M Views'
 
 const today = new Date()
 const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-const rollDur = () => `${3 + Math.floor(Math.random() * 15)}:${String(Math.floor(Math.random() * 60)).padStart(2, '0')}`
+// Real upload lengths: most of the inspo sits between 9 and 18 minutes (9:14, 11:55, 13:08, 14:03, 15:41, 16:41, 17:27),
+// with the odd short one (3:57), and now and then a long video or a podcast over an hour.
+const DUR_BUCKETS = [[0.12, 180, 359], [0.18, 360, 599], [0.5, 600, 1139], [0.12, 1140, 1799], [0.05, 1800, 3599], [0.03, 3600, 7199]]
+function hash(str) { let h = 2166136261; for (const c of str) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) } return h >>> 0 }
+function durFor(seed) {
+  let h = hash(seed), r = (h % 10000) / 10000, b = DUR_BUCKETS[DUR_BUCKETS.length - 1]
+  for (const x of DUR_BUCKETS) { if (r < x[0]) { b = x; break } r -= x[0] }
+  h = hash(seed + '~')
+  let t = b[1] + (h % (b[2] - b[1] + 1))
+  if (t % 60 === 0 || t % 60 === 30) t += 7 + (h % 13) // nothing that looks rounded
+  const hh = Math.floor(t / 3600), mm = Math.floor(t / 60) % 60, ss = String(t % 60).padStart(2, '0')
+  return hh ? `${hh}:${String(mm).padStart(2, '0')}:${ss}` : `${mm}:${ss}`
+}
+const durNow = () => S.durAuto ? durFor(S.title.trim().toLowerCase() + '#' + S.durN) : S.dur
 
 const S = Object.assign({
   title: BANK.dating[1][0], cat: 'dating', vibe: 'tender', theme: 'dark', size: 't', meta: 'pub', fmt: 'card', tcase: 'as',
   dots: 'off', chan: 'Hakeem', desc: 'off', stats: FRESH,
-  dur: '15:32', date: ymd(today), mood: 'lamp', dark: 0.1, grain: 0.05,
+  dur: '15:32', durAuto: true, durN: 0, date: ymd(today), mood: 'lamp', dark: 0.1, grain: 0.05,
 }, store.get('state', {}))
 S.date = S.date || ymd(today)
 // your photos, shipped beside the page: face height (0-1) and a zoom that frames head and shoulders
@@ -486,11 +499,12 @@ function drawCard() {
   const top = fixed ? Math.round((H - contentH) / 2) : PAD
   ctx.fillStyle = dark ? '#0f0f0f' : '#ffffff'; ctx.fillRect(0, 0, W, H)
   drawPhoto(PAD, top, tw, th, 24)
-  if (S.dur.trim()) {
+  const dur = durNow().trim()
+  if (dur) {
     ctx.font = '500 34px Roboto, Arial, sans-serif'
-    const bw = ctx.measureText(S.dur).width + 26, bh = 50, bx = PAD + tw - bw - 20, by = top + th - bh - 20
+    const bw = ctx.measureText(dur).width + 26, bh = 50, bx = PAD + tw - bw - 20, by = top + th - bh - 20
     ctx.fillStyle = 'rgba(0,0,0,.75)'; rr(bx, by, bw, bh, 10); ctx.fill()
-    ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(S.dur, bx + 13, by + bh / 2 + 1)
+    ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(dur, bx + 13, by + bh / 2 + 1)
   }
   ctx.textBaseline = 'alphabetic'
   ctx.font = `700 ${fs}px Roboto, Arial, sans-serif`
@@ -606,7 +620,11 @@ function renderQueue() {
   $('queue').innerHTML = queue.length ? queue.map((q, i) => `<div><button type="button" class="t" data-i="${i}">${esc(q.title)}</button><button type="button" class="x" data-x="${i}" aria-label="Remove">✕</button></div>`).join('') : '<p class="sub">Lines you add land here, so you can batch a week of posts.</p>'
 }
 let saveT
-function render() { draw(); checks(); clearTimeout(saveT); saveT = setTimeout(() => store.set('state', S), 300) }
+function syncDur() {
+  if (document.activeElement !== $('dur')) $('dur').value = durNow()
+  $('durHint').textContent = S.durAuto ? 'Changes with every title, like real uploads. Roll for another, or type one to lock it.' : 'Locked. Roll to go back to a different time for each post.'
+}
+function render() { syncDur(); draw(); checks(); clearTimeout(saveT); saveT = setTimeout(() => store.set('state', S), 300) }
 function status(msg, err) { $('status').textContent = msg; $('status').style.color = err ? '#ff7a45' : '#9a9a96' }
 
 $('title').value = S.title
@@ -626,8 +644,9 @@ seg('desc', [['off', 'Title only'], ['on', '“Description”']], 'desc')
 for (const k of ['dark', 'grain']) { $(k).value = S[k]; $(k).addEventListener('input', (e) => { S[k] = +e.target.value; render() }) }
 $('zoom').addEventListener('input', (e) => { cam.zoom = +e.target.value; draw() })
 $('reset').addEventListener('click', () => { cam = frame(photos[pick]); $('zoom').value = cam.zoom; draw() })
-for (const k of ['dur', 'chan', 'stats']) { $(k).value = S[k]; $(k).addEventListener('input', (e) => { S[k] = e.target.value.slice(0, 60); render() }) }
-$('rdur').addEventListener('click', () => { S.dur = rollDur(); $('dur').value = S.dur; render() })
+$('dur').addEventListener('input', (e) => { S.dur = e.target.value.slice(0, 10); S.durAuto = false; render() })
+for (const k of ['chan', 'stats']) { $(k).value = S[k]; $(k).addEventListener('input', (e) => { S[k] = e.target.value.slice(0, 60); render() }) }
+$('rdur').addEventListener('click', () => { S.durAuto = true; S.durN = (S.durN || 0) + 1; render() })
 $('fresh').addEventListener('click', () => { S.stats = FRESH; $('stats').value = FRESH; render() })
 $('big').addEventListener('click', () => { S.stats = BIG; $('stats').value = BIG; render() })
 $('date').value = S.date
