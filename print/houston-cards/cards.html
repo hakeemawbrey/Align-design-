@@ -160,6 +160,7 @@
 </style>
 <script src="signs.js"></script>
 <script src="pantheon.js"></script>
+<script src="../flora/cards/flora.js"></script>
 <script>
   // ?god=<id>: a Pantheon card. The guardian's name and copy replace the sign's, under the Pantheon edition.
   ;(() => {
@@ -411,6 +412,7 @@ function backPantheon() {
 
 function back() {
   if (Q.get('back') === 'pantheon') return backPantheon()
+  if (window.FLORA_BACKS?.[Q.get('back')]) return FLORA_BACKS[Q.get('back')]()   // Flora backs: ?back=flora|seed|herbarium
   const b = CARD_BACK
   return el(`
   <div class="card back">
@@ -463,7 +465,8 @@ if (VIEW === 'ground') {
   document.body.style.background = 'transparent'
   const s = SIGNS.find((x) => x.id === ONLY) || SIGNS[0]
   const n = Q.has('n') ? Number(Q.get('n')) : 0
-  document.body.appendChild(Q.get('side') === 'back' ? back() : frontFor(s, n))
+  const one = Q.get('side') === 'back' ? back() : frontFor(s, n)
+  document.body.appendChild(window.FLORA_FRONT ? FLORA_FRONT(one) : one)
 } else if (VIEW === 'designs') {
   // one card per page, actual size, with crop marks: the back, then the 12 fronts.
   // Page 3.25 × 4.25 in; the 2.5 × 3.5 in card sits centred with 1/8 in bleed, and the crop

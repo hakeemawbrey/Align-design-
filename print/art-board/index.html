@@ -1,0 +1,309 @@
+<meta charset="utf-8">
+<title>Pantheon Art Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: a lightbox of finished cards. A sticky bar picks the layout and the print effect;
+     every image appears as a whole card, fitted uncropped, with a code (A1, B3...) to point at. */
+  :root {
+    --bg: #e9e6ee; --panel: #ffffff; --ink: #1d1628; --ink-2: #554c66; --ink-3: #857c96;
+    --line: #d6d0e0; --accent: #5b3fb0; --chip: #1d1628; --chip-ink: #f7f5fa; --warn: #a3501f;
+    --display: 'EB Garamond', Georgia, serif; --label: 'Space Mono', ui-monospace, Menlo, monospace;
+    --body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    /* card materials (the cards themselves look the same in both themes) */
+    --night: radial-gradient(120% 75% at 50% 32%, #3c1a8a 0%, #24104f 48%, #120828 100%);
+    --paper: #efe6d4; --cream: #ebe1cb; --card-ink: #f5eefc;
+    --pearl: linear-gradient(125deg, #c9b6ef 0%, #f1e3ff 10%, #ffd9ec 20%, #fff1df 30%, #d5e6ff 42%, #ffffff 50%, #e6d4ff 60%, #ffdcef 70%, #fff3e3 80%, #cfe0ff 90%, #c6b3ee 100%);
+    --gold: linear-gradient(120deg, #a87b26 0%, #e2b450 16%, #fff0bd 28%, #e8bd5a 40%, #b5862e 52%, #f6d784 66%, #fff7d6 75%, #d09e3c 88%, #a87b26 100%);
+    --gold-rich: linear-gradient(118deg, #4a2e06 0%, #8a5a14 12%, #c08a2c 22%, #f2d27e 27%, #b07a22 33%, #74490e 44%, #5a3808 50%, #9c6a1c 60%, #d9aa4a 69%, #fbe6a6 73%, #b4802a 80%, #7a4e10 91%, #4a2e06 100%);
+    --gold-deep: linear-gradient(120deg, #4a300a 0%, #9a6e1e 18%, #e2b95a 30%, #8a611a 44%, #5a3c0e 56%, #c99a3e 70%, #f0d58e 78%, #8a611a 90%, #4a300a 100%);
+    --silver: linear-gradient(120deg, #8a919c 0%, #c9d0d9 16%, #ffffff 28%, #a3abb6 40%, #9aa2ad 52%, #e8edf3 66%, #ffffff 75%, #b8c0ca 88%, #8a919c 100%);
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #121019; --panel: #191623; --ink: #efe9f6; --ink-2: #b5abc6; --ink-3: #807696;
+    --line: #2d2840; --accent: #a58ef0; --chip: #efe9f6; --chip-ink: #121019; --warn: #f0a070; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #121019; --panel: #191623; --ink: #efe9f6; --ink-2: #b5abc6; --ink-3: #807696;
+    --line: #2d2840; --accent: #a58ef0; --chip: #efe9f6; --chip-ink: #121019; --warn: #f0a070; color-scheme: dark }
+  @font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400; src: url(fonts/eb-garamond-latin-400-italic.woff2) format('woff2'); }
+  @font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 400; src: url(fonts/eb-garamond-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 400; src: url(fonts/space-mono-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 700; src: url(fonts/space-mono-latin-700-normal.woff2) format('woff2'); }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--panel); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  header.top { padding-block: 32px 18px; }
+  .eyebrow { font-family: var(--label); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+  h1 { font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(34px, 5.5vw, 52px); line-height: 1; margin: 6px 0 10px; text-wrap: balance; }
+  .lede { margin: 0; color: var(--ink-2); max-width: 72ch; }
+  .ladder { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-family: var(--label); font-size: 11.5px; letter-spacing: 0.06em; color: var(--ink-2); }
+  .ladder b { font-weight: 400; color: var(--ink); }
+  .sw { display: inline-block; width: 22px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; border: 1px solid var(--line); }
+
+  .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--panel); border-block: 1px solid var(--line); }
+  .bar .wrap { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding-block: 10px; }
+  .tabs { display: flex; gap: 4px; margin-right: auto; }
+  .tabs a { font: 600 14px/1 var(--body); color: var(--ink-2); text-decoration: none; padding: 9px 12px; border-radius: 8px; }
+  .tabs a[aria-selected="true"] { background: var(--chip); color: var(--chip-ink); }
+  .tabs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .grp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .grp > span { font-family: var(--label); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); margin-right: 2px; }
+  .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { font: 500 13px/1 var(--body); color: var(--ink-2); background: transparent; border: 0; padding: 8px 11px; cursor: pointer; border-right: 1px solid var(--line); }
+  .seg button:last-child { border-right: 0; }
+  .seg button[aria-pressed="true"] { background: var(--chip); color: var(--chip-ink); }
+  .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  section { padding-block: 30px 6px; }
+  .shead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 4px; }
+  .shead .letter { font-family: var(--label); font-size: 13px; background: var(--chip); color: var(--chip-ink); border-radius: 5px; padding: 2px 7px; }
+  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 3.2vw, 30px); line-height: 1.1; margin: 0; }
+  .meta { font-family: var(--label); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .snote { color: var(--ink-2); margin: 4px 0 14px; max-width: 80ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 22px 16px; }
+  @media (max-width: 460px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; } }
+
+  figure.t { container-type: inline-size; margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  figcaption { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  figcaption b { font-weight: 600; font-size: 14px; }
+  figcaption .nt { font-size: 12.5px; color: var(--ink-2); }
+  figcaption .nt.w { color: var(--warn); }
+
+  /* ---------- the card: our Houston front, with each image placed in its art window ---------- */
+  .card { position: relative; aspect-ratio: 180 / 252; max-width: 100%; border-radius: 5% / 3.57%; overflow: hidden;
+    background: center / 100% 100% no-repeat; box-shadow: 0 10px 24px rgba(20, 10, 40, 0.28); --mx: 30%; --my: 25%; }
+  /* art window: 14pt in, 37.5pt down, 152 × 95pt, radius 5pt (same numbers as cards.html) */
+  .art { position: absolute; left: 7.778%; top: 14.881%; width: 84.444%; height: 37.698%; border-radius: 3.29% / 5.26%; overflow: hidden;
+    background: #07060a; display: flex; justify-content: center; }
+  /* zoomed to fill the window; --fp is the point of each image kept in view */
+  .fi { position: absolute; inset: 0; }
+  .fi img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--fp, 50% 40%); }
+  /* the gods are tall: a narrower box shows head to waist; the faded niche lets the sides fall away */
+  .fi.tall { left: 12.5%; right: 12.5%; }
+  .fi.tall { -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%); }
+  /* relics are round objects on paper: shown whole, the stock fills around them */
+  .fi.whole { inset: 9% 6%; }
+  .fi.whole img { object-fit: contain; }
+  .fi.whole .foil { -webkit-mask-size: contain !important; mask-size: contain !important; -webkit-mask-position: center !important; mask-position: center !important; }
+  .fi .foil { -webkit-mask-size: cover; mask-size: cover; -webkit-mask-position: var(--fp, 50% 40%); mask-position: var(--fp, 50% 40%); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+  .fi .fade { position: absolute; top: 0; bottom: 0; width: 12%; max-width: 18px; }
+  .fi .fade.l { left: -1px; background: linear-gradient(90deg, var(--win), transparent); }
+  .fi .fade.r { right: -1px; background: linear-gradient(270deg, var(--win), transparent); }
+  .foil { position: absolute; inset: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; background-size: 260% 260%; background-position: var(--mx) var(--my); }
+  .art .grain { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay; opacity: 0.6;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='linear' slope='1.8' intercept='-0.4'/><feFuncG type='linear' slope='1.8' intercept='-0.4'/><feFuncB type='linear' slope='1.8' intercept='-0.4'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  /* vignette: the art darkens toward the window's edges so every image sits in the frame */
+  .art .edge { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3; --vig: 7, 6, 10;
+    box-shadow: inset 0 0 0 1px var(--edge), inset 0 0 22px 8px rgba(var(--vig), 0.95);
+    background: radial-gradient(ellipse 68% 74% at 50% 42%, transparent 30%, rgba(var(--vig), 0.6) 65%, rgba(var(--vig), 0.97) 100%); }
+  .fx-silver .edge, .fx-gold .edge, .fx-pearl .edge { --vig: 14, 7, 34; }
+  .fx-goldpaper .edge { --vig: 96, 66, 22; opacity: 0.45; box-shadow: none; }
+  /* plate mark: the art sits in a panel pressed into the stock, blind (no ink, no foil), as on an old engraving */
+  .fx-goldpaper .art::before { content: ""; position: absolute; inset: 7% 4.6%; z-index: 0; pointer-events: none; border-radius: 3px;
+    background: rgba(140, 100, 40, 0.05);
+    box-shadow: inset 0 1.5px 2.5px rgba(96, 64, 18, 0.38), inset 0 -1px 1px rgba(255, 251, 238, 0.85),
+      inset 1.5px 0 2px rgba(96, 64, 18, 0.18), inset -1px 0 1px rgba(255, 251, 238, 0.6); }
+  .fx-goldpaper .fi { z-index: 1; }
+  .art::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: 0;
+    background: radial-gradient(60% 60% at var(--mx) var(--my), rgba(255, 255, 255, 0.5), transparent 70%); }
+  /* rarity code, written before the serial: it follows the finish (Print C, Silver MR, Gold GR, Pearl UR, Gold on cream SR).
+     Measured from cards.html: the serial (№ NN/50) starts 189.14 of 240 px in, its text box at 309.67–318.67 of 336 px. */
+  .rar { position: absolute; right: 21.19%; top: 92.16%; height: 2.68%; display: flex; align-items: center; white-space: nowrap; pointer-events: none;
+    font-family: var(--label); font-size: 2.5556cqw; color: #f2c75c; }
+  .rar b { font-weight: 700; letter-spacing: 0.12em; }
+  .rar span { letter-spacing: 0.14em; }
+  .code { position: absolute; top: -2px; left: -2px; z-index: 4; font-family: var(--label); font-size: 11px; background: var(--chip); color: var(--chip-ink); border-radius: 5px; padding: 1px 6px; }
+  .t .cw { position: relative; }
+
+  /* effects */
+  .card { --win: #07060a; }
+  .fx-print .foil { display: none; }
+  .card:not(.fx-print) .fi img { visibility: hidden; }
+  .card:not(.fx-print) .fade { display: none; }
+  .card:not(.fx-print) .art::after { opacity: 1; }
+  .fx-silver .foil { background-image: var(--silver); }
+  .fx-gold .foil { background-image: var(--gold); }
+  .fx-pearl .foil { background-image: var(--pearl); }
+  .fx-silver .art, .fx-gold .art, .fx-pearl .art { background: #170c36; }
+  /* gold on cream, the top tier: heavy cotton stock, a hot-foil stamp pressed into it, a foil double rule */
+  .fx-goldpaper .art {
+    background:
+      radial-gradient(ellipse 70% 60% at 45% 35%, rgba(255, 250, 236, 0.45), transparent 70%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.35' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.2 0 0 0 0.16 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>"),
+      linear-gradient(160deg, #f1e6cd 0%, #eadcbc 55%, #dfcda8 100%); }
+  .fx-goldpaper .foil { background-image: var(--gold-rich); background-size: 220% 220%;
+    filter: contrast(1.15) saturate(1.15) drop-shadow(0 0.8px 0 rgba(255, 251, 238, 0.95)) drop-shadow(0 -0.7px 0 rgba(84, 54, 10, 0.55)) drop-shadow(0 1.6px 1.4px rgba(92, 62, 14, 0.28)); }
+  .fx-goldpaper .grain { opacity: 0.18; }
+  .fx-goldpaper .art::after { opacity: 1; mix-blend-mode: soft-light; background: radial-gradient(35% 45% at var(--mx) var(--my), rgba(255, 248, 220, 0.5), transparent 70%); }
+
+  .missing .card .art { align-items: center; font-family: var(--label); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245, 238, 252, 0.6); }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: 28px; }
+  @media (max-width: 560px) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+  .pair .card { --win: #07060a; --edge: #fbc1b1aa; }
+  footer { padding-block: 34px 60px; color: var(--ink-3); font-size: 13px; }
+  footer p { margin: 0 0 6px; max-width: 80ch; }
+  @media (prefers-reduced-motion: no-preference) { .foil { transition: background-position 0.25s ease-out; } }
+</style>
+
+<header class="top wrap">
+  <div class="eyebrow">Align · Pantheon set · art library</div>
+  <h1>Every usable image, on our card</h1>
+  <p class="lede">Every image placed in our Houston card’s own art window, the same rectangle and layout as the printed cards. Each image is zoomed to fill the window edge to edge, framed on its main figure. The effect bar changes how the art prints. The foil effects print the engraving’s own lines in metallic foil; move your pointer over a foil card to catch the light.</p>
+  <div class="ladder">
+    <span><span class="sw" style="background:var(--paper)"></span><b>C · Common</b> Star Charts · print</span>
+    <span><span class="sw" style="background:var(--silver)"></span><b>MR · Myth Rare</b> Myths · silver foil</span>
+    <span><span class="sw" style="background:var(--gold)"></span><b>GR · Guardian Rare</b> Guardians · gold foil</span>
+    <span><span class="sw" style="background:var(--pearl)"></span><b>UR · Ultra Rare</b> Rulers · pearl foil</span>
+    <span><span class="sw" style="background:var(--gold-rich)"></span><b>SR · Secret Rare</b> Relics · gold stamped on cream</span>
+  </div>
+</header>
+
+<div class="bar"><div class="wrap">
+  <div class="tabs" role="tablist">
+    <a href="#guardians" role="tab" data-tab="guardians">Guardians</a><a href="#other-art" role="tab" data-tab="other-art">Everything else</a><a href="#card-back" role="tab" data-tab="card-back">Card back</a>
+  </div>
+  <div class="grp"><span>Effect</span><div class="seg" id="fx">
+    <button data-v="rarity">By rarity</button><button data-v="print">Print</button><button data-v="silver">Silver foil</button><button data-v="gold">Gold foil</button><button data-v="pearl">Pearl foil</button><button data-v="goldpaper">Gold on cream</button>
+  </div></div>
+</div></div>
+
+<main class="wrap" id="board"></main>
+
+<footer class="wrap">
+  <p>Every image is a pre-1930 work. The museum scans (The Met, Rijksmuseum, Library of Congress) are marked public domain or CC0. I still need to record which scans of the Jamieson and Dürer star maps we use before print. Relics E1 to E6 are my engravings, drawn from the museum photos.</p>
+  <p>Foil on screen is a preview. In print, each foil card needs one extra file: the line art as a solid black layer that the shop uses to make the foil stamp. The script that makes these layers is already in the repo.</p>
+</footer>
+
+<script>
+const ELEMENT = { aries:'fire', leo:'fire', sagittarius:'fire', taurus:'earth', virgo:'earth', capricorn:'earth',
+  gemini:'air', libra:'air', aquarius:'air', cancer:'water', scorpio:'water', pisces:'water' }
+// the part of each image kept in the window when zoomed: series default, then per-image tweaks
+const FOCAL = { A: '50% 1%', B: '50% 45%', C: '50% 50%', D: '50% 35%', E: '50% 50%' }
+// Guardians use their own Pantheon card (name and copy written for the god); see houston-cards/pantheon.js
+const GODCARD = { 'met-368130':'ares', 'met-368131':'aphrodite', 'met-368135':'hermes', 'met-368134':'artemis', 'met-368132':'apollo',
+  'met-368136':'demeter', 'met-368142':'athena', 'met-368128':'hades', 'met-368123':'zeus', 'met-368120':'kronos', 'met-368124':'hera',
+  'met-368125':'poseidon', 'met-368141':'hephaestus', 'met-368122':'ops', 'met-368127':'thetis', 'met-368129':'proserpina',
+  'met-368137':'hercules', 'met-397520':'hebe' }
+const CODE = { print: 'C', silver: 'MR', gold: 'GR', pearl: 'UR', goldpaper: 'SR' }
+const RARITY = { A: 'gold', B: 'pearl', C: 'print', D: 'silver', E: 'goldpaper' }
+const EDGE = { aries:'#fbc1b1', taurus:'#d5fbb1', gemini:'#fbdeb1', cancer:'#b1d1fb', leo:'#fbd0b1', virgo:'#fbb1c4', libra:'#eab1fb', scorpio:'#fbb1cc', sagittarius:'#deb1fb', capricorn:'#b1fbec', aquarius:'#b1defb', pisces:'#c5b1fb' }
+const DOTS = { aries:[3,2,3], taurus:[3,2,2], gemini:[3,3,2], cancer:[2,2,3], leo:[3,2,3], virgo:[2,3,2],
+  libra:[3,2,3], scorpio:[3,3,2], sagittarius:[3,2,2], capricorn:[2,2,3], aquarius:[2,3,2], pisces:[3,2,3] }
+const SERIES = [
+  { k:'A', title:'Guardians', meta:'Caraglio after Rosso Fiorentino · 1526 · The Met, CC0', wide:false,
+    note:'One engraver, one frame: every god stands in the same arched niche. Each sign gets the god of its ruling planet (Mars rules Aries, so Ares), the matching most people know; Libra takes Athena for justice and Aquarius keeps Hera. A1 to A12 are the picks; A13 to A18 are spares from the same series.',
+    items:[
+      ['met-368130','Ares','aries','Mars rules Aries'], ['met-368131','Aphrodite','taurus','Venus rules Taurus · nude'], ['met-368135','Hermes','gemini','Mercury rules Gemini'],
+      ['met-368134','Artemis','cancer','The Moon rules Cancer'], ['met-368132','Apollo','leo','The Sun rules Leo'], ['met-368136','Demeter','virgo','The harvest maiden'],
+      ['met-368142','Athena','libra','Goddess of justice'], ['met-368128','Hades','scorpio','Pluto rules Scorpio'], ['met-368123','Zeus','sagittarius','Jupiter rules Sagittarius'],
+      ['met-368120','Kronos','capricorn','Saturn rules Capricorn · eating his son',1], ['met-368124','Hera','aquarius','Aquarius’s guardian (Manilius) · nude, from behind'], ['met-368125','Poseidon','pisces','Neptune rules Pisces · nude'],
+      ['met-368141','Hephaestus','libra','Spare'], ['met-368122','Ops, Hestia’s mother','capricorn','Spare · nude · goat at her feet'],
+      ['met-368127','Thetis','pisces','Spare'], ['met-368129','Persephone','virgo','Spare'],
+      ['met-368137','Heracles','leo','Spare · nude, from behind'], ['met-397520','Hebe','gemini','Spare · second impression'],
+    ]},
+  { k:'B', title:'Rulers', meta:'Virgil Solis · The Seven Planets · 1524–62 · Rijksmuseum, CC0', wide:true,
+    note:'Each planet god rides a chariot with the signs it rules drawn in the wheels. Seven plates cover all twelve signs.',
+    items:[
+      ['solis-mars','Mars','aries','Aries, Scorpio'], ['solis-venus','Venus','taurus','Taurus, Libra'], ['solis-mercury','Mercury','gemini','Gemini, Virgo'],
+      ['solis-luna','Luna','cancer','Cancer'], ['solis-sol','Sol','leo','Leo'], ['solis-jupiter','Jupiter','sagittarius','Sagittarius, Pisces'],
+      ['solis-saturn','Saturn','capricorn','Capricorn, Aquarius'],
+    ]},
+  { k:'C', title:'Star Charts', meta:'Urania’s Mirror 1824 · Jamieson 1822 · Dürer 1515 · al-Sufi', wide:true,
+    note:'Constellation art. Urania’s Mirror is hand-coloured and has the most charm; the Library of Congress only has six of its zodiac cards scanned. Jamieson’s atlas, drawn from the same source, covers some of the gaps.',
+    items:[
+      ['urania-aries','Aries','aries','Urania’s Mirror'], ['urania-taurus','Taurus','taurus','Urania’s Mirror'], ['urania-gemini','Gemini','gemini','Urania’s Mirror'],
+      [null,'Cancer','cancer','Urania’s Mirror · not scanned yet'], [null,'Leo','leo','Urania’s Mirror · not scanned yet'],
+      ['urania-virgo','Virgo','virgo','Urania’s Mirror'], [null,'Libra','libra','Urania’s Mirror · not scanned yet'], [null,'Scorpio','scorpio','Urania’s Mirror · not scanned yet'],
+      ['urania-sagittarius','Sagittarius','sagittarius','Urania’s Mirror'], ['urania-capricorn','Capricorn','capricorn','Urania’s Mirror'],
+      [null,'Aquarius','aquarius','Urania’s Mirror · not scanned yet'], [null,'Pisces','pisces','Urania’s Mirror · not scanned yet'],
+      ['jamieson-libra-scorpio','Libra and Scorpio','libra','Jamieson atlas · scan source to confirm',1],
+      ['jamieson-sagittarius','Sagittarius','sagittarius','Jamieson atlas · scan source to confirm',1],
+      ['jamieson-aquarius-capricorn','Aquarius and Capricorn','aquarius','Jamieson atlas · scan source to confirm',1],
+      ['durer-north','Northern sky with the zodiac','leo','Dürer woodcut · scan source to confirm',1],
+      ['met-446297','al-Sufi folio: Ursa Minor','gemini','Not a zodiac sign (the Little Bear). Drop from the set',1],
+    ]},
+  { k:'D', title:'Myths', meta:'16th–19th century prints and drawings · The Met and Rijksmuseum', wide:true,
+    note:'The story behind each sign. Mixed artists, so these need the most standardising.',
+    items:[
+      ['raimondi-aries','Aries with the ram','aries','Raimondi zodiac series'], ['met-397253','Jason and the dragon','aries','Boyvin · golden fleece'],
+      ['met-341884','Europa and the bull','taurus','Bolognese print'], ['met-663542','Hercules and the Hydra','cancer','Il Robetta · the crab’s myth'],
+      ['met-359451','Jupiter and Astraea','virgo','Giulio Campi'], ['met-342661','Women beneath Libra and Scorpio','libra','Raimondi zodiac series'],
+      ['met-369063','Diana and Orion','scorpio','Bellange'], ['met-336578','The education of Achilles','sagittarius','Delacroix · Chiron'],
+      ['met-372895','Zeus nursed by Amalthea','capricorn','Bonasone'], ['met-360017','Ganymede and the eagle','aquarius','Palumba'],
+      ['met-436042','Venus and Cupid','pisces','Cranach · nude · Pisces myth: Aphrodite and Eros'],
+    ]},
+  { k:'E', title:'Relics', meta:'Coins, cameos and pottery · The Met, CC0', wide:true,
+    note:'Real ancient objects with the signs on them. The museum photos don’t match the prints, so I redrew each one as a line engraving from its photo: parallel hatching that follows the surface, cross-hatching in the shadows, ink on paper. ',
+    items:[
+      ['engraved-248690|met-248690','Phrixus on the golden ram','aries','Greek terracotta, c. 450 BCE'], ['engraved-248032|met-248032','Coin of the Dioscuri','gemini','Roman silver, c. 96 BCE'],
+      ['engraved-444860|met-444860','Gemini coin','gemini','Mughal gold, 1618'], ['engraved-444867|met-444867','Leo coin','leo','Mughal gold, 1624'],
+      ['engraved-256598|met-256598','Heracles and the lion','leo','Greek amphora, c. 500 BCE'], ['engraved-253042|met-253042','Double capricorn cameo','capricorn','Roman sardonyx, Augustus'],
+    ]},
+]
+
+const cap = s => s[0].toUpperCase() + s.slice(1)
+const dots = n => [1, 2, 3].map(i => `<i${i > n ? ' class="o"' : ''}></i>`).join('')
+const board = document.getElementById('board')
+for (const s of SERIES) {
+  const sec = document.createElement('section')
+  sec.dataset.tab = s.k === 'A' ? 'guardians' : 'other-art'
+  sec.innerHTML = `<div class="shead"><span class="letter">${s.k}</span><h2>${s.title}</h2><span class="meta">${s.meta} · ${s.items.filter(i => i[0]).length} images</span></div><p class="snote">${s.note}</p>`
+  const grid = document.createElement('div'); grid.className = 'grid'
+  s.items.forEach(([file, name, sign, note, warn], i) => {
+    const code = s.k + (i + 1)
+    const [eng] = (file || '').split('|')
+    const d = DOTS[sign]
+    const f = document.createElement('figure'); f.className = 't' + (file ? '' : ' missing')
+    f.innerHTML = `<div class="cw"><span class="code">${code}</span><div class="card" data-series="${s.k}" style="background-image:url(base/${GODCARD[eng] ? 'god-' + GODCARD[eng] : 'x-' + code}.jpg);--edge:${EDGE[sign]}aa">
+        <div class="art">${file ? `<div class="fi${s.k === 'A' ? ' tall' : s.k === 'E' ? ' whole' : ''}" style="--fp:${FOCAL[code] || FOCAL[s.k]}"><img src="img/${eng}.jpg" alt="${name}" loading="lazy"><div class="foil" style="-webkit-mask-image:url(masks/${eng}.webp);mask-image:url(masks/${eng}.webp)"></div></div>` : 'Not scanned yet'}<div class="grain"></div><div class="edge"></div></div>
+      <div class="rar"><b></b><span>&nbsp;·&nbsp;</span></div></div></div>
+      <figcaption><b>${name}</b>${note ? `<span class="nt${warn ? ' w' : ''}">${note}</span>` : ''}</figcaption>`
+    grid.appendChild(f)
+  })
+  sec.appendChild(grid); board.appendChild(sec)
+}
+
+// card back: the same back for every card, shown beside a front
+const backSec = document.createElement('section'); backSec.dataset.tab = 'card-back'
+backSec.innerHTML = `<div class="shead"><span class="letter">B</span><h2>Card back</h2><span class="meta">Same back on every card · 2.5 × 3.5 in</span></div>
+  <p class="snote">Every card shares this back. Built like a trading-card back: one centred emblem on a sunburst (the rays behind the gods in the engravings), the Align name, and a small QR code to comealign.com for the beta invite. Shown beside a front so you can see the pair.</p>
+  <div class="pair">
+    <figure class="t"><div class="card" style="background-image:url(base/back.jpg)"></div><figcaption><b>Back</b><span class="nt">QR code opens comealign.com</span></figcaption></figure>
+    <figure class="t"><div class="card fx-print" style="background-image:url(base/god-ares.jpg)"><div class="art"><div class="fi tall" style="--fp:50% 1%"><img src="img/met-368130.jpg" alt="Ares"></div><div class="grain"></div><div class="edge"></div></div></div><figcaption><b>Front</b><span class="nt">A1 · Ares, printed</span></figcaption></figure>
+  </div>`
+board.appendChild(backSec)
+
+// tabs: Guardians first; everything else on its own tab
+function showTab() {
+  const t = ['#other-art', '#card-back'].includes(location.hash) ? location.hash.slice(1) : 'guardians'
+  document.querySelector('.bar .grp').hidden = t === 'card-back'
+  document.querySelectorAll('#board section').forEach(sec => { sec.hidden = sec.dataset.tab !== t })
+  document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-selected', String(a.dataset.tab === t)))
+}
+window.addEventListener('hashchange', () => { showTab(); scrollTo(0, 0) })
+showTab()
+
+// foil sheen follows the pointer
+board.addEventListener('pointermove', e => {
+  const c = e.target.closest('.card'); if (!c) return
+  const r = c.getBoundingClientRect()
+  c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%')
+  c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%')
+})
+
+const state = { fx: 'rarity' }
+try { Object.assign(state, JSON.parse(localStorage.getItem('pantheon-cards-2') || '{}')) } catch {}
+function apply() {
+  document.querySelectorAll('.grid .card').forEach(c => {
+    const fx = state.fx === 'rarity' ? RARITY[c.dataset.series] : state.fx
+    c.className = 'card fx-' + fx
+    const r = c.querySelector('.rar b'); if (r) r.textContent = CODE[fx]
+  })
+  for (const id of ['fx'])
+    document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state[id])))
+  try { localStorage.setItem('pantheon-cards-2', JSON.stringify(state)) } catch {}
+}
+for (const id of ['fx'])
+  document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state[id] = b.dataset.v; apply() } })
+apply()
+</script>
