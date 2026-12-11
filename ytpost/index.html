@@ -84,6 +84,7 @@ dialog::backdrop{background:#000a}
 .styles canvas{width:100%;height:auto;border-radius:6px;background:#000;display:block;aspect-ratio:1080/var(--h,900)}
 .styles b{font-size:14px;line-height:1.25}
 .styles small{font-size:12px;color:var(--mute);line-height:1.3}
+.bank small.from{display:block;font-size:12px;color:var(--mute);margin-top:2px;font-weight:400}
 .shapes summary{cursor:pointer;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
 #shapes{display:grid;gap:6px}
 #shapes button{text-align:left;min-height:0;padding:10px 12px;line-height:1.35;background:var(--bg);display:grid;gap:3px}
@@ -143,9 +144,11 @@ td.t small{display:block;color:var(--mute);font-size:12px}
         <div class="chips" id="cats"></div>
         <div class="row" style="margin-top:10px">
           <button type="button" id="shuffle">Random one</button>
+          <button type="button" id="mix">Mix categories</button>
           <button type="button" id="write" hidden>Write 8 new with Claude</button>
           <button type="button" id="stop" hidden>Stop</button>
         </div>
+        <p class="sub" id="mixNote" hidden style="margin:10px 0 0"></p>
         <div class="bank" id="bank"></div>
         <details class="shapes" style="margin-top:12px">
           <summary>The shapes your inspo is built on</summary>
@@ -273,7 +276,7 @@ const PROOF = [
 ]
 
 const CATS = [
-  ['inspo', 'Inspo, exact'], ['dating', 'Love & loss'], ['monk', 'Monk'], ['scripture', 'Scripture'], ['philosopher', 'Philosopher'], ['stoic', 'Stoic'],
+  ['mix', 'Mix'], ['inspo', 'Inspo, exact'], ['harsh', 'Harsh'], ['dating', 'Love & loss'], ['monk', 'Monk'], ['scripture', 'Scripture'], ['philosopher', 'Philosopher'], ['stoic', 'Stoic'],
   ['power', 'Power'], ['comeback', 'Comeback'], ['startups', 'Founder'], ['universe', 'Universe'], ['spirit', 'Spirituality'], ['confession', 'Confession'],
   ['delulu', 'Delulu'], ['insane', 'Insane'], ['fresh', 'Never said before'], ['zodiac', 'Zodiac'], ['taurus', 'Insane Taurus'],
 ]
@@ -293,6 +296,26 @@ const BANK = {
     ['the fastest way to kill your dream is to ask everyone what they think about it', 'drive'],
     ['in order to fall asleep, you must first pretend to be asleep', 'calm'],
     ['being on hinge in 2026 feels like a dog waiting to be adopted', 'cheeky'],
+  ],
+  harsh: [
+    ['nobody is coming to save you, and that’s the good news', 'drive'],
+    ['if they wanted to, they would have, and they didn’t', 'hurt'],
+    ['they didn’t lose interest, they were never that interested', 'hurt'],
+    ['you miss them because you never really had them', 'hurt'],
+    ['you weren’t too much, you were too available', 'hurt'],
+    ['you didn’t outgrow them, they just never grew', 'hurt'],
+    ['loyalty to the wrong person is slow self-betrayal', 'hurt'],
+    ['you’re still loyal to someone who forgot your birthday', 'hurt'],
+    ['the people you’re waiting on aren’t waiting on you', 'hurt'],
+    ['if you were the one, there wouldn’t be a question', 'hurt'],
+    ['your potential means nothing to anyone but you', 'drive'],
+    ['the grave is full of people who were going to start monday', 'drive'],
+    ['your comfort zone is a grave with good wifi', 'drive'],
+    ['you don’t have a plan, you have a wish', 'drive'],
+    ['you’ll regret the safe choice longer than the wrong one', 'drive'],
+    ['being nice got you used, being clear gets you respected', 'drive'],
+    ['some of the people clapping for you are waiting for the fall', 'drive'],
+    ['the world owes you nothing, it already gave you a pulse', 'drive'],
   ],
   dating: [
     ['the cost of loving someone halfway is losing them completely', 'hurt'],
@@ -493,7 +516,7 @@ const SHAPES = [
   ['Confession', 'i don’t think i’ll ever ___', 'I don’t think I’ll ever tell anyone the full story', '158K likes'],
   ['Right now', '___ in 2026 feels like ___', 'being on Hinge in 2026 feels like a dog waiting to be adopted', '125K likes'],
 ]
-const CAT_VIBE = { inspo: 'hurt', dating: 'hurt', monk: 'calm', scripture: 'calm', philosopher: 'drive', stoic: 'calm', power: 'calm', comeback: 'drive', startups: 'drive', universe: 'cosmic', spirit: 'calm', confession: 'hurt', delulu: 'drive', insane: 'drive', fresh: 'tender', zodiac: 'cheeky', taurus: 'cheeky' }
+const CAT_VIBE = { mix: 'drive', harsh: 'hurt', inspo: 'hurt', dating: 'hurt', monk: 'calm', scripture: 'calm', philosopher: 'drive', stoic: 'calm', power: 'calm', comeback: 'drive', startups: 'drive', universe: 'cosmic', spirit: 'calm', confession: 'hurt', delulu: 'drive', insane: 'drive', fresh: 'tender', zodiac: 'cheeky', taurus: 'cheeky' }
 const VIBES = [['hurt', 'Hurt'], ['tender', 'Tender'], ['drive', 'Drive'], ['cosmic', 'Cosmic'], ['calm', 'Calm'], ['cheeky', 'Cheeky']]
 // [track, artist, seen on a viral post in the inspo]
 const AUDIO = {
@@ -790,10 +813,24 @@ function syncFmt() {
   for (const id of ['cardOnly1', 'cardOnly2', 'cardOnly3']) $(id).hidden = sheet
   $('sheetOnly').hidden = !sheet
 }
-const bankList = () => { if (!BANK[S.cat]) S.cat = 'dating'; return [...(extra[S.cat] || []), ...BANK[S.cat]] }
+const catName = (v) => (CATS.find(([c]) => c === v) || [, v])[1]
+// Mix: pick 3 or 4 random categories and blend their lines into one bank
+function remix() {
+  const pool = CATS.map(([v]) => v).filter((v) => v !== 'mix' && BANK[v]).sort(() => Math.random() - 0.5)
+  S.mix = pool.slice(0, 3 + (Math.random() < 0.5 ? 1 : 0))
+  S.mixLines = S.mix.flatMap((c) => BANK[c].map(([t, v]) => [t, v, c])).sort(() => Math.random() - 0.5).slice(0, 18)
+  S.cat = 'mix'
+}
+const bankList = () => {
+  if (S.cat === 'mix') { if (!S.mixLines?.length) remix(); return [...(extra.mix || []), ...S.mixLines] }
+  if (!BANK[S.cat]) S.cat = 'dating'; return [...(extra[S.cat] || []), ...BANK[S.cat]]
+}
 function renderBank() {
   $('cats').innerHTML = CATS.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${S.cat === v}">${esc(l)}</button>`).join('')
-  $('bank').innerHTML = bankList().map(([t], i) => `<button type="button" data-i="${i}" aria-current="${t === S.title}">${esc(t)}</button>`).join('')
+  const mixing = S.cat === 'mix'
+  $('mixNote').hidden = !mixing
+  if (mixing) $('mixNote').innerHTML = `Mixing <b>${S.mix.map((c) => esc(catName(c))).join(' + ')}</b>`
+  $('bank').innerHTML = bankList().map(([t, , c], i) => `<button type="button" data-i="${i}" aria-current="${t === S.title}">${esc(t)}${mixing && c ? `<small class="from">${esc(catName(c))}</small>` : ''}</button>`).join('')
 }
 function useLine(t, v) { S.title = t; S.vibe = v || CAT_VIBE[S.cat]; $('title').value = t; renderBank(); renderAudio(); render() }
 function renderShapes() {
@@ -826,9 +863,10 @@ function status(msg, err) { $('status').textContent = msg; $('status').style.col
 
 $('title').value = S.title
 $('title').addEventListener('input', (e) => { S.title = e.target.value.replace(/\n/g, ' '); renderBank(); render() })
-$('cats').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.cat = b.dataset.v; S.vibe = CAT_VIBE[S.cat]; renderBank(); renderAudio(); render() })
+$('cats').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.cat = b.dataset.v; if (S.cat === 'mix' && !S.mixLines?.length) remix(); S.vibe = CAT_VIBE[S.cat]; renderBank(); renderAudio(); render() })
 $('bank').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const [t, v] = bankList()[+b.dataset.i]; useLine(t, v) })
 $('vibes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.vibe = b.dataset.v; renderAudio(); render() })
+$('mix').addEventListener('click', () => { remix(); const [t, v] = S.mixLines[0]; useLine(t, v); status('Mixing ' + S.mix.map(catName).join(', ') + '.') })
 $('shuffle').addEventListener('click', () => { const list = bankList().filter(([t]) => t !== S.title); const [t, v] = list[Math.floor(Math.random() * list.length)]; useLine(t, v) })
 function buildSegs() {
 seg('fmt', [['card', 'Published card'], ['sheet', 'Description sheet']], 'fmt')
@@ -909,6 +947,7 @@ $('copyT').addEventListener('click', async () => {
 })
 
 const VOICE = {
+  harsh: 'Brutal truth said once and coldly: no softening, no comfort. It stings because the reader knows it is true about their own life. Harsh about situations and choices, never insulting the reader or any group.',
   inspo: 'Write new titles in exactly these shapes and this weight, on new subjects.',
   dating: 'Love and loss as hard laws: the price, the cost, what it turns into. Tender but unflinching.',
   monk: 'Zen, Buddhist and Taoist weight: rivers, stones, water, mountains, the moon, letting go, wanting nothing. Never quote real teachers or texts.',
@@ -927,8 +966,10 @@ const VOICE = {
 }
 async function writeLines() {
   if (!sample) return
-  const cat = CATS.find(([v]) => v === S.cat)[1]
-  const ex = BANK[S.cat].slice(0, 6).map(([t]) => '- ' + t).join('\n')
+  const mixing = S.cat === 'mix'
+  const cat = mixing ? S.mix.map(catName).join(' × ') : catName(S.cat)
+  const ex = bankList().slice(0, 8).map(([t]) => '- ' + t).join('\n')
+  const voice = mixing ? 'Fuse these voices: each line should carry two of them at once (for example a monk’s calm with a taurus’s pettiness). ' + S.mix.map((c) => VOICE[c] || '').join(' ') : (VOICE[S.cat] || '')
   const proven = PROOF.slice(0, 10).map((p) => '- ' + p[0]).join('\n')
   const prompt = `You write titles for an Instagram format: a screenshot of a YouTube video card posted as a photo with music and no caption. The title is the whole post. It must be a bold, relatable one-line statement that people agree with by liking, sharing to a friend and reposting to their story.
 
@@ -940,7 +981,7 @@ Rules: 4 to 14 words, under 75 characters so it fits in two lines; a statement, 
 Proven titles by other creators, for the bar only (never reuse or lightly reword them):
 ${proven}
 
-Topic: ${cat}. ${VOICE[S.cat] || ''}
+Topic: ${cat}. ${voice}
 Lines already in the bank (do not repeat):
 ${ex}
 

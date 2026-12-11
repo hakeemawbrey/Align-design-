@@ -71,3 +71,7 @@ Every line is written as a law, a verdict or a confession, with no hedging. The 
 Under the bank, **The shapes your inspo is built on** lists the 11 templates behind the viral titles. Each one shows the post that proved it, for example "the price of ___ is ___" and "they ___ so i ___". Tap a shape to start a title from it. "Write with Claude" uses the same shapes.
 
 Note: the exact inspo titles belong to the creators who posted them. Use them as references, or expect people to recognise them.
+
+**Harsh:** cold, hard-hitting lines, such as "if they wanted to, they would have, and they didn’t". They are harsh about situations and choices, never insults.
+
+**Mix categories:** picks 3 or 4 random categories and blends 18 of their lines into one bank. Each line is tagged with the category it came from. With Mix selected, "Write with Claude" writes new lines that fuse the mixed voices.
