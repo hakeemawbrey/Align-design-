@@ -56,3 +56,18 @@ Description + big numbers (Spencer Serafica) and a 9:16 reel (taeyaanngg).
 - **Audio ideas** per vibe, mostly tracks seen on the viral posts in the inspo.
 - **Posting queue**: batch a week of lines.
 - **Save PNG** at 1080 px wide.
+
+## Statement bank, v2: bolder
+
+Every line is written as a law, a verdict or a confession, with no hedging. The categories are:
+
+- **Inspo, exact:** the inspo titles word for word.
+- **Love & loss**
+- **Monk:** Zen, Buddhist and Taoist.
+- **Scripture**
+- **Philosopher:** Nietzsche, Camus and Kierkegaard energy.
+- Stoic, Power, Comeback, Founder, Universe, Spirituality, Confession, Delulu, Insane, Never said before, Zodiac and Insane Taurus.
+
+Under the bank, **The shapes your inspo is built on** lists the 11 templates behind the viral titles. Each one shows the post that proved it, for example "the price of ___ is ___" and "they ___ so i ___". Tap a shape to start a title from it. "Write with Claude" uses the same shapes.
+
+Note: the exact inspo titles belong to the creators who posted them. Use them as references, or expect people to recognise them.

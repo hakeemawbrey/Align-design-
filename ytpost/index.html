@@ -84,6 +84,11 @@ dialog::backdrop{background:#000a}
 .styles canvas{width:100%;height:auto;border-radius:6px;background:#000;display:block;aspect-ratio:1080/var(--h,900)}
 .styles b{font-size:14px;line-height:1.25}
 .styles small{font-size:12px;color:var(--mute);line-height:1.3}
+.shapes summary{cursor:pointer;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+#shapes{display:grid;gap:6px}
+#shapes button{text-align:left;min-height:0;padding:10px 12px;line-height:1.35;background:var(--bg);display:grid;gap:3px}
+#shapes b{font-size:15px}
+#shapes span{font-size:13px;color:var(--mute);font-weight:400}
 .how{font-size:15px;margin:0 0 14px;padding-left:18px;display:grid;gap:6px}
 .find{font-family:"Inter Tight",Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.3;margin:0 0 12px;letter-spacing:-.01em}
 .scroll{overflow-x:auto}
@@ -142,6 +147,11 @@ td.t small{display:block;color:var(--mute);font-size:12px}
           <button type="button" id="stop" hidden>Stop</button>
         </div>
         <div class="bank" id="bank"></div>
+        <details class="shapes" style="margin-top:12px">
+          <summary>The shapes your inspo is built on</summary>
+          <p class="sub" style="margin:6px 0 8px">Tap one to start a title in that shape, then fill the blanks.</p>
+          <div id="shapes"></div>
+        </details>
       </div>
     </section>
 
@@ -263,167 +273,227 @@ const PROOF = [
 ]
 
 const CATS = [
-  ['dating', 'Dating'], ['startups', 'Startups'], ['comeback', 'Comeback'], ['stoic', 'Stoic'], ['delulu', 'Delulu'], ['insane', 'Insane'], ['universe', 'Universe'], ['fresh', 'Never said before'], ['zodiac', 'Zodiac'], ['stars', 'Stars'], ['spirit', 'Spirituality'], ['taurus', 'Insane Taurus'],
+  ['inspo', 'Inspo, exact'], ['dating', 'Love & loss'], ['monk', 'Monk'], ['scripture', 'Scripture'], ['philosopher', 'Philosopher'], ['stoic', 'Stoic'],
+  ['power', 'Power'], ['comeback', 'Comeback'], ['startups', 'Founder'], ['universe', 'Universe'], ['spirit', 'Spirituality'], ['confession', 'Confession'],
+  ['delulu', 'Delulu'], ['insane', 'Insane'], ['fresh', 'Never said before'], ['zodiac', 'Zodiac'], ['taurus', 'Insane Taurus'],
 ]
+// Every line is a law, a verdict or a confession: absolute, no hedging, said like it has always been true.
 const BANK = {
-  dating: [
-    ['you didn’t lose them, you lost who you pretended to be for them', 'hurt'],
-    ['the right person will never make you audition', 'tender'],
-    ['if it’s confusing, it’s not love, it’s a lesson', 'hurt'],
-    ['i don’t want butterflies anymore, i want peace', 'tender'],
-    ['all my patience was once hope', 'hurt'],
-    ['dating apps in 2026 feel like applying for a job that was already filled', 'cheeky'],
-    ['mixed signals are a clear answer', 'hurt'],
-    ['you can’t text your way into being chosen', 'hurt'],
-    ['i miss who i was before you more than i miss you', 'hurt'],
-    ['the hardest goodbye is to someone who never said sorry', 'hurt'],
-    ['one day you’ll meet someone who makes it look easy', 'tender'],
-    ['some people only love you when you’re easy to love', 'hurt'],
+  inspo: [
+    ['the price of loving someone very much is never loving again', 'tender'],
+    ['the cost of truly loving someone is the inability to love like that again', 'hurt'],
+    ['better alone than someone’s maybe', 'hurt'],
+    ['right person wrong time is just wrong person and a waste of time', 'hurt'],
+    ['all my anger was once love', 'hurt'],
+    ['the sun doesn’t care whether the grass appreciates its rays', 'calm'],
+    ['they threw me to the wolves and i came back w a fur coat', 'drive'],
+    ['they closed every door on me so i bought the building', 'drive'],
+    ['i don’t think i’ll ever tell anyone the full story', 'hurt'],
+    ['people respect you more when they don’t see you often', 'calm'],
+    ['the fastest way to kill your dream is to ask everyone what they think about it', 'drive'],
+    ['in order to fall asleep, you must first pretend to be asleep', 'calm'],
+    ['being on hinge in 2026 feels like a dog waiting to be adopted', 'cheeky'],
   ],
-  startups: [
-    ['nobody is coming to save your startup, and that’s the good news', 'drive'],
-    ['you’re not behind, you’re building something they can’t see yet', 'drive'],
-    ['the hardest part of building is how long it looks like nothing', 'drive'],
-    ['i’d rather fail at my own thing than succeed at someone else’s', 'drive'],
-    ['they’ll call it luck once it works', 'drive'],
-    ['if you’re scared to post it, you need to post it', 'drive'],
-    ['shipping something ugly beats perfecting something nobody sees', 'drive'],
-    ['every founder is one bad week from quitting and one good week from never quitting', 'drive'],
-    ['your friends think you’re busy, you’re actually building a way out', 'drive'],
-    ['the dream doesn’t care how tired you are', 'drive'],
+  dating: [
+    ['the cost of loving someone halfway is losing them completely', 'hurt'],
+    ['love that has to be begged for was never love, it was rent', 'hurt'],
+    ['all my coldness was once patience', 'hurt'],
+    ['you don’t get over them, you just get older around them', 'hurt'],
+    ['the one who loves less always writes the ending', 'hurt'],
+    ['the ones who leave quietly were gone long before', 'hurt'],
+    ['some people only miss you once they run out of people', 'hurt'],
+    ['a heart broken properly never breaks the same way twice', 'tender'],
+    ['every love you lose teaches you a language no one else speaks', 'tender'],
+    ['mixed signals are a clear answer', 'hurt'],
+    ['if it’s confusing, it’s not love, it’s a lesson', 'hurt'],
+    ['you didn’t lose them, you lost who you pretended to be for them', 'hurt'],
+  ],
+  monk: [
+    ['the river never asks the stone to move', 'calm'],
+    ['water wins every argument by never arguing', 'calm'],
+    ['what you cling to is exactly what you suffer for', 'calm'],
+    ['the monk owns nothing and is never robbed', 'calm'],
+    ['the mind that wants nothing cannot be bought', 'calm'],
+    ['you will lose everything you hold, so hold it gently', 'tender'],
+    ['the less you need, the less they can take', 'calm'],
+    ['peace is what’s left when you stop negotiating with the past', 'calm'],
+    ['the moon does not fight the clouds, it waits', 'cosmic'],
+    ['sit still long enough and every answer walks in', 'calm'],
+    ['nothing disturbs the mountain, so the mountain sees everything', 'calm'],
+    ['the bell rings the same for the saint and the thief', 'calm'],
+  ],
+  scripture: [
+    ['some prayers were answered with a no to save your life', 'tender'],
+    ['you can’t pray for rain and then curse the mud', 'calm'],
+    ['the desert is where god speaks the loudest', 'calm'],
+    ['every prodigal son had a father watching the road', 'tender'],
+    ['grace is being loved at your worst by someone who saw it coming', 'tender'],
+    ['the ones who crucify you will sell tickets to your resurrection', 'drive'],
+    ['you were never abandoned, you were set apart', 'calm'],
+    ['the wilderness was never punishment, it was preparation', 'drive'],
+    ['faith is walking in the dark and trusting who turned off the light', 'calm'],
+    ['the storm wasn’t sent to drown you, it was sent to clear the road', 'calm'],
+    ['every miracle started as a situation nobody wanted', 'tender'],
+  ],
+  philosopher: [
+    ['you become whatever you tolerate in silence', 'calm'],
+    ['comfort is the most polite prison ever built', 'drive'],
+    ['every chain you wear was once something you agreed to', 'calm'],
+    ['the herd hates the one who leaves more than it hates the wolf', 'drive'],
+    ['a man with no enemies has never stood for anything', 'drive'],
+    ['you’re not afraid of failing, you’re afraid of being seen trying', 'drive'],
+    ['meaning isn’t found, it’s paid for', 'drive'],
+    ['freedom is terrifying, that’s how you know it’s real', 'cosmic'],
+    ['what you refuse to look at is driving the car', 'calm'],
+    ['the truth costs everything once, the lie costs everything forever', 'calm'],
+    ['the man who fears nothing has nothing left to protect', 'hurt'],
+  ],
+  stoic: [
+    ['whatever can be taken from you was never yours', 'calm'],
+    ['the storm doesn’t insult the mountain', 'calm'],
+    ['you will die, so stop asking for permission', 'drive'],
+    ['nothing outside you can touch what you refuse to hand over', 'calm'],
+    ['the wise man loses the argument and keeps his peace', 'calm'],
+    ['you’re allowed to feel it without obeying it', 'calm'],
+    ['i stopped arguing with things that can’t hear me', 'calm'],
+    ['discipline is remembering what you want while you’re tired', 'drive'],
+    ['the morning doesn’t care how you slept, show up anyway', 'drive'],
+    ['most of what you fear is a rumour your mind started', 'calm'],
+  ],
+  power: [
+    ['silence is the only answer they can’t quote against you', 'calm'],
+    ['people listen harder to the one who speaks once', 'calm'],
+    ['the quietest person in the room has already decided', 'calm'],
+    ['distance doesn’t kill respect, access does', 'calm'],
+    ['the moment you need their approval, they own you', 'drive'],
+    ['real power never has to announce itself', 'calm'],
+    ['whoever can walk away sets the price', 'drive'],
+    ['the less they know, the louder your silence gets', 'calm'],
+    ['the ones who talk about you have already lost to you', 'drive'],
   ],
   comeback: [
-    ['they laughed at the idea, now they ask for the link', 'drive'],
-    ['i stopped explaining myself and everything got quieter', 'calm'],
-    ['i lost everyone the year i found myself', 'hurt'],
+    ['they left me in the dark so i learned to see without light', 'drive'],
+    ['they cut my wings so i learned to build planes', 'drive'],
+    ['they laughed at the blueprint, now they pay rent in the building', 'drive'],
+    ['they took my seat at the table so i built the restaurant', 'drive'],
+    ['they made me the villain so i stopped asking to be liked', 'drive'],
+    ['they burned the bridge so i learned to walk on water', 'drive'],
+    ['every no they gave me is framed in my office', 'drive'],
+    ['they called me too much, now they can’t afford me', 'drive'],
     ['i was the backup plan until i became the plan', 'drive'],
-    ['i used to wait for doors, now i cut keys', 'drive'],
-    ['i don’t think they’ll ever know what that year cost me', 'hurt'],
     ['the version of me you hurt doesn’t live here anymore', 'hurt'],
-    ['i outgrew every room that never saw me', 'drive'],
-    ['nobody clapped, so i learned to build in silence', 'drive'],
   ],
-  zodiac: [
-    ['every sign has a red flag, the trick is picking one you can live with', 'cheeky'],
-    ['i don’t believe in astrology, i just check your sign before i reply', 'cheeky'],
-    ['scorpios don’t forgive, they wait', 'cheeky'],
-    ['a gemini will tell you two truths and mean both', 'cheeky'],
-    ['leos don’t want attention, they want yours specifically', 'cheeky'],
-    ['cancers remember the exact text that changed everything', 'hurt'],
-    ['capricorns say “i’m fine” and start a five year plan', 'drive'],
-    ['virgos don’t overthink, they pre-think', 'cheeky'],
-    ['an aquarius will love you and still need the window open', 'cosmic'],
-    ['sagittarius isn’t scared of commitment, just of the same day twice', 'cheeky'],
-    ['pisces cry at movies and never at the people who hurt them', 'hurt'],
-    ['aries will start the fight and the apology in the same text', 'cheeky'],
+  startups: [
+    ['the price of building anything new is being misunderstood', 'drive'],
+    ['nobody remembers the ones who were cautious', 'drive'],
+    ['comfort has killed more companies than competition', 'drive'],
+    ['the world rewards the obsessed and forgets the reasonable', 'drive'],
+    ['every empire started as somebody’s embarrassing idea', 'drive'],
+    ['you don’t need permission to be early', 'drive'],
+    ['the hardest part of building is how long it looks like nothing', 'drive'],
+    ['they’ll call it luck once it works', 'drive'],
+    ['the dream doesn’t care how tired you are', 'drive'],
+    ['i’d rather fail at my own thing than succeed at someone else’s', 'drive'],
   ],
-  stars: [
-    ['we are made of stars that died so we could be here, act like it', 'cosmic'],
+  universe: [
+    ['the moon is left by the sun every night and still glows', 'cosmic'],
+    ['the stars burn for billions of years and never ask to be seen', 'cosmic'],
+    ['every atom in you survived the death of a star to be here', 'cosmic'],
+    ['the universe doesn’t owe you a reason, only a road', 'cosmic'],
+    ['nothing in the universe stays where it was put', 'cosmic'],
+    ['gravity is just the universe refusing to let go', 'tender'],
+    ['the universe heard you, it’s just checking you meant it', 'cosmic'],
+    ['you were never behind, the universe doesn’t use clocks', 'cosmic'],
     ['nobody looks at the moon and asks it to be the sun', 'cosmic'],
-    ['you’re a whole universe acting small in one room', 'cosmic'],
-    ['the sky was never the limit, it was the view', 'cosmic'],
-    ['even the stars took billions of years to burn this bright', 'cosmic'],
-    ['the universe is 13.8 billion years old and you’re stressed about a text', 'cosmic'],
-    ['some light you see left its star before you were born, some people are like that too', 'tender'],
-    ['you can only see the stars when it gets dark, remember that this season', 'cosmic'],
-    ['even the moon has a dark side and nobody asks it to explain', 'cosmic'],
+    ['the universe is 13.8 billion years old and you’re scared of a text', 'cosmic'],
   ],
   spirit: [
     ['what’s meant for you won’t need you to chase it', 'calm'],
-    ['the person you’re becoming is watching what you do today', 'calm'],
-    ['you don’t attract what you want, you attract what you are', 'calm'],
-    ['protect your peace like it costs money', 'calm'],
-    ['rejection is redirection with worse timing', 'calm'],
-    ['you were never too much, they just had too little room', 'tender'],
-    ['you can’t heal in the same room that hurt you', 'hurt'],
+    ['your soul knew long before your mind admitted it', 'calm'],
     ['some prayers get answered by the things you lose', 'tender'],
-    ['stop asking for signs you’re going to ignore', 'calm'],
+    ['healing is realising the door was never locked', 'calm'],
+    ['the person you’re becoming is watching what you do today', 'calm'],
+    ['you were never too much, they just had too little room', 'tender'],
     ['your intuition was right the first time', 'calm'],
-    ['if you keep seeing 11:11, the universe is waiting on you', 'cosmic'],
+    ['you can’t heal in the same room that hurt you', 'hurt'],
   ],
-  stoic: [
-    ['the morning doesn’t care how you slept, show up anyway', 'drive'],
-    ['i stopped arguing with things that can’t hear me', 'calm'],
-    ['not everything that happens to you is about you', 'calm'],
-    ['whatever bothers you owns a little piece of you', 'calm'],
-    ['a calm man is very hard to insult', 'calm'],
-    ['you’re allowed to feel it without obeying it', 'calm'],
-    ['i lost the argument and kept my peace, so i won', 'calm'],
-    ['most of what you fear is a rumour your mind started', 'calm'],
-    ['discipline is remembering what you want while you’re tired', 'drive'],
-    ['you don’t need to be understood to be right', 'drive'],
-    ['the version of me that reacts never wins anything', 'calm'],
-    ['nobody can make you wait if you decided to be patient', 'calm'],
+  confession: [
+    ['i never told anyone how close i came to giving up', 'hurt'],
+    ['i’ve forgiven people who never knew they needed it', 'tender'],
+    ['i miss who i was before i knew better', 'hurt'],
+    ['some nights i still talk to the version of you that stayed', 'hurt'],
+    ['i loved you in a way i’ll never explain to anyone after', 'hurt'],
+    ['i don’t think they’ll ever know what that year cost me', 'hurt'],
+    ['i lost everyone the year i found myself', 'hurt'],
+    ['i stopped explaining myself and everything got quieter', 'calm'],
   ],
   delulu: [
-    ['delulu isn’t a diagnosis, it’s a business plan', 'cheeky'],
+    ['delusion is just faith that hasn’t been proven yet', 'cosmic'],
+    ['every great thing was delulu until it worked', 'drive'],
+    ['every prophet looked insane to the village', 'drive'],
+    ['they called it delusion until it called them back', 'drive'],
+    ['the delulu build what the realistic rent', 'drive'],
+    ['i believe it so hard the universe gets embarrassed not to', 'cosmic'],
     ['i’m not delusional, i’m just early', 'cheeky'],
-    ['we haven’t spoken yet but the wedding playlist is done', 'cheeky'],
-    ['they liked my story in 2023, that’s basically a commitment', 'cheeky'],
-    ['manifesting is just delulu with a candle', 'cheeky'],
-    ['i’m the main character and the plot is still catching up', 'cheeky'],
-    ['my therapist calls it delusion, my horoscope calls it destiny', 'cheeky'],
-    ['i don’t have a crush, i have a long term strategy', 'cheeky'],
-    ['we made eye contact once, so we’re basically dating', 'cheeky'],
-    ['being delulu got me further than being realistic ever did', 'drive'],
-    ['i read our compatibility before i read their bio', 'cosmic'],
-    ['if it’s not meant to be i’ll simply make it weird', 'cheeky'],
+    ['delulu isn’t a diagnosis, it’s a business plan', 'cheeky'],
   ],
   insane: [
+    ['the sane ones built the cage, the insane ones left it', 'drive'],
+    ['madness is a vision nobody else has seen yet', 'cosmic'],
+    ['they called him insane until he was right', 'drive'],
+    ['normal is a price i was never willing to pay', 'drive'],
     ['i’m not crazy, i just remember everything', 'cheeky'],
-    ['i will be normal about this in four to six business days', 'cheeky'],
     ['i don’t overreact, i react to the whole history', 'cheeky'],
-    ['i’m calm the way a volcano is calm', 'cheeky'],
-    ['my doctor said less stress so i started a company', 'drive'],
-    ['i will absolutely do something unwise for love again', 'tender'],
-    ['i’m not intense, everyone else is on low battery', 'cheeky'],
-    ['i have two moods: unbothered and building a case', 'cheeky'],
-    ['normal people sleep, i rehearse arguments from 2019', 'cheeky'],
     ['you’ve never met someone who loves this hard on purpose', 'tender'],
-    ['i’m not unwell, i’m highly specific', 'cheeky'],
-    ['one bad week from a cabin, one good week from owning it', 'drive'],
-  ],
-  universe: [
-    ['the universe isn’t ignoring you, it’s rearranging the furniture', 'cosmic'],
-    ['whatever left was making room for what’s yours', 'cosmic'],
-    ['the universe answers in timing, not in words', 'cosmic'],
-    ['you’re not lost, you’re on the scenic route', 'calm'],
-    ['some doors close because you were never meant to knock', 'cosmic'],
-    ['the universe repeats the lesson until you stop flinching', 'cosmic'],
-    ['what you’re waiting for is waiting for you to be ready', 'cosmic'],
-    ['the universe heard you, it’s just checking you meant it', 'cosmic'],
-    ['nothing that was yours ever needed convincing', 'calm'],
-    ['you were never behind, the universe doesn’t use clocks', 'cosmic'],
-    ['the sign you asked for was the feeling in your chest', 'tender'],
   ],
   fresh: [
-    ['some people are a perfect song played at the wrong party', 'tender'],
-    ['i keep my heart like a phone on 2%, emergencies only', 'hurt'],
-    ['love is two people agreeing to be confused together', 'tender'],
-    ['healing is mostly drinking water and not texting back', 'calm'],
-    ['the person you’d call at 3am is the whole answer', 'tender'],
     ['grief is just love that missed its stop', 'hurt'],
+    ['i keep my heart like a phone on 2%, emergencies only', 'hurt'],
     ['we were a really good first draft', 'hurt'],
-    ['you can be the best chapter and still miss the sequel', 'hurt'],
     ['i miss people the way you miss a step on the stairs', 'hurt'],
-    ['adulthood is emails about things you didn’t break', 'cheeky'],
-    ['some friendships are just a decade of shared secrets', 'tender'],
-    ['i want someone who remembers my bad days', 'tender'],
+    ['the person you’d call at 3am is the whole answer', 'tender'],
+    ['some people are a perfect song played at the wrong party', 'tender'],
+    ['you can be the best chapter and still miss the sequel', 'hurt'],
+    ['love is two people agreeing to be confused together', 'tender'],
+  ],
+  zodiac: [
+    ['a scorpio’s silence is louder than your apology', 'cheeky'],
+    ['never mistake a capricorn’s patience for permission', 'drive'],
+    ['a cancer will forgive you and still remember the date', 'hurt'],
+    ['when a leo stops performing, they’ve stopped caring', 'hurt'],
+    ['an aquarius never slams the door, that’s how you know it’s forever', 'cosmic'],
+    ['a pisces will drown for you and call it swimming', 'hurt'],
+    ['gemini isn’t two-faced, you’ve only been allowed to meet one', 'cheeky'],
+    ['libra balances everyone’s scales but their own', 'tender'],
+    ['scorpios don’t forgive, they wait', 'cheeky'],
+    ['every sign has a red flag, the trick is picking one you can live with', 'cheeky'],
   ],
   taurus: [
+    ['a taurus loves once, completely, and then never like that again', 'tender'],
     ['a taurus will forgive you and never look at you the same', 'cheeky'],
     ['don’t confuse a taurus being calm with a taurus being okay', 'cheeky'],
     ['taurus doesn’t hold grudges, it holds receipts', 'cheeky'],
-    ['i’m a taurus, i don’t change my mind, i change my number', 'cheeky'],
-    ['a taurus at peace is the most dangerous taurus', 'cheeky'],
-    ['a taurus doesn’t move on, they move up', 'drive'],
-    ['taurus loyalty is for life, so is taurus memory', 'cheeky'],
     ['the bull is patient until the day it isn’t', 'cheeky'],
-    ['i’m not stubborn, i’m just right for longer than you', 'cheeky'],
-    ['loving a taurus means they’ll die for you and still pick the restaurant', 'tender'],
+    ['a taurus doesn’t chase, the field comes to the bull', 'drive'],
+    ['you don’t leave a taurus, you get removed from the plan', 'cheeky'],
+    ['a taurus at peace is the most dangerous taurus', 'cheeky'],
   ],
 }
-const CAT_VIBE = { dating: 'hurt', startups: 'drive', comeback: 'drive', stoic: 'calm', delulu: 'cheeky', insane: 'cheeky', universe: 'cosmic', fresh: 'tender', zodiac: 'cheeky', stars: 'cosmic', spirit: 'calm', taurus: 'cheeky' }
+// The shapes the inspo titles are built on, with the post that proved each one
+const SHAPES = [
+  ['The price of…', 'the price of ___ is ___', 'the price of loving someone very much is never loving again', '58.6K likes (cost version)'],
+  ['Hidden origin', 'all my ___ was once ___', 'All my anger was once love', '7.1K on Facebook'],
+  ['Indifferent nature', 'the ___ doesn’t care whether the ___', 'The sun doesn’t care whether the grass appreciates its rays', 'connorpugs'],
+  ['Cliché, corrected', '___ is just ___', 'right person wrong time is just wrong person and a waste of time', '523K likes'],
+  ['Verdict', 'better ___ than ___', 'better alone than someone’s maybe', '554K likes'],
+  ['Turned it into power', 'they ___ so i ___', 'they threw me to the wolves and i came back w a fur coat', '1.3M likes'],
+  ['Secret law', 'in order to ___, you must first ___', 'In Order to Fall Asleep, You Must First Pretend to Be Asleep', '92.3K likes'],
+  ['Social law', 'people ___ when you ___', 'People Respect You More When They Don’t See You Often', '15.2K on Facebook'],
+  ['The fastest way', 'the fastest way to ___ is to ___', 'The fastest way to kill your dream is to ask everyone what they think about it.', '66.6K on Facebook'],
+  ['Confession', 'i don’t think i’ll ever ___', 'I don’t think I’ll ever tell anyone the full story', '158K likes'],
+  ['Right now', '___ in 2026 feels like ___', 'being on Hinge in 2026 feels like a dog waiting to be adopted', '125K likes'],
+]
+const CAT_VIBE = { inspo: 'hurt', dating: 'hurt', monk: 'calm', scripture: 'calm', philosopher: 'drive', stoic: 'calm', power: 'calm', comeback: 'drive', startups: 'drive', universe: 'cosmic', spirit: 'calm', confession: 'hurt', delulu: 'drive', insane: 'drive', fresh: 'tender', zodiac: 'cheeky', taurus: 'cheeky' }
 const VIBES = [['hurt', 'Hurt'], ['tender', 'Tender'], ['drive', 'Drive'], ['cosmic', 'Cosmic'], ['calm', 'Calm'], ['cheeky', 'Cheeky']]
 // [track, artist, seen on a viral post in the inspo]
 const AUDIO = {
@@ -720,12 +790,21 @@ function syncFmt() {
   for (const id of ['cardOnly1', 'cardOnly2', 'cardOnly3']) $(id).hidden = sheet
   $('sheetOnly').hidden = !sheet
 }
-const bankList = () => [...(extra[S.cat] || []), ...BANK[S.cat]]
+const bankList = () => { if (!BANK[S.cat]) S.cat = 'dating'; return [...(extra[S.cat] || []), ...BANK[S.cat]] }
 function renderBank() {
   $('cats').innerHTML = CATS.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${S.cat === v}">${esc(l)}</button>`).join('')
   $('bank').innerHTML = bankList().map(([t], i) => `<button type="button" data-i="${i}" aria-current="${t === S.title}">${esc(t)}</button>`).join('')
 }
 function useLine(t, v) { S.title = t; S.vibe = v || CAT_VIBE[S.cat]; $('title').value = t; renderBank(); renderAudio(); render() }
+function renderShapes() {
+  $('shapes').innerHTML = SHAPES.map(([name, tmpl, ex, proof], i) => `<button type="button" data-i="${i}"><b>${esc(name)}: “${esc(tmpl)}”</b><span>${esc(ex)} · ${esc(proof)}</span></button>`).join('')
+}
+$('shapes').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return
+  const t = SHAPES[+b.dataset.i][1], ta = $('title')
+  S.title = t; ta.value = t; renderBank(); render()
+  ta.focus(); const k = t.indexOf('___'); if (k >= 0) ta.setSelectionRange(k, k + 3)
+})
 function renderAudio() {
   $('vibes').innerHTML = VIBES.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${S.vibe === v}">${esc(l)}</button>`).join('')
   $('audio').innerHTML = AUDIO[S.vibe].map(([s, a, seen]) => `<li><strong>${esc(s)}${seen ? '<em>seen</em>' : ''}</strong><span>${esc(a)}</span></li>`).join('')
@@ -830,10 +909,19 @@ $('copyT').addEventListener('click', async () => {
 })
 
 const VOICE = {
+  inspo: 'Write new titles in exactly these shapes and this weight, on new subjects.',
+  dating: 'Love and loss as hard laws: the price, the cost, what it turns into. Tender but unflinching.',
+  monk: 'Zen, Buddhist and Taoist weight: rivers, stones, water, mountains, the moon, letting go, wanting nothing. Never quote real teachers or texts.',
+  scripture: 'Biblical and devotional register: prayer, the desert, grace, the prodigal, resurrection, being set apart. Reverent, never mocking, never quoting a real verse.',
+  philosopher: 'Nietzsche, Camus and Kierkegaard energy in plain words: freedom, the herd, comfort as a cage, meaning that is paid for. Never quote them.',
+  power: 'Quiet power: silence, distance, walking away, never announcing yourself.',
+  comeback: 'The "they ___ so i ___" shape: what they did to you became the thing that made you bigger.',
+  startups: 'Founder truths with the weight of a law: obsession, being early, being misunderstood.',
+  confession: 'First person, quiet, heavy: what you never said out loud.',
   taurus: 'The voice is an unapologetic, slightly unhinged taurus: stubborn, loyal, luxurious, petty, funny.',
   stoic: 'Quiet, steady stoic wisdom in modern words. Never quote or paraphrase Marcus Aurelius, Seneca or Epictetus.',
-  delulu: 'Self-aware delusion: hopeless romantic or main-character energy, funny because it is honest about being too much.',
-  insane: 'Unhinged in a lovable way: intense, petty, too much, said proudly and with a wink. Never about real mental illness.',
+  delulu: 'Delusion as faith: the prophet nobody believed, the vision before the proof. Bold first, a wink second.',
+  insane: 'Unhinged as a badge: refusing normal, the cage and the one who left it. Said proudly. Never about real mental illness.',
   universe: 'The universe, timing and signs, said with calm certainty.',
   fresh: 'Every line must be something that has never been said before: no famous quotes, sayings or song lyrics, and no reworded versions of them. Fresh, oddly specific images from everyday life (phones, stairs, emails, parties) that make a big feeling obvious.',
 }
@@ -844,14 +932,10 @@ async function writeLines() {
   const proven = PROOF.slice(0, 10).map((p) => '- ' + p[0]).join('\n')
   const prompt = `You write titles for an Instagram format: a screenshot of a YouTube video card posted as a photo with music and no caption. The title is the whole post. It must be a bold, relatable one-line statement that people agree with by liking, sharing to a friend and reposting to their story.
 
-Shapes that work (use a mix):
-- a poetic inversion ("all my anger was once love")
-- a first-person comeback ("they closed every door on me so i bought the building")
-- a quiet confession ("i don't think i'll ever tell anyone the full story")
-- an observation that is funny because it is true ("being on hinge in 2026 feels like a dog waiting to be adopted")
-- a rule about love or ambition that sounds like it has always been true
+Each title must sound like a law that has always been true: absolute, no hedging, no jokes for their own sake, the weight of a monk, a scripture or a philosopher said in plain modern words. Build on these shapes from posts that went viral (use a mix):
+${SHAPES.map(([n, t, ex]) => `- ${n}: "${t}" (like "${ex.toLowerCase()}")`).join('\n')}
 
-Rules: 4 to 14 words, under 75 characters so it fits in two lines; a statement, never a question; no emoji, hashtags or exclamation marks; plain words; one idea. Say it with the reader, never at them: titles that insult the reader ("you're not a genius") draw arguments instead of shares. Bold but never cruel, never punching down at a group. No clichés like "good vibes only".
+Rules: 4 to 14 words, under 75 characters so it fits in two lines; a statement, never a question; no emoji, hashtags or exclamation marks; no hedging words (maybe, sometimes, kind of, probably, i think); plain words; one idea. Say it with the reader, never at them: titles that insult the reader ("you're not a genius") draw arguments instead of shares. Bold but never cruel, never punching down at a group. No clichés like "good vibes only".
 
 Proven titles by other creators, for the bar only (never reuse or lightly reword them):
 ${proven}
@@ -887,7 +971,7 @@ Promise.all(MINE.map(([url, fy, zoom, fx]) => new Promise((res) => { const img =
   if (S.mood === 'lamp' || S.mood === 'day') { S.mood = 'natural'; seg('mood', Object.entries(MOODS).map(([k, v]) => [k, v[0]]), 'mood') }
   renderThumbs(); render()
 })
-syncFmt(); renderBank(); renderAudio(); renderThumbs(); renderQueue(); renderProof(); render()
+renderShapes(); syncFmt(); renderBank(); renderAudio(); renderThumbs(); renderQueue(); renderProof(); render()
 Promise.all([document.fonts?.load('700 64px Roboto'), document.fonts?.load('900 58px Roboto')]).then(render, render)
 document.fonts?.ready.then(render)
 if (window.claude?.use) {
