@@ -263,7 +263,7 @@ const PROOF = [
 ]
 
 const CATS = [
-  ['dating', 'Dating'], ['startups', 'Startups'], ['comeback', 'Comeback'], ['zodiac', 'Zodiac'], ['stars', 'Stars'], ['spirit', 'Spirituality'], ['taurus', 'Insane Taurus'],
+  ['dating', 'Dating'], ['startups', 'Startups'], ['comeback', 'Comeback'], ['stoic', 'Stoic'], ['delulu', 'Delulu'], ['insane', 'Insane'], ['universe', 'Universe'], ['fresh', 'Never said before'], ['zodiac', 'Zodiac'], ['stars', 'Stars'], ['spirit', 'Spirituality'], ['taurus', 'Insane Taurus'],
 ]
 const BANK = {
   dating: [
@@ -341,6 +341,75 @@ const BANK = {
     ['your intuition was right the first time', 'calm'],
     ['if you keep seeing 11:11, the universe is waiting on you', 'cosmic'],
   ],
+  stoic: [
+    ['the morning doesn’t care how you slept, show up anyway', 'drive'],
+    ['i stopped arguing with things that can’t hear me', 'calm'],
+    ['not everything that happens to you is about you', 'calm'],
+    ['whatever bothers you owns a little piece of you', 'calm'],
+    ['a calm man is very hard to insult', 'calm'],
+    ['you’re allowed to feel it without obeying it', 'calm'],
+    ['i lost the argument and kept my peace, so i won', 'calm'],
+    ['most of what you fear is a rumour your mind started', 'calm'],
+    ['discipline is remembering what you want while you’re tired', 'drive'],
+    ['you don’t need to be understood to be right', 'drive'],
+    ['the version of me that reacts never wins anything', 'calm'],
+    ['nobody can make you wait if you decided to be patient', 'calm'],
+  ],
+  delulu: [
+    ['delulu isn’t a diagnosis, it’s a business plan', 'cheeky'],
+    ['i’m not delusional, i’m just early', 'cheeky'],
+    ['we haven’t spoken yet but the wedding playlist is done', 'cheeky'],
+    ['they liked my story in 2023, that’s basically a commitment', 'cheeky'],
+    ['manifesting is just delulu with a candle', 'cheeky'],
+    ['i’m the main character and the plot is still catching up', 'cheeky'],
+    ['my therapist calls it delusion, my horoscope calls it destiny', 'cheeky'],
+    ['i don’t have a crush, i have a long term strategy', 'cheeky'],
+    ['we made eye contact once, so we’re basically dating', 'cheeky'],
+    ['being delulu got me further than being realistic ever did', 'drive'],
+    ['i read our compatibility before i read their bio', 'cosmic'],
+    ['if it’s not meant to be i’ll simply make it weird', 'cheeky'],
+  ],
+  insane: [
+    ['i’m not crazy, i just remember everything', 'cheeky'],
+    ['i will be normal about this in four to six business days', 'cheeky'],
+    ['i don’t overreact, i react to the whole history', 'cheeky'],
+    ['i’m calm the way a volcano is calm', 'cheeky'],
+    ['my doctor said less stress so i started a company', 'drive'],
+    ['i will absolutely do something unwise for love again', 'tender'],
+    ['i’m not intense, everyone else is on low battery', 'cheeky'],
+    ['i have two moods: unbothered and building a case', 'cheeky'],
+    ['normal people sleep, i rehearse arguments from 2019', 'cheeky'],
+    ['you’ve never met someone who loves this hard on purpose', 'tender'],
+    ['i’m not unwell, i’m highly specific', 'cheeky'],
+    ['one bad week from a cabin, one good week from owning it', 'drive'],
+  ],
+  universe: [
+    ['the universe isn’t ignoring you, it’s rearranging the furniture', 'cosmic'],
+    ['whatever left was making room for what’s yours', 'cosmic'],
+    ['the universe answers in timing, not in words', 'cosmic'],
+    ['you’re not lost, you’re on the scenic route', 'calm'],
+    ['some doors close because you were never meant to knock', 'cosmic'],
+    ['the universe repeats the lesson until you stop flinching', 'cosmic'],
+    ['what you’re waiting for is waiting for you to be ready', 'cosmic'],
+    ['the universe heard you, it’s just checking you meant it', 'cosmic'],
+    ['nothing that was yours ever needed convincing', 'calm'],
+    ['you were never behind, the universe doesn’t use clocks', 'cosmic'],
+    ['the sign you asked for was the feeling in your chest', 'tender'],
+  ],
+  fresh: [
+    ['some people are a perfect song played at the wrong party', 'tender'],
+    ['i keep my heart like a phone on 2%, emergencies only', 'hurt'],
+    ['love is two people agreeing to be confused together', 'tender'],
+    ['healing is mostly drinking water and not texting back', 'calm'],
+    ['the person you’d call at 3am is the whole answer', 'tender'],
+    ['grief is just love that missed its stop', 'hurt'],
+    ['we were a really good first draft', 'hurt'],
+    ['you can be the best chapter and still miss the sequel', 'hurt'],
+    ['i miss people the way you miss a step on the stairs', 'hurt'],
+    ['adulthood is emails about things you didn’t break', 'cheeky'],
+    ['some friendships are just a decade of shared secrets', 'tender'],
+    ['i want someone who remembers my bad days', 'tender'],
+  ],
   taurus: [
     ['a taurus will forgive you and never look at you the same', 'cheeky'],
     ['don’t confuse a taurus being calm with a taurus being okay', 'cheeky'],
@@ -354,7 +423,7 @@ const BANK = {
     ['loving a taurus means they’ll die for you and still pick the restaurant', 'tender'],
   ],
 }
-const CAT_VIBE = { dating: 'hurt', startups: 'drive', comeback: 'drive', zodiac: 'cheeky', stars: 'cosmic', spirit: 'calm', taurus: 'cheeky' }
+const CAT_VIBE = { dating: 'hurt', startups: 'drive', comeback: 'drive', stoic: 'calm', delulu: 'cheeky', insane: 'cheeky', universe: 'cosmic', fresh: 'tender', zodiac: 'cheeky', stars: 'cosmic', spirit: 'calm', taurus: 'cheeky' }
 const VIBES = [['hurt', 'Hurt'], ['tender', 'Tender'], ['drive', 'Drive'], ['cosmic', 'Cosmic'], ['calm', 'Calm'], ['cheeky', 'Cheeky']]
 // [track, artist, seen on a viral post in the inspo]
 const AUDIO = {
@@ -586,13 +655,13 @@ function drawSheet() {
 function draw() { if (S.fmt === 'sheet') drawSheet(); else drawCard() }
 
 // ---- title checks (from the study and the inspo numbers) -----------------
+const CALLOUT = /^(you’re not an? |you're not an? |you are not an? |stop |nobody cares|grow up)/i
 function checks() {
   const t = S.title.trim()
   const items = [
     [t.length > 0 && lastLines <= 2, lastLines <= 2 ? 'Fits in one or two lines, like every top post in the inspo' : `Runs to ${lastLines} lines: the biggest posts fit in two`],
     [!/\?\s*$/.test(t), /\?\s*$/.test(t) ? 'A question asks for comments; a statement gets reposts' : 'A statement people can agree with'],
-    [!/^(you’re not|you're not|you are not|stop |nobody cares)/i.test(t), /^(you’re not|you're not|you are not|stop |nobody cares)/i.test(t) ? 'Calls the reader out: in the inspo that drew 30× the comments and few shares' : 'Says it with the reader, not at them'],
-    [/\b(you|your|you’re|you're|i|i’m|i'm|i’d|my|me|we|they|them|people|someone)\b/i.test(t) || /(aries|taurus|gemini|cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces)/i.test(t), 'Speaks to a person (you, I, they, a sign)'],
+    [!CALLOUT.test(t), CALLOUT.test(t) ? 'Calls the reader out: in the inspo that drew 30× the comments and few shares' : 'Says it with the reader, not at them'],
     [!/[\u{1F300}-\u{1FAFF}#!]/u.test(t), 'No emoji, hashtags or exclamation marks'],
   ]
   $('checks').innerHTML = items.map(([ok, txt]) => `<li class="${ok ? 'ok' : 'warn'}">${esc(txt)}</li>`).join('')
@@ -760,6 +829,14 @@ $('copyT').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(shownTitle()); status('Title copied.') } catch { $('title').select(); status('Title selected: copy it with your keyboard.') }
 })
 
+const VOICE = {
+  taurus: 'The voice is an unapologetic, slightly unhinged taurus: stubborn, loyal, luxurious, petty, funny.',
+  stoic: 'Quiet, steady stoic wisdom in modern words. Never quote or paraphrase Marcus Aurelius, Seneca or Epictetus.',
+  delulu: 'Self-aware delusion: hopeless romantic or main-character energy, funny because it is honest about being too much.',
+  insane: 'Unhinged in a lovable way: intense, petty, too much, said proudly and with a wink. Never about real mental illness.',
+  universe: 'The universe, timing and signs, said with calm certainty.',
+  fresh: 'Every line must be something that has never been said before: no famous quotes, sayings or song lyrics, and no reworded versions of them. Fresh, oddly specific images from everyday life (phones, stairs, emails, parties) that make a big feeling obvious.',
+}
 async function writeLines() {
   if (!sample) return
   const cat = CATS.find(([v]) => v === S.cat)[1]
@@ -779,7 +856,7 @@ Rules: 4 to 14 words, under 75 characters so it fits in two lines; a statement, 
 Proven titles by other creators, for the bar only (never reuse or lightly reword them):
 ${proven}
 
-Topic: ${cat}. ${S.cat === 'taurus' ? 'The voice is an unapologetic, slightly unhinged taurus: stubborn, loyal, luxurious, petty, funny.' : ''}
+Topic: ${cat}. ${VOICE[S.cat] || ''}
 Lines already in the bank (do not repeat):
 ${ex}
 

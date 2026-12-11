@@ -45,7 +45,8 @@ Description + big numbers (Spencer Serafica) and a 9:16 reel (taeyaanngg).
 
 - **Title** with a live checklist from those rules (length, statement, speaks
   to a person, lowercase, no emoji or hashtags).
-- **Statement bank**: dating, startups, zodiac, stars, spirituality and insane
+- **Statement bank**: dating, startups, comeback, stoic, delulu, insane, universe,
+  never said before, zodiac, stars, spirituality and insane
   Taurus. **Write 8 new with Claude** adds fresh lines on the viewer's Claude account.
 - **Photo**: add your own, drag on the thumbnail to frame it, zoom, and set a
   mood (natural, late night, lamp, faded), darkness and grain.
