@@ -75,3 +75,7 @@ Note: the exact inspo titles belong to the creators who posted them. Use them as
 **Harsh:** cold, hard-hitting lines, such as "if they wanted to, they would have, and they didn’t". They are harsh about situations and choices, never insults.
 
 **Mix categories:** picks 3 or 4 random categories and blends 18 of their lines into one bank. Each line is tagged with the category it came from. With Mix selected, "Write with Claude" writes new lines that fuse the mixed voices.
+
+**Generate:** one tap randomises everything: a line from any category (sometimes a mix), one of your photos, an inspo style, a new duration and the mood. The size you picked stays the same.
+
+**Phone layout:** under 860px wide, the post sits at the top and a fixed bottom bar holds Copy, Generate and Save, clear of the home indicator. Save opens the share sheet, where "Save Image" puts the post in Photos. The page can be added to the home screen and opens full screen.

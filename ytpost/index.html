@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Thumbnails">
 <title>Thumbnail post studio</title>
 <meta name="claude:search" content="A studio for making Instagram photo posts that look like a screenshot of your own video: either a published video card (thumbnail, duration badge, bold title, date) or a description sheet (full-bleed photo, heavy title, channel, likes and views). Pick or write a relatable statement about dating, startups, zodiac, the stars, spirituality or a comeback, add a photo, frame it and save a PNG. Includes a statement bank, audio ideas from viral posts, a table of real engagement numbers, a format checklist and a posting queue.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -102,7 +107,24 @@ td.t small{display:block;color:var(--mute);font-size:12px}
 .meter{display:flex;align-items:center;gap:6px;justify-content:flex-end}
 .meter i{display:block;height:8px;border-radius:4px;background:#1f9d55;min-width:2px}
 .meter i.hot{background:var(--acc)}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.stage{position:static}}
+#gen{background:#fff;color:#111;border-color:#fff}
+.dock{display:none}
+@media(max-width:860px){
+  main{grid-template-columns:minmax(0,1fr);gap:14px;padding:0 10px 120px}
+  header{padding:calc(env(safe-area-inset-top) + 14px) 14px 10px}
+  header p{display:none}
+  h1{font-size:24px}
+  .stage{position:static;border-radius:18px;padding:10px;gap:8px}
+  .stage canvas{max-height:64vh;max-height:64svh}
+  .stage .bar button{display:none}
+  .stage .hint{font-size:12px}
+  .panel{padding:14px;border-radius:16px}
+  .bank{max-height:46vh}
+  .dock{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--stage) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #ffffff1a}
+  .dock button{min-height:56px;border-radius:16px;background:#1f1f22;border-color:#333;color:#f1f1f1;font-size:16px;touch-action:manipulation}
+  .dock .go{background:var(--acc);border-color:var(--acc);color:#fff;font-size:18px;font-weight:700}
+  .dock button:active{transform:scale(.97)}
+}
 </style>
 </head>
 <body>
@@ -116,6 +138,7 @@ td.t small{display:block;color:var(--mute);font-size:12px}
     <div class="bar">
       <p class="hint" id="hint">Sample photo. Add yours, then drag on the photo to frame it.</p>
       <button type="button" id="copyT">Copy title</button>
+      <button type="button" id="gen">Generate</button>
       <button type="button" class="go" id="save">Save PNG</button>
     </div>
     <p class="status" id="status" role="status"></p>
@@ -242,6 +265,11 @@ td.t small{display:block;color:var(--mute);font-size:12px}
     </section>
   </div>
 </main>
+<nav class="dock" aria-label="Quick actions">
+  <button type="button" id="dCopy">Copy</button>
+  <button type="button" class="go big" id="dGen">Generate</button>
+  <button type="button" id="dSave">Save</button>
+</nav>
 
 <dialog id="dlg">
   <div class="row" style="justify-content:space-between"><strong>Press and hold the image to save it</strong><button type="button" id="dlgx">Close</button></div>
@@ -868,6 +896,26 @@ $('bank').addEventListener('click', (e) => { const b = e.target.closest('button'
 $('vibes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.vibe = b.dataset.v; renderAudio(); render() })
 $('mix').addEventListener('click', () => { remix(); const [t, v] = S.mixLines[0]; useLine(t, v); status('Mixing ' + S.mix.map(catName).join(', ') + '.') })
 $('shuffle').addEventListener('click', () => { const list = bankList().filter(([t]) => t !== S.title); const [t, v] = list[Math.floor(Math.random() * list.length)]; useLine(t, v) })
+// One tap: a random line from any category, a random photo, an inspo style, a fresh duration and mood
+function generate() {
+  const cats = CATS.map(([v]) => v).filter((v) => v !== 'mix' && BANK[v])
+  if (Math.random() < 0.25) remix(); else S.cat = cats[Math.floor(Math.random() * cats.length)]
+  const list = bankList().filter(([t]) => t !== S.title)
+  const [t, v] = list[Math.floor(Math.random() * list.length)]
+  const styles = STYLES.filter((st) => st.set.size !== 'r'), st = styles[Math.floor(Math.random() * styles.length)]
+  const size = S.size; Object.assign(S, st.set); S.size = size
+  S.mood = Math.random() < 0.6 ? 'natural' : ['night', 'faded'][Math.floor(Math.random() * 2)]
+  S.durAuto = true; S.durN = (S.durN || 0) + 1
+  if (photos.length > 1) { let i; do i = Math.floor(Math.random() * photos.length); while (i === pick); pick = i; cam = frame(photos[pick]); $('zoom').value = cam.zoom; renderThumbs() }
+  buildSegs(); $('stats').value = S.stats
+  useLine(t, v)
+  status(`${S.cat === 'mix' ? 'Mix: ' + S.mix.map(catName).join(' + ') : catName(S.cat)} · ${st.name}`)
+  navigator.vibrate?.(8)
+}
+$('gen').addEventListener('click', generate)
+$('dGen').addEventListener('click', generate)
+$('dSave').addEventListener('click', () => $('save').click())
+$('dCopy').addEventListener('click', () => $('copyT').click())
 function buildSegs() {
 seg('fmt', [['card', 'Published card'], ['sheet', 'Description sheet']], 'fmt')
 seg('tcase', [['as', 'As typed'], ['lower', 'lowercase'], ['sentence', 'Sentence'], ['title', 'Title Case']], 'tcase')
@@ -938,6 +986,11 @@ $('save').addEventListener('click', async () => {
   if (downloads) {
     try { await downloads.save({ filename: fileName(), data: blob }); status(`Saved ${fileName()}.`); return }
     catch (e) { if (e?.code === 'declined') { status('Save cancelled.'); return } }
+  }
+  const file = new File([blob], fileName(), { type: 'image/png' })
+  if (navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); status('Shared. Pick “Save Image” to put it in Photos.'); return }
+    catch (e) { if (e?.name === 'AbortError') return }
   }
   $('dlgimg').src = URL.createObjectURL(blob); $('dlg').showModal()
 })
