@@ -33,6 +33,14 @@ likes and far more shares and reposts than comments. The one title that called
 the reader out ("You're not a misunderstood 135-IQ…") got 94 per 1,000. Write
 titles with the reader, not at them. The page shows the table.
 
+## Styles from the inspo
+
+The page opens with a gallery of seven presets, each drawn live with your photo
+and title: Published (connorpugs, Jettfranzen), Published + menu dots
+(trafficbrokerr), Published in Title Case (Jettfranzen), Sheet with the title only
+(taeyaanngg), Sheet + likes / views / ago (andrewjamesjobe, shubh__abbi),
+Description + big numbers (Spencer Serafica) and a 9:16 reel (taeyaanngg).
+
 ## What the page does
 
 - **Title** with a live checklist from those rules (length, statement, speaks

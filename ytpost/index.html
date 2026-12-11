@@ -78,6 +78,12 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 dialog{border:0;border-radius:18px;padding:16px;max-width:min(92vw,520px);background:var(--panel);color:var(--ink)}
 dialog img{width:100%;border-radius:8px;display:block;margin:10px 0}
 dialog::backdrop{background:#000a}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.styles button{display:grid;gap:6px;padding:8px;min-height:0;text-align:left;align-content:start;background:var(--bg);border-radius:14px;font-weight:500}
+.styles button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.styles canvas{width:100%;height:auto;border-radius:6px;background:#000;display:block;aspect-ratio:1080/var(--h,900)}
+.styles b{font-size:14px;line-height:1.25}
+.styles small{font-size:12px;color:var(--mute);line-height:1.3}
 .how{font-size:15px;margin:0 0 14px;padding-left:18px;display:grid;gap:6px}
 .find{font-family:"Inter Tight",Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.3;margin:0 0 12px;letter-spacing:-.01em}
 .scroll{overflow-x:auto}
@@ -110,6 +116,12 @@ td.t small{display:block;color:var(--mute);font-size:12px}
   </section>
 
   <div>
+    <section class="panel">
+      <h2>Styles from your inspo</h2>
+      <p class="sub" style="margin:-4px 0 12px">Each one is drawn with your photo and title. Tap to use it, then fine-tune below.</p>
+      <div class="styles" id="styles"></div>
+    </section>
+
     <section class="panel ctl">
       <div>
         <span class="lbl">Layout</span>
@@ -174,6 +186,7 @@ td.t small{display:block;color:var(--mute);font-size:12px}
           <div><label for="chan">Channel name</label><input type="text" id="chan" maxlength="30"></div>
           <div><span class="lbl">Heading</span><div class="seg" id="desc"></div></div>
         </div>
+        <div><span class="lbl">Channel row</span><div class="seg" id="chanRow"></div></div>
         <div>
           <label for="stats">Stats row <span class="sub">— value and word, separated by commas</span></label>
           <div class="row"><input type="text" id="stats" style="flex:1;width:auto"><button type="button" id="fresh">Just posted</button><button type="button" id="big">Popular</button></div>
@@ -353,7 +366,7 @@ const AUDIO = {
   cheeky: [['Sign of the Times', 'Harry Styles', 1], ['Bad Habit', 'Steve Lacy', 0], ['Pink + White', 'Frank Ocean', 0], ['RAGING WOLF (SLOWED)', 'Sematary', 1]],
 }
 const MOODS = { natural: ['Natural', 0, null, 0], day: ['Daylight', 0, '#ffd9a8', 0.08], night: ['Late night', 0.22, '#3a4a7a', 0.18], lamp: ['Lamp', 0.12, '#ff8a3d', 0.16], faded: ['Faded', 0.05, null, 0.45] }
-const SIZES = { t: ['Tight', 0], p: ['4:5', 1350], s: ['1:1', 1080] }
+const SIZES = { t: ['Tight', 0], p: ['4:5', 1350], s: ['1:1', 1080], r: ['9:16 reel', 1920] }
 const FRESH = '0 Likes, 1 Views, 10m Ago', BIG = '38K Likes, 3.1M Views'
 
 const today = new Date()
@@ -375,7 +388,7 @@ const durNow = () => S.durAuto ? durFor(S.title.trim().toLowerCase() + '#' + S.d
 
 const S = Object.assign({
   title: BANK.dating[1][0], cat: 'dating', vibe: 'tender', theme: 'dark', size: 't', meta: 'pub', fmt: 'card', tcase: 'as',
-  dots: 'off', chan: 'Hakeem', desc: 'off', stats: FRESH,
+  dots: 'off', chanRow: 'on', chan: 'Hakeem', desc: 'off', stats: FRESH,
   dur: '15:32', durAuto: true, durN: 0, date: ymd(today), mood: 'lamp', dark: 0.1, grain: 0.05,
 }, store.get('state', {}))
 S.date = S.date || ymd(today)
@@ -423,7 +436,8 @@ const NOISE = (() => {
 })()
 
 // ---- drawing --------------------------------------------------------------
-const cv = $('cv'), ctx = cv.getContext('2d')
+const MAIN = $('cv')
+let cv = MAIN, ctx = cv.getContext('2d')
 const W = 1080
 let box = { x: 0, y: 0, w: 0, h: 0 }
 const src = () => pick >= 0 ? photos[pick].img : SAMPLE
@@ -523,7 +537,7 @@ function drawSheet() {
   lastLines = lines.length
   const lh = Math.round(fs * 1.24), descH = S.desc === 'on' ? 58 : 0
   const stats = S.stats.split(',').map((x) => x.trim()).filter(Boolean).slice(0, 4).map((x) => { const i = x.indexOf(' '); return i < 0 ? [x, ''] : [x.slice(0, i), x.slice(i + 1)] })
-  const sheetH = 34 + 10 + 40 + descH + lines.length * lh + 34 + 66 + (stats.length ? 40 + 112 : 0) + 40
+  const sheetH = 34 + 10 + 40 + descH + lines.length * lh + 34 + (S.chanRow === 'on' ? 66 : 0) + (stats.length ? 40 + 112 : 0) + 40
   const contentH = ph + sheetH - 26
   const fixed = SIZES[S.size][1], H = fixed ? Math.max(fixed, contentH) : contentH
   setHeight(H)
@@ -531,7 +545,7 @@ function drawSheet() {
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H)
   drawPhoto(0, top, W, ph, 0)
   const sy = top + ph - 26
-  ctx.fillStyle = '#121212'; rr(0, sy, W, H - sy, [28, 28, 0, 0]); ctx.fill()
+  ctx.fillStyle = '#121212'; rr(0, sy, W, Math.min(H - sy, sheetH), [28, 28, 0, 0]); ctx.fill()
   ctx.fillStyle = '#5c5c5c'; rr(W / 2 - 42, sy + 18, 84, 9, 5); ctx.fill()
   let y = sy + 34 + 10 + 40
   ctx.fillStyle = '#f5f5f5'; ctx.textBaseline = 'alphabetic'
@@ -544,6 +558,7 @@ function drawSheet() {
   ctx.beginPath(); ctx.moveTo(cx - 20, cy - 20); ctx.lineTo(cx + 20, cy + 20); ctx.moveTo(cx + 20, cy - 20); ctx.lineTo(cx - 20, cy + 20); ctx.stroke()
   y += lines.length * lh + 34
   // channel row: avatar is a circle crop of the photo
+  if (S.chanRow === 'on') {
   const ar = 32, ax = PAD + ar, ay = y + ar
   ctx.save(); ctx.beginPath(); ctx.arc(ax, ay, ar, 0, Math.PI * 2); ctx.clip()
   const s = src(), iw = s.naturalWidth || s.width, ih = s.naturalHeight || s.height, side = Math.min(iw, ih) * 0.55
@@ -553,7 +568,9 @@ function drawSheet() {
   ctx.fillText(S.chan.trim() || 'Your name', ax + ar + 22, ay + 2)
   ctx.textBaseline = 'alphabetic'
   y += 66
+  }
   if (stats.length) {
+    if (S.chanRow !== 'on') y -= 20
     y += 40
     const colW = (W - PAD * 2) / 3
     stats.forEach(([v, l], i) => {
@@ -591,6 +608,37 @@ function renderProof() {
   $('proof').innerHTML = rows.map((r) => `<tr><td class="t">${esc(r.t)}<small>${esc(r.who)}</small></td><td class="n">${fmtN(r.lk)}</td><td class="n">${fmtN(r.cm)}</td><td class="n">${fmtN(r.sh)}</td><td class="n"><span class="meter"><i class="${r.per > 20 ? 'hot' : ''}" style="width:${Math.max(2, Math.sqrt(r.per / max) * 70)}px"></i>${r.per.toFixed(1)}</span></td></tr>`).join('')
 }
 
+// ---- the styles seen in the inspo ------------------------------------------
+const STYLES = [
+  { name: 'Published', from: 'connorpugs · Jettfranzen', set: { fmt: 'card', size: 't', theme: 'dark', dots: 'off', meta: 'pub', tcase: 'as' } },
+  { name: 'Published + menu dots', from: 'trafficbrokerr', set: { fmt: 'card', size: 't', theme: 'dark', dots: 'on', meta: 'pub', tcase: 'lower' } },
+  { name: 'Published, Title Case', from: 'Jettfranzen', set: { fmt: 'card', size: 't', theme: 'dark', dots: 'off', meta: 'pub', tcase: 'title' } },
+  { name: 'Sheet, title only', from: 'taeyaanngg', set: { fmt: 'sheet', size: 't', desc: 'off', chanRow: 'off', stats: '', tcase: 'lower' } },
+  { name: 'Sheet + likes, views, ago', from: 'andrewjamesjobe · shubh__abbi', set: { fmt: 'sheet', size: 't', desc: 'off', chanRow: 'on', stats: FRESH, tcase: 'sentence' } },
+  { name: 'Description + big numbers', from: 'Spencer Serafica', set: { fmt: 'sheet', size: 't', desc: 'on', chanRow: 'on', stats: BIG, tcase: 'sentence' } },
+  { name: 'Reel, 9:16', from: 'taeyaanngg', set: { fmt: 'sheet', size: 'r', desc: 'off', chanRow: 'off', stats: '', tcase: 'lower' } },
+]
+const styleOn = (st) => Object.entries(st.set).every(([k, v]) => S[k] === v)
+function drawInto(canvas, set) {
+  const keep = { ...S }, kc = cv, kx = ctx, kb = box, kl = lastLines, kcam = { ...cam }
+  Object.assign(S, set); cv = canvas; ctx = canvas.getContext('2d')
+  try { draw() } finally { Object.assign(S, keep); cv = kc; ctx = kx; box = kb; lastLines = kl; cam = kcam }
+}
+function renderStyles() {
+  const el = $('styles')
+  if (!el.children.length) el.innerHTML = STYLES.map((st, i) => `<button type="button" data-i="${i}"><canvas width="1080" height="900" aria-hidden="true"></canvas><b>${esc(st.name)}</b><small>${esc(st.from)}</small></button>`).join('')
+  ;[...el.children].forEach((b, i) => {
+    const c = b.querySelector('canvas'); drawInto(c, STYLES[i].set); c.style.setProperty('--h', c.height)
+    b.setAttribute('aria-pressed', styleOn(STYLES[i]))
+  })
+}
+let styleT
+const stylesSoon = () => { clearTimeout(styleT); styleT = setTimeout(renderStyles, 250) }
+$('styles').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return
+  Object.assign(S, STYLES[+b.dataset.i].set); buildSegs(); $('stats').value = S.stats; render()
+})
+
 // ---- controls -----------------------------------------------------------
 function seg(id, opts, key) {
   const el = $(id)
@@ -624,7 +672,7 @@ function syncDur() {
   if (document.activeElement !== $('dur')) $('dur').value = durNow()
   $('durHint').textContent = S.durAuto ? 'Changes with every title, like real uploads. Roll for another, or type one to lock it.' : 'Locked. Roll to go back to a different time for each post.'
 }
-function render() { syncDur(); draw(); checks(); clearTimeout(saveT); saveT = setTimeout(() => store.set('state', S), 300) }
+function render() { syncDur(); draw(); stylesSoon(); checks(); clearTimeout(saveT); saveT = setTimeout(() => store.set('state', S), 300) }
 function status(msg, err) { $('status').textContent = msg; $('status').style.color = err ? '#ff7a45' : '#9a9a96' }
 
 $('title').value = S.title
@@ -633,6 +681,7 @@ $('cats').addEventListener('click', (e) => { const b = e.target.closest('button'
 $('bank').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const [t, v] = bankList()[+b.dataset.i]; useLine(t, v) })
 $('vibes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.vibe = b.dataset.v; renderAudio(); render() })
 $('shuffle').addEventListener('click', () => { const list = bankList().filter(([t]) => t !== S.title); const [t, v] = list[Math.floor(Math.random() * list.length)]; useLine(t, v) })
+function buildSegs() {
 seg('fmt', [['card', 'Published card'], ['sheet', 'Description sheet']], 'fmt')
 seg('tcase', [['as', 'As typed'], ['lower', 'lowercase'], ['sentence', 'Sentence'], ['title', 'Title Case']], 'tcase')
 seg('mood', Object.entries(MOODS).map(([k, v]) => [k, v[0]]), 'mood')
@@ -641,6 +690,10 @@ seg('size', Object.entries(SIZES).map(([k, v]) => [k, v[0]]), 'size')
 seg('meta', [['pub', 'Date • Published'], ['views', 'Views • days ago']], 'meta')
 seg('dots', [['off', 'Off'], ['on', 'On']], 'dots')
 seg('desc', [['off', 'Title only'], ['on', '“Description”']], 'desc')
+seg('chanRow', [['on', 'Avatar + name'], ['off', 'Hidden']], 'chanRow')
+syncFmt()
+}
+buildSegs()
 for (const k of ['dark', 'grain']) { $(k).value = S[k]; $(k).addEventListener('input', (e) => { S[k] = +e.target.value; render() }) }
 $('zoom').addEventListener('input', (e) => { cam.zoom = +e.target.value; draw() })
 $('reset').addEventListener('click', () => { cam = frame(photos[pick]); $('zoom').value = cam.zoom; draw() })
