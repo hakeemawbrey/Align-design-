@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'; const { chromium } = createRequire(
 const D = new URL('.', import.meta.url).pathname
 const ONLY = process.argv.slice(2)
 const CARDS = []
-for (const d of ['wild', 'fleurs', 'noir', 'paper', 'sun', 'field']) for (const t of ['C', 'R', 'FA']) CARDS.push([`${d}-${t}`, `d=${d}&t=${t}`])
+for (const d of ['wild', 'fleurs', 'noir', 'paper', 'sun', 'field', 'cel', 'wood', 'brk', 'kal', 'crest', 'bloom']) for (const t of ['C', 'R', 'FA']) CARDS.push([`${d}-${t}`, `d=${d}&t=${t}`])
 CARDS.push(['sun-FA-indoors', 'd=sun&t=FA&lit=0'])
 const b = await chromium.launch()
 const p = await b.newPage({ viewport: { width: 320, height: 420 }, deviceScaleFactor: 600 / 96 })
