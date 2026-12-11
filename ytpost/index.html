@@ -143,7 +143,7 @@ td.t small{display:block;color:var(--mute);font-size:12px}
       <div class="thumbs" id="thumbs"></div>
       <div>
         <label for="zoom">Zoom</label>
-        <input type="range" id="zoom" min="1" max="3" step="0.01" value="1">
+        <input type="range" id="zoom" min="0.5" max="3" step="0.01" value="1">
       </div>
       <div>
         <span class="lbl">Mood</span>
@@ -352,7 +352,7 @@ const AUDIO = {
   calm: [['safe place inside', 'sunnymingo', 1], ['Warmth', 'C418', 1], ['paper sour', 'oohi', 1], ['trying my best', 'Gimli', 1]],
   cheeky: [['Sign of the Times', 'Harry Styles', 1], ['Bad Habit', 'Steve Lacy', 0], ['Pink + White', 'Frank Ocean', 0], ['RAGING WOLF (SLOWED)', 'Sematary', 1]],
 }
-const MOODS = { natural: ['Natural', 0, null, 0], night: ['Late night', 0.22, '#3a4a7a', 0.18], lamp: ['Lamp', 0.12, '#ff8a3d', 0.16], faded: ['Faded', 0.05, null, 0.45] }
+const MOODS = { natural: ['Natural', 0, null, 0], day: ['Daylight', 0, '#ffd9a8', 0.08], night: ['Late night', 0.22, '#3a4a7a', 0.18], lamp: ['Lamp', 0.12, '#ff8a3d', 0.16], faded: ['Faded', 0.05, null, 0.45] }
 const SIZES = { t: ['Tight', 0], p: ['4:5', 1350], s: ['1:1', 1080] }
 const FRESH = '0 Likes, 1 Views, 10m Ago', BIG = '38K Likes, 3.1M Views'
 
@@ -366,8 +366,11 @@ const S = Object.assign({
   dur: '15:32', date: ymd(today), mood: 'lamp', dark: 0.1, grain: 0.05,
 }, store.get('state', {}))
 S.date = S.date || ymd(today)
+// your photos, shipped beside the page: face height (0-1) and a zoom that frames head and shoulders
+const MINE = [['me/1.jpg', 0.47], ['me/2.jpg', 0.45], ['me/3.jpg', 0.47], ['me/4.jpg', 0.56], ['me/5.jpg', 0.36]]
 const photos = []
 let pick = -1, cam = { zoom: 1, x: 0, y: 0 }, lastLines = 1
+const frame = (p) => p ? { zoom: p.zoom, x: 0, y: 0, fy: p.fy } : { zoom: 1, x: 0, y: 0 }
 const extra = store.get('extra', {})
 const queue = store.get('queue', [])
 
@@ -440,6 +443,13 @@ function drawPhoto(x, y, w, h, r) {
   ctx.save(); rr(x, y, w, h, r); ctx.clip()
   const s = src(), iw = s.naturalWidth || s.width, ih = s.naturalHeight || s.height
   const sc = Math.max(w / iw, h / ih) * cam.zoom, dw = iw * sc, dh = ih * sc, ox = (dw - w) / 2, oy = (dh - h) / 2
+  if (cam.fy != null) { cam.y = oy > 0 ? Math.max(-1, Math.min(1, dh * (0.5 - cam.fy) / oy)) : 0; cam.fy = null }
+  if (dw < w || dh < h) {
+    // zoomed out past the frame: fill the sides with a soft, dark copy, like a vertical video in a wide player
+    const bs = Math.max(w / iw, h / ih) * 1.1
+    ctx.filter = 'blur(28px)'; ctx.drawImage(s, x + (w - iw * bs) / 2, y + (h - ih * bs) / 2, iw * bs, ih * bs); ctx.filter = 'none'
+    ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(x, y, w, h)
+  }
   ctx.drawImage(s, x - ox + cam.x * ox, y - oy + cam.y * oy, dw, dh)
   const m = MOODS[S.mood] || MOODS.natural
   if (m[3]) { ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = `rgba(128,128,128,${m[3]})`; ctx.fillRect(x, y, w, h) }
@@ -606,7 +616,7 @@ seg('dots', [['off', 'Off'], ['on', 'On']], 'dots')
 seg('desc', [['off', 'Title only'], ['on', '“Description”']], 'desc')
 for (const k of ['dark', 'grain']) { $(k).value = S[k]; $(k).addEventListener('input', (e) => { S[k] = +e.target.value; render() }) }
 $('zoom').addEventListener('input', (e) => { cam.zoom = +e.target.value; draw() })
-$('reset').addEventListener('click', () => { cam = { zoom: 1, x: 0, y: 0 }; $('zoom').value = 1; draw() })
+$('reset').addEventListener('click', () => { cam = frame(photos[pick]); $('zoom').value = cam.zoom; draw() })
 for (const k of ['dur', 'chan', 'stats']) { $(k).value = S[k]; $(k).addEventListener('input', (e) => { S[k] = e.target.value.slice(0, 60); render() }) }
 $('rdur').addEventListener('click', () => { S.dur = rollDur(); $('dur').value = S.dur; render() })
 $('fresh').addEventListener('click', () => { S.stats = FRESH; $('stats').value = FRESH; render() })
@@ -620,13 +630,13 @@ $('file').addEventListener('change', (e) => {
   const done = () => { if (--left === 0) { renderThumbs(); draw() } }
   for (const f of files) {
     const url = URL.createObjectURL(f), img = new Image()
-    img.onload = () => { photos.push({ img, url }); pick = photos.length - 1; cam = { zoom: 1, x: 0, y: 0 }; $('zoom').value = 1; done() }
+    img.onload = () => { photos.push({ img, url, zoom: img.naturalHeight > img.naturalWidth ? 0.62 : 1, fy: 0.45 }); pick = photos.length - 1; cam = frame(photos[pick]); $('zoom').value = cam.zoom; done() }
     img.onerror = () => { status('One file couldn’t be read as an image (HEIC photos may need converting to JPEG).', true); done() }
     img.src = url
   }
   e.target.value = ''
 })
-$('thumbs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.i; cam = { zoom: 1, x: 0, y: 0 }; $('zoom').value = 1; renderThumbs(); draw() })
+$('thumbs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.i; cam = frame(photos[pick]); $('zoom').value = cam.zoom; renderThumbs(); draw() })
 
 let drag = null
 const toCanvas = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * cv.height / r.height] }
@@ -634,7 +644,7 @@ cv.addEventListener('pointerdown', (e) => { const [x, y] = toCanvas(e); if (x < 
 cv.addEventListener('pointermove', (e) => {
   if (!drag) return
   const [x, y] = toCanvas(e), s = src(), iw = s.naturalWidth || s.width, ih = s.naturalHeight || s.height
-  const sc = Math.max(box.w / iw, box.h / ih) * cam.zoom, ox = (iw * sc - box.w) / 2 || 1, oy = (ih * sc - box.h) / 2 || 1
+  const sc = Math.max(box.w / iw, box.h / ih) * cam.zoom, ox = Math.abs(iw * sc - box.w) / 2 || 1, oy = Math.abs(ih * sc - box.h) / 2 || 1
   cam.x = Math.max(-1, Math.min(1, drag.cx + (x - drag.x) / ox)); cam.y = Math.max(-1, Math.min(1, drag.cy + (y - drag.y) / oy)); draw()
 })
 const endDrag = () => { drag = null }
@@ -712,6 +722,12 @@ Reply with only JSON: [{"text": "...", "vibe": "..."}]`
 $('write').addEventListener('click', writeLines)
 $('stop').addEventListener('click', () => ctl?.abort())
 
+Promise.all(MINE.map(([url, fy]) => new Promise((res) => { const img = new Image(); img.onload = () => res({ img, url, zoom: 0.62, fy }); img.onerror = () => res(null); img.src = url }))).then((list) => {
+  const got = list.filter(Boolean); if (!got.length) return
+  photos.unshift(...got); pick = 0; cam = frame(photos[0]); $('zoom').value = cam.zoom
+  if (S.mood === 'lamp') { S.mood = 'day'; seg('mood', Object.entries(MOODS).map(([k, v]) => [k, v[0]]), 'mood') }
+  renderThumbs(); render()
+})
 syncFmt(); renderBank(); renderAudio(); renderThumbs(); renderQueue(); renderProof(); render()
 Promise.all([document.fonts?.load('700 64px Roboto'), document.fonts?.load('900 58px Roboto')]).then(render, render)
 document.fonts?.ready.then(render)

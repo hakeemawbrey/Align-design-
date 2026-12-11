@@ -5,7 +5,11 @@ thumbnail with a duration badge, a big bold title and "Date · Published"
 under it. Posted as a **photo, not a reel**, with an **audio**, and **no caption**.
 
 Published as an artifact: https://claude.ai/artifact/4Xctf3s4vTX99PsaC1mUms
-(private until shared). `index.html` is the whole page; republish it after editing.
+(private until shared). `index.html` is the page; republish it after editing.
+
+Your photos live in `ytpost/me/1-5.jpg` beside the page in the artifact, and are
+kept out of git (`.gitignore`). Each is framed on your face; zooming below 1 fits a
+portrait selfie into the 16:9 frame with soft blurred sides.
 
 ## Why the format works
 
