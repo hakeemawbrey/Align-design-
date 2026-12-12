@@ -461,6 +461,192 @@ body { padding:20px; }
 .d-bloom.t-FA .stats { top:auto; bottom:27pt; color:#fff; }
 .d-bloom.t-FA .stat b { color:#e8dcff; } .d-bloom.t-FA .bars { color:#fff; }
 .d-bloom.t-FA .foot { color:#eee4ff; bottom:19pt; }
+/* shared for 13-18 */
+.stamp-i { font-family:Cinzel; font-weight:700; }
+
+/* ---------- 13 EMPEROR: tarot IV ---------- */
+.d-emp { background:#f3ead6; color:#2b2016; font-family:Garamond; }
+.d-emp .bg { position:absolute; inset:0; background:radial-gradient(90% 70% at 50% 30%, #f8f0de, #eadcbd); }
+.d-emp .frame { position:absolute; inset:14pt; border-radius:10pt; border:.7pt solid #8a6a2c; }
+.d-emp .frame::after { content:''; position:absolute; inset:2.2pt; border-radius:8pt; border:.35pt solid #8a6a2c; }
+.d-emp .arch { left:26pt; right:26pt; top:22pt; height:118pt; border-radius:66pt 66pt 7pt 7pt; overflow:hidden; background:#f2e6d0; box-shadow:0 0 0 .7pt #8a6a2c, 0 0 0 2.6pt #f3ead6, 0 0 0 3.1pt #8a6a2c; }
+.d-emp .arch img { width:100%; height:100%; object-fit:cover; object-position:50% 6%; }
+.d-emp .num { left:50%; top:132pt; transform:translateX(-50%); width:22pt; height:22pt; border-radius:50%; display:grid; place-items:center; background:#2b2016; color:#f0d58e; font-family:Cinzel; font-weight:700; font-size:8.5pt; box-shadow:0 0 0 1pt #c9a04c; }
+.d-emp h1 { left:20pt; right:20pt; top:159pt; text-align:center; font-family:Cinzel; font-weight:700; font-size:12.5pt; letter-spacing:.1em; line-height:1; }
+.d-emp .sub { left:20pt; right:20pt; top:173pt; text-align:center; font-style:italic; font-size:6.3pt; color:#6b5a40; }
+.d-emp .q { left:24pt; right:24pt; top:183pt; text-align:center; font-style:italic; font-size:6.1pt; line-height:1.14; }
+.d-emp .stats { left:24pt; right:24pt; top:200pt; font-size:5.2pt; line-height:1.12; }
+.d-emp .stat { grid-template-columns:24pt 1fr; } .d-emp .stat + .stat { margin-top:1.6pt; }
+.d-emp .stat b { font-family:Mono; font-weight:700; font-size:4pt; letter-spacing:.16em; color:#8a5a18; display:block; padding-top:.4pt; }
+.d-emp .bars { color:#a87a2a; }
+.d-emp .foot { left:24pt; right:24pt; bottom:20pt; display:flex; justify-content:space-between; font-family:Mono; font-size:4pt; letter-spacing:.2em; color:#7a6a50; }
+.d-emp.t-R { background:#16122a; color:#eee3c8; }
+.d-emp.t-R .bg { background:radial-gradient(90% 70% at 50% 30%, #2a2350, #16122a 70%, #0d0a1c); }
+.d-emp.t-R .frame { border:none; padding:.9pt; background:linear-gradient(135deg,#9a6a22,#f6dc94,#b07c2a,#ffeebb,#9a6a22); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; }
+.d-emp.t-R .frame::after { display:none; }
+.d-emp.t-R .arch { box-shadow:0 0 0 1pt #e8c672, 0 0 0 3pt #16122a, 0 0 0 3.6pt #b98b3a, 0 0 18pt 4pt rgba(232,198,114,.25); }
+.d-emp.t-R .sub, .d-emp.t-R .foot { color:#b8ad92; }
+.d-emp.t-R .stat b, .d-emp.t-R .bars { color:#efd38e; }
+.d-emp.t-FA .full { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 4%; }
+.d-emp.t-FA .panel { position:absolute; left:15pt; right:15pt; bottom:15pt; height:96pt; border-radius:10pt; background:rgba(246,238,220,.95); box-shadow:0 -2pt 10pt rgba(80,60,20,.18), inset 0 0 0 .7pt #8a6a2c; }
+.d-emp.t-FA .num { top:16pt; width:26pt; height:26pt; font-size:10pt; }
+.d-emp.t-FA h1 { top:auto; bottom:93pt; }
+.d-emp.t-FA .sub { top:auto; bottom:84pt; }
+.d-emp.t-FA .q { top:auto; bottom:67pt; left:26pt; right:26pt; }
+.d-emp.t-FA .stats { top:auto; bottom:28pt; left:26pt; right:26pt; }
+.d-emp.t-FA .foot { left:26pt; right:26pt; bottom:20pt; }
+
+/* ---------- 14 STAINED GLASS ---------- */
+.d-glass { background:#2a2630; color:#ece6da; font-family:Garamond; }
+.d-glass .bg { position:absolute; inset:0; background:radial-gradient(70% 50% at 50% 30%, #4a4352, #2a2630 70%, #1c1922); }
+.d-glass .stone { position:absolute; inset:0; opacity:.35; mix-blend-mode:overlay; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.06' numOctaves='4'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 -.2'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); background-size:150pt; }
+.d-glass .top { left:22pt; right:22pt; top:20pt; display:flex; justify-content:space-between; font-family:Mono; font-size:4.4pt; letter-spacing:.24em; color:#b9b0c4; }
+.d-glass .win { left:40pt; right:40pt; top:30pt; height:132pt; border-radius:50pt 50pt 6pt 6pt; overflow:hidden; box-shadow:0 0 0 2.4pt #17141c, 0 0 0 3.2pt #6b6275, 0 0 26pt 6pt rgba(255,214,150,.28); }
+.d-glass .win img { width:100%; height:100%; object-fit:cover; object-position:50% 20%; }
+.d-glass .rose { left:50%; top:30pt; width:134pt; height:134pt; transform:translateX(-50%); border-radius:50%; overflow:hidden; box-shadow:0 0 0 2.6pt #17141c, 0 0 0 3.6pt #8a7f96, 0 0 30pt 8pt rgba(200,150,255,.3); }
+.d-glass .rose img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; }
+.d-glass .rose svg { position:absolute; inset:0; width:100%; height:100%; }
+.d-glass h1 { left:20pt; right:20pt; top:170pt; text-align:center; font-family:Cinzel; font-weight:700; font-size:15pt; letter-spacing:.08em; line-height:1; color:#f2e3b6; }
+.d-glass .q { left:24pt; right:24pt; top:188pt; text-align:center; font-style:italic; font-size:6.3pt; line-height:1.15; color:#e6dfd2; }
+.d-glass .stats { left:23pt; right:23pt; top:205pt; font-size:5.3pt; line-height:1.13; }
+.d-glass .stat { grid-template-columns:25pt 1fr; } .d-glass .stat + .stat { margin-top:1.8pt; }
+.d-glass .stat b { font-family:Mono; font-weight:700; font-size:4.1pt; letter-spacing:.16em; color:#e9c46a; display:block; padding-top:.5pt; }
+.d-glass .bars { color:#c88ee6; }
+.d-glass .foot { left:23pt; right:23pt; bottom:18pt; display:flex; justify-content:space-between; font-family:Mono; font-size:4pt; letter-spacing:.2em; color:#9e95aa; }
+.d-glass.t-FA .full { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 10%; }
+.d-glass.t-FA .rays { position:absolute; inset:0; mix-blend-mode:screen; background:linear-gradient(115deg, rgba(255,240,200,0) 30%, rgba(255,240,200,.28) 40%, rgba(255,240,200,0) 46%, rgba(255,240,200,.18) 58%, rgba(255,240,200,0) 64%); }
+.d-glass.t-FA .leadframe { position:absolute; inset:9pt; border-radius:9pt; box-shadow:inset 0 0 0 3pt #18141c, inset 0 0 0 3.8pt #7e7389; }
+.d-glass.t-FA .plaque { position:absolute; left:16pt; right:16pt; bottom:16pt; height:100pt; border-radius:9pt; background:rgba(24,20,30,.9); box-shadow:inset 0 0 0 .7pt #8a7f96, 0 2pt 10pt rgba(0,0,0,.4); }
+.d-glass.t-FA .top { color:#2a2630; text-shadow:0 0 3pt rgba(255,255,255,.7); }
+.d-glass.t-FA h1 { top:auto; bottom:92pt; }
+.d-glass.t-FA .q { top:auto; bottom:70pt; }
+.d-glass.t-FA .stats { top:auto; bottom:29pt; left:25pt; right:25pt; }
+.d-glass.t-FA .foot { left:25pt; right:25pt; bottom:21pt; }
+
+/* ---------- 15 RISO ---------- */
+.d-riso { --pink:#ff48b0; --blue:#0078bf; background:#f6f0e4; color:var(--blue); font-family:Mono; }
+.d-riso .bg { position:absolute; inset:0; background:#f6f0e4; }
+.d-riso .grain { position:absolute; inset:0; opacity:.5; mix-blend-mode:multiply; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2'/><feColorMatrix values='0 0 0 0 .6  0 0 0 0 .55  0 0 0 0 .5  0 0 0 .25 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>"); background-size:80pt; }
+.d-riso .top { left:20pt; right:20pt; top:19pt; display:flex; justify-content:space-between; font-size:4.6pt; letter-spacing:.2em; }
+.d-riso h1 { left:18pt; top:27pt; font-family:Mono; font-weight:700; font-size:27pt; letter-spacing:-.02em; line-height:1; color:var(--pink); text-shadow:1.4pt 1pt 0 rgba(0,120,191,.85); mix-blend-mode:multiply; }
+.d-riso .win { left:18pt; right:18pt; top:62pt; height:100pt; border-radius:9pt; overflow:hidden; }
+.d-riso .win img { width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
+.d-riso .sticker { position:absolute; right:22pt; top:52pt; width:34pt; height:34pt; border-radius:50%; background:var(--pink); color:#fff; display:grid; place-items:center; text-align:center; font-size:4.2pt; letter-spacing:.1em; line-height:1.3; transform:rotate(12deg); mix-blend-mode:multiply; }
+.d-riso .sticker .g { font-size:11pt; display:block; }
+.d-riso .q { left:20pt; right:20pt; top:170pt; font-family:Garamond; font-style:italic; font-size:7pt; line-height:1.15; color:var(--blue); }
+.d-riso .stats { left:20pt; right:20pt; top:193pt; font-family:Garamond; font-size:5.6pt; line-height:1.14; color:#163a6e; }
+.d-riso .stat { grid-template-columns:25pt 1fr; } .d-riso .stat + .stat { margin-top:2pt; }
+.d-riso .stat b { font-weight:700; font-size:4.3pt; letter-spacing:.16em; color:var(--pink); display:block; padding-top:.6pt; }
+.d-riso .bars { color:var(--pink); }
+.d-riso .foot { left:20pt; right:20pt; bottom:18pt; display:flex; justify-content:space-between; font-size:4.1pt; letter-spacing:.2em; }
+.d-riso.t-R { background:#ffd6ec; } .d-riso.t-R .bg { background:#ffd3ea; }
+.d-riso.t-R h1 { color:var(--blue); text-shadow:1.4pt 1pt 0 rgba(255,72,176,.85); }
+.d-riso.t-R .sticker { background:var(--blue); }
+.d-riso.t-FA .full { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:42% 50%; }
+.d-riso.t-FA .vt { position:absolute; z-index:2; white-space:nowrap; right:16pt; top:34pt; writing-mode:vertical-rl; transform:rotate(180deg); font-family:Mono; font-weight:700; font-size:28pt; letter-spacing:-.02em; line-height:1; color:var(--pink); text-shadow:1.4pt 1pt 0 #0078bf, -1pt 0 0 #f6f0e4, 1pt 0 0 #f6f0e4, 0 -1pt 0 #f6f0e4, 0 1pt 0 #f6f0e4; }
+.d-riso.t-FA .card-in { position:absolute; left:16pt; right:16pt; bottom:16pt; height:104pt; border-radius:10pt; background:#f6f0e4; box-shadow:2pt 2pt 0 var(--pink); }
+.d-riso.t-FA .q { top:auto; bottom:83pt; left:24pt; right:24pt; }
+.d-riso.t-FA .stats { top:auto; bottom:29pt; left:24pt; right:24pt; }
+.d-riso.t-FA .foot { left:24pt; right:24pt; bottom:20pt; }
+.d-riso.t-FA .top { color:var(--blue); background:#f6f0e4; border-radius:99pt; padding:2pt 6pt; left:16pt; right:16pt; top:15pt; }
+.d-riso.t-FA .sticker { left:22pt; right:auto; top:auto; bottom:110pt; z-index:2; }
+
+/* ---------- 16 FIELD GUIDE ---------- */
+.d-guide { --ink:#24302a; background:#f4f1e8; color:var(--ink); font-family:Garamond; }
+.d-guide .bg { position:absolute; inset:0; background:
+  linear-gradient(rgba(60,120,140,.16) .35pt, transparent .35pt) 0 0/7pt 7pt, linear-gradient(90deg, rgba(60,120,140,.16) .35pt, transparent .35pt) 0 0/7pt 7pt,
+  linear-gradient(rgba(60,120,140,.22) .5pt, transparent .5pt) 0 0/35pt 35pt, linear-gradient(90deg, rgba(60,120,140,.22) .5pt, transparent .5pt) 0 0/35pt 35pt, #f4f1e8; }
+.d-guide .top { left:20pt; right:20pt; top:19pt; display:flex; justify-content:space-between; font-family:Mono; font-size:4.4pt; letter-spacing:.22em; color:#4f5f58; }
+.d-guide h1 { left:20pt; top:26pt; font-family:Garamond; font-weight:400; font-size:20pt; line-height:1; }
+.d-guide h1 i { display:block; font-size:6.2pt; color:#5f6e66; margin-top:1.5pt; }
+.d-guide .plant { position:absolute; left:58pt; top:52pt; height:112pt; }
+.d-guide .ruler { position:absolute; left:20pt; top:56pt; width:9pt; height:108pt; border-radius:3pt; background:#fbf9f2; box-shadow:inset 0 0 0 .5pt #4f5f58; }
+.d-guide .ruler i { position:absolute; left:0; height:.35pt; background:#4f5f58; }
+.d-guide .ruler span { position:absolute; left:10.5pt; font-family:Mono; font-size:3.3pt; color:#4f5f58; transform:translateY(-50%); }
+.d-guide .call { position:absolute; display:flex; align-items:center; gap:0; font-family:Mono; font-size:3.9pt; letter-spacing:.08em; white-space:nowrap; }
+.d-guide .call .ln { height:.45pt; background:currentColor; }
+.d-guide .call .dot { width:3pt; height:3pt; border-radius:50%; background:currentColor; flex:none; }
+.d-guide .call .lab { border:.5pt solid currentColor; border-radius:99pt; padding:1.2pt 4pt; background:#f4f1e8; }
+.d-guide .q { left:20pt; right:20pt; top:172pt; font-style:italic; font-size:6.6pt; line-height:1.15; }
+.d-guide .stats { left:20pt; right:20pt; top:192pt; font-size:5.6pt; line-height:1.14; }
+.d-guide .stat { grid-template-columns:25pt 1fr; } .d-guide .stat + .stat { margin-top:2pt; }
+.d-guide .stat b { font-family:Mono; font-weight:700; font-size:4.2pt; letter-spacing:.16em; color:#9a4a1e; display:block; padding-top:.6pt; }
+.d-guide .bars { color:#9a4a1e; }
+.d-guide .call { color:#9a4a1e; }
+.d-guide .foot { left:20pt; right:20pt; bottom:18pt; display:flex; justify-content:space-between; font-family:Mono; font-size:4.1pt; letter-spacing:.2em; color:#4f5f58; }
+.d-guide.t-R, .d-guide.t-FA { background:#123a6a; color:#e8f0f8; --ink:#e8f0f8; }
+.d-guide.t-R .bg, .d-guide.t-FA .bg { background:
+  linear-gradient(rgba(255,255,255,.08) .35pt, transparent .35pt) 0 0/7pt 7pt, linear-gradient(90deg, rgba(255,255,255,.08) .35pt, transparent .35pt) 0 0/7pt 7pt,
+  linear-gradient(rgba(255,255,255,.16) .5pt, transparent .5pt) 0 0/35pt 35pt, linear-gradient(90deg, rgba(255,255,255,.16) .5pt, transparent .5pt) 0 0/35pt 35pt, radial-gradient(90% 70% at 50% 30%, #1c4f8a, #123a6a 70%, #0c2a4e); }
+.d-guide.t-R .plant { filter:invert(1) brightness(1.6); }
+.d-guide.t-R .top, .d-guide.t-R .foot, .d-guide.t-FA .top, .d-guide.t-FA .foot { color:#b8cbe0; }
+.d-guide.t-R h1 i, .d-guide.t-FA h1 i { color:#b8cbe0; }
+.d-guide.t-R .ruler, .d-guide.t-FA .ruler { background:#123a6a; box-shadow:inset 0 0 0 .5pt #b8cbe0; } .d-guide.t-R .ruler i, .d-guide.t-FA .ruler i { background:#b8cbe0; } .d-guide.t-R .ruler span, .d-guide.t-FA .ruler span { color:#b8cbe0; }
+.d-guide.t-R .call, .d-guide.t-FA .call { color:#ffd27a; } .d-guide.t-R .call .lab, .d-guide.t-FA .call .lab { background:#123a6a; }
+.d-guide.t-R .stat b, .d-guide.t-R .bars, .d-guide.t-FA .stat b, .d-guide.t-FA .bars { color:#ffd27a; }
+.d-guide.t-FA .plant { left:58pt; top:30pt; height:112pt; filter:drop-shadow(0 0 4pt rgba(255,210,120,.35)); }
+.d-guide.t-FA .glass { position:absolute; left:15pt; right:15pt; bottom:15pt; height:84pt; border-radius:9pt; background:rgba(10,34,64,.82); box-shadow:inset 0 0 0 .6pt rgba(255,210,122,.6); }
+.d-guide.t-FA h1 { top:auto; bottom:104pt; left:20pt; font-size:22pt; text-shadow:0 1pt 6pt #0c2a4e; }
+.d-guide.t-FA .q { top:auto; bottom:68pt; left:23pt; right:23pt; font-size:6.2pt; }
+.d-guide.t-FA .stats { top:auto; bottom:27pt; left:23pt; right:23pt; font-size:5.2pt; }
+.d-guide.t-FA .stat + .stat { margin-top:1.6pt; }
+.d-guide.t-FA .foot { left:23pt; right:23pt; bottom:19pt; }
+
+/* ---------- 17 DELFT ---------- */
+.d-delft { --cob:#1f3f9a; background:#f7f6f1; color:#1d2a52; font-family:Garamond; }
+.d-delft .bg { position:absolute; inset:0; background:radial-gradient(120% 80% at 30% 20%, #ffffff, #f2f1ea 60%, #e6e4da); }
+.d-delft .tile { position:absolute; left:20pt; right:20pt; top:20pt; height:140pt; border-radius:9pt; background:radial-gradient(120% 90% at 35% 25%, #ffffff, #f3f2ec 70%, #e5e3da); box-shadow:0 0 0 .7pt rgba(31,63,154,.55), inset 0 1pt 2pt rgba(255,255,255,.9), 0 1.5pt 3pt rgba(0,0,40,.18); overflow:hidden; }
+.d-delft .tile::after { content:''; position:absolute; inset:0; border-radius:9pt; background:linear-gradient(130deg, rgba(255,255,255,.65) 0%, rgba(255,255,255,0) 30%); pointer-events:none; }
+.d-delft .corner { position:absolute; width:26pt; height:26pt; }
+.d-delft .tile img.plant { position:absolute; left:50%; top:8pt; height:124pt; transform:translateX(-50%); }
+.d-delft h1 { left:20pt; right:20pt; top:167pt; text-align:center; font-family:Garamond; font-weight:400; font-size:18pt; line-height:1; color:var(--cob); }
+.d-delft .q { left:24pt; right:24pt; top:186pt; text-align:center; font-style:italic; font-size:6.3pt; line-height:1.15; }
+.d-delft .stats { left:22pt; right:22pt; top:203pt; font-size:5.4pt; line-height:1.13; }
+.d-delft .stat { grid-template-columns:25pt 1fr; } .d-delft .stat + .stat { margin-top:1.8pt; }
+.d-delft .stat b { font-family:Mono; font-weight:700; font-size:4.1pt; letter-spacing:.16em; color:var(--cob); display:block; padding-top:.5pt; }
+.d-delft .bars { color:var(--cob); }
+.d-delft .foot { left:22pt; right:22pt; bottom:18pt; display:flex; justify-content:space-between; font-family:Mono; font-size:4pt; letter-spacing:.2em; color:#5a6488; }
+.d-delft.t-R { --cob:#6a2c7a; color:#3a1f44; }
+.d-delft.t-R .tile img.plant, .d-delft.t-R .corner { filter:hue-rotate(62deg) saturate(.9) brightness(.95); }
+.d-delft.t-R .tile { box-shadow:0 0 0 .7pt rgba(106,44,122,.55), inset 0 1pt 2pt rgba(255,255,255,.9), 0 1.5pt 3pt rgba(40,0,40,.18); }
+.d-delft.t-FA .grid { position:absolute; inset:0; display:grid; grid-template-columns:repeat(2,1fr); grid-template-rows:repeat(3,1fr); gap:2pt; padding:2pt; background:#c9c6ba; }
+.d-delft.t-FA .grid div { border-radius:6pt; background:radial-gradient(120% 90% at 35% 25%, #ffffff, #f2f1ea 70%, #e3e1d6); box-shadow:inset 0 1pt 1.5pt rgba(255,255,255,.9), inset 0 -1pt 2pt rgba(0,0,40,.08); }
+.d-delft.t-FA .big { position:absolute; left:50%; top:8pt; height:250pt; transform:translateX(-50%); }
+.d-delft.t-FA .gloss { position:absolute; inset:0; background:linear-gradient(130deg, rgba(255,255,255,.4), rgba(255,255,255,0) 35%); pointer-events:none; }
+.d-delft.t-FA .card-in { position:absolute; left:16pt; right:16pt; bottom:16pt; height:98pt; border-radius:9pt; background:rgba(248,247,242,.95); box-shadow:0 0 0 .7pt rgba(31,63,154,.6), 0 2pt 8pt rgba(0,0,40,.2); }
+.d-delft.t-FA h1 { top:auto; bottom:89pt; }
+.d-delft.t-FA .q { top:auto; bottom:69pt; }
+.d-delft.t-FA .stats { top:auto; bottom:28pt; left:24pt; right:24pt; }
+.d-delft.t-FA .foot { left:24pt; right:24pt; bottom:20pt; }
+
+/* ---------- 18 SAMPLER ---------- */
+.d-stitch { background:#e9e0cc; color:#3a2a1c; font-family:Garamond; }
+.d-stitch .bg { position:absolute; inset:0; background:
+  repeating-linear-gradient(0deg, rgba(120,96,60,.10) 0 .5pt, transparent .5pt 1.6pt),
+  repeating-linear-gradient(90deg, rgba(120,96,60,.10) 0 .5pt, transparent .5pt 1.6pt), linear-gradient(#efe7d4,#e2d7bf); }
+.d-stitch .hoop { left:50%; top:20pt; width:138pt; height:138pt; transform:translateX(-50%); border-radius:50%; overflow:hidden; background:repeating-linear-gradient(0deg, rgba(120,96,60,.12) 0 .5pt, transparent .5pt 1.6pt), repeating-linear-gradient(90deg, rgba(120,96,60,.12) 0 .5pt, transparent .5pt 1.6pt), #f3ecdc;
+  box-shadow:0 0 0 4pt #b98a52, 0 0 0 5pt #8a5e30, inset 0 0 8pt rgba(90,60,30,.25), 0 3pt 8pt rgba(60,40,20,.3); }
+.d-stitch .hoop img { position:absolute; left:50%; top:6pt; height:128pt; transform:translateX(-50%); }
+.d-stitch .screw { left:50%; top:13pt; width:14pt; height:7pt; transform:translateX(-50%); border-radius:3pt; background:linear-gradient(#d8c08a,#8a6a3a); }
+.d-stitch h1 { left:20pt; right:20pt; top:166pt; text-align:center; font-family:FellSC; font-weight:400; font-size:15pt; letter-spacing:.1em; line-height:1; }
+.d-stitch .q { left:24pt; right:24pt; top:184pt; text-align:center; font-family:Fell; font-style:italic; font-size:6.5pt; line-height:1.15; }
+.d-stitch .stats { left:22pt; right:22pt; top:202pt; font-size:5.4pt; line-height:1.13; }
+.d-stitch .stat { grid-template-columns:25pt 1fr; } .d-stitch .stat + .stat { margin-top:1.8pt; }
+.d-stitch .stat b { font-family:Mono; font-weight:700; font-size:4.1pt; letter-spacing:.16em; color:#7a2a5a; display:block; padding-top:.5pt; }
+.d-stitch .bars { color:#7a2a5a; }
+.d-stitch .foot { left:22pt; right:22pt; bottom:18pt; display:flex; justify-content:space-between; font-family:Mono; font-size:4pt; letter-spacing:.2em; color:#7a6a50; }
+.d-stitch.t-R .hoop { box-shadow:0 0 0 4pt #d8b56a, 0 0 0 5pt #9a7a3a, inset 0 0 8pt rgba(90,60,30,.25), 0 3pt 8pt rgba(60,40,20,.3), 0 0 0 7pt rgba(240,210,140,.25); }
+.d-stitch.t-FA .border { position:absolute; inset:15pt; border-radius:10pt; border:1.6pt dashed #7a2a5a; }
+.d-stitch.t-FA .border2 { position:absolute; inset:19pt; border-radius:8pt; border:1.2pt dashed #4a7a4a; }
+.d-stitch.t-FA .abc { left:24pt; right:24pt; top:25pt; text-align:center; font-family:Mono; font-weight:700; font-size:5.2pt; letter-spacing:.38em; color:#7a2a5a; line-height:1.5; }
+.d-stitch.t-FA .motif { position:absolute; left:50%; top:40pt; height:150pt; transform:translateX(-50%); }
+.d-stitch.t-FA .patch { position:absolute; left:22pt; right:22pt; bottom:22pt; height:88pt; border-radius:8pt; background:#f6efdf; box-shadow:0 1pt 3pt rgba(60,40,20,.25); }
+.d-stitch.t-FA .patch::before { content:''; position:absolute; inset:2.5pt; border-radius:6pt; border:.8pt dashed #b98a52; }
+.d-stitch.t-FA h1 { top:auto; bottom:94pt; font-size:13pt; }
+.d-stitch.t-FA .q { top:auto; bottom:84pt; font-size:6pt; left:28pt; right:28pt; }
+.d-stitch.t-FA .stats { top:auto; bottom:31pt; left:28pt; right:28pt; font-size:5pt; }
+.d-stitch.t-FA .stat + .stat { margin-top:1.4pt; }
+.d-stitch.t-FA .foot { left:28pt; right:28pt; bottom:26pt; } .d-stitch.t-FA .stats { bottom:34pt !important; }
 </style>
 </head>
 <body>
@@ -559,6 +745,81 @@ const BUILD = {
     if (T === 'FA') return `<div class="bg"></div><div class="tile" style="background-image:url(${ART}crest-tile-white.png)"></div>
       <img class="abs mon" src="${ART}crest-gold.png" alt="">${top}<div class="card-in"></div>${txt}`
     return `<div class="bg"></div><div class="frame"></div>${top}<img class="abs mon" src="${ART}${T === 'R' ? 'crest-gold.png' : 'crest-indigo.png'}" alt="">${txt}`
+  },
+  emp() {
+    const TIER = { C: 'Major Arcana', R: 'Gilded Arcana', FA: 'Full Arcana' }[T]
+    const foot = `<div class="abs foot"><span>${P.edition.toUpperCase()} · ${TIER.toUpperCase()}</span><span>${pad}/${P.run}</span></div>`
+    const st = `<div class="abs stats">${statsBars(l => l.toUpperCase())}</div>`
+    const txt = `<div class="abs num">IV</div><h1 class="abs">${T === 'R' ? '<span class="gold">THE EMPEROR</span>' : 'THE EMPEROR'}</h1>
+      <div class="abs sub">Thistle · ${P.sign} ${G} · ruled by ${P.ruler}</div><div class="abs q">“${P.general}”</div>${st}${foot}`
+    if (T === 'FA') return `<img class="full" src="${ART}emp-crane.jpg" alt=""><div class="panel"></div>${txt}`
+    return `<div class="bg"></div><div class="frame"></div><div class="abs arch"><img src="${ART}emp-crane.jpg" alt=""></div>${txt}`
+  },
+  glass() {
+    const TIER = { C: 'Lancet', R: 'Rose Window', FA: 'Full Window' }[T]
+    const foot = `<div class="abs foot"><span>${P.edition.toUpperCase()} · ${TIER.toUpperCase()}</span><span>${pad}/${P.run}</span></div>`
+    const st = `<div class="abs stats">${statsBars(l => l.toUpperCase())}</div>`
+    const top = `<div class="abs top"><span>${P.sign.toUpperCase()} · ${P.dates.toUpperCase()}</span>${G}</div>`
+    const txt = `<h1 class="abs">THISTLE</h1><div class="abs q">“${P.general}”</div>${st}${foot}`
+    if (T === 'FA') return `<img class="full" src="${ART}glass.jpg" alt=""><div class="rays"></div><div class="leadframe"></div>${top}<div class="plaque"></div>${txt}`
+    if (T === 'R') {
+      let tr = ''; for (let i = 0; i < 12; i++) { const a = i * 30 * Math.PI / 180; tr += `<line x1="${50 + 18 * Math.cos(a)}" y1="${50 + 18 * Math.sin(a)}" x2="${50 + 50 * Math.cos(a)}" y2="${50 + 50 * Math.sin(a)}" stroke="#17141c" stroke-width="1.6"/>` }
+      tr += `<circle cx="50" cy="50" r="18" fill="none" stroke="#17141c" stroke-width="1.8"/><circle cx="50" cy="50" r="38" fill="none" stroke="#17141c" stroke-width="1.2"/>`
+      return `<div class="bg"></div><div class="stone"></div>${top}<div class="abs rose"><img src="${ART}glass.jpg" alt=""><svg viewBox="0 0 100 100">${tr}</svg></div>${txt}`
+    }
+    return `<div class="bg"></div><div class="stone"></div>${top}<div class="abs win"><img src="${ART}glass.jpg" alt=""></div>${txt}`
+  },
+  riso() {
+    const TIER = { C: 'Two-Colour', R: 'Fluoro Stock', FA: 'Poster' }[T]
+    const foot = `<div class="abs foot"><span>${P.edition.toUpperCase()} · ${TIER.toUpperCase()}</span><span>${pad}/${P.run}</span></div>`
+    const st = `<div class="abs stats">${statsBars(l => l.toUpperCase())}</div>`
+    const top = `<div class="abs top"><span>ALIGN RISO CLUB</span><span>${P.dates.toUpperCase()}</span></div>`
+    const sticker = `<div class="sticker"><div>${G}${P.sign.toUpperCase()}</div></div>`
+    if (T === 'FA') return `<img class="full" src="${ART}riso.jpg" alt=""><div class="vt">THISTLE</div>${top}${sticker}<div class="card-in"></div><div class="abs q">“${P.general}”</div>${st}${foot}`
+    return `<div class="bg"></div><div class="grain"></div>${top}<h1 class="abs">THISTLE</h1><div class="abs win"><img src="${ART}riso.jpg" alt=""></div>${sticker}<div class="abs q">“${P.general}”</div>${st}${foot}`
+  },
+  guide() {
+    const TIER = { C: 'Notebook', R: 'Blueprint', FA: 'Specimen Plate' }[T]
+    const foot = `<div class="abs foot"><span>${P.edition.toUpperCase()} · ${TIER.toUpperCase()}</span><span>${pad}/${P.run}</span></div>`
+    const st = `<div class="abs stats">${statsBars(l => l.toUpperCase())}</div>`
+    const top = `<div class="abs top"><span>FIELD GUIDE · ${P.sign.toUpperCase()}</span>${G}</div>`
+    const FA = T === 'FA'
+    let ruler = '<div class="ruler">'; const rh = 108
+    for (let i = 0; i <= 20; i++) ruler += `<i style="top:${i / 20 * rh}pt; width:${i % 5 ? 3 : 6}pt"></i>${i % 5 ? '' : `<span style="top:${i / 20 * rh}pt">${(2 - i / 10).toFixed(0) === '-0' ? 0 : ''}</span>`}`
+    ruler += '</div>'
+    // callouts: [x, y of the point on the plant (pt), label, side]
+    const C = FA ? [[110, 36, 'CROWN', 'r'], [96, 66, 'SPINES', 'l'], [104, 100, 'STEM', 'r'], [92, 134, 'ROOT', 'l']]
+                 : [[110, 58, 'CROWN', 'r'], [96, 88, 'SPINES', 'l'], [104, 122, 'STEM', 'r'], [92, 156, 'ROOT', 'l']]
+    const calls = C.map(([x, y, l, s]) => s === 'r'
+      ? `<div class="call" style="left:${x}pt; top:${y - 4}pt"><span class="dot"></span><span class="ln" style="width:${150 - x}pt"></span><span class="lab">${l}</span></div>`
+      : `<div class="call" style="right:${180 + 18 - x}pt; top:${y - 4}pt; flex-direction:row-reverse"><span class="dot"></span><span class="ln" style="width:${x - 64}pt"></span><span class="lab">${l}</span></div>`).join('')
+    const plant = `<img class="plant" src="${ART}${FA ? 'fuchs-gold.png' : 'fuchs-ink.png'}" alt="">`
+    const ruleStyle = FA ? 'style="top:34pt"' : ''
+    if (FA) return `<div class="bg"></div>${top}${ruler.replace('<div class="ruler">', `<div class="ruler" ${ruleStyle}>`)}${plant}${calls}<div class="glass"></div>
+      <h1 class="abs">Thistle<i>${P.latin} · plate I</i></h1><div class="abs q">“${P.general}”</div>${st}${foot}`
+    return `<div class="bg"></div>${top}<h1 class="abs">Thistle<i>${P.latin}</i></h1>${ruler}${plant}${calls}
+      <div class="abs q">“${P.general}”</div>${st}${foot}`
+  },
+  delft() {
+    const TIER = { C: 'Cobalt Tile', R: 'Manganese', FA: 'Tile Panel' }[T]
+    const foot = `<div class="abs foot"><span>${P.edition.toUpperCase()} · ${TIER.toUpperCase()}</span><span>${pad}/${P.run}</span></div>`
+    const st = `<div class="abs stats">${statsBars(l => l.toUpperCase())}</div>`
+    const txt = `<h1 class="abs">Thistle</h1><div class="abs q">“${P.general}”</div>${st}${foot}`
+    // the classic Delft corner motif: a quarter-rosette in each corner of the tile
+    const corner = (pos, rot) => `<svg class="corner" style="${pos}; transform:rotate(${rot}deg)" viewBox="0 0 40 40"><path d="M0 0 Q 18 2 20 14 Q 12 10 8 18 Q 4 10 0 14 Z" fill="#1f3f9a" opacity=".85"/><path d="M0 0 Q 2 18 14 20 Q 10 12 18 8 Q 10 4 14 0 Z" fill="#1f3f9a" opacity=".85"/><circle cx="4" cy="4" r="3" fill="#1f3f9a"/></svg>`
+    const corners = corner('left:0;top:0', 0) + corner('right:0;top:0', 90) + corner('right:0;bottom:0', 180) + corner('left:0;bottom:0', 270)
+    if (T === 'FA') return `<div class="grid">${'<div></div>'.repeat(6)}</div><img class="big" src="${ART}delft-plant.png" alt=""><div class="gloss"></div><div class="card-in"></div>${txt}`
+    return `<div class="bg"></div><div class="tile">${corners.replaceAll('class="corner"', 'class="corner"')}<img class="plant" src="${ART}delft-plant.png" alt=""></div>${txt}`
+  },
+  stitch() {
+    const TIER = { C: 'Hoop', R: 'Gold Thread', FA: 'Sampler' }[T]
+    const foot = `<div class="abs foot"><span>${P.edition.toUpperCase()} · ${TIER.toUpperCase()}</span><span>${pad}/${P.run}</span></div>`
+    const st = `<div class="abs stats">${statsBars(l => l.toUpperCase())}</div>`
+    const txt = `<h1 class="abs">The Thistle</h1><div class="abs q">“${P.general}”</div>${st}${foot}`
+    if (T === 'FA') return `<div class="bg"></div><div class="border"></div><div class="border2"></div>
+      <div class="abs abc">A B C D E F G H I J K L M<br>ARIES ${G} MMXXVI</div>
+      <img class="motif" src="${ART}sampler-gold.png" alt=""><div class="patch"></div>${txt}`
+    return `<div class="bg"></div><div class="abs hoop"><img src="${ART}${T === 'R' ? 'sampler-gold.png' : 'sampler.png'}" alt=""></div><div class="abs screw"></div>${txt}`
   },
   bloom() {
     const TIER = { C: 'Soft', R: 'Holo', FA: 'Full Bloom' }[T]
