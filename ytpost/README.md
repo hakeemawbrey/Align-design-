@@ -79,3 +79,11 @@ Note: the exact inspo titles belong to the creators who posted them. Use them as
 **Generate:** one tap randomises everything: a line from any category (sometimes a mix), one of your photos, an inspo style, a new duration and the mood. The size you picked stays the same.
 
 **Phone layout:** under 860px wide, the post sits at the top and a fixed bottom bar holds Copy, Generate and Save, clear of the home indicator. Save opens the share sheet, where "Save Image" puts the post in Photos. The page can be added to the home screen and opens full screen.
+
+**Modes (All, Demons, Spirit, Buddha):** these buttons sit under the post. Tapping one generates a post right away, and Generate then stays inside that mode:
+
+- **Demons:** fighting and outlasting your inner demons, with the late-night mood.
+- **Spirit:** Spirituality, Universe and Scripture lines, with the faded mood.
+- **Buddha:** Buddha and Monk lines, with the natural mood.
+
+Demons and Buddha are also categories in the statement bank.
