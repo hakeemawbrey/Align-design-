@@ -4,459 +4,420 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Affluent Attorney redesign</title>
-<meta name="claude:search" content="A redesign mock-up of a luxury journal and events guide for Texas attorneys, set like a private collection catalogue. Full-bleed public-domain paintings, a giant serif wordmark, extreme painting details, a hover index of six rooms, forthcoming evenings listed as auction lots, a Sunday letter sign-up and a provenance footer. Quiet luxury, editorial fashion website concept.">
+<meta name="claude:search" content="A redesign mock-up of a luxury journal and events guide for Texas attorneys, set like a contemporary art gallery. White walls, an expanded grotesk masthead, old master paintings shown whole with museum wall labels, a horizontal row of viewing rooms, an evenings schedule, a blue newsletter band and a provenance list. Minimal gallery website, fashion-house editorial concept.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme:dark;
-  --ox:#3a0f15;      /* oxblood: the house colour */
-  --ox-2:#4a161d;
-  --esp:#17110e;     /* espresso, warm, never black */
-  --bone:#ece4d6;
-  --bone-2:rgba(236,228,214,.62);
-  --bone-3:rgba(236,228,214,.38);
-  --paper:#e7dfd0;
-  --ink:#1c1512;
-  --ink-2:rgba(28,21,18,.6);
-  --serif:'Instrument Serif','EB Garamond',Georgia,serif;
-  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --ease:cubic-bezier(.16,1,.3,1);
-  --gut:max(4vw,18px);
+  color-scheme:light;
+  --wall:#f6f5f1;     /* gallery white, a touch warm */
+  --white:#ffffff;
+  --ink:#0e0e0e;
+  --ink-2:#6b6b66;
+  --rule:#0e0e0e;
+  --hair:#d9d7d0;
+  --blue:#0b2fd6;     /* the one colour: an ultramarine */
+  --f:'Archivo','Helvetica Neue',Arial,system-ui,sans-serif;
+  --g:max(3vw,16px);
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--esp);color:var(--bone);font:15px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 15px/1.5 var(--f);font-stretch:100%;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,p{margin:0;font-weight:400}
-.serif{font-family:var(--serif)}
-.it{font-style:italic}
-.sm{font-size:13px;line-height:1.45}
-.dim{color:var(--bone-2)}
-.wrap{padding-inline:var(--gut)}
+.mute{color:var(--ink-2)}
+a.u{border-bottom:1px solid currentColor;padding-bottom:1px}
+a.u:hover,a.h:hover{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
-/* film grain over everything, still (no animation) */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.09;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* wall label: the museum convention, nothing more */
+.lbl{font-size:12.5px;line-height:1.45;margin-top:12px;max-width:34ch}
+.lbl b{font-weight:600}
+.lbl span{display:block;color:var(--ink-2)}
 
-/* text links: an underline that draws itself */
-.ln{position:relative;display:inline-flex;gap:.5em;align-items:baseline;padding-block:6px;cursor:pointer;background:none;border:0;color:inherit;font:inherit}
-.ln::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform-origin:right;transition:transform .7s var(--ease)}
-.ln:hover::after{transform:scaleX(0)}
-.ln .ar{transition:transform .7s var(--ease)}
-.ln:hover .ar{transform:translateX(4px)}
-:focus-visible{outline:1px solid var(--bone);outline-offset:4px}
+/* ---------- header ---------- */
+header.top{position:sticky;top:0;z-index:30;background:var(--wall);border-bottom:1px solid var(--rule)}
+header.top .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;height:56px;padding-inline:var(--g)}
+.wm{font:600 13px/1 var(--f);font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+header.top nav{display:flex;gap:28px;font-size:13.5px}
+header.top nav a:hover{color:var(--blue)}
+header.top .r{justify-self:end;display:flex;gap:22px;align-items:center;font-size:13.5px}
+.menu-b{display:none;background:none;border:0;font:inherit;font-size:13.5px;padding:10px 0;cursor:pointer;color:inherit}
 
-/* ---------------- nav ---------------- */
-nav.top{position:fixed;inset:0 0 auto 0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px var(--gut);mix-blend-mode:difference;color:#fff;font-size:13px}
-nav.top .l{display:flex;gap:26px}
-nav.top .r{justify-self:end;display:flex;gap:26px}
-nav.top .mk{font:400 21px/1 var(--serif);letter-spacing:.01em;white-space:nowrap;transition:opacity .6s var(--ease),transform .6s var(--ease)}
-nav.top.at-top .mk{opacity:0;transform:translateY(-8px);pointer-events:none}
-nav.top .mk i{font-style:italic}
-nav.top a,nav.top button{padding:8px 0;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
-nav.top .hide-s{display:inline}
+/* ---------- masthead ---------- */
+.mast{padding:clamp(28px,4vw,56px) var(--g) 0}
+.mast h1{font:500 8vw/.86 var(--f);font-stretch:125%;letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap;display:block;width:100%}
+.mast h1 span{display:inline-block}
+@media (max-width:600px){.mast h1 span{display:block;line-height:.9}}
+.mast .sub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:1px solid var(--rule);margin-top:clamp(18px,2vw,28px);padding:12px 0;font-size:13px}
+.mast .sub span:last-child{text-align:right}
 
-/* menu overlay */
-.menu{position:fixed;inset:0;z-index:60;background:var(--ox);display:grid;grid-template-rows:auto 1fr auto;padding:20px var(--gut) 28px;clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--ease);visibility:hidden}
-.menu.open{clip-path:inset(0);visibility:visible}
-.menu .bar{display:flex;justify-content:space-between;font-size:13px}
-.menu .bar button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:8px 0}
-.menu ol{list-style:none;margin:0;padding:0;align-self:center}
-.menu li a{display:flex;align-items:baseline;gap:18px;font:400 clamp(40px,7.5vw,104px)/1.02 var(--serif);transition:padding .6s var(--ease),color .4s}
-.menu li a span{font:13px var(--sans);color:var(--bone-3);width:2.4em}
-.menu li a:hover{padding-left:24px;font-style:italic}
-.menu .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--bone-2)}
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 20px;padding:clamp(40px,6vw,96px) var(--g) clamp(56px,7vw,110px);border-top:1px solid var(--rule)}
+.hero .copy{grid-column:1/5;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.hero .kick{font-size:13px}
+.hero h2{font:500 clamp(30px,3.4vw,56px)/1.02 var(--f);font-stretch:112%;letter-spacing:-.03em;margin-top:16px}
+.hero .dek{margin-top:22px;font-size:17px;line-height:1.45;max-width:32ch}
+.hero .go{display:flex;gap:24px;font-size:14px}
+.hero figure{grid-column:6/13;margin:0}
 
-/* ---------------- hero ---------------- */
-.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--esp)}
-.hero .pic{position:absolute;inset:0;animation:veil 2.2s var(--ease) both}
-.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.06);animation:settle 3.4s var(--ease) both}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,17,14,.35) 0%,rgba(23,17,14,0) 22%,rgba(23,17,14,0) 45%,rgba(23,17,14,.78) 100%);pointer-events:none}
-@keyframes veil{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
-@keyframes settle{from{transform:scale(1.18)}to{transform:scale(1.06)}}
-.lock{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(70px,9vh,110px);font-family:var(--serif);line-height:.78;letter-spacing:-.035em;color:var(--bone)}
-.lock .a{display:block;font-size:clamp(84px,19.5vw,330px);animation:rise 1.6s .5s var(--ease) both}
-.lock .b{display:block;font-size:clamp(84px,19.5vw,330px);font-style:italic;text-align:right;margin-top:-.04em;animation:rise 1.6s .65s var(--ease) both}
-@keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.hero .meta{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:24px;display:flex;justify-content:space-between;gap:20px;font-size:13px;color:var(--bone-2)}
-.hero .meta b{font-weight:400;color:var(--bone)}
-.hero .kick{position:absolute;z-index:2;left:var(--gut);top:clamp(96px,16vh,150px);max-width:20ch;font:italic 400 clamp(20px,1.7vw,26px)/1.2 var(--serif);color:var(--bone)}
+/* ---------- section head ---------- */
+.sh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:end;border-top:1px solid var(--rule);padding:14px var(--g) clamp(28px,3vw,44px)}
+.sh h2{grid-column:1/7;font:500 clamp(30px,3.6vw,60px)/1 var(--f);font-stretch:125%;letter-spacing:-.04em;text-transform:uppercase}
+.sh p{grid-column:8/12;font-size:14px;color:var(--ink-2)}
+.sh .act{grid-column:12/13;justify-self:end;font-size:14px;white-space:nowrap}
 
-/* ---------------- statement ---------------- */
-.say{background:var(--ox);padding:clamp(80px,12vw,180px) var(--gut)}
-.say p{font:400 clamp(32px,4.6vw,76px)/1.08 var(--serif);letter-spacing:-.015em;max-width:17em}
-.say .in{display:inline-block;width:1.7em;height:.78em;border-radius:.39em;overflow:hidden;vertical-align:-.02em;margin:0 .06em}
-.say .in img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.say .in:hover img{transform:scale(1.25)}
-.say .sig{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:clamp(48px,6vw,90px);font-size:13px;color:var(--bone-2)}
+/* ---------- viewing rooms: a horizontal hang ---------- */
+.rooms{padding-bottom:clamp(56px,7vw,110px)}
+.rail{display:flex;gap:clamp(28px,4vw,64px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--g) 18px;scrollbar-width:thin;scrollbar-color:var(--ink) transparent;scroll-padding-inline:var(--g)}
+.room{flex:none;scroll-snap-align:start;display:flex;flex-direction:column}
+.room .im{height:clamp(240px,30vw,420px);display:flex;align-items:flex-end}
+.room img{height:100%;width:auto;max-width:none}
+.room h3{font:500 20px/1.1 var(--f);font-stretch:118%;letter-spacing:-.02em;margin-top:16px;text-transform:uppercase}
+.room .meta{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--ink-2);margin-top:6px}
+.room:hover h3{color:var(--blue)}
+.ctrl{display:flex;justify-content:space-between;align-items:center;padding:16px var(--g) 0;font-size:13px}
+.ctrl div{display:flex;gap:8px}
+.ctrl button{width:44px;height:44px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:400 18px/1 var(--f);cursor:pointer}
+.ctrl button:hover{background:var(--ink);color:var(--wall)}
 
-/* ---------------- cover story ---------------- */
-.cover{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);min-height:100svh;background:var(--esp)}
-.cover .pic{position:relative;overflow:hidden;min-height:520px}
-.cover .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:scale(1.55);transform-origin:50% 18%;transition:transform 2.4s var(--ease)}
-.cover .pic:hover img{transform:scale(1.62)}
-.cover .pic .cap{position:absolute;left:18px;bottom:16px;font-size:12px;color:var(--bone-2);z-index:1}
-.cover .txt{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(90px,9vw,140px) var(--gut) clamp(40px,5vw,72px) clamp(28px,4vw,72px)}
-.cover .no{display:flex;justify-content:space-between;font-size:13px;color:var(--bone-2)}
-.cover h2{font:400 clamp(44px,5vw,84px)/.98 var(--serif);letter-spacing:-.02em}
-.cover h2 i{font-style:italic}
-.cover .dek{font:400 clamp(19px,1.5vw,23px)/1.4 var(--serif);color:var(--bone-2);margin-top:28px;max-width:26ch}
-.cover .body{max-width:40ch;color:var(--bone-2)}
-.cover .body p+p{margin-top:1em}
+/* ---------- the essay ---------- */
+.essay{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding:0 var(--g) clamp(56px,7vw,110px)}
+.essay figure{grid-column:1/6;margin:0}
+.essay .txt{grid-column:7/13}
+.essay .k{font-size:13px;color:var(--ink-2)}
+.essay h3{font:500 clamp(26px,2.6vw,40px)/1.05 var(--f);font-stretch:112%;letter-spacing:-.025em;margin-top:12px;max-width:18em}
+.essay .cols{columns:2 260px;column-gap:28px;margin-top:28px;font-size:15.5px;line-height:1.6}
+.essay .cols p{margin-bottom:1em;break-inside:avoid-column}
+.essay .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid var(--rule);margin-top:20px;padding-top:14px}
+.essay .facts b{display:block;font:500 clamp(34px,3.6vw,56px)/1 var(--f);font-stretch:125%;letter-spacing:-.04em}
+.essay .facts span{font-size:13px;color:var(--ink-2)}
+.essay .src{font-size:12px;color:var(--ink-2);margin-top:14px}
 
-/* ---------------- the collection (room index) ---------------- */
-.rooms{background:var(--esp);padding:clamp(80px,10vw,150px) var(--gut);border-top:1px solid rgba(236,228,214,.1);position:relative}
-.rooms .hd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,72px)}
-.rooms .hd h2{font:italic 400 clamp(22px,2vw,30px)/1.2 var(--serif)}
-.idx{list-style:none;margin:0;padding:0;border-top:1px solid rgba(236,228,214,.16)}
-.idx a{display:grid;grid-template-columns:3.4em minmax(0,1fr) minmax(0,16em) 6.5em;gap:20px;align-items:center;padding:clamp(14px,1.6vw,22px) 0;border-bottom:1px solid rgba(236,228,214,.16);transition:color .5s,padding .7s var(--ease)}
-.idx .n{font-size:13px;color:var(--bone-3)}
-.idx .t{font:400 clamp(38px,6.2vw,104px)/1 var(--serif);letter-spacing:-.025em;transition:font-style 0s}
-.idx .d{font-size:14px;color:var(--bone-2)}
-.idx .c{font-size:13px;color:var(--bone-3);text-align:right}
-.idx .th{display:none}
-.idx:hover a{color:var(--bone-3)}
-.idx:hover a:hover{color:var(--bone);padding-left:18px}
-.idx a:hover .t{font-style:italic}
-.peek{position:fixed;left:0;top:0;width:min(26vw,360px);aspect-ratio:4/5;pointer-events:none;z-index:40;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .4s,transform .6s var(--ease)}
-.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* ---------- evenings: a schedule ---------- */
+.eve{padding-bottom:clamp(56px,7vw,110px)}
+.tbl{padding:0 var(--g);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:400;text-align:left;font-size:12.5px;color:var(--ink-2);padding:10px 16px 10px 0;border-bottom:1px solid var(--rule)}
+td{padding:22px 16px 22px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+td.t{font:500 clamp(18px,1.7vw,24px)/1.15 var(--f);font-stretch:112%;letter-spacing:-.02em}
+td.t small{display:block;font:400 14px/1.45 var(--f);font-stretch:100%;letter-spacing:0;color:var(--ink-2);margin-top:6px;max-width:44ch}
+td.d{white-space:nowrap}
+td.th img{width:96px;height:72px;object-fit:cover}
+.st{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.st.open::before{background:var(--blue)}
+.st.wait::before{background:transparent;border:1px solid var(--ink)}
+td a.u{white-space:nowrap}
+.note{padding:14px var(--g) 0;font-size:12.5px;color:var(--ink-2)}
 
-/* ---------------- the letter ---------------- */
-.letter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--ox);min-height:92svh}
-.letter .pic{position:relative;overflow:hidden;min-height:460px}
-.letter .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:28% 48%;transform:scale(2.3);transform-origin:27% 49%}
-.letter .pic .cap{position:absolute;left:18px;bottom:16px;font-size:12px;color:var(--bone-2)}
-.letter .txt{padding:clamp(80px,8vw,130px) var(--gut);display:flex;flex-direction:column;justify-content:center}
-.letter h2{font:400 clamp(52px,7vw,118px)/.9 var(--serif);letter-spacing:-.03em}
-.letter h2 i{font-style:italic}
-.letter .lede{margin-top:28px;max-width:36ch;color:var(--bone-2);font-size:16px}
-form.sub{margin-top:44px;display:flex;align-items:end;gap:18px;border-bottom:1px solid var(--bone);max-width:520px}
+/* ---------- journal ---------- */
+.jr{padding-bottom:clamp(56px,7vw,110px)}
+.jgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px;padding:0 var(--g);align-items:end}
+.js .im{background:var(--white);padding:clamp(14px,2vw,28px);display:flex;align-items:center;justify-content:center;aspect-ratio:1/1}
+.js .im img{max-height:100%;width:auto}
+.js .k{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--ink-2);margin-top:14px}
+.js h3{font:500 18px/1.2 var(--f);font-stretch:110%;letter-spacing:-.015em;margin-top:6px}
+.js:hover h3{color:var(--blue)}
+
+/* ---------- the letter: the one blue field ---------- */
+.letter{background:var(--blue);color:var(--white);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding:clamp(56px,7vw,110px) var(--g)}
+.letter h2{grid-column:1/7;font:500 clamp(40px,6vw,104px)/.9 var(--f);font-stretch:125%;letter-spacing:-.045em;text-transform:uppercase}
+.letter .r{grid-column:8/13;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.letter p{font-size:17px;line-height:1.45;max-width:36ch}
+form.sub{display:flex;border:1px solid var(--white)}
 form.sub label{position:absolute;left:-9999px}
-form.sub input{flex:1;background:transparent;border:0;color:var(--bone);font:400 clamp(22px,2vw,28px)/1 var(--serif);padding:12px 0;min-height:52px;outline:none}
-form.sub input::placeholder{color:var(--bone-3);font-style:italic}
-form.sub button{background:none;border:0;color:var(--bone);font:500 14px var(--sans);padding:14px 0;cursor:pointer;white-space:nowrap}
-.ok{margin-top:14px;font:italic 18px var(--serif);min-height:1.4em;color:var(--bone-2)}
+form.sub input{flex:1;min-height:54px;border:0;background:transparent;color:var(--white);font:400 16px var(--f);padding:0 16px;outline:none}
+form.sub input::placeholder{color:rgba(255,255,255,.7)}
+form.sub button{border:0;border-left:1px solid var(--white);background:var(--white);color:var(--blue);font:600 13px var(--f);font-stretch:125%;letter-spacing:.06em;text-transform:uppercase;padding:0 22px;cursor:pointer}
+form.sub button:hover{background:var(--ink);color:var(--white)}
+.letter .ok{font-size:14px;min-height:1.4em;margin-top:10px}
 
-/* ---------------- evenings, as lots ---------------- */
-.lots{background:var(--paper);color:var(--ink);padding:clamp(80px,10vw,150px) var(--gut)}
-.lots .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:clamp(48px,6vw,96px)}
-.lots h2{font:400 clamp(52px,7vw,118px)/.9 var(--serif);letter-spacing:-.03em}
-.lots h2 i{font-style:italic}
-.lots .hd p{max-width:38ch;color:var(--ink-2);justify-self:end;font-size:16px}
-.lot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,2.6fr) minmax(0,1.4fr);gap:clamp(18px,3vw,48px);padding:28px 0;border-top:1px solid rgba(28,21,18,.22);align-items:start}
-.lot:last-child{border-bottom:1px solid rgba(28,21,18,.22)}
-.lot .num{font:italic 400 clamp(54px,6vw,96px)/.85 var(--serif);letter-spacing:-.03em}
-.lot .num small{display:block;font:13px var(--sans);letter-spacing:0;color:var(--ink-2);font-style:normal;margin-bottom:10px}
-.lot .ph{aspect-ratio:4/5;overflow:hidden;position:relative}
-.lot .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
-.lot:hover .ph img{transform:scale(1.06)}
-.lot h3{font:400 clamp(28px,2.8vw,44px)/1.02 var(--serif);letter-spacing:-.01em}
-.lot .desc{margin-top:16px;color:var(--ink-2);max-width:36ch;font-size:15px}
-.lot dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:13px}
-.lot dt{color:var(--ink-2)}
-.lot dd{margin:0}
-.lot .ln{margin-top:18px;font-size:14px}
-.lots .note{margin-top:22px;font-size:13px;color:var(--ink-2)}
+/* ---------- membership ---------- */
+.mem{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding:clamp(56px,7vw,110px) var(--g);border-top:1px solid var(--rule)}
+.mem figure{grid-column:1/5;margin:0}
+.mem .txt{grid-column:6/13}
+.mem h2{font:500 clamp(32px,4vw,68px)/1 var(--f);font-stretch:112%;letter-spacing:-.035em;max-width:14em}
+.mem ul{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--rule)}
+.mem li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;padding:14px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.mem li b{font-weight:500}
+.mem .go{margin-top:28px;font-size:15px}
 
-/* ---------------- journal: an uneven hang ---------------- */
-.journal{background:var(--esp);padding:clamp(80px,10vw,150px) var(--gut) clamp(60px,8vw,120px)}
-.journal .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(48px,6vw,90px)}
-.journal h2{font:400 clamp(52px,7vw,118px)/.9 var(--serif);letter-spacing:-.03em}
-.journal h2 i{font-style:italic}
-.hang{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);row-gap:clamp(56px,7vw,110px)}
-.st .ph{overflow:hidden;position:relative}
-.st .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.8s var(--ease)}
-.st:hover .ph img{transform:scale(1.05)}
-.st .k{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:13px;color:var(--bone-3)}
-.st h3{font:400 clamp(26px,2.4vw,38px)/1.05 var(--serif);margin-top:10px;letter-spacing:-.01em}
-.st:hover h3{font-style:italic}
-.st p{color:var(--bone-2);margin-top:8px;max-width:38ch}
-.s1{grid-column:1/8}.s1 .ph{aspect-ratio:4/3}
-.s2{grid-column:9/13;margin-top:18vw}.s2 .ph{aspect-ratio:3/4}
-.s3{grid-column:2/6}.s3 .ph{aspect-ratio:4/5}
-.s4{grid-column:7/13;margin-top:8vw}.s4 .ph{aspect-ratio:16/10}
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--rule);padding:18px var(--g) 28px}
+footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;font-size:13.5px}
+footer h4{margin:0 0 10px;font-weight:400;color:var(--ink-2);font-size:12.5px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer ul a:hover{color:var(--blue)}
+.prov{margin-top:48px;border-top:1px solid var(--hair);padding-top:14px}
+.prov ol{list-style:none;margin:10px 0 0;padding:0;columns:4 220px;column-gap:20px;font-size:12px;line-height:1.45}
+.prov li{break-inside:avoid;margin-bottom:10px}
+.prov li b{font-weight:600}
+.prov li span{display:block;color:var(--ink-2)}
+.prov a:hover{color:var(--blue)}
+.end{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;font-size:12px;color:var(--ink-2)}
+.end .wm{color:var(--ink)}
 
-/* ---------------- membership ---------------- */
-.mem{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden}
-.mem img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.mem::after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(23,17,14,.82),rgba(23,17,14,.4))}
-.mem .in{position:relative;z-index:1;padding:0 var(--gut)}
-.mem h2{font:400 clamp(48px,7vw,120px)/.92 var(--serif);letter-spacing:-.03em;max-width:11em}
-.mem h2 i{font-style:italic}
-.mem p{margin:26px auto 0;max-width:44ch;color:var(--bone-2);font-size:16px}
-.mem .ln{margin-top:30px;font-size:15px}
-.mem .cap{position:absolute;z-index:1;left:var(--gut);bottom:18px;font-size:12px;color:var(--bone-2)}
-
-/* ---------------- footer ---------------- */
-footer{background:var(--ox);padding:clamp(72px,8vw,120px) var(--gut) 0;overflow:hidden}
-footer .cols{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px}
-footer .about{font:400 clamp(22px,2vw,30px)/1.2 var(--serif);max-width:20ch}
-footer h4{margin:0 0 14px;font:400 13px var(--sans);color:var(--bone-3)}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
-footer ul a:hover{font-style:italic;font-family:var(--serif);font-size:16px}
-.prov{margin-top:clamp(56px,7vw,96px);padding-top:24px;border-top:1px solid rgba(236,228,214,.16)}
-.prov h4{margin-bottom:14px}
-.prov ol{margin:0;padding:0;list-style:none;columns:3 280px;column-gap:40px;font-size:12.5px;color:var(--bone-2)}
-.prov li{break-inside:avoid;padding:4px 0}
-.prov li i{font-family:var(--serif);font-size:14.5px;color:var(--bone)}
-.prov a:hover i{text-decoration:underline}
-.giant{margin-top:clamp(48px,6vw,90px);display:flex;justify-content:space-between;align-items:end;font:400 clamp(60px,14.5vw,250px)/.76 var(--serif);letter-spacing:-.04em;white-space:nowrap;transform:translateY(.03em)}
-.giant i{font-style:italic}
-.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 0 24px;font-size:12px;color:var(--bone-3);border-top:1px solid rgba(236,228,214,.16);position:relative;z-index:1;background:var(--ox)}
-
-/* cursor label on paintings */
-.cur{position:fixed;left:0;top:0;z-index:70;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--bone);color:var(--ink);display:grid;place-items:center;font:italic 400 18px var(--serif);pointer-events:none;transform:scale(0);transition:transform .45s var(--ease)}
-.cur.on{transform:scale(1)}
-
-/* ---------------- responsive ---------------- */
-@media (max-width:900px){
-  nav.top .hide-s{display:none}
-  .cover,.letter{grid-template-columns:minmax(0,1fr)}
-  .cover .pic{min-height:78svh}
-  .letter .pic{min-height:60svh;order:-1}
-  .idx a{grid-template-columns:2.4em minmax(0,1fr) 72px}
-  .idx .d,.idx .c{display:none}
-  .idx .th{display:block;width:72px;aspect-ratio:4/5;overflow:hidden}
-  .idx .th img{width:100%;height:100%;object-fit:cover}
-  .lots .hd{grid-template-columns:minmax(0,1fr)}
-  .lots .hd p{justify-self:start}
-  .lot{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
-  .lot .ph{grid-row:span 2}
-  .lot .num{grid-column:1/-1}
-  .lot .info{grid-column:1/-1}
-  .hang{grid-template-columns:minmax(0,1fr)}
-  .s1,.s2,.s3,.s4{grid-column:1/-1;margin-top:0}
-  .s2,.s3{width:78%}.s3{justify-self:end}
+/* ---------- small screens ---------- */
+@media (max-width:980px){
+  header.top nav{display:none}
+  .menu-b{display:inline-block}
+  .hero .copy,.hero figure,.essay figure,.essay .txt,.mem figure,.mem .txt,.letter h2,.letter .r{grid-column:1/-1}
+  .hero figure{margin-top:36px}
+  .essay .txt,.mem .txt{margin-top:28px}
+  .sh h2{grid-column:1/-1}.sh p{grid-column:1/10}.sh .act{grid-column:10/13}
+  .jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
-  footer .cols>div:first-child{grid-column:1/-1}
+  .mast .sub{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mast .sub span:nth-child(3){display:none}
+  .mast .sub span:last-child{text-align:left}
 }
-@media (max-width:520px){
-  nav.top{grid-template-columns:auto 1fr auto}
-  nav.top .mk{justify-self:center;font-size:18px}
-  .hero .kick{display:none}
-  .hero .meta span:last-child{display:none}
-  .lot{grid-template-columns:minmax(0,1fr)}
-  .lot .ph{grid-row:auto;aspect-ratio:4/3}
+@media (max-width:600px){
+  header.top .row{grid-template-columns:auto 1fr auto}
+  header.top .r{grid-column:3}
+  header.top .r .hide{display:none}
+  .sh p{grid-column:1/-1}.sh .act{grid-column:1/-1;justify-self:start}
+  .essay .facts{grid-template-columns:minmax(0,1fr)}
+  .mem li{grid-template-columns:minmax(0,1fr);gap:2px}
+  td.th{display:none}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding:16px 0;border-bottom:1px solid var(--hair)}
+  .stack td{border:0;padding:3px 0}
+  .stack td.t{order:-1;padding-bottom:10px}
 }
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
-}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<nav class="top at-top" aria-label="Main" id="nav">
-  <div class="l">
-    <button type="button" id="open">Index</button>
-    <a class="hide-s" href="#journal">Journal</a>
-    <a class="hide-s" href="#evenings">Evenings</a>
-  </div>
-  <a class="mk" href="#top">Affluent <i>Attorney</i></a>
-  <div class="r">
-    <a class="hide-s" href="#letter">The Letter</a>
-    <a href="#members">Members</a>
-  </div>
-</nav>
-
-<div class="menu" id="menu" aria-hidden="true">
-  <div class="bar"><span>Winter 2026, № 14</span><button type="button" id="close">Close</button></div>
-  <ol>
-    <li><a href="#cover"><span>i</span>The cover story</a></li>
-    <li><a href="#rooms"><span>ii</span>The collection</a></li>
-    <li><a href="#letter"><span>iii</span>The Sunday letter</a></li>
-    <li><a href="#evenings"><span>iv</span>Evenings</a></li>
-    <li><a href="#journal"><span>v</span>The journal</a></li>
-    <li><a href="#members"><span>vi</span>Membership</a></li>
-  </ol>
-  <div class="foot"><span>A private journal for the Texas bar</span><span><a href="https://instagram.com/affluentattorneyluxury">Instagram</a> &nbsp; <a href="https://www.youtube.com/channel/UCtTlQ4j3Y1_MNtPHFrrM7JQ">YouTube</a></span></div>
-</div>
-
-<main id="top">
-
-<header class="hero">
-  <div class="pic" data-cur="Koninck"><img src="art/hero-estate-panorama.jpg" alt="A panoramic Dutch landscape with a country estate under a vast cloud-filled sky, by Philips Koninck"></div>
-  <p class="kick">Winter, and the long view.</p>
-  <h1 class="lock" aria-label="Affluent Attorney"><span class="a">Affluent</span><span class="b">Attorney</span></h1>
-  <div class="meta">
-    <span><b>№ 14</b> &nbsp;A private journal for the Texas bar</span>
-    <span>Philips Koninck, <i class="serif">A Panoramic Landscape with a Country Estate</i></span>
+<header class="top">
+  <div class="row">
+    <a class="wm" href="#top">Affluent Attorney</a>
+    <nav aria-label="Main">
+      <a href="#rooms">Viewing rooms</a>
+      <a href="#essay">Journal</a>
+      <a href="#evenings">Evenings</a>
+      <a href="#membership">Membership</a>
+    </nav>
+    <div class="r">
+      <span class="hide mute">Houston · Dallas · Austin</span>
+      <a class="u" href="#letter">Subscribe</a>
+      <button class="menu-b" id="menu" type="button">Menu</button>
+    </div>
   </div>
 </header>
 
-<section class="say" aria-label="About the journal">
-  <p>We write about the <span class="in"><img src="art/home-garden-house.jpg" alt="" loading="lazy"></span> houses, the <span class="in"><img src="art/wine-decanter-table.jpg" alt="" loading="lazy" style="object-position:30% 40%"></span> cellars and the long <span class="in"><img src="art/travel-venice-salute.jpg" alt="" loading="lazy"></span> journeys of a profession that has learned to keep its <i>wealth quiet.</i></p>
-  <div class="sig"><span>Published four times a year in Texas, with evenings in between.</span><a class="ln" href="#rooms">Enter the collection <span class="ar">→</span></a></div>
+<main id="top">
+
+<section class="mast" aria-label="Masthead">
+  <h1 id="mh" aria-label="Affluent Attorney"><span>Affluent</span> <span>Attorney</span></h1>
+  <div class="sub">
+    <span>Winter 2026, issue 14</span>
+    <span>A journal and evenings for attorneys in Texas</span>
+    <span>Published quarterly</span>
+    <span><a class="u" href="#letter">Receive the letter</a></span>
+  </div>
 </section>
 
-<section class="cover" id="cover">
-  <div class="pic" data-cur="Read"><img src="art/portrait-woman-sargent.jpg" alt="Detail of a portrait of a seated woman in black, by John Singer Sargent" loading="lazy"><span class="cap">Detail. John Singer Sargent, <i class="serif">Mrs. Charles Gifford Dyer</i></span></div>
-  <div class="txt">
-    <div class="no"><span>The cover story</span><span>p. 14</span></div>
+<section class="hero" aria-label="Cover story">
+  <div class="copy">
     <div>
-      <h2>The <i>quiet</i> economics of the Texas bar</h2>
-      <p class="dek">Record fees, a softer kind of wealth, and the women rewriting what affluence looks like.</p>
+      <p class="kick mute">Cover story, page 14</p>
+      <h2>The quiet economics of the Texas bar</h2>
+      <p class="dek">No state income tax, a deep bench of energy and corporate clients, and a generation of attorneys who would rather own land than be seen.</p>
     </div>
-    <div class="body">
-      <p>Texas has no state income tax, a deep bench of energy and corporate clients, and big legal markets in Houston, Dallas, Austin and San Antonio. A practice here can be unusually rewarding.</p>
-      <p>What follows the fee is more interesting. The new money buys time, not attention: a ranch with no sign on the gate, a cellar that is drunk rather than photographed.</p>
-      <p style="margin-top:28px"><a class="ln" href="#cover">Read the story <span class="ar">→</span></a></p>
+    <div class="go"><a class="u" href="#essay">Read the essay</a><a class="h mute" href="#rooms">Contents</a></div>
+  </div>
+  <figure>
+    <img src="art/hero-estate-panorama.jpg" alt="A wide Dutch landscape with a country estate under a large clouded sky" width="2000" height="1650">
+    <figcaption class="lbl"><b>Philips Koninck</b> (1619–1688)<span>A Panoramic Landscape with a Country Estate</span><span>The Metropolitan Museum of Art, public domain</span></figcaption>
+  </figure>
+</section>
+
+<section class="rooms" id="rooms" aria-label="Viewing rooms">
+  <div class="sh">
+    <h2>Viewing rooms</h2>
+    <p>Six departments, each opened with one work from a public collection.</p>
+    <a class="act u" href="#essay">All stories</a>
+  </div>
+  <div class="rail" id="rail"></div>
+  <div class="ctrl"><span class="mute">Six rooms</span><div><button type="button" id="prev" aria-label="Previous room">←</button><button type="button" id="next" aria-label="Next room">→</button></div></div>
+</section>
+
+<section aria-label="Essay" id="essay">
+  <div class="sh">
+    <h2>The essay</h2>
+    <p>From the winter issue. Eleven minutes.</p>
+    <a class="act u" href="#essay">Continue</a>
+  </div>
+  <div class="essay">
+    <figure>
+      <img src="art/portrait-woman-sargent.jpg" alt="A seated woman in black against a dark red ground, by John Singer Sargent" width="1384" height="2000" loading="lazy">
+      <figcaption class="lbl"><b>John Singer Sargent</b> (1856–1925)<span>Mrs. Charles Gifford Dyer</span><span>Art Institute of Chicago, public domain</span></figcaption>
+    </figure>
+    <div class="txt">
+      <p class="k">Finance and real estate</p>
+      <h3>Texas attorneys earn more. What they do with it has changed.</h3>
+      <div class="cols">
+        <p>Texas has no state income tax and some of the largest legal markets in the country, led by Houston, Dallas, Austin and San Antonio. Energy, mergers, intellectual property and real estate keep the work steady and the fees high.</p>
+        <p>The spending has moved. Ten years ago it showed: cars, watches, the table everyone could see. Now it tends to disappear into land, time and privacy. A ranch with no name on the gate. A cellar that is opened rather than photographed.</p>
+        <p>Women now lead many of the state’s largest practices, and much of that shift is theirs. This issue follows it through six rooms, from travel to the bench.</p>
+      </div>
+      <div class="facts">
+        <div><b>0%</b><span>state income tax in Texas</span></div>
+        <div><b>6</b><span>departments in this issue</span></div>
+        <div><b>40</b><span>seats, at most, at any evening</span></div>
+      </div>
+      <p class="src">Mock-up copy, drawn from the site’s June 2024 article on Texas attorney earnings.</p>
     </div>
   </div>
 </section>
 
-<section class="rooms" id="rooms">
-  <div class="hd"><h2>The collection, in six rooms</h2><span class="sm dim">Hover to look in</span></div>
-  <ol class="idx" id="idx"></ol>
-  <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
-</section>
-
-<section class="letter" id="letter">
-  <div class="pic"><img src="art/newsletter-man-writing.jpg" alt="Detail of a man writing a letter at a carpeted table, by Gabriel Metsu" loading="lazy"><span class="cap">Detail. Gabriel Metsu, <i class="serif">Man Writing a Letter</i></span></div>
-  <div class="txt">
-    <h2>The Sunday <i>letter</i></h2>
-    <p class="lede">Every other Sunday at seven: what we are reading, where we are going, and which tables are still open. Four minutes, by design.</p>
-    <form class="sub" id="sub" novalidate>
-      <label for="email">Email</label>
-      <input id="email" type="email" placeholder="Your email address" autocomplete="email">
-      <button type="submit" class="ln">Subscribe <span class="ar">→</span></button>
-    </form>
-    <p class="ok" id="ok" aria-live="polite"></p>
+<section class="eve" id="evenings" aria-label="Evenings">
+  <div class="sh">
+    <h2>Evenings</h2>
+    <p>Small dinners and talks for members and one guest each. Addresses are sent on confirmation.</p>
+    <a class="act u" href="#membership">Membership</a>
   </div>
-</section>
-
-<section class="lots" id="evenings">
-  <div class="hd">
-    <h2>Forthcoming <i>evenings</i></h2>
-    <p>Small rooms, one long table, someone worth listening to. Never more than forty seats, and the address arrives with your acceptance.</p>
+  <div class="tbl">
+    <table class="stack">
+      <thead><tr><th></th><th>Date</th><th>Evening</th><th>City</th><th>Availability</th><th></th></tr></thead>
+      <tbody id="eves"></tbody>
+    </table>
   </div>
-  <div id="lots"></div>
   <p class="note">Sample evenings for the mock-up.</p>
 </section>
 
-<section class="journal" id="journal">
-  <div class="hd"><h2>From the <i>journal</i></h2><a class="ln" href="#journal">All stories <span class="ar">→</span></a></div>
-  <div class="hang" id="hang"></div>
+<section class="jr" aria-label="Journal">
+  <div class="sh">
+    <h2>Journal</h2>
+    <p>Recent stories from the six departments.</p>
+    <a class="act u" href="#essay">Archive</a>
+  </div>
+  <div class="jgrid" id="jgrid"></div>
 </section>
 
-<section class="mem" id="members">
-  <img src="art/home-interior-hammershoi.jpg" alt="A quiet grey interior with open white doors, by Vilhelm Hammershøi" loading="lazy">
-  <div class="in">
-    <h2>Membership is by <i>introduction</i></h2>
-    <p>For attorneys in Texas and the people they bring: first seats at every evening, the travel desk, and the printed edition at your door.</p>
-    <a class="ln" href="#members">Request an introduction <span class="ar">→</span></a>
+<section class="letter" id="letter" aria-label="The letter">
+  <h2>The letter</h2>
+  <div class="r">
+    <p>Every other Sunday at 7 a.m. What we are reading, where we are travelling, and which evenings still have seats. Four minutes to read. No sponsors.</p>
+    <div>
+      <form class="sub" id="sub" novalidate>
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="Email address" autocomplete="email">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="ok" id="ok" aria-live="polite"></p>
+    </div>
   </div>
-  <span class="cap">Vilhelm Hammershøi, <i class="serif">Interior. Strandgade 30</i></span>
+</section>
+
+<section class="mem" id="membership" aria-label="Membership">
+  <figure>
+    <img src="art/home-interior-hammershoi.jpg" alt="An empty grey interior with open white doors, by Vilhelm Hammershøi" width="1669" height="2000" loading="lazy">
+    <figcaption class="lbl"><b>Vilhelm Hammershøi</b> (1864–1916)<span>Interior. Strandgade 30</span><span>Public domain</span></figcaption>
+  </figure>
+  <div class="txt">
+    <h2>Membership is by introduction from an existing member.</h2>
+    <ul>
+      <li><b>Evenings</b><span>First access to every dinner and talk, with one guest.</span></li>
+      <li><b>Travel desk</b><span>Hotels, charters and private visits, arranged on request.</span></li>
+      <li><b>Print edition</b><span>The journal, four times a year, delivered.</span></li>
+      <li><b>Eligibility</b><span>Attorneys practising in Texas, and their partners.</span></li>
+    </ul>
+    <p class="go"><a class="u" href="#membership">Ask for an introduction</a></p>
+  </div>
 </section>
 
 </main>
 
 <footer>
   <div class="cols">
-    <div><p class="about">A private journal and evenings for attorneys in Texas.</p></div>
-    <div><h4>Rooms</h4><ul id="froom"></ul></div>
-    <div><h4>The house</h4><ul><li><a href="#evenings">Evenings</a></li><li><a href="#letter">The Sunday letter</a></li><li><a href="#members">Membership</a></li><li><a href="#cover">This issue</a></li></ul></div>
-    <div><h4>Elsewhere</h4><ul><li><a href="https://instagram.com/affluentattorneyluxury">Instagram</a></li><li><a href="https://www.youtube.com/channel/UCtTlQ4j3Y1_MNtPHFrrM7JQ">YouTube</a></li></ul></div>
+    <div><h4>Affluent Attorney</h4><p>A journal and evenings for attorneys in Texas.</p></div>
+    <div><h4>Departments</h4><ul id="fd"></ul></div>
+    <div><h4>Visit</h4><ul><li><a href="#evenings">Evenings</a></li><li><a href="#membership">Membership</a></li><li><a href="#letter">The letter</a></li></ul></div>
+    <div><h4>Follow</h4><ul><li><a href="https://instagram.com/affluentattorneyluxury">Instagram</a></li><li><a href="https://www.youtube.com/channel/UCtTlQ4j3Y1_MNtPHFrrM7JQ">YouTube</a></li></ul></div>
   </div>
   <div class="prov">
-    <h4>Provenance. Every painting in this issue is in the public domain.</h4>
+    <h4>Works shown. All in the public domain, linked to their collections.</h4>
     <ol id="prov"></ol>
   </div>
-  <div class="giant" aria-hidden="true"><span>Affluent</span><i>Attorney</i></div>
-  <div class="legal"><span>© 2026 Affluent Attorney</span><span>A redesign concept</span></div>
+  <div class="end"><span class="wm">Affluent Attorney</span><span>© 2026. A redesign concept.</span></div>
 </footer>
-
-<div class="cur" id="cur" aria-hidden="true"></div>
 
 <script src="art.js"></script>
 <script>
 {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C = Object.fromEntries((window.CREDITS || []).map(c => [c.file, c]));
+const name = f => (C[f]?.creator || '').replace(/\s*\(.*$/,'');
+const title = f => (C[f]?.title || '').replace(/\s*\((writing|Mary Anthony)\)$/,'');
 
 const ROOMS = [
-  ['i','Travel','Where to go, how to arrive, what to pack.','travel-venice-salute.jpg','14 stories'],
-  ['ii','The cellar','Bottles, casks and the tables they belong on.','wine-decanter-table.jpg','9 stories'],
-  ['iii','Houses','Ranches, gardens and rooms that age well.','home-garden-house.jpg','11 stories'],
-  ['iv','Wealth','Money as a matter of time, not show.','finance-greenwich-moonlight.jpg','8 stories'],
-  ['v','The bench','The people and decisions shaping the bar.','portrait-woman-hanneman.jpg','12 stories'],
-  ['vi','Instruments','Watches, motorcars and the machine age.','technology-orrery.jpg','7 stories'],
+  ['travel-venice-salute.jpg','Travel','14 stories'],
+  ['wine-decanter-table.jpg','Wine and spirits','9 stories'],
+  ['home-garden-house.jpg','Houses and land','11 stories'],
+  ['finance-greenwich-moonlight.jpg','Finance and real estate','8 stories'],
+  ['portrait-woman-hanneman.jpg','Leaders and the law','12 stories'],
+  ['technology-orrery.jpg','Technology','7 stories'],
 ];
-document.getElementById('idx').innerHTML = ROOMS.map(([n,t,d,f,c]) =>
-  `<li><a href="#journal" data-img="art/${esc(f)}"><span class="n">${n}</span><span class="t">${esc(t)}</span><span class="d">${esc(d)}</span><span class="c">${esc(c)}</span><span class="th"><img src="art/${esc(f)}" alt="" loading="lazy"></span></a></li>`).join('');
-document.getElementById('froom').innerHTML = ROOMS.map(r => `<li><a href="#rooms">${esc(r[1])}</a></li>`).join('');
+document.getElementById('rail').innerHTML = ROOMS.map(([f,t,n]) =>
+  `<a class="room" href="#essay"><div class="im"><img src="art/${esc(f)}" alt="${esc(title(f))}, ${esc(name(f))}" loading="lazy"></div>
+   <h3>${esc(t)}</h3><div class="meta"><span>${esc(n)}</span><span>${esc(name(f))}</span></div></a>`).join('');
+document.getElementById('fd').innerHTML = ROOMS.map(r => `<li><a href="#rooms">${esc(r[1])}</a></li>`).join('');
 
-const LOTS = [
-  ['14','events-salon-interior.jpg','25% 62%','A winter evening with the Art of Whiskey','Rare pours, a short talk on the cask, and supper after in a private dining room.',[['Date','Thursday, January 21'],['City','Houston'],['Seats','12 remaining']]],
-  ['15','technology-orrery.jpg','50% 62%','Counsel for the machine age','A conversation on the new AI ethics research, then a long table.',[['Date','Wednesday, February 18'],['City','Austin'],['Seats','Waitlist']]],
-  ['16','watercraft-sails.jpg','62% 62%','The spring regatta lunch','A slow morning on the water, lunch on deck, home before dusk.',[['Date','Saturday, March 27'],['City','Galveston'],['Seats','Members first']]],
+const rail = document.getElementById('rail');
+rail.tabIndex = 0;
+const step = d => { const r = rail.querySelector('.room'); rail.scrollBy({left: d * ((r?.offsetWidth || 300) + 48), behavior:'smooth'}); };
+document.getElementById('prev').addEventListener('click', () => step(-1));
+document.getElementById('next').addEventListener('click', () => step(1));
+rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+const EVES = [
+  ['events-salon-interior.jpg','Thu 21 Jan','A dinner with the Art of Whiskey','Five rare pours, a short talk on cask and climate, then dinner.','Houston','open','12 seats'],
+  ['technology-orrery.jpg','Wed 18 Feb','Counsel and the machine','A conversation on the new AI ethics research and what it asks of the profession.','Austin','wait','Waiting list'],
+  ['watercraft-sails.jpg','Sat 27 Mar','Spring regatta lunch','A morning on the water and lunch on deck.','Galveston','full','Members first'],
 ];
-document.getElementById('lots').innerHTML = LOTS.map(([n,f,pos,t,d,rows]) =>
-  `<article class="lot"><div class="num"><small>Lot</small>${n}</div>
-   <div class="ph"><img src="art/${esc(f)}" alt="" loading="lazy" style="object-position:${pos};transform-origin:${pos}"></div>
-   <div class="info"><h3>${esc(t)}</h3><p class="desc">${esc(d)}</p></div>
-   <div class="info"><dl>${rows.map(([a,b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><a class="ln" href="#evenings">Register interest <span class="ar">→</span></a></div></article>`).join('');
+document.getElementById('eves').innerHTML = EVES.map(([f,d,t,s,c,st,a]) =>
+  `<tr><td class="th"><img src="art/${esc(f)}" alt="" loading="lazy"></td><td class="d">${esc(d)}</td><td class="t">${esc(t)}<small>${esc(s)}</small></td><td>${esc(c)}</td><td><span class="st ${st}">${esc(a)}</span></td><td><a class="u" href="#membership">Request a seat</a></td></tr>`).join('');
 
 const STORIES = [
-  ['s1','hero-twilight-sound.jpg','40% 60%','Travel','p. 36','The Gulf, slowly','Three days on the water between Galveston and Port Aransas, and a captain who knows when to stay quiet.'],
-  ['s2','portrait-woman-writing.jpg','45% 30%','The bench','p. 60','The women who run the room','Leaders of the Texas bar on power without noise.'],
-  ['s3','texas-horses-sky.jpg','45% 70%','Houses','p. 44','No sign on the gate','Hill Country ranches that keep their own counsel.'],
-  ['s4','wine-champagne-luncheon.jpg','55% 55%','The cellar','p. 28','Open the good bottle on a Tuesday','A case against saving it for later.'],
+  ['hero-twilight-sound.jpg','Travel','Three days on the Gulf, between Galveston and Port Aransas'],
+  ['portrait-woman-writing.jpg','Leaders and the law','The women running the state’s largest practices'],
+  ['texas-horses-sky.jpg','Houses and land','Hill Country ranches with no name on the gate'],
+  ['wine-champagne-luncheon.jpg','Wine and spirits','The case for opening the good bottle on a Tuesday'],
 ];
-document.getElementById('hang').innerHTML = STORIES.map(([cls,f,pos,room,pg,t,d]) =>
-  `<a class="st ${cls}" href="#journal" data-cur="Read"><div class="ph"><img src="art/${esc(f)}" alt="" loading="lazy" style="object-position:${pos}"></div>
-   <div class="k"><span>${esc(room)}</span><span>${esc(pg)}</span></div><h3>${esc(t)}</h3><p>${esc(d)}</p></a>`).join('');
+document.getElementById('jgrid').innerHTML = STORIES.map(([f,k,t]) =>
+  `<a class="js" href="#essay"><div class="im"><img src="art/${esc(f)}" alt="${esc(title(f))}, ${esc(name(f))}" loading="lazy"></div>
+   <div class="k"><span>${esc(k)}</span><span>${esc(name(f))}</span></div><h3>${esc(t)}</h3></a>`).join('');
 
-// provenance: only the paintings on this page
-const used = [...document.querySelectorAll('img')].map(i => (i.getAttribute('src')||'').replace('art/','')).filter(Boolean)
-  .concat(ROOMS.map(r => r[3]));
-const seen = new Set(used);
-const cr = (window.CREDITS || []).filter(c => seen.has(c.file));
-document.getElementById('prov').innerHTML = cr.map(c =>
-  `<li><a href="${esc(c.landing)}"><i>${esc(c.title)}</i></a>, ${esc(c.creator)}. ${esc(c.source_name)}</li>`).join('');
+// provenance: every work on the page, with its collection
+const files = [...new Set([...document.querySelectorAll('main img')].map(i => i.getAttribute('src').replace('art/','')))];
+document.getElementById('prov').innerHTML = files.filter(f => C[f]).map(f =>
+  `<li><a href="${esc(C[f].landing)}"><b>${esc(name(f))}</b><span>${esc(title(f))}</span><span>${esc(C[f].source_name)}</span></a></li>`).join('');
 
-// index menu
-const menu = document.getElementById('menu');
-const setMenu = on => { menu.classList.toggle('open', on); menu.setAttribute('aria-hidden', String(!on)); };
-document.getElementById('open').addEventListener('click', () => setMenu(true));
-document.getElementById('close').addEventListener('click', () => setMenu(false));
-menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+// the masthead is set to the exact width of the page, like a printed cover
+const mh = document.getElementById('mh'), parts = [...mh.children];
+const fit = () => {
+  parts.forEach(p => p.style.fontSize = '');
+  mh.style.fontSize = '100px';
+  if (matchMedia('(max-width:600px)').matches) {
+    parts.forEach(p => { p.style.width = 'max-content'; const k = mh.clientWidth / p.getBoundingClientRect().width; p.style.fontSize = (100 * k * 0.99) + 'px'; p.style.width = ''; });
+  } else {
+    const w = parts.at(-1).getBoundingClientRect().right - parts[0].getBoundingClientRect().left;
+    mh.style.fontSize = (100 * mh.clientWidth / w * 0.995) + 'px';
+  }
+};
+const fitRO = new ResizeObserver(fit); fitRO.observe(mh);
+document.fonts?.ready.then(fit);
 
-// hover look-in for the rooms, and a cursor label on paintings (fine pointers only)
-const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-if (fine) {
-  const peek = document.getElementById('peek'), pimg = peek.querySelector('img');
-  const cur = document.getElementById('cur');
-  let x = 0, y = 0;
-  addEventListener('mousemove', e => {
-    x = e.clientX; y = e.clientY;
-    peek.style.left = x + 'px'; peek.style.top = y + 'px';
-    cur.style.left = x + 'px'; cur.style.top = y + 'px';
-  }, {passive:true});
-  document.querySelectorAll('#idx a').forEach(a => {
-    a.addEventListener('mouseenter', () => { pimg.src = a.dataset.img; peek.classList.add('on'); });
-    a.addEventListener('mouseleave', () => peek.classList.remove('on'));
-  });
-  document.querySelectorAll('[data-cur]').forEach(el => {
-    el.addEventListener('mouseenter', () => { cur.textContent = el.dataset.cur === 'Read' ? 'Read' : 'View'; cur.classList.add('on'); });
-    el.addEventListener('mouseleave', () => cur.classList.remove('on'));
-  });
-}
-
-// the small wordmark appears once the big one has scrolled away
-const nav = document.getElementById('nav'), hero = document.querySelector('.hero');
-const navIO = new IntersectionObserver(([e]) => nav.classList.toggle('at-top', e.isIntersecting), {rootMargin:'-40% 0px 0px 0px'});
-navIO.observe(hero);
-
-// letter
+document.getElementById('menu').addEventListener('click', () => document.getElementById('rooms').scrollIntoView({behavior:'smooth'}));
 document.getElementById('sub').addEventListener('submit', e => {
   e.preventDefault();
   const v = document.getElementById('email').value.trim();
-  document.getElementById('ok').textContent = /.+@.+\..+/.test(v) ? 'Thank you. In the real site, the first letter would arrive on Sunday.' : 'That address looks unfinished.';
+  document.getElementById('ok').textContent = /.+@.+\..+/.test(v) ? 'Thank you. On the live site, the next letter would arrive on Sunday.' : 'Please check the address.';
 });
 }
 </script>
