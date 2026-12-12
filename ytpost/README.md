@@ -80,12 +80,4 @@ Note: the exact inspo titles belong to the creators who posted them. Use them as
 
 **Phone layout:** under 860px wide, the post sits at the top and a fixed bottom bar holds Copy, Generate and Save, clear of the home indicator. Save opens the share sheet, where "Save Image" puts the post in Photos. The page can be added to the home screen and opens full screen.
 
-**Modes (All, Demons, Spirit, Buddha):** these buttons sit under the post. Tapping one generates a post right away, and Generate then stays inside that mode:
-
-- **Demons:** fighting and outlasting your inner demons, with the late-night mood.
-- **Spirit:** Spirituality, Universe and Scripture lines, with the faded mood.
-- **Buddha:** Buddha and Monk lines, with the natural mood.
-
-Demons and Buddha are also categories in the statement bank.
-
-**Categories for Generate:** under the presets, every category is a toggle. Generate only picks from the ones that are on. The presets (All, Demons, Spirit, Buddha) switch on a set in one tap, and "None" clears them all so you can build your own set. With 3 or more categories on, Generate sometimes mixes them. The toggles are remembered between visits.
+**Generate from:** every category is a button under the post, always visible. Tap one to generate from just that category (it makes a post right away), then tap more to add them. All and None reset the set. When only Demons is on, posts get the late-night mood; Spirit, Universe and Scripture get the faded mood; Buddha and Monk get the natural mood. With 3 or more categories on, Generate sometimes mixes them. Your choice is remembered.
