@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Celestial directions</title>
+<!-- Twelve directions for a Chinese-mythology set, shown on Aries = Sun Wukong.
+     One card per URL: ?d=nian|scroll|jian|pup|edict|jade|porc|neon|mj|luopan|lantern|cloud &t=C|R|FA
+     198 x 270 pt with 9 pt bleed (2.75 x 3.75 in); trim 180 x 252 pt, 9 pt corner radius. -->
+<link rel="stylesheet" href="fonts/cjk.css">
+<style>
+@font-face { font-family:Cinzel; src:url(fonts/cinzel-latin-400-normal.woff2); }
+@font-face { font-family:Cinzel; font-weight:700; src:url(fonts/cinzel-latin-700-normal.woff2); }
+@font-face { font-family:Cinzel; font-weight:900; src:url(fonts/cinzel-latin-900-normal.woff2); }
+@font-face { font-family:Garamond; src:url(fonts/eb-garamond-latin-400-normal.woff2); }
+@font-face { font-family:Garamond; font-style:italic; src:url(fonts/eb-garamond-latin-400-italic.woff2); }
+@font-face { font-family:Garamond; font-weight:500; src:url(fonts/eb-garamond-latin-500-normal.woff2); }
+@font-face { font-family:Mono; src:url(fonts/space-mono-latin-400-normal.woff2); }
+@font-face { font-family:Mono; font-weight:700; src:url(fonts/space-mono-latin-700-normal.woff2); }
+@font-face { font-family:Neon; src:url(fonts/monoton-latin-400-normal.woff2); }
+@font-face { font-family:Glyph; src:url(fonts/zodiac-glyphs.woff2); }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { background:#1b1530; }
+body { padding:20px; }
+.card { position:relative; width:198pt; height:270pt; overflow:hidden; font-family:Garamond; }
+.abs { position:absolute; }
+.full { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.g { font-family:Glyph; font-style:normal; }
+.cn { font-family:SerifTC; }
+.brush { font-family:Brush; }
+.stat { display:grid; grid-template-columns:25pt 1fr; column-gap:6pt; align-items:start; }
+.stat + .stat { margin-top:1.8pt; }
+.stat b { font-family:Mono; font-weight:700; font-size:4.1pt; letter-spacing:.16em; display:block; padding-top:.5pt; }
+.bars { display:flex; gap:1.4pt; margin-top:1.4pt; } .bars i { width:6pt; height:2.2pt; border-radius:2pt; background:currentColor; opacity:.25; } .bars i.on { opacity:1; }
+.stats { font-size:5.4pt; line-height:1.13; }
+.foot { display:flex; justify-content:space-between; font-family:Mono; font-size:4pt; letter-spacing:.2em; }
+.q { font-style:italic; font-size:6.3pt; line-height:1.15; }
+.seal { display:grid; grid-template-columns:1fr 1fr; place-items:center; background:#b5121b; color:#fbe9dc; font-family:SerifTC; font-weight:900; line-height:1; border-radius:2.2pt; box-shadow:inset 0 0 0 .7pt rgba(255,235,220,.55); }
+.seal.one { grid-template-columns:1fr; }
+.pill { display:inline-block; border:.5pt solid currentColor; border-radius:99pt; padding:1.1pt 4.2pt; font-family:Mono; font-size:3.9pt; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap; }
+.pills { display:flex; gap:2.2pt; justify-content:center; }
+.paper-tex::after { content:''; position:absolute; inset:0; pointer-events:none; mix-blend-mode:multiply; opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .32  0 0 0 .22 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); background-size:120pt; }
+.fiber::after { content:''; position:absolute; inset:0; pointer-events:none; mix-blend-mode:multiply; opacity:.45;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.02 .6' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .42  0 0 0 0 .3  0 0 0 .3 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); background-size:150pt; }
+.gold { background:linear-gradient(100deg,#a8742a,#f7dc8f 30%,#b98531 50%,#ffefb5 70%,#a8742a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.vcol { writing-mode:horizontal-tb !important; display:flex; flex-direction:column; align-items:center; line-height:1.04; }
+svg.layer { position:absolute; inset:0; width:100%; height:100%; }
+
+/* ---------- 1 NIANHUA: a New Year woodblock print ---------- */
+.d-nian { --red:#b8141f; --gold:#e8c060; background:var(--red); color:#3a1208; }
+.d-nian .bg { position:absolute; inset:0; background:radial-gradient(90% 70% at 50% 35%, #d0232c, #b01019 70%, #8e0b13); }
+.d-nian .frame { position:absolute; inset:14pt; border-radius:10pt; border:1pt solid var(--gold); }
+.d-nian .frame::after { content:''; position:absolute; inset:2.4pt; border-radius:8pt; border:.4pt solid var(--gold); }
+.d-nian .top { left:22pt; right:22pt; top:20pt; display:flex; justify-content:space-between; align-items:center; font-family:Mono; font-size:4.3pt; letter-spacing:.22em; color:var(--gold); }
+.d-nian .win { left:22pt; right:22pt; top:29pt; height:122pt; border-radius:7pt; overflow:hidden; box-shadow:0 0 0 1pt var(--gold), 0 0 0 2.6pt #8e0b13, 0 0 0 3.1pt var(--gold); }
+.d-nian .win img { width:100%; height:100%; object-fit:cover; object-position:50% 22%; }
+.d-nian .vt { position:absolute; right:26pt; top:34pt; writing-mode:vertical-rl; font-family:Brush; font-size:15pt; color:#f6d77e; text-shadow:0 0 3pt rgba(0,0,0,.6); letter-spacing:.06em; }
+.d-nian h1 { left:20pt; right:20pt; top:156pt; text-align:center; font-family:Cinzel; font-weight:900; font-size:14.5pt; letter-spacing:.08em; color:var(--gold); line-height:1; }
+.d-nian .sub { left:20pt; right:20pt; top:171pt; text-align:center; font-family:Mono; font-size:4.2pt; letter-spacing:.22em; color:#f3c9a0; }
+.d-nian .panel { position:absolute; left:20pt; right:20pt; top:180pt; bottom:20pt; border-radius:7pt; background:#f6e7c8; box-shadow:inset 0 0 0 .6pt #c79a45; }
+.d-nian .q { left:26pt; right:26pt; top:183.5pt; text-align:center; font-size:6pt; }
+.d-nian .stats { left:26pt; right:26pt; top:199pt; font-size:5.2pt; line-height:1.11; } .d-nian .stat + .stat { margin-top:1.4pt; }
+.d-nian .stat b, .d-nian .bars { color:var(--red); }
+.d-nian .foot { left:26pt; right:26pt; bottom:24pt; color:#8a5a30; }
+.d-nian.t-R .frame { border:none; padding:1.1pt; background:linear-gradient(135deg,#9a6a22,#f6dc94,#b07c2a,#ffeebb,#9a6a22); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; }
+.d-nian.t-R .frame::after { display:none; }
+.d-nian.t-R .bg::after { content:''; position:absolute; inset:0; opacity:.5; background-image:radial-gradient(circle at 20% 30%, #ffd98a 0 .5pt, transparent 1pt), radial-gradient(circle at 70% 60%, #ffd98a 0 .4pt, transparent .9pt), radial-gradient(circle at 45% 80%, #ffe6a8 0 .6pt, transparent 1.1pt); background-size:13pt 11pt, 17pt 15pt, 23pt 19pt; }
+.d-nian.t-R .win { box-shadow:0 0 0 1.2pt #f6dc94, 0 0 0 3pt #8e0b13, 0 0 0 3.8pt #d9ad55, 0 0 14pt 3pt rgba(255,200,90,.35); }
+.d-nian.t-FA .cut { position:absolute; left:16pt; top:14pt; width:178pt; }
+.d-nian.t-FA .vt { right:auto; left:22pt; top:24pt; font-size:22pt; }
+.d-nian.t-FA h1 { top:auto; bottom:105pt; }
+.d-nian.t-FA .sub { top:auto; bottom:97pt; }
+.d-nian.t-FA .panel { top:auto; bottom:18pt; height:76pt; left:18pt; right:18pt; }
+.d-nian.t-FA .q { top:auto; bottom:69pt; left:24pt; right:24pt; }
+.d-nian.t-FA .stats { top:auto; bottom:30pt; left:24pt; right:24pt; font-size:5.1pt; }
+.d-nian.t-FA .stat + .stat { margin-top:1.4pt; }
+.d-nian.t-FA .foot { bottom:22pt; left:24pt; right:24pt; }
+
+/* ---------- 2 INK SCROLL ---------- */
+.d-scroll { background:#1f3a3a; color:#2a2522; }
+.d-scroll .brocade { position:absolute; inset:0; background:
+  radial-gradient(circle at 50% 50%, rgba(214,180,100,.35) 0 1.2pt, transparent 1.5pt) 0 0/9pt 9pt,
+  radial-gradient(circle at 50% 50%, rgba(214,180,100,.2) 0 .7pt, transparent 1pt) 4.5pt 4.5pt/9pt 9pt,
+  linear-gradient(#24443f, #18302d); }
+.d-scroll .mount { position:absolute; left:16pt; right:16pt; top:16pt; bottom:16pt; border-radius:7pt; background:#e9dcc0; box-shadow:0 0 0 1.4pt #b99a5a, 0 2pt 8pt rgba(0,0,0,.4); }
+.d-scroll .paper { position:absolute; left:22pt; right:22pt; top:22pt; height:132pt; border-radius:4pt; overflow:hidden; background:#efe3c6; box-shadow:inset 0 0 0 .5pt rgba(120,90,40,.45); }
+.d-scroll .paper img { position:absolute; left:-6pt; top:6pt; width:164pt; }
+.d-scroll .vt { position:absolute; right:28pt; top:28pt; writing-mode:vertical-rl; font-family:Brush; font-size:22pt; line-height:1; color:#1d1a18; }
+.d-scroll .seal { position:absolute; right:29pt; top:102pt; width:17pt; height:17pt; font-size:6.4pt; }
+.d-scroll .en { left:28pt; top:130pt; font-family:Cinzel; font-weight:700; font-size:10pt; letter-spacing:.06em; color:#1d1a18; }
+.d-scroll .en i { display:block; font-family:Garamond; font-weight:400; font-style:italic; font-size:5.8pt; letter-spacing:0; color:#5a4c3a; margin-top:1pt; }
+.d-scroll .q { left:26pt; right:26pt; top:160pt; text-align:center; font-size:6.4pt; }
+.d-scroll .stats { left:26pt; right:26pt; top:181pt; font-size:5.5pt; }
+.d-scroll .stat b, .d-scroll .bars { color:#a3221a; }
+.d-scroll .foot { left:26pt; right:26pt; bottom:22pt; color:#7a6a50; }
+.d-scroll.t-R .mount { background:#efe5cc; }
+.d-scroll.t-R .mount::after, .d-scroll.t-R .paper::after { content:''; position:absolute; inset:0; border-radius:inherit; opacity:.9; mix-blend-mode:multiply; background-image:
+  radial-gradient(circle at 30% 40%, #c99a3a 0 .55pt, transparent .9pt), radial-gradient(circle at 70% 20%, #d8aa48 0 .4pt, transparent .7pt), radial-gradient(ellipse at 60% 70%, #bf8f30 0 .8pt, transparent 1.2pt);
+  background-size:23pt 29pt, 17pt 13pt, 37pt 31pt; opacity:.75; }
+.d-scroll.t-R .seal { background:linear-gradient(135deg,#9a6a22,#f6dc94,#b07c2a); color:#3a1d08; }
+.d-scroll.t-R .brocade { background:
+  radial-gradient(circle at 50% 50%, rgba(240,200,110,.55) 0 1.2pt, transparent 1.5pt) 0 0/9pt 9pt,
+  radial-gradient(circle at 50% 50%, rgba(240,200,110,.3) 0 .7pt, transparent 1pt) 4.5pt 4.5pt/9pt 9pt, linear-gradient(#4a1c1c, #2a0e10); }
+.d-scroll.t-FA .mist { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.d-scroll.t-FA .ghost { position:absolute; left:-12pt; top:6pt; font-family:Brush; font-size:150pt; line-height:1; color:rgba(30,26,24,.08); }
+.d-scroll.t-FA .fly { position:absolute; left:-30pt; top:20pt; width:240pt; }
+.d-scroll.t-FA .vt { right:20pt; top:20pt; font-size:26pt; }
+.d-scroll.t-FA .seal { right:22pt; top:110pt; width:20pt; height:20pt; font-size:7.6pt; }
+.d-scroll.t-FA .panel { position:absolute; left:16pt; right:16pt; bottom:16pt; height:104pt; border-radius:8pt; background:rgba(239,229,206,.93); box-shadow:inset 0 0 0 .5pt rgba(120,90,40,.5); }
+.d-scroll.t-FA .en { top:auto; bottom:93pt; left:23pt; }
+.d-scroll.t-FA .q { top:auto; bottom:69pt; left:23pt; right:23pt; text-align:left; }
+.d-scroll.t-FA .stats { top:auto; bottom:28pt; left:23pt; right:23pt; font-size:5.2pt; }
+.d-scroll.t-FA .foot { bottom:20pt; left:23pt; right:23pt; }
+
+/* ---------- 3 PAPER CUT ---------- */
+.d-jian { background:#f1e6cf; color:#5a1010; }
+.d-jian .bg { position:absolute; inset:0; background:radial-gradient(100% 80% at 50% 35%, #f8eedb, #ecdfc3 75%, #e0cfac); }
+.d-jian .top { left:22pt; right:22pt; top:20pt; display:flex; justify-content:space-between; font-family:Mono; font-size:4.3pt; letter-spacing:.22em; color:#b51d22; }
+.d-jian .ring { left:50%; top:29pt; width:136pt; height:136pt; transform:translateX(-50%); }
+.d-jian .cutfig { position:absolute; left:21pt; top:46pt; width:156pt; filter:drop-shadow(1.2pt 1.6pt 0 rgba(90,20,10,.22)) drop-shadow(0 0 .3pt rgba(90,20,10,.4)); }
+.d-jian h1 { left:20pt; right:20pt; top:166pt; text-align:center; font-family:Cinzel; font-weight:900; font-size:14pt; letter-spacing:.1em; line-height:1; color:#b51d22; }
+.d-jian h1 .cn { font-weight:900; font-size:8pt; letter-spacing:.3em; display:block; margin-top:2.5pt; }
+.d-jian .q { left:24pt; right:24pt; top:188pt; text-align:center; font-size:6.2pt; }
+.d-jian .stats { left:23pt; right:23pt; top:205pt; font-size:5.2pt; line-height:1.12; }
+.d-jian .stat + .stat { margin-top:1.5pt; }
+.d-jian .stat b, .d-jian .bars { color:#b51d22; }
+.d-jian .foot { left:23pt; right:23pt; bottom:19pt; color:#8a5a40; }
+.d-jian.t-R { background:#16100e; color:#efe2c8; }
+.d-jian.t-R .bg { background:radial-gradient(100% 80% at 50% 35%, #2c1a14, #150d0b 75%, #0b0706); }
+.d-jian.t-R .top, .d-jian.t-R h1, .d-jian.t-R .stat b, .d-jian.t-R .bars { color:#e8c36c; }
+.d-jian.t-R .cutfig { filter:drop-shadow(1.2pt 1.6pt 0 rgba(0,0,0,.6)); }
+.d-jian.t-R .foot { color:#a8957a; }
+.d-jian.t-FA { background:#b51d22; color:#fbeee0; }
+.d-jian.t-FA .bg { background:radial-gradient(100% 80% at 50% 35%, #c9262c, #a5161c 75%, #85101a); }
+.d-jian.t-FA .gold { position:absolute; left:15pt; top:30pt; width:176pt; opacity:1; }
+.d-jian.t-FA .cutfig { left:19pt; top:33pt; width:176pt; filter:drop-shadow(1.4pt 1.8pt 0 rgba(60,0,0,.45)); }
+.d-jian.t-FA .top { color:#ffd98a; }
+.d-jian.t-FA .panel { position:absolute; left:16pt; right:16pt; bottom:16pt; height:98pt; border-radius:9pt; background:#f6ead2; }
+.d-jian.t-FA h1 { top:auto; bottom:91pt; color:#b51d22; font-size:13pt; }
+.d-jian.t-FA h1 .cn { display:none; }
+.d-jian.t-FA .q { top:auto; bottom:69pt; color:#5a1010; }
+.d-jian.t-FA .stats { top:auto; bottom:28pt; color:#5a1010; left:24pt; right:24pt; }
+.d-jian.t-FA .foot { bottom:20pt; left:24pt; right:24pt; color:#8a5a40; }
+
+/* ---------- 4 SHADOW PUPPET ---------- */
+.d-pup { background:#2a160c; color:#f3e2c4; }
+.d-pup .bg { position:absolute; inset:0; background:linear-gradient(#3a1f10, #1e0f07); }
+.d-pup .frame { position:absolute; left:17pt; right:17pt; top:17pt; height:150pt; border-radius:9pt; background:linear-gradient(135deg,#5c3416,#2c170a); padding:4pt; box-shadow:0 2pt 6pt rgba(0,0,0,.5); }
+.d-pup .screen { position:relative; width:100%; height:100%; border-radius:6pt; overflow:hidden; background:radial-gradient(70% 60% at 50% 42%, #fff6dc, #f6d996 45%, #d99a4a 80%, #a8601e); }
+.d-pup .screen::after { content:''; position:absolute; inset:0; opacity:.35; mix-blend-mode:multiply; background:repeating-linear-gradient(90deg, rgba(120,70,20,.25) 0 .3pt, transparent .3pt 1.2pt); }
+.d-pup .fig { position:absolute; left:12pt; top:6pt; width:125pt; mix-blend-mode:multiply; filter:blur(.15pt); }
+.d-pup .rod { position:absolute; width:.7pt; background:#2a160c; transform-origin:top; }
+.d-pup h1 { left:20pt; right:20pt; top:173pt; text-align:center; font-family:Cinzel; font-weight:900; font-size:13pt; letter-spacing:.1em; line-height:1; color:#f2c46a; }
+.d-pup .q { left:24pt; right:24pt; top:189pt; text-align:center; font-size:6.1pt; color:#ead6b4; }
+.d-pup .stats { left:23pt; right:23pt; top:206pt; font-size:5.2pt; line-height:1.12; }
+.d-pup .stat + .stat { margin-top:1.5pt; }
+.d-pup .stat b, .d-pup .bars { color:#f2b45a; }
+.d-pup .foot { left:23pt; right:23pt; bottom:19pt; color:#a8865e; }
+.d-pup.t-R .frame { background:linear-gradient(135deg,#9a1c18,#5a0a0a); box-shadow:0 0 0 .9pt #e8c36c, 0 2pt 6pt rgba(0,0,0,.5); }
+.d-pup.t-R .screen { background:radial-gradient(70% 60% at 50% 42%, #fffbe8, #ffd88a 45%, #ef8a3a 80%, #b0401a); }
+.d-pup.t-FA .screen { position:absolute; inset:0; border-radius:0; }
+.d-pup.t-FA .fig { left:14pt; top:10pt; width:170pt; }
+.d-pup.t-FA .clone { position:absolute; mix-blend-mode:multiply; opacity:.75; }
+.d-pup.t-FA .panel { position:absolute; left:16pt; right:16pt; bottom:16pt; height:98pt; border-radius:9pt; background:rgba(42,22,12,.88); box-shadow:inset 0 0 0 .5pt rgba(242,196,106,.5); }
+.d-pup.t-FA h1 { top:auto; bottom:92pt; }
+.d-pup.t-FA .q { top:auto; bottom:70pt; }
+.d-pup.t-FA .stats { top:auto; bottom:29pt; left:24pt; right:24pt; }
+.d-pup.t-FA .foot { bottom:21pt; left:24pt; right:24pt; }
+
+/* ---------- 5 IMPERIAL DECREE / WANTED ---------- */
+.d-edict { background:#e8d6aa; color:#2a1a10; }
+.d-edict .bg { position:absolute; inset:0; background:radial-gradient(100% 80% at 50% 40%, #f1e2bb, #e2cc98 70%, #cfb37a); }
+.d-edict .rule { position:absolute; inset:15pt; border-radius:9pt; border:.8pt solid #6a3a1a; }
+.d-edict .rule::after { content:''; position:absolute; inset:2pt; border-radius:7pt; border:.35pt solid #6a3a1a; }
+.d-edict .head { left:20pt; right:20pt; top:22pt; text-align:center; font-family:Mono; font-size:4.3pt; letter-spacing:.24em; color:#6a3a1a; }
+.d-edict h1 { left:20pt; right:20pt; top:29pt; text-align:center; font-family:Cinzel; font-weight:900; font-size:23pt; letter-spacing:.1em; line-height:1; color:#8e1a14; }
+.d-edict .por { left:44pt; right:44pt; top:56pt; height:94pt; border-radius:6pt; overflow:hidden; box-shadow:0 0 0 .8pt #6a3a1a; }
+.d-edict .por img { width:100%; height:100%; object-fit:cover; object-position:58% 14%; filter:sepia(.25); }
+.d-edict .stamp { position:absolute; right:30pt; top:118pt; width:32pt; height:32pt; font-size:11pt; transform:rotate(-8deg); opacity:.88; mix-blend-mode:multiply; }
+.d-edict .who { left:20pt; right:20pt; top:154pt; text-align:center; font-family:Cinzel; font-weight:700; font-size:10.5pt; letter-spacing:.06em; line-height:1; }
+.d-edict .crime { left:24pt; right:24pt; top:167pt; text-align:center; font-style:italic; font-size:5.8pt; color:#5a3a20; }
+.d-edict .reward { left:20pt; right:20pt; top:176pt; text-align:center; font-family:Mono; font-weight:700; font-size:4.4pt; letter-spacing:.2em; color:#8e1a14; }
+.d-edict .q { left:24pt; right:24pt; top:186pt; text-align:center; font-size:6pt; }
+.d-edict .stats { left:23pt; right:23pt; top:203pt; font-size:5.1pt; line-height:1.12; }
+.d-edict .stat + .stat { margin-top:1.4pt; }
+.d-edict .stat b, .d-edict .bars { color:#8e1a14; }
+.d-edict .foot { left:23pt; right:23pt; bottom:20pt; color:#6a4a2a; }
+.d-edict.t-R { background:#e9b833; }
+.d-edict.t-R .bg { background:linear-gradient(100deg, rgba(255,255,255,.18), rgba(255,255,255,0) 40%, rgba(255,255,255,.14) 60%, rgba(0,0,0,0)), repeating-linear-gradient(0deg, rgba(150,90,0,.08) 0 .4pt, transparent .4pt 1.3pt), radial-gradient(100% 80% at 50% 40%, #f7cf52, #e3a922 70%, #c78a14); }
+.d-edict.t-R .rule { border-color:#7a4a08; }
+.d-edict.t-R .rule::after { border-color:#7a4a08; }
+.d-edict.t-R .por img { filter:none; }
+.d-edict.t-FA .rollT, .d-edict.t-FA .rollB { position:absolute; left:6pt; right:6pt; height:12pt; border-radius:6pt; background:linear-gradient(#7a3e18, #c9874a 40%, #6a3012); box-shadow:0 1pt 3pt rgba(0,0,0,.4); }
+.d-edict.t-FA .rollT { top:10pt; } .d-edict.t-FA .rollB { bottom:10pt; }
+.d-edict.t-FA .rollT::before, .d-edict.t-FA .rollT::after, .d-edict.t-FA .rollB::before, .d-edict.t-FA .rollB::after { content:''; position:absolute; top:-1pt; width:8pt; height:14pt; border-radius:3pt; background:linear-gradient(#e8c36c, #8a6020); }
+.d-edict.t-FA .rollT::before, .d-edict.t-FA .rollB::before { left:-2pt; } .d-edict.t-FA .rollT::after, .d-edict.t-FA .rollB::after { right:-2pt; }
+.d-edict.t-FA .silk { position:absolute; left:14pt; right:14pt; top:16pt; bottom:16pt; background:linear-gradient(100deg, rgba(255,255,255,.18), rgba(255,255,255,0) 40%, rgba(255,255,255,.14) 60%, rgba(0,0,0,0)), repeating-linear-gradient(0deg, rgba(150,90,0,.08) 0 .4pt, transparent .4pt 1.3pt), radial-gradient(100% 80% at 50% 40%, #f7cf52, #e3a922 70%, #c78a14); }
+.d-edict.t-FA .vt { position:absolute; left:22pt; top:30pt; writing-mode:vertical-rl; font-family:SerifTC; font-weight:900; font-size:12pt; letter-spacing:.3em; color:#8e1a14; }
+.d-edict.t-FA .fig { position:absolute; left:28pt; top:0; width:170pt; filter:drop-shadow(0 2pt 3pt rgba(60,30,0,.35)); }
+.d-edict.t-FA h1 { top:auto; bottom:124pt; font-size:17pt; left:44pt; text-align:left; }
+.d-edict.t-FA .head { top:auto; bottom:117pt; left:44pt; text-align:left; }
+.d-edict.t-FA .panel { position:absolute; left:22pt; right:22pt; bottom:28pt; height:84pt; border-radius:8pt; background:rgba(250,236,196,.94); box-shadow:inset 0 0 0 .6pt #7a4a08; }
+.d-edict.t-FA .q { top:auto; bottom:89pt; left:28pt; right:28pt; }
+.d-edict.t-FA .stats { top:auto; bottom:41pt; left:28pt; right:28pt; font-size:4.9pt; }
+.d-edict.t-FA .foot { bottom:32pt; left:28pt; right:28pt; }
+.d-edict.t-FA .stamp { right:22pt; top:22pt; bottom:auto; }
+
+/* ---------- 6 JADE BI ---------- */
+.d-jade { background:#0d1914; color:#e6efe6; }
+.d-jade .bg { position:absolute; inset:0; background:radial-gradient(80% 60% at 50% 35%, #1d3a2e, #0d1914 70%, #08100c); }
+.d-jade .top { left:22pt; right:22pt; top:20pt; display:flex; justify-content:space-between; font-family:Mono; font-size:4.3pt; letter-spacing:.22em; color:#a8c7b0; }
+.d-jade .disc { left:50%; top:28pt; width:132pt; height:132pt; transform:translateX(-50%); border-radius:50%; overflow:hidden; box-shadow:0 4pt 14pt rgba(0,0,0,.55), inset 0 0 0 1pt rgba(255,255,255,.18), inset 0 -6pt 12pt rgba(0,0,0,.35), inset 0 6pt 10pt rgba(255,255,255,.12); }
+.d-jade .disc > img { width:100%; height:100%; object-fit:cover; }
+.d-jade .grain { position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 40% 35%, rgba(255,255,255,.35) 0 .7pt, rgba(0,0,0,.18) 1.4pt, transparent 1.9pt) 0 0/6.4pt 6.4pt, radial-gradient(circle at 40% 35%, rgba(255,255,255,.35) 0 .7pt, rgba(0,0,0,.18) 1.4pt, transparent 1.9pt) 3.2pt 3.2pt/6.4pt 6.4pt; opacity:.8; }
+.d-jade .rim { position:absolute; inset:5pt; border-radius:50%; box-shadow:inset 0 0 0 .7pt rgba(255,255,255,.25); }
+.d-jade .hole { position:absolute; left:50%; top:50%; width:56pt; height:56pt; transform:translate(-50%,-50%); border-radius:50%; overflow:hidden; box-shadow:inset 0 2pt 4pt rgba(0,0,0,.6), 0 0 0 1.4pt rgba(255,255,255,.18), 0 0 0 2.6pt rgba(0,0,0,.25); }
+.d-jade .hole img { width:100%; height:100%; object-fit:cover; object-position:52% 22%; transform:scale(2.6); transform-origin:58% 26%; }
+.d-jade h1 { left:20pt; right:20pt; top:167pt; text-align:center; font-family:Cinzel; font-weight:700; font-size:14pt; letter-spacing:.1em; line-height:1; }
+.d-jade .sub { left:20pt; right:20pt; top:182pt; text-align:center; font-family:SerifTC; font-size:6pt; letter-spacing:.4em; color:#a8c7b0; }
+.d-jade .q { left:24pt; right:24pt; top:191pt; text-align:center; font-size:6pt; color:#d6e3d6; }
+.d-jade .stats { left:23pt; right:23pt; top:207pt; font-size:5pt; line-height:1.11; }
+.d-jade .stat + .stat { margin-top:1.3pt; }
+.d-jade .stat b, .d-jade .bars { color:#9fe0b0; }
+.d-jade .foot { left:23pt; right:23pt; bottom:18pt; color:#7f9c88; }
+.d-jade.t-R { background:#2a0c0c; }
+.d-jade.t-R .bg { background:radial-gradient(80% 60% at 50% 35%, #5a1a14, #2a0c0c 70%, #170606); }
+.d-jade.t-R .stat b, .d-jade.t-R .bars, .d-jade.t-R h1 { color:#f0cf7c; }
+.d-jade.t-R .top, .d-jade.t-R .sub { color:#e0b8a0; }
+.d-jade.t-FA .bgj { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(.55) saturate(1.1); }
+.d-jade.t-FA .halo { left:50%; top:16pt; width:176pt; height:176pt; transform:translateX(-50%); border-radius:50%; overflow:hidden; opacity:.95; box-shadow:0 6pt 18pt rgba(0,0,0,.5), inset 0 0 0 1pt rgba(255,255,255,.2); }
+.d-jade.t-FA .halo img { width:100%; height:100%; object-fit:cover; }
+.d-jade.t-FA .halo .hole2 { position:absolute; left:50%; top:50%; width:74pt; height:74pt; transform:translate(-50%,-50%); border-radius:50%; background:#0d1914; box-shadow:inset 0 3pt 6pt rgba(0,0,0,.7); }
+.d-jade.t-FA .fig { position:absolute; left:20pt; top:14pt; width:170pt; filter:drop-shadow(0 3pt 4pt rgba(0,0,0,.5)); }
+.d-jade.t-FA .panel { position:absolute; left:15pt; right:15pt; bottom:15pt; height:96pt; border-radius:9pt; background:rgba(10,24,18,.86); box-shadow:inset 0 0 0 .5pt rgba(159,224,176,.45); }
+.d-jade.t-FA h1 { top:auto; bottom:90pt; }
+.d-jade.t-FA .sub { display:none; }
+.d-jade.t-FA .q { top:auto; bottom:68pt; }
+.d-jade.t-FA .stats { top:auto; bottom:27pt; left:23pt; right:23pt; }
+.d-jade.t-FA .foot { bottom:19pt; }
+
+/* ---------- 7 BLUE AND WHITE ---------- */
+.d-porc { --cob:#1c348c; background:#f5f5f0; color:#1a2350; }
+.d-porc .bg { position:absolute; inset:0; background:radial-gradient(110% 80% at 35% 25%, #ffffff, #f1f1ea 60%, #e2e2d8); }
+.d-porc .plate { left:50%; top:18pt; width:140pt; height:140pt; transform:translateX(-50%); border-radius:50%; background:radial-gradient(circle at 38% 30%, #ffffff, #f2f3ee 60%, #dfe1d8); box-shadow:0 2pt 6pt rgba(0,0,40,.18), inset 0 0 0 .8pt rgba(28,52,140,.25); overflow:hidden; }
+.d-porc .plate svg { position:absolute; inset:0; width:100%; height:100%; }
+.d-porc .plate img { position:absolute; left:15pt; top:28pt; width:113pt; }
+.d-porc .plate::after { content:''; position:absolute; inset:0; border-radius:50%; background:linear-gradient(140deg, rgba(255,255,255,.7), rgba(255,255,255,0) 35%); }
+.d-porc h1 { left:20pt; right:20pt; top:166pt; text-align:center; font-family:Cinzel; font-weight:700; font-size:14pt; letter-spacing:.1em; line-height:1; color:var(--cob); }
+.d-porc .sub { left:20pt; right:20pt; top:181pt; text-align:center; font-family:SerifTC; font-size:6pt; letter-spacing:.4em; color:var(--cob); }
+.d-porc .q { left:24pt; right:24pt; top:191pt; text-align:center; font-size:6pt; }
+.d-porc .stats { left:23pt; right:23pt; top:207pt; font-size:5pt; line-height:1.11; }
+.d-porc .stat + .stat { margin-top:1.3pt; }
+.d-porc .stat b, .d-porc .bars { color:var(--cob); }
+.d-porc .foot { left:23pt; right:23pt; bottom:18pt; color:#5a6488; }
+.d-porc.t-R { --cob:#a8285a; color:#3a1a2a; }
+.d-porc.t-FA .vase { position:absolute; inset:0; width:100%; height:100%; }
+.d-porc.t-FA .big { position:absolute; left:2pt; top:30pt; width:196pt; }
+.d-porc.t-FA .gloss { position:absolute; inset:0; background:linear-gradient(120deg, rgba(255,255,255,.55), rgba(255,255,255,0) 30%); pointer-events:none; }
+.d-porc.t-FA .panel { position:absolute; left:16pt; right:16pt; bottom:16pt; height:96pt; border-radius:9pt; background:rgba(250,250,246,.95); box-shadow:0 0 0 .7pt rgba(28,52,140,.6); }
+.d-porc.t-FA h1 { top:auto; bottom:89pt; }
+.d-porc.t-FA .sub { display:none; }
+.d-porc.t-FA .q { top:auto; bottom:68pt; }
+.d-porc.t-FA .stats { top:auto; bottom:27pt; left:24pt; right:24pt; }
+.d-porc.t-FA .foot { bottom:19pt; left:24pt; right:24pt; }
+
+/* ---------- 8 NEON NIGHT MARKET ---------- */
+.d-neon { background:#0b0a12; color:#eae4ff; }
+.d-neon .bg { position:absolute; inset:0; background:
+  linear-gradient(rgba(0,0,0,.55) .7pt, transparent .7pt) 0 0/100% 7pt,
+  linear-gradient(90deg, rgba(0,0,0,.55) .7pt, transparent .7pt) 0 0/14pt 14pt,
+  radial-gradient(80% 60% at 50% 35%, #2b1630, #120c18 70%, #08060c); }
+.d-neon .bg::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,.55) .7pt, transparent .7pt) 7pt 7pt/14pt 14pt; -webkit-mask:linear-gradient(transparent 0 7pt, #000 7pt 14pt) 0 0/100% 14pt; }
+.d-neon .sign { left:18pt; right:18pt; top:18pt; height:150pt; border-radius:9pt; overflow:hidden; background:#06050a; box-shadow:0 0 0 .8pt #ff4fa8, 0 0 8pt 1pt rgba(255,79,168,.6), inset 0 0 12pt rgba(255,79,168,.25); }
+.d-neon .sign img { position:absolute; left:6pt; top:-4pt; width:154pt; mix-blend-mode:screen; }
+.d-neon .cnn { position:absolute; right:10pt; top:10pt; writing-mode:vertical-rl; font-family:SerifTC; font-weight:900; font-size:15pt; letter-spacing:.1em; color:#fff3c4; text-shadow:0 0 2pt #ffd25a, 0 0 6pt #ffb000, 0 0 14pt #ff7a00; }
+.d-neon h1 { left:16pt; right:16pt; top:172pt; text-align:center; font-family:Neon; font-weight:400; font-size:16pt; line-height:1; color:#fff; text-shadow:0 0 2pt #fff, 0 0 5pt #5ae6ff, 0 0 12pt #1ab8ff; }
+.d-neon .q { left:24pt; right:24pt; top:192pt; text-align:center; font-size:6pt; color:#d8d0f0; }
+.d-neon .stats { left:23pt; right:23pt; top:208pt; font-size:5pt; line-height:1.11; color:#e6e0ff; }
+.d-neon .stat + .stat { margin-top:1.3pt; }
+.d-neon .stat b, .d-neon .bars { color:#ff6fb8; text-shadow:0 0 3pt rgba(255,79,168,.8); }
+.d-neon .foot { left:23pt; right:23pt; bottom:18pt; color:#8a80aa; }
+.d-neon.t-R .sign { box-shadow:0 0 0 .8pt #ffd25a, 0 0 8pt 1pt rgba(255,190,60,.7), inset 0 0 12pt rgba(255,190,60,.25); }
+.d-neon.t-R .stat b, .d-neon.t-R .bars { color:#ffd25a; text-shadow:0 0 3pt rgba(255,190,60,.8); }
+.d-neon.t-R h1 { text-shadow:0 0 2pt #fff, 0 0 5pt #ffd25a, 0 0 12pt #ff9a00; }
+.d-neon.t-FA .big { position:absolute; left:0; top:4pt; width:198pt; mix-blend-mode:screen; }
+.d-neon.t-FA .wet { position:absolute; left:0; right:0; bottom:0; height:120pt; background:linear-gradient(transparent, rgba(255,79,168,.10) 40%, rgba(90,230,255,.08)); }
+.d-neon.t-FA .cnn { right:18pt; top:18pt; font-size:20pt; }
+.d-neon.t-FA .panel { position:absolute; left:15pt; right:15pt; bottom:15pt; height:96pt; border-radius:9pt; background:rgba(10,8,18,.85); box-shadow:0 0 0 .7pt #5ae6ff, 0 0 8pt rgba(90,230,255,.45); }
+.d-neon.t-FA h1 { top:auto; bottom:89pt; font-size:14pt; }
+.d-neon.t-FA .q { top:auto; bottom:68pt; }
+.d-neon.t-FA .stats { top:auto; bottom:27pt; }
+.d-neon.t-FA .foot { bottom:19pt; }
+
+/* ---------- 9 MAHJONG TILE ---------- */
+.d-mj { background:#1f6b4a; color:#2a2a22; }
+.d-mj .back { position:absolute; inset:0; background:linear-gradient(135deg,#2a8a5e,#155a3c); }
+.d-mj .face { position:absolute; left:13pt; top:13pt; right:17pt; bottom:19pt; border-radius:11pt; background:linear-gradient(160deg,#fffdf4,#f1eadb 60%,#e3d9c3); box-shadow:3pt 4pt 0 #e6dcc4, 3.5pt 4.5pt 0 .6pt #c9bc9e, 4pt 6pt 8pt rgba(0,0,0,.35), inset 0 0 0 .5pt rgba(0,0,0,.08); }
+.d-mj .idx { position:absolute; left:20pt; top:19pt; font-family:SerifTC; font-weight:900; font-size:24pt; line-height:1; color:#b5121b; filter:drop-shadow(.4pt .5pt 0 rgba(255,255,255,.8)) drop-shadow(-.3pt -.3pt 0 rgba(0,0,0,.25)); }
+.d-mj .idx2 { position:absolute; left:21pt; top:46pt; font-family:Mono; font-size:4.1pt; letter-spacing:.2em; color:#1f6b4a; }
+.d-mj .carve { position:absolute; left:30pt; top:28pt; width:146pt; filter:drop-shadow(.5pt .6pt 0 rgba(255,255,255,.9)) drop-shadow(-.35pt -.35pt 0 rgba(0,0,0,.35)); }
+.d-mj h1 { left:22pt; right:26pt; top:142pt; text-align:center; font-family:Cinzel; font-weight:900; font-size:14pt; letter-spacing:.08em; line-height:1; color:#1f6b4a; text-shadow:.4pt .5pt 0 rgba(255,255,255,.9), -.3pt -.3pt 0 rgba(0,0,0,.25); }
+.d-mj .sub { left:22pt; right:26pt; top:157pt; text-align:center; font-family:Mono; font-size:4.1pt; letter-spacing:.2em; color:#7a6a50; }
+.d-mj .q { left:25pt; right:29pt; top:167pt; text-align:center; font-size:6pt; }
+.d-mj .stats { left:24pt; right:28pt; top:186pt; font-size:5.1pt; line-height:1.12; }
+.d-mj .stat + .stat { margin-top:1.5pt; }
+.d-mj .stat b, .d-mj .bars { color:#b5121b; }
+.d-mj .foot { left:24pt; right:28pt; bottom:26pt; color:#8a7a5a; }
+.d-mj.t-R .face { background:linear-gradient(160deg,#5fb48a,#2f8a60 60%,#1f6b4a); box-shadow:3pt 4pt 0 #e6dcc4, 3.5pt 4.5pt 0 .6pt #c9bc9e, 4pt 6pt 8pt rgba(0,0,0,.35), inset 0 0 0 .6pt rgba(255,255,255,.3); }
+.d-mj.t-R .face img.jtex { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:11pt; opacity:.9; }
+.d-mj.t-R { color:#eef6ee; }
+.d-mj.t-R .idx { color:#f0cf7c; filter:drop-shadow(.4pt .5pt 0 rgba(0,0,0,.5)); }
+.d-mj.t-R .idx2, .d-mj.t-R .sub, .d-mj.t-R .foot { color:#cfe8d6; }
+.d-mj.t-R h1 { color:#f0cf7c; text-shadow:.4pt .5pt 0 rgba(0,0,0,.5); }
+.d-mj.t-R .carve { filter:drop-shadow(.5pt .6pt 0 rgba(0,0,0,.6)); }
+.d-mj.t-R .stat b, .d-mj.t-R .bars { color:#f0cf7c; }
+.d-mj.t-FA .face { background:linear-gradient(160deg,#fffdf4,#f1eadb 60%,#e3d9c3); }
+.d-mj.t-FA .inlay { position:absolute; left:20pt; top:20pt; right:24pt; height:118pt; border-radius:7pt; overflow:hidden; box-shadow:inset 0 1pt 2pt rgba(0,0,0,.5), 0 .6pt 0 rgba(255,255,255,.9); }
+.d-mj.t-FA .inlay img { width:100%; height:100%; object-fit:cover; object-position:50% 20%; }
+.d-mj.t-FA .idx { left:auto; right:30pt; top:24pt; color:#f6d77e; filter:drop-shadow(0 0 2pt rgba(0,0,0,.8)); }
+
+/* ---------- 10 LUOPAN COMPASS ---------- */
+.d-luopan { background:#8e1a14; color:#2a1a10; }
+.d-luopan .bg { position:absolute; inset:0; background:radial-gradient(90% 70% at 50% 35%, #a8241c, #7e140f 70%, #5e0d0a); }
+.d-luopan .base { position:absolute; inset:14pt; border-radius:10pt; box-shadow:inset 0 0 0 .8pt #e8c36c, inset 0 0 0 2.2pt #7e140f, inset 0 0 0 2.6pt #e8c36c; }
+.d-luopan .dial { left:50%; top:19pt; width:142pt; height:142pt; transform:translateX(-50%); }
+.d-luopan .tian { position:absolute; left:50%; top:90pt; width:38pt; height:38pt; transform:translate(-50%,-50%); border-radius:50%; overflow:hidden; box-shadow:0 0 0 1pt #2a1a10, inset 0 1pt 3pt rgba(0,0,0,.5); }
+.d-luopan .tian img { width:100%; height:100%; object-fit:cover; transform:scale(3); transform-origin:58% 24%; }
+.d-luopan .needle { position:absolute; left:50%; top:90pt; width:1pt; height:34pt; transform:translate(-50%,-50%) rotate(28deg); background:linear-gradient(#b5121b 50%, #1a1a1a 50%); border-radius:1pt; }
+.d-luopan h1 { left:20pt; right:20pt; top:166pt; text-align:center; font-family:Cinzel; font-weight:900; font-size:13.5pt; letter-spacing:.1em; line-height:1; color:#f6d77e; }
+.d-luopan .sub { left:20pt; right:20pt; top:180pt; text-align:center; font-family:Mono; font-size:4.1pt; letter-spacing:.2em; color:#f3c9a0; }
+.d-luopan .panel { position:absolute; left:19pt; right:19pt; top:188pt; bottom:19pt; border-radius:7pt; background:#f3dfa8; }
+.d-luopan .q { left:24pt; right:24pt; top:192pt; text-align:center; font-size:5.6pt; }
+.d-luopan .stats { left:24pt; right:24pt; top:205.5pt; font-size:5pt; line-height:1.1; }
+.d-luopan .stat + .stat { margin-top:1.3pt; }
+.d-luopan .stat b, .d-luopan .bars { color:#8e1a14; }
+.d-luopan .foot { left:24pt; right:24pt; bottom:21.5pt; color:#7a5a2a; }
+.d-luopan.t-R { background:#121014; }
+.d-luopan.t-R .bg { background:radial-gradient(90% 70% at 50% 35%, #2a2430, #121014 70%, #08070a); }
+.d-luopan.t-R .panel { background:#1e1a22; box-shadow:inset 0 0 0 .5pt #e8c36c; }
+.d-luopan.t-R .q, .d-luopan.t-R .stats { color:#efe2c8; }
+.d-luopan.t-R .stat b, .d-luopan.t-R .bars { color:#f0cf7c; }
+.d-luopan.t-R .foot { color:#a8957a; }
+.d-luopan.t-FA .dial { left:50%; top:-14pt; width:250pt; height:250pt; opacity:.95; }
+.d-luopan.t-FA .fig { position:absolute; left:16pt; top:18pt; width:170pt; filter:drop-shadow(0 3pt 4pt rgba(0,0,0,.45)); }
+.d-luopan.t-FA .panel { top:auto; height:116pt; bottom:16pt; left:16pt; right:16pt; border-radius:9pt; background:rgba(243,223,168,.95); }
+.d-luopan.t-FA h1 { top:auto; bottom:113pt; color:#8e1a14; }
+.d-luopan.t-FA .sub { top:auto; bottom:105pt; color:#7a5a2a; }
+.d-luopan.t-FA .q { top:auto; bottom:84pt; left:23pt; right:23pt; font-size:6pt; }
+.d-luopan.t-FA .stats { top:auto; bottom:28pt; left:23pt; right:23pt; font-size:5.1pt; line-height:1.12; }
+.d-luopan.t-FA .stat + .stat { margin-top:1.5pt; }
+.d-luopan.t-FA .foot { bottom:20pt; left:23pt; right:23pt; }
+
+/* ---------- 11 LANTERN ---------- */
+.d-lantern { background:#0e0f2a; color:#efe6d2; }
+.d-lantern .bg { position:absolute; inset:0; background:radial-gradient(80% 50% at 50% 30%, #2a2456, #12123a 60%, #0a0a22); }
+.d-lantern .stars { position:absolute; inset:0; opacity:.7; background-image:radial-gradient(circle, #fff 0 .35pt, transparent .6pt), radial-gradient(circle, #ffe9b0 0 .3pt, transparent .55pt); background-size:23pt 19pt, 31pt 27pt; background-position:3pt 5pt, 11pt 13pt; }
+.d-lantern .lan { left:50%; top:30pt; width:104pt; height:120pt; transform:translateX(-50%); border-radius:50% / 46%; background:radial-gradient(60% 55% at 50% 48%, #ffd27a, #f0702a 55%, #b8221a 85%, #7a1010); box-shadow:0 0 30pt 8pt rgba(255,120,40,.45), 0 0 80pt 20pt rgba(255,90,30,.18); overflow:hidden; }
+.d-lantern .lan::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg, rgba(120,20,10,.0) 0 11pt, rgba(120,20,10,.35) 11pt 12pt); border-radius:inherit; }
+.d-lantern .lan::after { content:''; position:absolute; inset:0; border-radius:inherit; background:radial-gradient(120% 100% at 50% 50%, transparent 55%, rgba(80,0,0,.45)); }
+.d-lantern .lan img { position:absolute; left:22pt; top:16pt; width:62pt; opacity:.82; }
+.d-lantern .cap { left:50%; width:44pt; height:9pt; transform:translateX(-50%); border-radius:3pt; background:linear-gradient(#f6dc94, #a8742a); }
+.d-lantern .cord { left:50%; top:9pt; width:.7pt; height:18pt; background:#d9b45f; }
+.d-lantern .tassel { left:50%; top:161pt; width:7pt; height:16pt; transform:translateX(-50%); border-radius:1pt 1pt 3pt 3pt; background:repeating-linear-gradient(90deg, #c81e1e 0 .6pt, #9a1010 .6pt 1.2pt); }
+.d-lantern .lchar { position:absolute; left:50%; top:62pt; transform:translateX(-50%); font-family:Brush; font-size:30pt; color:rgba(120,10,10,.55); }
+.d-lantern h1 { left:20pt; right:20pt; top:178pt; text-align:center; font-family:Cinzel; font-weight:700; font-size:13pt; letter-spacing:.1em; line-height:1; color:#ffd27a; }
+.d-lantern .q { left:24pt; right:24pt; top:192pt; text-align:center; font-size:5.9pt; color:#e6dcc8; }
+.d-lantern .stats { left:23pt; right:23pt; top:208pt; font-size:5pt; line-height:1.11; }
+.d-lantern .stat + .stat { margin-top:1.3pt; }
+.d-lantern .stat b, .d-lantern .bars { color:#ffb45a; }
+.d-lantern .foot { left:23pt; right:23pt; bottom:18pt; color:#8a86aa; }
+.d-lantern .orbit { position:absolute; inset:0; }
+.d-lantern .orbit img { position:absolute; opacity:.85; filter:brightness(0); }
+.d-lantern.t-R .lan { border-radius:14pt; width:96pt; background:radial-gradient(60% 55% at 50% 48%, #fff0b8, #ffc04a 55%, #e0701a 85%, #9a3a0a); }
+.d-lantern.t-R .lan::before { background:repeating-linear-gradient(90deg, rgba(120,60,10,0) 0 15pt, rgba(120,60,0,.4) 15pt 16pt); }
+.d-lantern.t-R .lan img { left:17pt; }
+.d-lantern.t-FA .moon { position:absolute; left:50%; top:22pt; width:160pt; height:160pt; transform:translateX(-50%); border-radius:50%; background:radial-gradient(circle at 42% 38%, #fffbe8, #f6e7b8 55%, #e2c27a 85%, #c9a050); box-shadow:0 0 40pt 10pt rgba(255,230,160,.35); }
+.d-lantern.t-FA .fly { position:absolute; left:-20pt; top:30pt; width:236pt; }
+.d-lantern.t-FA .mini { position:absolute; width:16pt; height:20pt; border-radius:50% / 46%; background:radial-gradient(60% 55% at 50% 48%, #ffd27a, #f0702a 60%, #a8201a); box-shadow:0 0 10pt 3pt rgba(255,120,40,.45); }
+.d-lantern.t-FA .panel { position:absolute; left:15pt; right:15pt; bottom:15pt; height:94pt; border-radius:9pt; background:rgba(14,15,42,.86); box-shadow:inset 0 0 0 .5pt rgba(255,210,122,.5); }
+.d-lantern.t-FA h1 { top:auto; bottom:88pt; }
+.d-lantern.t-FA .q { top:auto; bottom:67pt; }
+.d-lantern.t-FA .stats { top:auto; bottom:27pt; }
+.d-lantern.t-FA .foot { bottom:19pt; }
+
+/* ---------- 12 SOMERSAULT CLOUD (closest to Pantheon) ---------- */
+.d-cloud { background:#e9e2f6; color:#2a2240; }
+.d-cloud .bg { position:absolute; inset:0; background:linear-gradient(160deg, #f4effc, #e4dbf5 50%, #d6cbef); }
+.d-cloud .arch { left:20pt; right:20pt; top:29pt; height:118pt; border-radius:70pt 70pt 9pt 9pt; overflow:hidden; box-shadow:0 0 0 .8pt rgba(90,70,150,.4), 0 4pt 12pt rgba(60,40,120,.18); }
+.d-cloud .arch img { width:100%; height:100%; object-fit:cover; object-position:56% 18%; }
+.d-cloud .top { left:22pt; right:22pt; top:19pt; display:flex; justify-content:space-between; font-family:Mono; font-size:4.3pt; letter-spacing:.22em; color:#6a5a9a; }
+.d-cloud .orb { position:absolute; left:50%; top:135pt; width:24pt; height:24pt; transform:translateX(-50%); border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle at 35% 30%, #ffffff, #d9cdf5 60%, #a99ad8); box-shadow:0 0 0 1pt #fff, 0 2pt 6pt rgba(60,40,120,.3); font-size:11pt; color:#5a3aa8; }
+.d-cloud h1 { left:20pt; right:20pt; top:164pt; text-align:center; font-family:Cinzel; font-weight:900; font-size:14pt; letter-spacing:.08em; line-height:1; color:#2a2240; }
+.d-cloud .pills { position:absolute; left:20pt; right:20pt; top:179pt; color:#6a5a9a; }
+.d-cloud .q { left:24pt; right:24pt; top:191pt; text-align:center; font-size:5.9pt; }
+.d-cloud .stats { left:23pt; right:23pt; top:207pt; font-size:5pt; line-height:1.11; }
+.d-cloud .stat + .stat { margin-top:1.3pt; }
+.d-cloud .stat b, .d-cloud .bars { color:#7a52d0; }
+.d-cloud .foot { left:23pt; right:23pt; bottom:18pt; color:#8a7aaa; }
+.d-cloud.t-R .bg { background:linear-gradient(160deg, #fbe9f4, #e9e0fb 35%, #dff3f6 65%, #f7f0d8); }
+.d-cloud.t-R .frame { position:absolute; inset:12pt; border-radius:10pt; padding:1.2pt; background:linear-gradient(120deg,#ff9ed2,#ffe28a,#9ef0d0,#9ec4ff,#d6a8ff,#ff9ed2); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; }
+.d-cloud.t-R .arch::after { content:''; position:absolute; inset:0; mix-blend-mode:soft-light; background:linear-gradient(120deg, rgba(255,120,200,.5), rgba(255,230,120,.4), rgba(120,240,210,.4), rgba(120,170,255,.5)); }
+.d-cloud.t-FA .sky { position:absolute; inset:0; background:linear-gradient(170deg, #2a1e5a, #5a3a9a 45%, #e48aa8 80%, #ffcf8a); }
+.d-cloud.t-FA .streak { position:absolute; inset:0; background:repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 14pt, rgba(255,255,255,.07) 14pt 15pt); }
+.d-cloud.t-FA .fig { position:absolute; left:18pt; top:6pt; width:172pt; filter:drop-shadow(0 4pt 6pt rgba(30,10,60,.45)); }
+.d-cloud.t-FA .archline { position:absolute; left:22pt; right:22pt; top:30pt; height:124pt; border-radius:70pt 70pt 9pt 9pt; box-shadow:0 0 0 1pt rgba(255,240,200,.85); }
+.d-cloud.t-FA .top { color:#f3e8ff; }
+.d-cloud.t-FA .glass { position:absolute; left:15pt; right:15pt; bottom:15pt; height:100pt; border-radius:10pt; background:rgba(255,255,255,.78); backdrop-filter:blur(4pt); box-shadow:inset 0 0 0 .6pt rgba(255,255,255,.9), 0 4pt 14pt rgba(30,10,60,.3); }
+.d-cloud.t-FA h1 { top:auto; bottom:94pt; }
+.d-cloud.t-FA .pills { top:auto; bottom:84pt; }
+.d-cloud.t-FA .q { top:auto; bottom:67pt; }
+.d-cloud.t-FA .stats { top:auto; bottom:27pt; }
+.d-cloud.t-FA .foot { bottom:19pt; }
+</style>
+</head>
+<body>
+<script>
+const Q = new URLSearchParams(location.search)
+const D = Q.get('d') || 'nian', T = Q.get('t') || 'C'
+const P = {
+  name: 'Sun Wukong', cn: '孫悟空', title: 'The Monkey King', epi: '齊天大聖', epiEn: 'Great Sage Equal to Heaven',
+  sign: 'Aries', glyph: '♈', dates: 'Mar 21 – Apr 19', mode: 'Cardinal', element: 'Fire', ruler: 'Mars', animal: 'Monkey', branch: '申',
+  general: 'Born from a stone, you gave yourself a name. You never wait for Heaven to invite you.',
+  stats: [['Spark', 3, 'A rival who can keep up. Someone quick enough to race you across the sky.'],
+          ['Clash', 3, 'You storm the palace when a knock would do. Not every no is a challenge.'],
+          ['Align', 2, 'Leo, Sagittarius, Gemini. People bold enough to make havoc beside you.']],
+  edition: 'Houston · Celestial', run: 50,
+}
+const SERIAL = { C: 31, R: 12, FA: 1 }
+const n = +(Q.get('n') || SERIAL[T]), pad = String(n).padStart(2, '0')
+const G = `<i class="g">${P.glyph}</i>`
+const ART = 'art/'
+const VT = (s) => [...s].map(c => `<span>${c}</span>`).join('')
+const statsBars = () => P.stats.map(([l, k, t]) => `<div class="stat"><div><b>${l.toUpperCase()}</b><div class="bars">${[0, 1, 2].map(i => `<i class="${i < k ? 'on' : ''}"></i>`).join('')}</div></div><div>${t}</div></div>`).join('')
+const ST = () => `<div class="abs stats">${statsBars()}</div>`
+const QT = () => `<div class="abs q">“${P.general}”</div>`
+const FOOT = (tier) => `<div class="abs foot"><span>${P.edition.toUpperCase()} · ${tier.toUpperCase()}</span><span>${pad}/${P.run}</span></div>`
+const SEAL = (chars, cls = '') => `<div class="seal ${cls}">${[...chars].map(c => `<span>${c}</span>`).join('')}</div>`
+const PILLS = `<div class="pills"><span class="pill">${P.sign} ${G}</span><span class="pill">${P.mode} ${P.element}</span><span class="pill">Year of the ${P.animal}</span></div>`
+// auspicious (ruyi) cloud: lobes with spirals and a swept tail
+const spiral = (cx, cy, r, turns = 1.55, dir = 1) => { let d = ''; for (let i = 0; i <= 64; i++) { const t = i / 64, a = dir * t * turns * 2 * Math.PI - Math.PI / 2, rr = r * (0.12 + 0.78 * t); d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(3) + ' ' + (cy + rr * Math.sin(a)).toFixed(3) } return d }
+const cloud = (x, y, s, fill, line, flip = 1) => {
+  const L = [[0, 0, 1], [1.3, .38, .78], [-1.15, .42, .72]]
+  let g = `<g transform="translate(${x} ${y}) scale(${s * flip} ${s})">`
+  g += `<path d="M -1.7 .75 C -2.6 .9 -3.3 .5 -3.9 -.1 C -3.4 .9 -2.5 1.55 -1.2 1.3 Z" fill="${fill}"/>`
+  for (const [cx, cy, r] of L) g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"/>`
+  g += `<rect x="-1.75" y=".35" width="3.6" height=".86" rx=".43" fill="${fill}"/>`
+  L.forEach(([cx, cy, r], i) => { g += `<path d="${spiral(cx, cy, r * .8, 1.5, i === 2 ? -1 : 1)}" fill="none" stroke="${line}" stroke-width="${(r * .1).toFixed(3)}" stroke-linecap="round"/>` })
+  return g + '</g>'
+}
+
+const BUILD = {
+  nian() {
+    const TIER = { C: 'Woodblock', R: 'Gold Leaf', FA: 'Full Print' }[T]
+    const top = `<div class="abs top"><span>${P.sign.toUpperCase()} ${G}</span><span>YEAR OF THE ${P.animal.toUpperCase()}</span></div>`
+    const txt = `<h1 class="abs">${T === 'R' ? '<span class="gold">SUN WUKONG</span>' : 'SUN WUKONG'}</h1><div class="abs sub">THE MONKEY KING · GREAT SAGE EQUAL TO HEAVEN</div>
+      <div class="panel"></div>${QT()}${ST()}${FOOT(TIER)}`
+    const corners = (() => { let s = ''; for (const [x, y, f] of [[22, 22, 1], [176, 22, -1], [22, 248, 1], [176, 248, -1]]) s += cloud(x, y, 3.2, '#e8c060', '#b01019', f); return `<svg class="layer" viewBox="0 0 198 270">${s}</svg>` })()
+    if (T === 'FA') {
+      let cl = ''; for (const [x, y, s, f] of [[40, 60, 6, 1], [150, 30, 5, -1], [26, 124, 5, 1], [170, 128, 6.5, -1], [150, 196, 5, -1]]) cl += cloud(x, y, s, 'rgba(232,192,96,.9)', '#b01019', f)
+      return `<div class="bg"></div><svg class="layer" viewBox="0 0 198 270">${cl}</svg><img class="cut" src="${ART}gk-cut.png" alt=""><div class="vt vcol">${VT(P.epi)}</div><div class="frame"></div>${txt}`
+    }
+    return `<div class="bg"></div><div class="frame"></div>${corners}${top}<div class="abs win"><img src="${ART}gk-clean.jpg" alt=""></div><div class="vt vcol">${VT(P.epi)}</div>${txt}`
+  },
+  scroll() {
+    const TIER = { C: 'Hanging Scroll', R: 'Gold Fleck', FA: 'Mist' }[T]
+    const en = `<div class="abs en">Sun Wukong<i>the Monkey King, blowing his hairs into an army</i></div>`
+    if (T === 'FA') return `<img class="mist" src="${ART}mist.jpg" alt=""><div class="ghost">空</div><img class="fly" src="${ART}ys-cut.png" alt="">
+      <div class="vt vcol">${VT(P.cn)}</div>${SEAL('齊天大聖')}<div class="panel"></div>${en}${QT()}${ST()}${FOOT(TIER)}`
+    return `<div class="brocade"></div><div class="mount fiber"></div><div class="paper fiber"><img src="${ART}ys-cut.png" alt=""></div>
+      <div class="vt vcol">${VT(P.cn)}</div>${SEAL('齊天大聖')}${en}${QT()}${ST()}${FOOT(TIER)}`
+  },
+  jian() {
+    const TIER = { C: 'Red Paper', R: 'Gold Paper', FA: 'Double Cut' }[T]
+    const top = `<div class="abs top"><span>${P.sign.toUpperCase()} ${G}</span><span>剪紙 · PAPER CUT</span></div>`
+    const col = T === 'R' ? '#d9ad55' : '#b51d22'
+    // the window-flower ring: a scalloped circle cut from the same sheet
+    let ring = `<svg class="abs ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="${col}" stroke-width="2.4"/>`
+    for (let i = 0; i < 36; i++) { const a = i * 10 * Math.PI / 180; ring += `<circle cx="${50 + 44.5 * Math.cos(a)}" cy="${50 + 44.5 * Math.sin(a)}" r="2.1" fill="${col}"/>` }
+    for (let i = 0; i < 12; i++) { const a = (i * 30 + 15) * Math.PI / 180; ring += `<path d="M ${50 + 40 * Math.cos(a)} ${50 + 40 * Math.sin(a)} l ${2 * Math.cos(a + 1.57)} ${2 * Math.sin(a + 1.57)} L ${50 + 37 * Math.cos(a)} ${50 + 37 * Math.sin(a)} Z" fill="${col}"/>` }
+    ring += '</svg>'
+    const txt = `<h1 class="abs">Sun Wukong<span class="cn">${P.epi}</span></h1>${QT()}${ST()}${FOOT(TIER)}`
+    if (T === 'FA') return `<div class="bg"></div>${top}<img class="gold" src="${ART}pc-gold.png" alt=""><img class="cutfig" src="${ART}pc-red.png" alt="" style="filter:brightness(1.25) drop-shadow(1.4pt 1.8pt 0 rgba(60,0,0,.45))"><div class="panel"></div>${txt}`
+    return `<div class="bg paper-tex"></div>${top}${ring}<img class="cutfig" src="${ART}${T === 'R' ? 'pc-gold.png' : 'pc-red.png'}" alt="">${txt}`
+  },
+  pup() {
+    const TIER = { C: 'Lamp Screen', R: 'Red Lacquer', FA: 'Full Stage' }[T]
+    const txt = `<h1 class="abs">Sun Wukong</h1>${QT()}${ST()}${FOOT(TIER)}`
+    const rods = (L) => L.map(([x, y, h, r]) => `<div class="rod" style="left:${x}pt; top:${y}pt; height:${h}pt; transform:rotate(${r}deg)"></div>`).join('')
+    if (T === 'FA') return `<div class="screen"><img class="fig" src="${ART}pup.png" alt="">${rods([[66, 52, 220, 10], [150, 110, 200, -8]])}
+      <img class="clone" src="${ART}sil-clone0.png" style="left:14pt; top:18pt; width:44pt" alt=""><img class="clone" src="${ART}sil-clone1.png" style="left:40pt; top:56pt; width:30pt" alt=""></div>
+      <div class="panel"></div>${txt}`
+    return `<div class="bg"></div><div class="frame"><div class="screen"><img class="fig" src="${ART}pup.png" alt="">${rods([[50, 40, 140, 10], [110, 84, 100, -8]])}</div></div>${txt}`
+  },
+  edict() {
+    const TIER = { C: 'Wanted', R: 'Silk Edict', FA: 'Unrolled' }[T]
+    const body = `<div class="abs who">THE STONE MONKEY</div><div class="abs crime">self-styled Great Sage · for havoc in Heaven</div>
+      <div class="abs reward">REWARD · ONE PEACH OF IMMORTALITY</div>${QT()}${ST()}${FOOT(TIER)}`
+    if (T === 'FA') return `<div class="silk"></div><div class="rollT"></div><div class="rollB"></div><div class="vt vcol">${VT('奉天承運')}</div><img class="fig" src="${ART}gk-cut.png" alt="">
+      <div class="abs head">BY ORDER OF THE JADE EMPEROR</div><h1 class="abs">WANTED</h1><div class="stamp">${SEAL('玉帝之寶')}</div><div class="panel"></div>${QT()}${ST()}${FOOT(TIER)}`
+    return `<div class="bg ${T === 'C' ? 'paper-tex' : ''}"></div><div class="rule"></div><div class="abs head">BY ORDER OF THE JADE EMPEROR · 通緝</div><h1 class="abs">WANTED</h1>
+      <div class="abs por"><img src="${ART}gk-clean.jpg" alt=""></div><div class="stamp">${SEAL('玉帝之寶')}</div>${body}`
+  },
+  jade() {
+    const TIER = { C: 'Nephrite', R: 'Imperial Yellow', FA: 'Full Jade' }[T]
+    const top = `<div class="abs top"><span>${P.sign.toUpperCase()} ${G}</span><span>玉 · JADE BI</span></div>`
+    const txt = `<h1 class="abs">${T === 'R' ? '<span class="gold">SUN WUKONG</span>' : 'SUN WUKONG'}</h1><div class="abs sub">${P.epi}</div>${QT()}${ST()}${FOOT(TIER)}`
+    if (T === 'FA') return `<img class="bgj" src="${ART}jade.jpg" alt=""><div class="abs halo"><img src="${ART}jade.jpg" alt=""><div class="grain"></div><div class="hole2"></div></div>
+      <img class="fig" src="${ART}gk-cut.png" alt="">${top}<div class="panel"></div>${txt}`
+    return `<div class="bg"></div>${top}<div class="abs disc"><img src="${ART}${T === 'R' ? 'jade-y.jpg' : 'jade.jpg'}" alt=""><div class="grain"></div><div class="rim"></div>
+      <div class="hole"><img src="${ART}gk-clean.jpg" alt=""></div></div>${txt}`
+  },
+  porc() {
+    const TIER = { C: 'Blue & White', R: 'Famille Rose', FA: 'Vase' }[T]
+    const c = T === 'R' ? '#a8285a' : '#1c348c', c2 = T === 'R' ? '#3f8a5a' : '#1c348c'
+    // rim: a band of waves, then a key-fret ring
+    let rim = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="none" stroke="${c}" stroke-width="1.1"/><circle cx="50" cy="50" r="41" fill="none" stroke="${c}" stroke-width=".6"/><circle cx="50" cy="50" r="39.6" fill="none" stroke="${c}" stroke-width=".3"/>`
+    for (let i = 0; i < 28; i++) { const a0 = i / 28 * 2 * Math.PI, a1 = (i + .5) / 28 * 2 * Math.PI, a2 = (i + 1) / 28 * 2 * Math.PI
+      const p = (r, a) => `${(50 + r * Math.cos(a)).toFixed(2)} ${(50 + r * Math.sin(a)).toFixed(2)}`
+      rim += `<path d="M ${p(42.5, a0)} Q ${p(48.5, a1)} ${p(42.5, a2)}" fill="none" stroke="${i % 2 ? c2 : c}" stroke-width="1"/><circle cx="${(50 + 45.3 * Math.cos(a1)).toFixed(2)}" cy="${(50 + 45.3 * Math.sin(a1)).toFixed(2)}" r=".9" fill="${c}"/>` }
+    rim += '</svg>'
+    const txt = `<h1 class="abs">SUN WUKONG</h1><div class="abs sub">${P.cn} · ${P.epi}</div>${QT()}${ST()}${FOOT(TIER)}`
+    if (T === 'FA') {
+      let fret = ''; for (let x = 0; x < 198; x += 12) fret += `<path d="M ${x} 14 h 10 v -8 h -7 v 5 h 4" fill="none" stroke="#1c348c" stroke-width="1.2"/>`
+      const vase = `<svg class="vase" viewBox="0 0 198 270"><rect width="198" height="270" fill="#f6f6f1"/><path d="M 60 8 C 60 30 78 34 74 50 C 66 74 18 96 18 160 C 18 220 60 262 99 262 C 138 262 180 220 180 160 C 180 96 132 74 124 50 C 120 34 138 30 138 8 Z" fill="#fbfbf8" stroke="#1c348c" stroke-width="1"/>${fret}</svg>`
+      return `${vase}<img class="big" src="${ART}porc-blue.png" alt=""><div class="gloss"></div><div class="panel"></div>${txt}`
+    }
+    return `<div class="bg"></div><div class="abs plate">${rim}<img src="${ART}${T === 'R' ? 'porc-rose.png' : 'porc-blue.png'}" alt=""></div>${txt}`
+  },
+  neon() {
+    const TIER = { C: 'Night Market', R: 'Gold Tube', FA: 'Full Street' }[T]
+    const txt = `<h1 class="abs">WUKONG</h1>${QT()}${ST()}${FOOT(TIER)}`
+    if (T === 'FA') return `<div class="bg"></div><img class="big" src="${ART}neon.png" alt=""><div class="wet"></div><div class="cnn vcol">${VT('美猴王')}</div><div class="panel"></div>${txt}`
+    return `<div class="bg"></div><div class="abs sign"><img src="${ART}${T === 'R' ? 'neon-gold.png' : 'neon.png'}" alt=""><div class="cnn vcol">${VT('美猴王')}</div></div>${txt}`
+  },
+  mj() {
+    const TIER = { C: 'Bone Tile', R: 'Jade Tile', FA: 'Inlay' }[T]
+    const txt = `<h1 class="abs">SUN WUKONG</h1><div class="abs sub">${P.sign.toUpperCase()} · YEAR OF THE ${P.animal.toUpperCase()}</div>${QT()}${ST()}${FOOT(TIER)}`
+    const idx = `<div class="idx">${P.branch}</div><div class="idx2">${P.glyph === '♈' ? 'ARIES' : ''}</div>`
+    if (T === 'FA') return `<div class="back"></div><div class="face"></div><div class="inlay"><img src="${ART}gk-clean.jpg" alt=""></div><div class="idx">${P.branch}</div>${txt}`
+    return `<div class="back"></div><div class="face">${T === 'R' ? `<img class="jtex" src="${ART}jade.jpg" alt="">` : ''}</div>${idx}<img class="carve" src="${ART}${T === 'R' ? 'mj-gold.png' : 'mj-ink.png'}" alt="">${txt}`
+  },
+  luopan() {
+    const TIER = { C: 'Earth Plate', R: 'Black Lacquer', FA: 'Heaven Plate' }[T]
+    const R = T === 'R', ink = R ? '#e8c36c' : '#2a1a10', face = R ? '#1a1620' : '#f1d58a', hi = R ? '#ff6a4a' : '#b5121b'
+    const BR = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'], AN = ['RAT', 'OX', 'TIGER', 'RABBIT', 'DRAGON', 'SNAKE', 'HORSE', 'GOAT', 'MONKEY', 'ROOSTER', 'DOG', 'PIG']
+    const SG = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓']
+    const TRI = ['111', '110', '101', '100', '011', '010', '001', '000']
+    let s = `<svg class="abs dial" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.5" fill="${face}" stroke="${ink}" stroke-width=".7"/>`
+    for (const r of [44, 36.5, 29, 22, 13.5]) s += `<circle cx="50" cy="50" r="${r}" fill="none" stroke="${ink}" stroke-width=".35"/>`
+    const P0 = (r, a) => [50 + r * Math.cos(a), 50 + r * Math.sin(a)]
+    // ring 1 (outer): the twelve western signs, Aries lit
+    for (let i = 0; i < 12; i++) { const a = (-90 + i * 30) * Math.PI / 180, [x, y] = P0(46.8, a), on = i === 0
+      s += `<text x="${x}" y="${y}" font-family="Glyph" font-size="${on ? 4.4 : 3.4}" fill="${on ? hi : ink}" text-anchor="middle" dominant-baseline="central" transform="rotate(${i * 30} ${x} ${y})">${SG[i]}</text>` }
+    // ring 2: 72 ticks
+    for (let i = 0; i < 72; i++) { const a = i * 5 * Math.PI / 180, [x1, y1] = P0(44, a), [x2, y2] = P0(i % 3 ? 42.6 : 41.4, a); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ink}" stroke-width=".25"/>` }
+    // ring 3: the twelve earthly branches, Monkey (申) lit
+    for (let i = 0; i < 12; i++) { const a = (90 + i * 30) * Math.PI / 180, [x, y] = P0(39, a), on = BR[i] === '申'
+      const a0 = (75 + i * 30) * Math.PI / 180, a1 = a0 + Math.PI / 6
+      if (on) s += `<path d="M ${P0(41.2, a0)} A 41.2 41.2 0 0 1 ${P0(41.2, a1)} L ${P0(36.5, a1)} A 36.5 36.5 0 0 0 ${P0(36.5, a0)} Z" fill="${hi}" opacity=".85"/>`
+      s += `<text x="${x}" y="${y}" font-family="SerifTC" font-weight="900" font-size="4.3" fill="${on ? (R ? '#1a1620' : '#fff') : ink}" text-anchor="middle" dominant-baseline="central" transform="rotate(${i * 30 + 180} ${x} ${y})">${BR[i]}</text>` }
+    // ring 4: the animals in small caps
+    for (let i = 0; i < 12; i++) { const a = (90 + i * 30) * Math.PI / 180, [x, y] = P0(32.8, a), on = AN[i] === 'MONKEY'
+      s += `<text x="${x}" y="${y}" font-family="Mono" font-weight="700" font-size="1.9" letter-spacing=".1" fill="${on ? hi : ink}" text-anchor="middle" dominant-baseline="central" transform="rotate(${i * 30 + 180} ${x} ${y})">${AN[i]}</text>` }
+    // ring 5: the eight trigrams drawn as bars
+    for (let i = 0; i < 8; i++) { const ang = -90 + i * 45, a = ang * Math.PI / 180, [cx, cy] = P0(25.5, a)
+      let g = `<g transform="translate(${cx} ${cy}) rotate(${ang + 90})">`
+      TRI[i].split('').forEach((b, k) => { const y = -1.9 + k * 1.9; g += b === '1' ? `<rect x="-3" y="${y - .45}" width="6" height=".9" fill="${ink}"/>` : `<rect x="-3" y="${y - .45}" width="2.5" height=".9" fill="${ink}"/><rect x=".5" y="${y - .45}" width="2.5" height=".9" fill="${ink}"/>` })
+      s += g + '</g>' }
+    // cross hairs: the red threads
+    s += `<line x1="0.5" y1="50" x2="99.5" y2="50" stroke="${hi}" stroke-width=".35"/><line x1="50" y1=".5" x2="50" y2="99.5" stroke="${hi}" stroke-width=".35"/></svg>`
+    const txt = `<div class="panel"></div><h1 class="abs">${R ? '<span class="gold">SUN WUKONG</span>' : 'SUN WUKONG'}</h1><div class="abs sub">ARIES ${G} · YEAR OF THE MONKEY 申</div>${QT()}${ST()}${FOOT(TIER)}`
+    if (T === 'FA') return `<div class="bg"></div>${s}<img class="fig" src="${ART}gk-cut.png" alt="">${txt}`
+    return `<div class="bg"></div><div class="base"></div>${s}<div class="tian"><img src="${ART}gk-clean.jpg" alt=""></div><div class="needle"></div>${txt}`
+  },
+  lantern() {
+    const TIER = { C: 'Silk Lantern', R: 'Revolving Lantern', FA: 'Mid-Autumn' }[T]
+    const txt = `<h1 class="abs">SUN WUKONG</h1>${QT()}${ST()}${FOOT(TIER)}`
+    if (T === 'FA') {
+      const minis = [[24, 30, -6], [160, 24, 5], [150, 128, -4], [20, 136, 8], [92, 12, 2]].map(([x, y, r]) => `<div class="mini" style="left:${x}pt; top:${y}pt; transform:rotate(${r}deg)"></div>`).join('')
+      return `<div class="bg"></div><div class="stars"></div><div class="moon"></div>${minis}<img class="fly" src="${ART}ys-cut.png" alt=""><div class="panel"></div>${txt}`
+    }
+    let orbit = ''
+    if (T === 'R') orbit = `<div class="orbit">${[[60, 52, 26, -12], [118, 70, 22, 14], [70, 112, 20, 6]].map(([x, y, w, r], i) => `<img src="${ART}sil-clone${i % 2}.png" style="left:${x}pt; top:${y}pt; width:${w}pt; transform:rotate(${r}deg); opacity:.55" alt="">`).join('')}</div>`
+    return `<div class="bg"></div><div class="stars"></div><div class="abs cord"></div><div class="abs cap" style="top:24pt"></div>
+      <div class="abs lan"><img src="${ART}sil-body.png" alt=""></div>${orbit}<div class="abs cap" style="top:148pt"></div><div class="abs tassel"></div>${txt}`
+  },
+  cloud() {
+    const TIER = { C: 'Soft', R: 'Holo', FA: 'Somersault' }[T]
+    const top = `<div class="abs top"><span>${P.sign.toUpperCase()} · ${P.dates.toUpperCase()}</span><span>${P.cn}</span></div>`
+    const txt = `<h1 class="abs">SUN WUKONG</h1>${PILLS}${QT()}${ST()}${FOOT(TIER)}`
+    if (T === 'FA') {
+      let cl = ''; for (const [x, y, s, f] of [[46, 176, 9, 1], [150, 160, 7, -1], [30, 90, 5, 1], [168, 70, 5.5, -1]]) cl += cloud(x, y, s, 'rgba(255,240,220,.92)', 'rgba(228,138,168,.9)', f)
+      return `<div class="sky"></div><div class="streak"></div><div class="archline"></div><svg class="layer" viewBox="0 0 198 270">${cl}</svg><img class="fig" src="${ART}gk-cut.png" alt="">${top}<div class="glass"></div>${txt}`
+    }
+    let cl = ''; for (const [x, y, s, f] of [[34, 143, 4.2, 1], [166, 139, 3.8, -1]]) cl += cloud(x, y, s, '#ffffff', '#c9b8ee', f)
+    return `<div class="bg"></div>${T === 'R' ? '<div class="frame"></div>' : ''}${top}<div class="abs arch"><img src="${ART}gk-clean.jpg" alt=""></div><svg class="layer" viewBox="0 0 198 270">${cl}</svg><div class="orb">${G}</div>${txt}`
+  },
+}
+const card = document.createElement('div')
+card.className = `card d-${D} t-${T}`
+card.innerHTML = BUILD[D]()
+document.body.appendChild(card)
+</script>
+</body>
+</html>
