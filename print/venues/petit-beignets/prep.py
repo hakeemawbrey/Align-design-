@@ -58,3 +58,66 @@ def dust(W, H, n, rmax, seed, burst=False):
 Image.fromarray(dust(1650, 2250, 6000, 8, 1)).save('art/sugar.png', optimize=True)
 Image.fromarray(dust(1650, 2250, 16000, 11, 2, burst=True)).save('art/sugar-burst.png', optimize=True)
 print('badge, sugar')
+
+# 5. v2 textures: a grainy sugar fill for type, a heavy all-over dusting, and a spill that settles at the bottom
+def grain_fill(W, H, seed):
+    rng = np.random.default_rng(seed)
+    base = cv2.GaussianBlur(rng.random((H, W)).astype(np.float32), (0, 0), 1.0)
+    base = (base - base.min()) / np.ptp(base)
+    a = np.clip(.72 + .38*base, 0, 1)
+    specks = (rng.random((H, W)) > .985).astype(np.float32)
+    a = np.clip(a + cv2.GaussianBlur(specks, (0, 0), .8)*2, 0, 1)
+    rgb = np.dstack([np.full((H, W), 255), np.full((H, W), 252), np.full((H, W), 246)]).astype(np.uint8)
+    return np.dstack([rgb, (a*255).astype(np.uint8)])
+Image.fromarray(grain_fill(900, 900, 7)).save('art/sugar-fill.png', optimize=True)
+def heavy(W, H, seed, spill=False):
+    rng = np.random.default_rng(seed)
+    n = cv2.resize(cv2.GaussianBlur(rng.random((H//30, W//30)).astype(np.float32), (0, 0), 1.4), (W, H))
+    n = (n - n.min())/np.ptp(n)
+    yy = np.linspace(0, 1, H)[:, None]
+    dens = (np.clip((yy - .62)/.38, 0, 1)**1.6 * (.6 + .6*n)) if spill else (.55 + .45*n)
+    fine = rng.random((H, W)).astype(np.float32)
+    a = np.clip(cv2.GaussianBlur((fine < dens*.55).astype(np.float32), (0, 0), .9)*1.3 + cv2.GaussianBlur(dens.astype(np.float32), (0, 0), 20)*.55, 0, 1)
+    rgb = np.dstack([np.full((H, W), 255), np.full((H, W), 252), np.full((H, W), 247)]).astype(np.uint8)
+    return np.dstack([rgb, (a*255).astype(np.uint8)])
+Image.fromarray(heavy(1650, 2250, 8)).save('art/sugar-heavy.png', optimize=True)
+Image.fromarray(heavy(1650, 2250, 9, spill=True)).save('art/sugar-spill.png', optimize=True)
+print('v2 textures')
+
+# 6. neon: the mascot's own brown outline traced as glass tubes (orange body, cream face), like the Celestial neon card
+c = np.asarray(Image.open('art/mascot.png').convert('RGBA')).astype(np.float32)
+s = 1500 / c.shape[1]; c = cv2.resize(c, (1500, int(c.shape[0]*s)), interpolation=cv2.INTER_AREA)
+H, W = c.shape[:2]; rgb = c[..., :3]; al = c[..., 3] > 127
+dark = (rgb.sum(2) < 330) & al                       # the drawn brown outline
+dark = cv2.morphologyEx(dark.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+sk = cv2.ximgproc.thinning(dark*255) > 0 if hasattr(cv2, 'ximgproc') else None
+body = cv2.morphologyEx(al.astype(np.uint8), cv2.MORPH_OPEN, np.ones((11, 11), np.uint8))
+body = (cv2.GaussianBlur(body.astype(np.float32), (0, 0), 6) > .5).astype(np.uint8)
+cs, _ = cv2.findContours(body, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+outl = np.zeros((H, W), np.uint8)
+for k in cs:
+    if cv2.contourArea(k) > 2000: cv2.drawContours(outl, [cv2.approxPolyDP(k, 1.4, True)], -1, 1, 6)
+inner = dark & (cv2.erode(body, np.ones((75, 75), np.uint8)) > 0)
+n, lb, st, _ = cv2.connectedComponentsWithStats(inner.astype(np.uint8), 8)
+face = np.zeros((H, W), np.uint8)
+for i in range(1, n):
+    if st[i, 4] > 120 and st[i, 1] < .74*H: face[lb == i] = 1
+if sk is not None: face = (cv2.dilate((sk & (face > 0)).astype(np.uint8), np.ones((5, 5), np.uint8)))
+hsv = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV)
+blush = ((hsv[..., 0] < 16) & (hsv[..., 1] > 110) & (hsv[..., 2] > 150) & al).astype(np.uint8)
+blush = cv2.morphologyEx(blush, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))
+blush = (cv2.GaussianBlur(blush.astype(np.float32), (0, 0), 7) > .5).astype(np.uint8)
+def tube(mask, col, soft=1.0):
+    m = mask.astype(np.float32); col = np.array(col, np.float32)/255
+    glow = cv2.GaussianBlur(m, (0, 0), 18)*1.1 + cv2.GaussianBlur(m, (0, 0), 6)*.9
+    glass = cv2.GaussianBlur(m, (0, 0), soft*1.4)
+    hot = cv2.GaussianBlur(cv2.erode(mask.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), .9)
+    return np.clip(1 - np.exp(-(glow*.9 + glass*1.6)[..., None]*col*2.0) + hot[..., None]*.32, 0, 1)
+pad = 60
+def P(x): return np.pad(x, ((pad, pad), (pad, pad)) + ((0, 0),)*(x.ndim - 2))
+o, f, b = P(outl), P(face), P(blush)
+img = 1 - (1 - tube(o, (255, 110, 30))) * (1 - tube(cv2.erode(f, np.ones((5, 5), np.uint8)), (255, 190, 120))*.9) * (1 - tube(cv2.morphologyEx(b, cv2.MORPH_GRADIENT, np.ones((7, 7), np.uint8)), (255, 80, 140))*.9)
+Image.fromarray((img*255).astype(np.uint8)).save('art/neon.png', optimize=True)
+img2 = 1 - (1 - tube(o, (255, 205, 90))) * (1 - tube(f, (255, 246, 220))*.95)
+Image.fromarray((img2*255).astype(np.uint8)).save('art/neon-gold.png', optimize=True)
+print('neon', img.shape, 'skeleton' if sk is not None else 'no-skeleton')

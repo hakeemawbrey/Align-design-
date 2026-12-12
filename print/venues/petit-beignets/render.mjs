@@ -1,24 +1,42 @@
 // Render the Petit Beignets venue cards at 600 dpi with bleed. node render.mjs [name-prefix...]
+// house-*: the house frame (houston-cards/cards.html + ../venue.js); the rest: cards.html directions.
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright')
 const D = new URL('.', import.meta.url).pathname
 const ONLY = process.argv.slice(2)
-const CARDS = []
-for (const d of ['pop', 'ticket', 'move', 'duo', 'map', 'box']) for (const t of ['C', 'R', 'FA']) CARDS.push([`${d}-${t}`, `d=${d}&t=${t}&i=beignet`])
-for (const i of ['matcha', 'boba', 'banhmi']) for (const t of ['C', 'R', 'FA']) CARDS.push([`set-${i}-${t}`, `d=pop&t=${t}&i=${i}`])
-CARDS.push(['set-sugar-S', 'd=move&t=S&i=sugar'])
-const b = await chromium.launch()
-const p = await b.newPage({ viewport: { width: 320, height: 420 }, deviceScaleFactor: 600 / 96 })
-const errs = []; p.on('console', m => m.type() === 'error' && errs.push(m.text())); p.on('pageerror', e => errs.push(e.message)); p.on('requestfailed', r => errs.push('failed ' + r.url()))
-for (const [name, q] of CARDS) {
-  if (ONLY.length && !ONLY.some(o => name.startsWith(o))) continue
-  await p.goto(`file://${D}cards.html?${q}`); await p.evaluate(() => document.fonts.ready); await p.waitForLoadState('networkidle'); await p.waitForTimeout(120)
-  const bad = await p.evaluate(() => { const out = []
-    const R = s => { const e = document.querySelector('.card ' + s); return e && e.getBoundingClientRect() }
-    const st = R('.stats'), ft = R('.foot')
-    if (st && ft && st.bottom > ft.top - 1) out.push('stats>foot ' + (st.bottom - ft.top).toFixed(1))
-    for (const s of ['.move', '.mv', '.mvx']) { const m = R(s); if (m && st && m.top < st.bottom - .5 && m.bottom > st.top) out.push('stats>' + s + ' ' + (st.bottom - m.top).toFixed(1)); if (m && ft && m.bottom > ft.top - .5 && !document.querySelector('.d-ticket:not(.t-FA)')) out.push(s + '>foot ' + (m.bottom - ft.top).toFixed(1)) }
-    return out })
-  if (bad.length) console.log(name, bad.join(', '))
-  await p.locator('.card').screenshot({ path: `${D}out/${name}.png` })
+const HOUSE = `file://${D}../../houston-cards/cards.html?view=card&side=front&sign=leo&venue=petit-beignets&ground=css`
+const W = (k) => `artimg=../venues/petit-beignets/win/${k}.png`
+export const CARDS = [
+  // the house ladder on the place card, and the menu set at common
+  ['house-place-C', `${HOUSE}&item=place&rarity=C&n=41&${W('place-C')}`],
+  ['house-place-MR', `${HOUSE}&item=place&rarity=MR&n=19&${W('place-MR')}`],
+  ['house-place-GR', `${HOUSE}&item=place&rarity=GR&n=8&${W('place-GR')}`],
+  ['house-place-UR', `${HOUSE}&item=place&rarity=UR&n=3&${W('place-UR')}`],
+  ['house-place-SR', `${HOUSE}&item=place&rarity=SR&n=1&${W('place-SR')}`],
+  ['house-beignet-C', `${HOUSE}&item=beignet&rarity=C&n=12&${W('beignet-C')}`],
+  ['house-matcha-C', `${HOUSE}&item=matcha&rarity=C&n=27&${W('matcha-C')}`],
+  ['house-tapioca-C', `${HOUSE}&item=tapioca&rarity=C&n=33&${W('tapioca-C')}`],
+  ['house-coffee-C', `${HOUSE}&item=coffee&rarity=C&n=50&${W('coffee-C')}`],
+  ['house-banhmi-C', `${HOUSE}&item=banhmi&rarity=C&n=6&${W('banhmi-C')}`],
+  ['house-matcha-GR', `${HOUSE}&item=matcha&rarity=GR&n=4&${W('matcha-GR')}`],
+  ['house-sugar-SR', `${HOUSE}&item=sugar&rarity=SR&n=1&${W('sugar-SR')}`],
+]
+const dirs = [['neon', 'place'], ['postcard', 'place'], ['porc', 'banhmi'], ['matcha', 'matcha']]
+for (const [d, i] of dirs) for (const [t, n] of [['C', 41], ['GR', 8], ['SR', 1]]) CARDS.push([`${d}-${t}`, `file://${D}cards.html?d=${d}&t=${t}&i=${i}&n=${n}`])
+CARDS.push(['sugar-SR', `file://${D}cards.html?d=sugar&t=SR&i=sugar&n=1`])
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const b = await chromium.launch()
+  const p = await b.newPage({ viewport: { width: 320, height: 420 }, deviceScaleFactor: 600 / 96 })
+  const errs = []; p.on('console', m => m.type() === 'error' && errs.push(m.text())); p.on('pageerror', e => errs.push(e.message)); p.on('requestfailed', r => errs.push('failed ' + r.url()))
+  for (const [name, url] of CARDS) {
+    if (ONLY.length && !ONLY.some(o => name.startsWith(o))) continue
+    await p.goto(url); await p.evaluate(() => document.fonts.ready); await p.waitForLoadState('networkidle'); await p.waitForTimeout(250)
+    const bad = await p.evaluate(() => { const R = s => { const e = document.querySelector('.card ' + s); return e && e.getBoundingClientRect() }
+      const r = R('.reads'), f = R('.foot'), q = R('.q'); const o = []
+      if (r && f && r.bottom > f.top - 1) o.push('reads>foot ' + (r.bottom - f.top).toFixed(1))
+      if (q && r && q.bottom > r.top - .5 && getComputedStyle(document.querySelector('.card .q')).display !== 'none') o.push('quote>reads ' + (q.bottom - r.top).toFixed(1))
+      return o })
+    if (bad.length) console.log(name, bad.join(', '))
+    await p.locator('.card').screenshot({ path: `${D}out/${name}.png` })
+  }
+  await b.close(); console.log('done', errs)
 }
-await b.close(); console.log('done', errs)

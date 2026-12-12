@@ -2,460 +2,233 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Petit Beignets · venue date cards</title>
-<!-- Pilot venue/date cards for Petit Beignets & Tapioca (NW Houston).
-     One card per URL: ?d=pop|ticket|move|duo|map|box &t=C|R|FA &i=beignet|matcha|boba|banhmi|sugar
-     198 x 270 pt with 9 pt bleed (2.75 x 3.75 in); trim 180 x 252 pt, 9 pt corner radius. -->
+<title>Petit Beignets · venue directions</title>
+<!-- Alternate directions for the Petit Beignets venue edition, beside the house frame (houston-cards/cards.html + ../venue.js).
+     One card per URL: ?d=neon|postcard|porc|matcha|sugar &t=C|MR|GR|UR|SR &i=place|beignet|matcha|tapioca|coffee|banhmi|sugar &n=7
+     198 x 270 pt with 9 pt bleed (2.75 x 3.75 in); trim 180 x 252 pt, 9 pt corner radius. Copy comes from ../venue.js. -->
 <style>
-@font-face { font-family:Round; font-weight:400; src:url(fonts/fredoka-latin-400-normal.woff2); }
-@font-face { font-family:Round; font-weight:500; src:url(fonts/fredoka-latin-500-normal.woff2); }
-@font-face { font-family:Round; font-weight:600; src:url(fonts/fredoka-latin-600-normal.woff2); }
-@font-face { font-family:Round; font-weight:700; src:url(fonts/fredoka-latin-700-normal.woff2); }
-@font-face { font-family:Serif; font-weight:700; src:url(fonts/playfair-display-latin-700-normal.woff2); }
-@font-face { font-family:Serif; font-weight:900; src:url(fonts/playfair-display-latin-900-normal.woff2); }
-@font-face { font-family:Serif; font-style:italic; src:url(fonts/playfair-display-latin-400-italic.woff2); }
-@font-face { font-family:Hand; font-weight:600; src:url(fonts/caveat-latin-600-normal.woff2); }
-@font-face { font-family:Hand; font-weight:700; src:url(fonts/caveat-latin-700-normal.woff2); }
+@font-face { font-family:Garamond; src:url(fonts/eb-garamond-latin-400-normal.woff2); }
+@font-face { font-family:Garamond; font-style:italic; src:url(fonts/eb-garamond-latin-400-italic.woff2); }
+@font-face { font-family:Garamond; font-weight:500; src:url(fonts/eb-garamond-latin-500-normal.woff2); }
+@font-face { font-family:Garamond; font-weight:500; font-style:italic; src:url(fonts/eb-garamond-latin-500-italic.woff2); }
 @font-face { font-family:Mono; src:url(fonts/space-mono-latin-400-normal.woff2); }
 @font-face { font-family:Mono; font-weight:700; src:url(fonts/space-mono-latin-700-normal.woff2); }
-:root { --or:#ef8636; --or2:#e0701f; --or3:#f6a457; --br:#4a2410; --br2:#7a3e1c; --cr:#fff8ec; --cr2:#fbeed8; --gd:#f2c470; }
+@font-face { font-family:Cinzel; src:url(fonts/cinzel-latin-400-normal.woff2); }
+@font-face { font-family:Cinzel; font-weight:700; src:url(fonts/cinzel-latin-700-normal.woff2); }
+@font-face { font-family:Cinzel; font-weight:900; src:url(fonts/cinzel-latin-900-normal.woff2); }
+@font-face { font-family:Neon; src:url(fonts/monoton-latin-400-normal.woff2); }
+:root { --or:#ef8636; --spark:#7fd8b0; --rub:#e8628a; --align:#f2c75c; }
 * { box-sizing:border-box; margin:0; padding:0; }
-html, body { background:#f1e6d8; }
+html, body { background:#1a120c; }
 body { padding:20px; }
-.card { position:relative; width:198pt; height:270pt; overflow:hidden; font-family:Round; color:var(--br); }
+.card { position:relative; width:198pt; height:270pt; overflow:hidden; font-family:Garamond; }
 .abs { position:absolute; }
 .full { position:absolute; inset:0; width:100%; height:100%; }
-.cover { object-fit:cover; }
-.sticker { filter:drop-shadow(1.3pt 0 0 #fff) drop-shadow(-1.3pt 0 0 #fff) drop-shadow(0 1.3pt 0 #fff) drop-shadow(0 -1.3pt 0 #fff) drop-shadow(0 2.4pt 2.4pt rgba(74,36,16,.35)); }
-.badge { border-radius:50%; box-shadow:0 0 0 .9pt var(--br), 0 1.4pt 3pt rgba(0,0,0,.25); }
-.pill { display:inline-block; border-radius:99pt; padding:1.3pt 4.6pt; font-family:Mono; font-weight:700; font-size:3.9pt; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap; line-height:1.25; }
-.stat { display:grid; grid-template-columns:27pt 1fr; column-gap:4pt; align-items:center; }
-.stat + .stat { margin-top:2pt; }
-.stat b { font-family:Mono; font-weight:700; font-size:3.9pt; letter-spacing:.16em; display:block; }
-.bars { display:flex; gap:1.2pt; margin-top:1.1pt; } .bars i { width:4.4pt; height:2.3pt; border-radius:2pt; background:currentColor; opacity:.22; } .bars i.on { opacity:1; }
-.stats { font-size:5.3pt; line-height:1.12; font-weight:500; }
-.foot { display:flex; justify-content:space-between; align-items:center; font-family:Mono; font-size:3.7pt; letter-spacing:.16em; text-transform:uppercase; }
-.move { border-radius:6pt; padding:3pt 5pt 3.4pt; }
-.move .k { font-family:Mono; font-weight:700; font-size:3.6pt; letter-spacing:.22em; text-transform:uppercase; opacity:.85; }
-.move .n { font-weight:700; font-size:8.6pt; line-height:1; margin-top:.8pt; }
-.move .x { font-size:5pt; line-height:1.15; margin-top:1.2pt; font-weight:500; }
-.hand { font-family:Hand; font-weight:700; }
-.outline { -webkit-text-stroke:2.6pt var(--br); paint-order:stroke fill; }
-.gold-tx { background:linear-gradient(100deg,#9d6a21,#f8dd92 30%,#b88431 52%,#fff0b9 72%,#9d6a21); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.ring { position:absolute; border-radius:9pt; padding:1.2pt; background:linear-gradient(135deg,#a8742a,#f7dc8f 25%,#b98531 45%,#fff2c4 62%,#c48f39 80%,#a8742a); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; }
-.holo { position:absolute; inset:0; pointer-events:none; mix-blend-mode:soft-light; opacity:.55; background:linear-gradient(115deg, transparent 20%, #ffd1f0 32%, #b8f3ff 40%, #fff6b0 48%, transparent 60%), linear-gradient(115deg, transparent 55%, #c8ffd8 66%, #ffd0b0 72%, transparent 82%); }
-.sugar { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-.qr { width:22pt; height:22pt; border-radius:3pt; background:#fff; padding:1.6pt; }
-.qr img { width:100%; height:100%; display:block; }
-.grain::after { content:''; position:absolute; inset:0; pointer-events:none; mix-blend-mode:multiply; opacity:.45;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .4  0 0 0 0 .28  0 0 0 .2 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); background-size:120pt; }
+/* the house reads: SPARK / CLASH / ALIGN with three strength dots */
+.reads { display:flex; flex-direction:column; gap:2.2pt; }
+.read { display:flex; align-items:flex-start; }
+.read .k { width:25pt; flex-shrink:0; display:flex; flex-direction:column; gap:1.5pt; padding-top:1.2pt; }
+.read .lab { font-family:Mono; font-weight:700; font-size:4.4pt; letter-spacing:.14em; line-height:1; }
+.dots { display:flex; gap:1.3pt; padding-left:2.4pt; }
+.dot { width:2.3pt; height:2.3pt; border-radius:50%; border:.45pt solid; }
+.read .t { flex:1; font-size:6.7pt; line-height:1.1; }
+.q { font-style:italic; font-size:7.4pt; line-height:1.15; }
+.foot { display:flex; justify-content:space-between; align-items:baseline; font-family:Mono; font-size:4.3pt; letter-spacing:.14em; white-space:nowrap; text-transform:uppercase; }
+.foot b { font-weight:700; letter-spacing:.12em; }
+.mono { font-family:Mono; text-transform:uppercase; letter-spacing:.18em; }
+.chip { display:inline-flex; align-items:center; gap:2.2pt; height:9pt; padding:0 4.2pt 0 1.5pt; border-radius:99pt; border:.6pt solid; font-family:Mono; font-size:4pt; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap; }
+.chip i { width:6pt; height:6pt; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff,#ffd2a8 22%,#ef8636 60%); }
+.badge { border-radius:50%; }
+.ring { position:absolute; border-radius:9pt; padding:1.2pt; background:linear-gradient(125deg,#a8742a,#f2d27e 18%,#fff3c8 30%,#c99a3e 44%,#8a5e1c 56%,#e8c46e 70%,#fff0bd 80%,#a8742a); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; }
+.grain::after { content:''; position:absolute; inset:0; pointer-events:none; mix-blend-mode:overlay; opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.paper::after { content:''; position:absolute; inset:0; pointer-events:none; mix-blend-mode:multiply; opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .32  0 0 0 .22 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); background-size:120pt; }
+.holo { position:absolute; inset:0; pointer-events:none; mix-blend-mode:soft-light; opacity:.5; background:linear-gradient(115deg, transparent 18%, #ffd1f0 30%, #b8f3ff 38%, #fff6b0 46%, transparent 58%), linear-gradient(115deg, transparent 56%, #c8ffd8 66%, #ffd0b0 72%, transparent 82%); }
 
-/* ========== 1 SUGAR RUSH: orange sunburst, sticker mascot ========== */
-.d-pop { background:var(--or); }
-.d-pop .rays { position:absolute; inset:0; background:repeating-conic-gradient(from 0deg at 50% 33%, #f39444 0 7.5deg, #ec7f2c 7.5deg 15deg); }
-.d-pop .rays::after { content:''; position:absolute; inset:0; background:radial-gradient(60% 42% at 50% 33%, rgba(255,226,170,.75), transparent 70%), radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(150,60,10,.35)); }
-.d-pop .top { left:17pt; right:17pt; top:16pt; display:flex; justify-content:space-between; align-items:center; }
-.d-pop .top img { width:25pt; height:25pt; }
-.d-pop .top .pill { background:var(--br); color:var(--cr); }
-.d-pop .art { left:0; right:0; top:34pt; height:98pt; display:flex; justify-content:center; align-items:center; }
-.d-pop .art img { max-width:128pt; max-height:96pt; }
-.d-pop h1 { left:14pt; right:14pt; top:131pt; text-align:center; font-weight:700; font-size:20pt; line-height:1; color:var(--cr); letter-spacing:.01em; }
-.d-pop .kick { left:0; right:0; top:158.5pt; text-align:center; font-size:0; line-height:0; } .d-pop .kick .pill { background:var(--cr); color:var(--or2); box-shadow:0 0 0 .7pt var(--br); }
-.d-pop .panel { position:absolute; left:16pt; right:16pt; top:166pt; bottom:16pt; border-radius:9pt; background:var(--cr); box-shadow:0 0 0 1.1pt var(--br), 0 2pt 0 1.1pt rgba(74,36,16,.35); }
-.d-pop .q { left:22pt; right:22pt; top:168pt; text-align:center; font-family:Hand; font-weight:700; font-size:9.4pt; color:var(--or2); line-height:1; }
-.d-pop .stats { left:23pt; right:23pt; top:181pt; }
-.d-pop .stat b, .d-pop .bars { color:var(--or2); }
-.d-pop .move { left:21pt; right:21pt; top:214.5pt; background:var(--or); color:var(--cr); display:grid; grid-template-columns:auto 1fr; column-gap:5pt; align-items:center; padding:2.6pt 5pt; }
-.d-pop .move .n { font-size:7pt; margin:0; } .d-pop .move .x { margin:0; font-size:4.6pt; }
-.d-pop .foot { left:23pt; right:23pt; bottom:21pt; color:var(--br2); }
-.d-pop.t-R .ring { inset:12pt; border-radius:11pt; padding:1.5pt; }
-.d-pop.t-R h1 { color:#fff; }
-.d-pop.t-FA .rays { background:repeating-conic-gradient(from 0deg at 50% 40%, #f6a050 0 6deg, #ec7a26 6deg 12deg); }
-.d-pop.t-FA .rays::after { background:radial-gradient(55% 40% at 50% 40%, rgba(255,240,205,.95), transparent 70%), radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(140,50,5,.45)); }
-.d-pop.t-FA .art { top:22pt; height:150pt; }
-.d-pop.t-FA .art img { max-width:176pt; max-height:144pt; }
-.d-pop.t-FA h1 { top:auto; bottom:84pt; font-size:24pt; }
-.d-pop.t-FA .kick { top:auto; bottom:73pt; }
-.d-pop.t-FA .panel { top:auto; height:57pt; background:rgba(255,248,236,.9); }
-.d-pop.t-FA .q { display:none; }
-.d-pop.t-FA .stats { top:auto; bottom:44pt; }
-.d-pop.t-FA .move { display:none; }
-.d-pop.t-FA .ring { inset:10pt; border-radius:12pt; padding:1.6pt; }
+/* ===== 1 AFTER HOURS: the mascot as a neon sign ===== */
+.d-neon { background:#0c0806; color:#f3e6d8; }
+.d-neon .bg { position:absolute; inset:0; background:
+   radial-gradient(70% 45% at 50% 32%, rgba(239,134,54,.22), transparent 70%),
+   repeating-linear-gradient(0deg, #1a110c 0 6.4pt, #0d0806 6.4pt 7pt),
+   #140d09; }
+.d-neon .bg::after { content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg, rgba(0,0,0,.6) 0 .6pt, transparent .6pt 13pt); -webkit-mask:repeating-linear-gradient(0deg, transparent 0 7pt, #000 7pt 14pt); }
+.d-neon .bg::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg, rgba(0,0,0,.6) 0 .6pt, transparent .6pt 13pt) 6.5pt 0; -webkit-mask:repeating-linear-gradient(0deg, #000 0 7pt, transparent 7pt 14pt); }
+.d-neon .sign { left:18pt; right:18pt; top:18pt; height:146pt; border-radius:9pt; overflow:hidden; background:#070504; box-shadow:0 0 0 .8pt #ff8a3c, 0 0 8pt 1pt rgba(255,128,48,.55), inset 0 0 14pt rgba(255,128,48,.22); }
+.d-neon .sign img { position:absolute; left:12pt; top:6pt; width:138pt; mix-blend-mode:screen; }
+.d-neon .word { position:absolute; left:0; right:0; bottom:9pt; text-align:center; font-family:Neon; font-size:15pt; color:#fff6ea; letter-spacing:.04em; text-shadow:0 0 2pt #fff, 0 0 5pt #ffb35a, 0 0 12pt #ff7a1a, 0 0 22pt #ff5a00; }
+.d-neon .open { position:absolute; right:9pt; top:8pt; font-family:Mono; font-weight:700; font-size:4.6pt; letter-spacing:.3em; color:#ffe9f2; text-shadow:0 0 2pt #fff, 0 0 5pt #ff4fa8, 0 0 10pt #ff1f8a; }
+.d-neon .t1 { left:20pt; right:20pt; top:167pt; display:flex; justify-content:space-between; align-items:center; }
+.d-neon .t1 h1 { font-style:italic; font-weight:400; font-size:13.5pt; line-height:1; color:#fff3e6; }
+.d-neon .t1 .chip { color:#ffd2a8; border-color:rgba(255,160,90,.6); }
+.d-neon .q { left:20pt; right:20pt; top:180.5pt; color:#f3e6d8; font-size:7pt; }
+.d-neon .reads { left:20pt; right:19pt; top:199pt; } .d-neon .read .t { color:#efe2d4; font-size:6.4pt; }
+.d-neon .foot { left:20pt; right:20pt; bottom:18pt; color:#a08a78; }
+.d-neon.t-GR .sign { box-shadow:0 0 0 .8pt #ffd25a, 0 0 8pt 1pt rgba(255,190,60,.7), inset 0 0 14pt rgba(255,190,60,.25); }
+.d-neon.t-GR .word { text-shadow:0 0 2pt #fff, 0 0 5pt #ffe08a, 0 0 12pt #ffb000, 0 0 22pt #ff9a00; }
+.d-neon.t-SR .big { position:absolute; left:6pt; top:14pt; width:186pt; mix-blend-mode:screen; }
+.d-neon.t-SR .word { bottom:auto; top:138pt; font-size:20pt; }
+.d-neon.t-SR .open { right:22pt; top:22pt; }
+.d-neon.t-SR .wet { position:absolute; left:0; right:0; bottom:0; height:110pt; background:linear-gradient(transparent, rgba(255,128,48,.12) 45%, rgba(255,79,168,.08)); }
+.d-neon.t-SR .panel { position:absolute; left:15pt; right:15pt; bottom:15pt; height:84pt; border-radius:9pt; background:rgba(12,8,6,.86); box-shadow:0 0 0 .7pt #ff8a3c, 0 0 8pt rgba(255,128,48,.45); }
+.d-neon.t-SR .t1 { top:auto; bottom:80pt; }
+.d-neon.t-SR .q { display:none; }
+.d-neon.t-SR .reads { top:auto; bottom:28pt; }
+.d-neon.t-SR .foot { bottom:20pt; }
 
-/* ========== 2 ORDER TICKET ========== */
-.d-ticket { background:var(--or); }
-.d-ticket .bgp { position:absolute; inset:0; background:repeating-linear-gradient(135deg, #ef8636 0 6pt, #ea7d2c 6pt 12pt); }
-.d-ticket .wrap { position:absolute; left:23pt; right:23pt; top:15pt; bottom:15pt; filter:drop-shadow(0 2pt 2pt rgba(90,35,5,.35)); }
-.d-ticket .paper { position:absolute; inset:0; background:var(--cr); border-radius:3pt;
-  -webkit-mask:radial-gradient(circle at 50% 0, transparent 1.9pt, #000 2.1pt) top/6pt 51% repeat-x, radial-gradient(circle at 50% 100%, transparent 1.9pt, #000 2.1pt) bottom/6pt 51% repeat-x; }
-.d-ticket .in { position:absolute; inset:9pt 9pt; font-family:Mono; font-size:4.1pt; letter-spacing:.06em; color:var(--br); display:flex; flex-direction:column; align-items:stretch; }
-.d-ticket .hd { text-align:center; } .d-ticket .hd img { width:28pt; height:28pt; display:block; margin:0 auto 2pt; }
-.d-ticket .hd .nm { font-family:Round; font-weight:700; font-size:7.4pt; letter-spacing:.02em; }
-.d-ticket .hd .ad { font-size:3.6pt; letter-spacing:.14em; opacity:.8; margin-top:.6pt; }
-.d-ticket .rule { border-top:.6pt dashed var(--br2); margin:3pt 0; opacity:.8; }
-.d-ticket .row { display:flex; justify-content:space-between; font-weight:700; letter-spacing:.12em; font-size:3.9pt; }
-.d-ticket .item { display:grid; grid-template-columns:58pt 1fr; column-gap:4pt; align-items:center; }
-.d-ticket .item .ar { height:58pt; display:flex; align-items:center; justify-content:center; background:var(--cr2); border-radius:6pt; }
-.d-ticket .item .ar img { max-width:52pt; max-height:48pt; }
-.d-ticket .item .qty { font-size:3.8pt; letter-spacing:.14em; opacity:.8; }
-.d-ticket .item h1 { font-family:Round; font-weight:700; font-size:11.5pt; line-height:.98; letter-spacing:0; margin-top:.8pt; }
-.d-ticket .item .ki { font-size:3.6pt; letter-spacing:.14em; text-transform:uppercase; margin-top:1.4pt; color:var(--or2); font-weight:700; }
-.d-ticket .stats { font-family:Round; font-size:5pt; }
-.d-ticket .stat b, .d-ticket .bars { color:var(--or2); }
-.d-ticket .mv { display:grid; grid-template-columns:auto 1fr; column-gap:4pt; align-items:baseline; }
-.d-ticket .mv .n { font-family:Round; font-weight:700; font-size:6.4pt; color:var(--or2); letter-spacing:0; }
-.d-ticket .mv .x { font-family:Round; font-size:4.6pt; letter-spacing:0; line-height:1.15; grid-column:1/3; margin-top:.6pt; }
-.d-ticket .tot { display:flex; justify-content:space-between; align-items:center; margin-top:auto; }
-.d-ticket .tot .t { font-weight:700; font-size:5pt; letter-spacing:.1em; line-height:1.3; }
-.d-ticket .tot .qr { width:24pt; height:24pt; padding:0; }
-.d-ticket .foot { font-size:3.4pt; margin-top:2.6pt; color:var(--br2); }
-.d-ticket .stamp { position:absolute; right:60pt; bottom:36pt; transform:rotate(-14deg); border:1pt solid #d24a1c; color:#d24a1c; border-radius:6pt; padding:2pt 4pt; font-family:Mono; font-weight:700; font-size:5pt; letter-spacing:.14em; text-align:center; line-height:1.15; opacity:.85; mix-blend-mode:multiply; }
-.d-ticket.t-R .bgp { background:repeating-linear-gradient(135deg, #f19447 0 6pt, #ec8434 6pt 12pt); }
-.d-ticket.t-R .paper { background:linear-gradient(170deg,#fffaf1,#fff1df); }
-.d-ticket.t-R .stamp { border-color:#b0761f; color:#b0761f; background:linear-gradient(120deg,rgba(247,220,143,.4),rgba(255,239,181,.2)); }
-/* FA: the golden ticket */
-.d-ticket.t-FA { background:#c9932f; }
-.d-ticket.t-FA .gold { position:absolute; inset:0; background:linear-gradient(125deg,#a8742a 0%,#f2d17e 22%,#b98531 40%,#ffefb5 58%,#c8923a 76%,#9a6620 100%); }
-.d-ticket.t-FA .gold::after { content:''; position:absolute; inset:0; background:repeating-conic-gradient(from 0deg at 50% 42%, rgba(255,255,255,.14) 0 5deg, transparent 5deg 10deg); }
-.d-ticket.t-FA .fr { position:absolute; inset:14pt; border-radius:11pt; border:1.2pt solid var(--br); }
-.d-ticket.t-FA .fr::after { content:''; position:absolute; inset:2.2pt; border-radius:9pt; border:.5pt solid var(--br); }
-.d-ticket.t-FA .notch { position:absolute; top:122pt; width:14pt; height:14pt; border-radius:50%; background:var(--or); box-shadow:inset 0 0 0 1.2pt var(--br); }
-.d-ticket.t-FA .gt { left:0; right:0; top:22pt; text-align:center; font-family:Serif; font-weight:900; font-size:16pt; color:var(--br); letter-spacing:.06em; line-height:1; }
-.d-ticket.t-FA .gs { left:0; right:0; top:40pt; text-align:center; font-family:Mono; font-weight:700; font-size:4.2pt; letter-spacing:.3em; color:var(--br); }
-.d-ticket.t-FA .art { left:0; right:0; top:46pt; height:86pt; display:flex; align-items:center; justify-content:center; }
-.d-ticket.t-FA .art img { max-width:124pt; max-height:82pt; }
-.d-ticket.t-FA h1 { left:0; right:0; top:133pt; text-align:center; font-weight:700; font-size:15pt; line-height:1; color:var(--br); }
-.d-ticket.t-FA .ki { left:0; right:0; top:150pt; text-align:center; font-size:0; line-height:0; } .d-ticket.t-FA .ki .pill { background:var(--br); color:var(--gd); }
-.d-ticket.t-FA .stats { left:26pt; right:26pt; top:162pt; }
-.d-ticket.t-FA .stat b, .d-ticket.t-FA .bars { color:var(--br); }
-.d-ticket.t-FA .mvx { left:26pt; right:26pt; top:196pt; text-align:center; font-size:5pt; line-height:1.2; }
-.d-ticket.t-FA .mvx b { font-weight:700; font-size:6.6pt; display:block; }
-.d-ticket.t-FA .foot { left:26pt; right:26pt; bottom:22pt; color:var(--br); }
-.d-ticket.t-FA .qr { position:absolute; left:50%; margin-left:-11pt; bottom:30pt; width:20pt; height:20pt; background:var(--cr); }
+/* ===== 2 POSTCARD: a 1900s photochrom of New Orleans, mailed from Hwy 249 ===== */
+.d-postcard { background:#f3ead8; color:#3a2012; }
+.d-postcard .win { left:16pt; right:16pt; top:16pt; height:118pt; border-radius:6pt; overflow:hidden; box-shadow:0 0 0 2.4pt #fffaf0, 0 0 0 2.9pt rgba(90,50,20,.35); }
+.d-postcard .win img { width:100%; height:100%; object-fit:cover; display:block; }
+.d-postcard .win .tone { position:absolute; inset:0; box-shadow:inset 0 0 18pt rgba(60,30,10,.35); }
+.d-postcard .greet { left:24pt; top:24pt; font-style:italic; font-size:9pt; color:#fffaf0; text-shadow:0 1pt 2pt rgba(0,0,0,.6); }
+.d-postcard .block { left:16pt; right:16pt; top:92pt; text-align:center; font-family:Cinzel; font-weight:900; font-size:27pt; line-height:1; letter-spacing:.02em; color:transparent; background-size:cover; background-position:50% 50%; -webkit-background-clip:text; background-clip:text; filter:drop-shadow(1.1pt 1.1pt 0 #3a2012) drop-shadow(-.4pt -.4pt 0 #fffaf0) drop-shadow(0 0 .3pt #3a2012); }
+.d-postcard .t1 { left:20pt; right:20pt; top:141pt; display:flex; justify-content:space-between; align-items:center; }
+.d-postcard .t1 h1 { font-style:italic; font-weight:400; font-size:13.5pt; line-height:1; }
+.d-postcard .t1 .chip { color:#8a4a1c; border-color:rgba(138,74,28,.5); }
+.d-postcard .div { position:absolute; left:120pt; top:158pt; bottom:30pt; width:.5pt; background:rgba(58,32,18,.35); }
+.d-postcard .q { left:20pt; width:96pt; top:157pt; font-size:6.8pt; color:#4a2a16; }
+.d-postcard .reads { left:20pt; right:20pt; top:193pt; }
+.d-postcard .read .t { font-size:6.3pt; color:#3a2012; border-bottom:.4pt solid rgba(58,32,18,.25); padding-bottom:.8pt; }
+.d-postcard .stamp { position:absolute; right:22pt; top:158pt; width:30pt; height:34pt; background:#fffaf0; padding:2.4pt;
+  -webkit-mask:radial-gradient(circle at 1.5pt 1.5pt, transparent 1.1pt, #000 1.3pt) -1.5pt -1.5pt/3pt 3pt; filter:drop-shadow(0 .5pt .8pt rgba(0,0,0,.3)); }
+.d-postcard .stamp .in { width:100%; height:100%; background:#ef8636; display:grid; place-items:center; border-radius:1pt; }
+.d-postcard .stamp img { width:22pt; height:22pt; }
+.d-postcard .pm { position:absolute; right:42pt; top:166pt; width:30pt; height:30pt; border-radius:50%; border:.7pt solid rgba(60,30,90,.55); color:rgba(60,30,90,.65); display:grid; place-items:center; text-align:center; font-family:Mono; font-size:2.9pt; letter-spacing:.1em; line-height:1.35; transform:rotate(-14deg); }
+.d-postcard .wave { position:absolute; right:8pt; top:172pt; width:56pt; height:16pt; }
+.d-postcard .foot { left:20pt; right:20pt; bottom:18pt; color:#8a6a52; }
+.d-postcard.t-GR .win { box-shadow:0 0 0 2.4pt #fffaf0, 0 0 0 3.4pt #c99a3e, 0 0 0 3.9pt #8a5e1c; }
+.d-postcard.t-GR .stamp .in { background:linear-gradient(125deg,#a8742a,#f2d27e 30%,#c99a3e 55%,#fff0bd 75%,#a8742a); }
+.d-postcard.t-SR .win { left:0; right:0; top:0; height:270pt; border-radius:0; box-shadow:none; }
+.d-postcard.t-SR .greet { left:22pt; top:22pt; font-size:11pt; }
+.d-postcard.t-SR .block { top:40pt; font-size:34pt; }
+.d-postcard.t-SR .sheet { position:absolute; left:15pt; right:15pt; bottom:15pt; height:100pt; border-radius:7pt; background:rgba(247,239,224,.95); box-shadow:0 2pt 8pt rgba(0,0,0,.35); }
+.d-postcard.t-SR .t1 { top:auto; bottom:91pt; }
+.d-postcard.t-SR .q { top:auto; bottom:70pt; width:auto; right:56pt; }
+.d-postcard.t-SR .div { display:none; }
+.d-postcard.t-SR .stamp { top:auto; bottom:68pt; right:20pt; width:26pt; height:30pt; }
+.d-postcard.t-SR .stamp img { width:19pt; height:19pt; }
+.d-postcard.t-SR .pm, .d-postcard.t-SR .wave { display:none; }
+.d-postcard.t-SR .reads { top:auto; bottom:28pt; }
+.d-postcard.t-SR .foot { bottom:20pt; }
 
-/* ========== 3 SPECIAL MOVE: chocolate + powdered sugar ========== */
-.d-move { background:#2a1409; color:var(--cr); }
-.d-move .bg { position:absolute; inset:0; background:radial-gradient(90% 70% at 50% 30%, #4a2410, #2a1409 70%, #1b0c05); }
-.d-move .fr { position:absolute; inset:13pt; border-radius:10pt; border:1.2pt solid var(--or); }
-.d-move .hd { left:20pt; right:20pt; top:19pt; display:flex; align-items:center; gap:4pt; }
-.d-move .hd img { width:20pt; height:20pt; }
-.d-move .hd h1 { font-weight:700; font-size:12pt; line-height:1; flex:1; color:var(--cr); }
-.d-move .hd .pill { background:var(--or); color:var(--br); }
-.d-move .win { left:20pt; right:20pt; top:44pt; height:86pt; border-radius:8pt; overflow:hidden; background:radial-gradient(70% 70% at 50% 55%, #ffb36a, #ef8636 60%, #c55d14); box-shadow:0 0 0 1pt var(--or3), 0 0 0 2.6pt #2a1409, 0 0 0 3.1pt var(--or); }
-.d-move .win .art { position:absolute; inset:6pt; display:flex; align-items:center; justify-content:center; }
-.d-move .win .art img { max-width:120pt; max-height:74pt; }
-.d-move .tag { left:20pt; right:20pt; top:133pt; display:flex; justify-content:space-between; font-family:Mono; font-size:3.7pt; letter-spacing:.18em; color:var(--or3); text-transform:uppercase; }
-.d-move .move { left:20pt; right:20pt; top:142pt; background:linear-gradient(180deg,#5a2c12,#43200c); box-shadow:inset 0 0 0 .7pt rgba(239,134,54,.7); text-align:left; }
-.d-move .move .k { color:var(--or3); }
-.d-move .move .n { color:#fff; font-size:10pt; text-shadow:0 0 5pt rgba(255,255,255,.55); }
-.d-move .stats { left:22pt; right:22pt; top:180pt; }
-.d-move .stat b, .d-move .bars { color:var(--or); }
-.d-move .q { left:20pt; right:20pt; top:214pt; text-align:center; font-family:Hand; font-weight:700; font-size:9pt; color:var(--or3); line-height:1; }
-.d-move .foot { left:22pt; right:22pt; bottom:19pt; color:rgba(255,248,236,.65); }
-.d-move:not(.t-FA) .sugar { -webkit-mask-image:linear-gradient(#000 30%, rgba(0,0,0,.25) 52%, rgba(0,0,0,.08) 68%); }
-.d-move.t-R .fr { border:none; inset:12pt; border-radius:11pt; } .d-move.t-R .ring { inset:12pt; border-radius:11pt; padding:1.4pt; }
-.d-move.t-R .win { background:radial-gradient(70% 70% at 50% 55%, #ffd59a, #ef8636 60%, #b5520f); box-shadow:0 0 0 1.2pt #f7dc8f, 0 0 0 2.8pt #2a1409, 0 0 0 3.5pt #d9ad55, 0 0 14pt 2pt rgba(255,170,80,.45); }
-.d-move.t-R .win .burst { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.8; }
-.d-move.t-FA .burst { position:absolute; left:-30pt; right:-30pt; top:6pt; width:258pt; height:250pt; object-fit:cover; }
-.d-move.t-FA .glow { position:absolute; inset:0; background:radial-gradient(48% 34% at 50% 40%, rgba(239,134,54,.75), transparent 75%); }
-.d-move.t-FA .art { left:0; right:0; top:52pt; height:110pt; display:flex; justify-content:center; align-items:center; }
-.d-move.t-FA .art img { max-width:168pt; max-height:106pt; }
-.d-move.t-FA .sm { left:0; right:0; top:19pt; text-shadow:0 0 3pt #2a1409, 0 0 6pt #2a1409; text-align:center; font-family:Mono; font-weight:700; font-size:4.6pt; letter-spacing:.4em; color:var(--or3); }
-.d-move.t-FA .big { left:0; right:0; top:28pt; text-align:center; font-weight:700; font-size:21pt; line-height:1; color:#fff; text-shadow:0 0 6pt rgba(255,255,255,.7), 0 0 14pt rgba(239,134,54,.9); letter-spacing:.01em; }
-.d-move.t-FA .mx { left:24pt; right:24pt; top:164pt; text-shadow:0 0 3pt #2a1409, 0 0 6pt #2a1409; text-align:center; font-size:5.6pt; line-height:1.2; font-weight:500; }
-.d-move.t-FA .panel { position:absolute; left:16pt; right:16pt; bottom:16pt; height:60pt; border-radius:9pt; background:rgba(42,20,9,.78); box-shadow:inset 0 0 0 .8pt rgba(239,134,54,.8); }
-.d-move.t-FA h1x { display:none; }
-.d-move.t-FA .nm { left:22pt; right:22pt; bottom:61pt; display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:8pt; }
-.d-move.t-FA .nm img { width:16pt; height:16pt; }
-.d-move.t-FA .stats { top:auto; bottom:31pt; left:24pt; right:24pt; }
-.d-move.t-FA .foot { left:24pt; right:24pt; bottom:21pt; }
-.d-move.t-FA .fr { border-color:rgba(255,200,140,.8); }
+/* ===== 3 PORCELAIN: a Vietnamese glazed dish ===== */
+.d-porc { background:#f4efe4; color:#2a3550; }
+.d-porc .glaze { position:absolute; inset:0; background:radial-gradient(80% 60% at 50% 34%, #fbf8f1, #efe7d6 70%, #e3d8c2); }
+.d-porc .plate { position:absolute; left:23pt; top:18pt; width:152pt; height:152pt; border-radius:50%; overflow:hidden; box-shadow:0 0 0 1.2pt var(--c1), 0 0 0 4.5pt #fbf8f1, 0 0 0 5.4pt var(--c1), 0 3pt 8pt rgba(40,30,20,.25); }
+.d-porc .plate img { width:100%; height:100%; object-fit:cover; }
+.d-porc .band { position:absolute; left:16pt; top:11pt; width:166pt; height:166pt; }
+.d-porc { --c1:#2b4a8a; --c2:#ef8636; }
+.d-porc h1 { left:16pt; right:16pt; top:182pt; text-align:center; font-family:Cinzel; font-weight:700; font-size:14pt; letter-spacing:.06em; line-height:1; color:var(--c1); }
+.d-porc .sub { left:16pt; right:16pt; top:197pt; text-align:center; font-family:Mono; font-size:4.2pt; letter-spacing:.24em; color:var(--c2); }
+.d-porc .q { left:22pt; right:22pt; top:205pt; text-align:center; font-size:6.4pt; color:#3a4560; }
+.d-porc .reads { left:22pt; right:21pt; top:219pt; gap:1.4pt; } .d-porc .read .t { font-size:5.6pt; color:#2a3550; }
+.d-porc .foot { left:22pt; right:22pt; bottom:16pt; color:#8a8aa0; font-size:3.9pt; }
+.d-porc.t-GR { --c1:#b4441c; --c2:#2b4a8a; }
+.d-porc.t-GR .plate { box-shadow:0 0 0 1.2pt #b4441c, 0 0 0 4.5pt #fbf8f1, 0 0 0 5.6pt #c99a3e, 0 3pt 10pt rgba(40,30,20,.3); }
+.d-porc.t-SR .plate { left:-14pt; top:-10pt; width:226pt; height:226pt; }
+.d-porc.t-SR .band { left:-24pt; top:-20pt; width:246pt; height:246pt; }
+.d-porc.t-SR .panel { position:absolute; left:15pt; right:15pt; bottom:15pt; height:84pt; border-radius:9pt; background:rgba(251,248,241,.94); box-shadow:0 0 0 .8pt var(--c1); }
+.d-porc.t-SR h1 { top:auto; bottom:76pt; }
+.d-porc.t-SR .sub { top:auto; bottom:69pt; }
+.d-porc.t-SR .q { display:none; }
+.d-porc.t-SR .reads { top:auto; bottom:27pt; }
 
-/* ========== 4 TWO CULTURES: New Orleans iron lace x Saigon lanterns ========== */
-.d-duo { background:var(--cr); }
-.d-duo .l { position:absolute; left:0; top:0; bottom:0; width:50%; background:var(--or); }
-.d-duo .r { position:absolute; right:0; top:0; bottom:0; width:50%; background:#c9461c; }
-.d-duo svg.pat { position:absolute; inset:0; width:100%; height:100%; }
-.d-duo .arch { left:31pt; right:31pt; top:34pt; height:116pt; border-radius:68pt 68pt 9pt 9pt; overflow:hidden; background:radial-gradient(80% 70% at 50% 60%, #fff7e6, #fbe3bd); box-shadow:0 0 0 1.3pt var(--br), 0 0 0 3.6pt var(--cr), 0 0 0 4.9pt var(--br); }
-.d-duo .arch .art { position:absolute; inset:16pt 4pt 6pt; display:flex; align-items:center; justify-content:center; }
-.d-duo .arch .art img { max-width:118pt; max-height:90pt; }
-.d-duo .top { left:18pt; right:18pt; top:16pt; display:flex; justify-content:space-between; font-family:Mono; font-weight:700; font-size:3.9pt; letter-spacing:.24em; color:var(--cr); }
-.d-duo .badge2 { left:50%; margin-left:-12pt; top:13pt; width:24pt; height:24pt; }
-.d-duo .panel { position:absolute; left:15pt; right:15pt; top:156pt; bottom:15pt; border-radius:9pt; background:var(--cr); box-shadow:0 0 0 1.1pt var(--br); }
-.d-duo h1 { left:18pt; right:18pt; top:160pt; text-align:center; font-family:Serif; font-weight:900; font-size:15pt; line-height:1; }
-.d-duo .sub { left:18pt; right:18pt; top:176pt; text-align:center; font-family:Serif; font-style:italic; font-size:5.6pt; color:var(--or2); }
-.d-duo .stats { left:23pt; right:23pt; top:187pt; }
-.d-duo .stat b, .d-duo .bars { color:#c9461c; }
-.d-duo .mv { left:23pt; right:23pt; top:219pt; text-align:center; font-size:4.8pt; line-height:1.15; }
-.d-duo .mv b { font-family:Serif; font-weight:700; color:#c9461c; font-size:5.6pt; }
-.d-duo .foot { left:23pt; right:23pt; bottom:20pt; color:var(--br2); }
-.d-duo.t-R .l { background:linear-gradient(160deg,#f39a4e,#e9772a); } .d-duo.t-R .r { background:linear-gradient(200deg,#d4552a,#b53a15); }
-.d-duo.t-R .arch { box-shadow:0 0 0 1.3pt #a8742a, 0 0 0 3.6pt var(--cr), 0 0 0 5pt #d9ad55, 0 0 16pt 4pt rgba(255,210,120,.45); }
-.d-duo.t-R .ring { inset:10pt; border-radius:12pt; }
-.d-duo.t-FA { background:#1d1630; }
-.d-duo.t-FA .night { position:absolute; inset:0; background:radial-gradient(70% 55% at 50% 42%, #5a2c4a, #2a1838 60%, #140e22); }
-.d-duo.t-FA .moon { position:absolute; left:50%; top:50pt; width:130pt; height:130pt; margin-left:-65pt; border-radius:50%; background:radial-gradient(circle at 50% 45%, #ffe6b8, #f6a457 55%, rgba(239,134,54,0) 72%); }
-.d-duo.t-FA .art { left:0; right:0; top:50pt; height:104pt; display:flex; align-items:center; justify-content:center; }
-.d-duo.t-FA .art img { max-width:146pt; max-height:94pt; }
-.d-duo.t-FA h1 { top:auto; bottom:92pt; color:var(--cr); font-size:18pt; text-shadow:0 1pt 4pt rgba(0,0,0,.5); }
-.d-duo.t-FA .sub { top:auto; bottom:83pt; color:var(--or3); }
-.d-duo.t-FA .panel { top:auto; height:62pt; background:rgba(255,248,236,.93); }
-.d-duo.t-FA .stats { top:auto; bottom:44pt; }
-.d-duo.t-FA .mv { top:auto; bottom:30pt; }
+/* ===== 4 MATCHA: the tea plant printed in gold on jade green ===== */
+.d-matcha { background:#2c5a3a; color:#f2ecd6; }
+.d-matcha .jade { position:absolute; inset:0; background:radial-gradient(70% 55% at 30% 25%, rgba(190,230,170,.35), transparent 70%), radial-gradient(60% 50% at 80% 80%, rgba(10,40,20,.5), transparent 70%), linear-gradient(160deg, #4f8a54, #2f6440 45%, #1d4128); }
+.d-matcha .mist { position:absolute; inset:0; mix-blend-mode:soft-light; opacity:.7; background-size:cover; }
+.d-matcha .gold { position:absolute; left:10pt; right:10pt; top:16pt; height:150pt; background-size:contain; background-position:50% 50%; background-repeat:no-repeat; filter:drop-shadow(0 .6pt .4pt rgba(10,30,15,.6)); }
+.d-matcha .seal { position:absolute; right:20pt; top:20pt; width:22pt; height:22pt; }
+.d-matcha h1 { left:16pt; right:16pt; top:166pt; text-align:center; font-family:Cinzel; font-weight:900; font-size:18pt; letter-spacing:.08em; line-height:1; background:linear-gradient(100deg,#a8742a,#f7dc8f 30%,#b98531 52%,#ffefb5 72%,#a8742a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.d-matcha .sub { left:16pt; right:16pt; top:186pt; text-align:center; font-family:Mono; font-size:4.2pt; letter-spacing:.26em; color:#d8e6c4; }
+.d-matcha .q { left:22pt; right:22pt; top:194pt; text-align:center; font-size:6.6pt; color:#eef2de; }
+.d-matcha .reads { left:22pt; right:21pt; top:212pt; gap:1.4pt; } .d-matcha .read .t { font-size:5.7pt; color:#eef2de; }
+.d-matcha .foot { left:22pt; right:22pt; bottom:16pt; color:#a8c49c; font-size:3.9pt; }
+.d-matcha .tile { position:absolute; inset:11pt; border-radius:10pt; box-shadow:inset 0 0 0 .6pt rgba(247,220,143,.55); }
+.d-matcha.t-GR .tile { box-shadow:inset 0 0 0 1pt rgba(247,220,143,.9), inset 0 0 0 2.6pt rgba(29,65,40,.9), inset 0 0 0 3.1pt rgba(247,220,143,.7); }
+.d-matcha.t-SR .gold { left:-6pt; right:-6pt; top:4pt; height:178pt; }
+.d-matcha.t-SR .panel { position:absolute; left:15pt; right:15pt; bottom:15pt; height:84pt; border-radius:9pt; background:rgba(20,48,30,.82); box-shadow:inset 0 0 0 .7pt rgba(247,220,143,.7); }
+.d-matcha.t-SR h1 { top:auto; bottom:102pt; font-size:22pt; }
+.d-matcha.t-SR .sub { top:auto; bottom:94pt; }
+.d-matcha.t-SR .q { top:auto; bottom:68pt; }
+.d-matcha.t-SR .reads { top:auto; bottom:27pt; }
 
-/* ========== 5 DATE SPOT MAP / PASSPORT ========== */
-.d-map { background:#f7ecd8; }
-.d-map svg.mp { position:absolute; inset:0; width:100%; height:100%; }
-.d-map .hd { left:18pt; right:18pt; top:16pt; display:flex; justify-content:space-between; align-items:flex-start; }
-.d-map .hd .t { font-family:Mono; font-weight:700; font-size:4pt; letter-spacing:.22em; color:var(--br2); line-height:1.5; }
-.d-map .hd .t b { display:block; font-family:Round; font-size:12pt; letter-spacing:0; color:var(--br); line-height:1; }
-.d-map .hd img { width:24pt; height:24pt; }
-.d-map .pin { position:absolute; left:73pt; top:58pt; width:58pt; height:72pt; }
-.d-map .pin .head { position:absolute; left:0; top:0; width:58pt; height:58pt; border-radius:50% 50% 50% 0; transform:rotate(-45deg); background:var(--or); box-shadow:0 0 0 1.3pt var(--br), 2pt 2pt 0 1.3pt rgba(74,36,16,.3); }
-.d-map .pin .face { position:absolute; left:6pt; top:6pt; width:46pt; height:46pt; border-radius:50%; background:var(--cr); box-shadow:inset 0 0 0 1pt var(--br); display:flex; align-items:center; justify-content:center; overflow:hidden; }
-.d-map .pin .face img { max-width:40pt; max-height:34pt; }
-.d-map .stamp { position:absolute; right:20pt; top:100pt; width:44pt; height:44pt; border-radius:50%; border:1pt solid #c9461c; color:#c9461c; transform:rotate(12deg); display:flex; align-items:center; justify-content:center; text-align:center; font-family:Mono; font-weight:700; font-size:3.4pt; letter-spacing:.12em; line-height:1.3; opacity:.8; mix-blend-mode:multiply; }
-.d-map .stamp::after { content:''; position:absolute; inset:2pt; border-radius:50%; border:.5pt dashed #c9461c; }
-.d-map .stamp b { display:block; font-family:Round; font-size:7pt; letter-spacing:0; }
-.d-map .panel { position:absolute; left:15pt; right:15pt; top:150pt; bottom:15pt; border-radius:9pt; background:var(--cr); box-shadow:0 0 0 1.1pt var(--br); }
-.d-map h1 { left:21pt; right:21pt; top:155pt; font-weight:700; font-size:13pt; line-height:1; display:flex; justify-content:space-between; align-items:center; }
-.d-map h1 .pill { background:var(--or); color:var(--cr); }
-.d-map .ad { left:21pt; right:21pt; top:170pt; font-family:Mono; font-size:3.7pt; letter-spacing:.14em; color:var(--br2); text-transform:uppercase; }
-.d-map .stats { left:21pt; right:21pt; top:180pt; }
-.d-map .stat b, .d-map .bars { color:var(--or2); }
-.d-map .mv { left:21pt; right:21pt; top:212pt; display:grid; grid-template-columns:auto 1fr; column-gap:4pt; align-items:center; background:var(--cr2); border-radius:5pt; padding:2.4pt 4pt; font-size:4.6pt; line-height:1.15; }
-.d-map .mv b { font-weight:700; font-size:6.4pt; color:var(--or2); }
-.d-map .foot { left:21pt; right:21pt; bottom:20pt; color:var(--br2); }
-.d-map.t-R .stamp { border-color:#a8742a; color:#a8742a; }
-.d-map.t-R .stamp2 { position:absolute; left:18pt; top:104pt; transform:rotate(-10deg); border:1pt solid var(--or2); border-radius:6pt; padding:2pt 4pt; color:var(--or2); font-family:Mono; font-weight:700; font-size:3.8pt; letter-spacing:.14em; line-height:1.3; text-align:center; opacity:.85; mix-blend-mode:multiply; }
-.d-map.t-R .pin .head { background:linear-gradient(135deg,#f7b468,#ef8636 45%,#d9661a); box-shadow:0 0 0 1.3pt var(--br), 0 0 0 2.6pt #f7dc8f, 0 0 0 3.2pt var(--br); }
-.d-map.t-R .ring { inset:11pt; border-radius:11pt; }
-.d-map.t-FA .art { left:0; right:0; top:44pt; height:120pt; display:flex; align-items:flex-end; justify-content:center; }
-.d-map.t-FA .art img { max-width:160pt; max-height:112pt; }
-.d-map.t-FA .shadow { position:absolute; left:54pt; right:54pt; top:158pt; height:10pt; border-radius:50%; background:rgba(74,36,16,.25); filter:blur(2pt); }
-.d-map.t-FA .panel { top:auto; height:64pt; background:rgba(255,248,236,.94); }
-.d-map.t-FA h1 { top:auto; bottom:62pt; }
-.d-map.t-FA .ad { display:none; }
-.d-map.t-FA .stats { top:auto; bottom:30pt; }
-.d-map.t-FA .mv { display:none; }
-.d-map.t-FA .stamp { display:none; }
-
-/* ========== 6 PASTRY BOX ========== */
-.d-box { background:var(--cr); }
-.d-box .stripes { position:absolute; inset:0; background:repeating-linear-gradient(90deg, #ef8636 0 11pt, #fff3e0 11pt 22pt); }
-.d-box .lid { position:absolute; left:0; right:0; top:0; height:30pt; background:linear-gradient(#e47526,#ef8636); box-shadow:0 1.2pt 0 var(--br), 0 3pt 3pt rgba(74,36,16,.25); }
-.d-box .lid .t { position:absolute; left:0; right:0; top:15pt; text-align:center; font-weight:700; font-size:7.4pt; color:var(--cr); letter-spacing:.14em; }
-.d-box .win { left:26pt; right:26pt; top:42pt; height:104pt; border-radius:12pt; overflow:hidden; background:radial-gradient(80% 70% at 50% 60%, #fffaf0, #f4e3c8); box-shadow:0 0 0 1.3pt var(--br), inset 0 2pt 6pt rgba(74,36,16,.35); }
-.d-box .win .paper { position:absolute; left:10pt; right:10pt; bottom:-6pt; height:40pt; background:repeating-linear-gradient(90deg,#fff 0 3pt,#f3ead9 3pt 6pt); border-radius:50% 50% 0 0 / 30% 30% 0 0; opacity:.9; }
-.d-box .win .art { position:absolute; inset:8pt; display:flex; align-items:center; justify-content:center; }
-.d-box .win .art img { max-width:118pt; max-height:86pt; }
-.d-box .win .gloss { position:absolute; inset:0; background:linear-gradient(120deg, rgba(255,255,255,.55) 0 14%, transparent 14% 26%, rgba(255,255,255,.3) 26% 31%, transparent 31%); }
-.d-box .twine { position:absolute; inset:0; width:100%; height:100%; }
-.d-box .seal { position:absolute; left:50%; top:132pt; width:30pt; height:30pt; margin-left:-15pt; }
-.d-box .tag { position:absolute; left:16pt; right:16pt; top:168pt; bottom:16pt; border-radius:9pt; background:var(--cr); box-shadow:0 0 0 1.1pt var(--br), 0 2pt 0 1.1pt rgba(74,36,16,.3); }
-.d-box h1 { left:20pt; right:20pt; top:170pt; text-align:center; font-family:Hand; font-weight:700; font-size:15pt; line-height:1; color:var(--br); }
-.d-box h1 small { font-family:Mono; font-size:3.8pt; letter-spacing:.2em; color:var(--or2); vertical-align:middle; margin-left:3pt; }
-.d-box .stats { left:23pt; right:23pt; top:186pt; }
-.d-box .stat b, .d-box .bars { color:var(--or2); }
-.d-box .mv { left:22pt; right:22pt; top:218pt; text-align:center; font-size:4.8pt; line-height:1.15; }
-.d-box .mv b { font-weight:700; color:var(--or2); font-size:6pt; }
-.d-box .foot { left:23pt; right:23pt; bottom:20pt; color:var(--br2); }
-.d-box.t-R .win .sug { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.55; mix-blend-mode:screen; }
-.d-box.t-R .ring { inset:10pt; border-radius:12pt; }
-.d-box.t-FA .burst { position:absolute; left:-20pt; right:-20pt; top:-34pt; width:238pt; height:230pt; object-fit:cover; opacity:.9; }
-.d-box.t-FA .open { position:absolute; left:20pt; right:20pt; top:120pt; height:50pt; background:linear-gradient(#e47526,#ef8636); border-radius:4pt 4pt 9pt 9pt; box-shadow:0 0 0 1.3pt var(--br); }
-.d-box.t-FA .open::before { content:''; position:absolute; left:-6pt; right:-6pt; top:-10pt; height:12pt; background:#f6a457; border-radius:3pt; box-shadow:0 0 0 1.3pt var(--br); transform:perspective(60pt) rotateX(30deg); }
-.d-box.t-FA .art { left:0; right:0; top:24pt; height:110pt; display:flex; justify-content:center; align-items:flex-end; }
-.d-box.t-FA .art img { max-width:160pt; max-height:106pt; }
-.d-box.t-FA .open .t { position:absolute; left:0; right:0; top:18pt; text-align:center; font-weight:700; font-size:9pt; color:var(--cr); letter-spacing:.14em; }
-.d-box.t-FA .seal { left:auto; right:14pt; top:106pt; margin:0; transform:rotate(10deg); }
-.d-box.t-FA .stripes { background:repeating-linear-gradient(90deg, #ef8636 0 11pt, #fff3e0 11pt 22pt); }
-.d-box.t-FA .bgdark { position:absolute; inset:0; background:radial-gradient(70% 50% at 50% 30%, rgba(255,240,215,.9), rgba(239,134,54,.0) 70%); }
-.t0-S .ring { inset:11pt; border-radius:11pt; padding:1.8pt; }
-.t0-S .holo { opacity:.85; }
-.t0-S .secret { position:absolute; left:50%; transform:translateX(-50%); top:13.4pt; background:linear-gradient(100deg,#9d6a21,#f8dd92 35%,#c48f39 60%,#fff0b9); color:var(--br); box-shadow:0 0 0 .7pt var(--br); }
-.t0-S.d-move .sm { top:24pt; } .t0-S.d-move .big { top:32pt; }
+/* ===== 5 POWDERED SUGAR: the secret card. Cocoa, sugar dusting, gold ===== */
+.d-sugar { background:#2a160c; color:#fff6ea; }
+.d-sugar .bg { position:absolute; inset:0; background:radial-gradient(80% 60% at 50% 30%, #4a2612, #2a160c 70%, #190b05); }
+.d-sugar .win { left:18pt; right:18pt; top:22pt; height:104pt; border-radius:6pt; overflow:hidden; background:#1b0d06; box-shadow:0 0 0 .8pt #e0b45a, 0 0 0 2.6pt #2a160c, 0 0 0 3.2pt #a8742a; }
+.d-sugar .win .g { position:absolute; inset:4pt; background-size:contain; background-position:50% 50%; background-repeat:no-repeat; }
+.d-sugar h1 { left:12pt; right:12pt; top:131pt; text-align:center; font-family:Cinzel; font-weight:900; font-size:19pt; line-height:.98; letter-spacing:.03em; color:transparent; background:url(art/sugar-fill.png) 0 0/120pt; -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 0 .8pt rgba(255,255,255,.55)) drop-shadow(0 0 3pt rgba(255,255,255,.25)); }
+.d-sugar .sub { left:16pt; right:16pt; top:174pt; text-align:center; font-family:Mono; font-weight:700; font-size:4.3pt; letter-spacing:.32em; color:#f2c470; }
+.d-sugar .q { left:22pt; right:22pt; top:181pt; text-align:center; font-size:6.6pt; color:#f6ead8; }
+.d-sugar .reads { left:22pt; right:21pt; top:202pt; gap:1.6pt; } .d-sugar .read .t { font-size:5.9pt; color:#f6ead8; }
+.d-sugar .foot { left:22pt; right:22pt; bottom:17pt; color:#b89a7a; }
+.d-sugar .ring { inset:11pt; border-radius:11pt; padding:1.4pt; }
 </style>
 </head>
 <body>
 <div id="root"></div>
+<script src="../venue.js"></script>
 <script>
 const Q = new URLSearchParams(location.search)
-const D = Q.get('d') || 'pop', T0 = Q.get('t') || 'C', T = T0 === 'S' ? 'FA' : T0, I = Q.get('i') || 'beignet'
-const VENUE = { name:'Petit Beignets & Tapioca', ad:'22490 Hwy 249 · NW Houston', hrs:'Daily 11–8' }
-const RUN = { C:60, R:28, FA:10, S:2 }, TN = { C:'Common', R:'Rare', FA:'Full Art', S:'Secret' }
-const ITEMS = {
-  beignet: { name:'The Beignet', kick:'House Special', art:'art/mascot.png', quote:'Powdered sugar is a love language.',
-    st:[5, 2, 4], tx:['Sugar on your nose? They owe you a compliment.', 'Last beignet standing: rock, paper, scissors.', 'Pair with a Double Matcha and a Brown Sugar tea.'],
-    mv:['Powdered Sugar', 'Blow the sugar off the top. If they laugh, that’s a Spark.'] },
-  matcha: { name:'Coco Cloud', kick:'Matcha Bar', art:'art/matcha.svg', quote:'The best matcha on 249. Ask anyone.',
-    st:[3, 1, 5], tx:['Pick each other’s matcha. Trade sips.', 'Foam mustache: say nothing as long as you can.', 'Coco Cloud and a hot beignet. Green and gold.'],
-    mv:['Cloud Nine', 'Order the Coco Cloud for them. Don’t ask. Trust.'] },
-  boba: { name:'Brown Sugar', kick:'Milk Tea', art:'art/boba.svg', quote:'Boba worth the detour.',
-    st:[4, 3, 3], tx:['First to catch a pearl in one sip wins.', 'Taro vs. Thai Green. Defend your order.', 'Brown Sugar tea and a grilled pork bánh mì.'],
-    mv:['Tiger Stripe', 'Shake it together for ten seconds. Watch the stripes.'] },
-  banhmi: { name:'Bánh Mì', kick:'Grilled Pork', art:'art/banhmi.svg', quote:'Bánh mì done right.',
-    st:[3, 4, 4], tx:['Split one. The bigger half owes a compliment.', 'Pickled carrots: keep or pick out? Settle it.', 'Bánh mì first, beignets after. Two cultures.'],
-    mv:['Crunch Check', 'First bite at the same time. Loudest crunch picks dessert.'] },
-  sugar: { name:'Powdered Sugar', kick:'Secret · Special Move', art:'art/mascot.png', quote:'Powdered sugar is a love language.',
-    st:[5, 5, 5], tx:['Blow the sugar. If they laugh, that’s your Spark.', 'Black shirt? Bold. Brave the sugar anyway.', 'A dozen beignets, two forks, no plan.'],
-    mv:['Sugar Storm', 'Order a dozen. Share them. Wear the sugar like a medal.'] },
-}
-const it = ITEMS[I]
-const bars = n => `<span class="bars">${[0,1,2,3,4].map(k => `<i class="${k < n ? 'on' : ''}"></i>`).join('')}</span>`
-const STATS = () => `<div class="abs stats">${['SPARK', 'CLASH', 'ALIGN'].map((s, k) => `<div class="stat"><div><b>${s}</b>${bars(it.st[k])}</div><div>${it.tx[k]}</div></div>`).join('')}</div>`
-const ART = (cls = 'art') => `<div class="abs ${cls}"><img class="sticker" src="${it.art}"></div>`
-const SERIAL = () => `${TN[T0]} · /${RUN[T0]}`
-const FOOT = (l = VENUE.ad) => `<div class="abs foot"><span>${l}</span><span>${SERIAL()}</span></div>`
-const BADGE = (cls = '') => `<img class="badge ${cls}" src="art/badge.png">`
-const SUGAR = (f = 'sugar', op = 1) => `<img class="sugar" src="art/${f}.png" style="opacity:${op}">`
-const QR = () => `<div class="qr"><img src="art/qr.svg"></div>`
-const RING = () => `<div class="ring"></div>`
+const D = Q.get('d') || 'neon', T = Q.get('t') || 'C', I = Q.get('i') || 'place', N = Number(Q.get('n') || 1)
+const V = VENUES['petit-beignets'], it = V.items[I]
+const HEX = { pull:'#7fd8b0', push:'#e8628a', align:'#f2c75c' }, LAB = { pull:'SPARK', push:'CLASH', align:'ALIGN' }
+const dots = (n, c) => `<span class="dots">${[1, 2, 3].map(i => `<span class="dot" style="border-color:${c};${i <= n ? `background:${c};box-shadow:0 0 1.4pt ${c}` : 'opacity:.55'}"></span>`).join('')}</span>`
+const READS = (hex = HEX) => `<div class="abs reads">${['pull', 'push', 'align'].map(k => `<div class="read"><span class="k"><span class="lab" style="color:${hex[k]}">${LAB[k]}</span>${dots(it.strength[k], hex[k])}</span><span class="t">${it[k]}</span></div>`).join('')}</div>`
+const QUOTE = () => `<div class="abs q">“${it.general}”</div>`
+const FOOT = (set) => `<div class="abs foot"><span>Petit Beignets · ${set}</span><span><b>${T}</b> · № ${String(N).padStart(2, '0')}/${V.run}</span></div>`
+const CHIP = () => `<span class="chip"><i></i>${it.mode || V.mode}</span>`
+const T1 = () => `<div class="abs t1"><h1>${it.title}</h1>${CHIP()}</div>`
+const SUB = () => it.dates || V.place
+const foil = T === 'GR' || T === 'UR'
 
 const BUILD = {
-  pop: () => `
-    <div class="rays"></div>${T !== 'C' ? SUGAR('sugar', T === 'FA' ? .55 : .45) : ''}
-    ${T === 'FA' ? SUGAR('sugar-burst', .55) : ''}
-    <div class="abs top">${BADGE()}<span class="pill">Date Card · Pilot</span></div>
-    ${ART()}
-    <div class="abs panel"></div>
-    <h1 class="abs outline">${it.name}</h1>
-    <div class="abs kick"><span class="pill">${it.kick}</span></div>
-    <div class="abs q">${it.quote}</div>
-    ${STATS()}
-    <div class="abs move"><div class="n">✦ ${it.mv[0]}</div><div class="x">${it.mv[1]}</div></div>
-    ${FOOT()}
-    ${T !== 'C' ? RING() + '<div class="holo"></div>' : ''}`,
+  neon: () => T === 'SR' ? `
+    <div class="bg"></div><img class="big" src="art/neon.png"><div class="word">beignets</div><div class="open">OPEN LATE</div><div class="wet"></div>
+    <div class="panel"></div>${T1()}${READS()}${FOOT('After Hours')}` : `
+    <div class="bg"></div>
+    <div class="abs sign"><img src="art/${T === 'GR' ? 'neon-gold' : 'neon'}.png"><div class="word">beignets</div><div class="open">OPEN LATE</div></div>
+    ${T1()}${QUOTE()}${READS()}${FOOT('After Hours')}${T === 'UR' ? '<div class="holo"></div>' : ''}`,
 
-  ticket: () => T === 'FA' ? `
-    <div class="gold"></div>${SUGAR('sugar', .35)}
-    <div class="fr"></div><div class="notch" style="left:7pt"></div><div class="notch" style="right:7pt"></div>
-    <div class="abs gt">GOLDEN TICKET</div><div class="abs gs">ADMIT TWO · ONE DATE</div>
-    ${ART()}
-    <h1 class="abs">${it.name}</h1><div class="abs ki"><span class="pill">${it.kick}</span></div>
-    ${STATS()}
-    <div class="abs mvx"><b>✦ Special Move: ${it.mv[0]}</b>${it.mv[1]}</div>
-    ${QR()}
-    ${FOOT('Petit Beignets · Hwy 249')}
-    <div class="holo"></div>` : `
-    <div class="bgp"></div>${T === 'R' ? SUGAR('sugar', .4) : ''}
-    <div class="wrap"><div class="paper"></div>
-     <div class="in">
-      <div class="hd">${BADGE()}<div class="nm">${VENUE.name}</div><div class="ad">${VENUE.ad.toUpperCase()} · ${VENUE.hrs.toUpperCase()}</div></div>
-      <div class="rule"></div>
-      <div class="row"><span>ORDER #001</span><span>TABLE FOR 2</span></div>
-      <div class="rule"></div>
-      <div class="item"><div class="ar"><img src="${it.art}"></div><div><div class="qty">1 ×</div><h1>${it.name}</h1><div class="ki">${it.kick}</div></div></div>
-      <div class="rule"></div>
-      ${STATS().replace('abs stats', 'stats')}
-      <div class="rule"></div>
-      <div class="mv"><span style="font-weight:700;letter-spacing:.14em">SPECIAL MOVE</span><span class="n">${it.mv[0]}</span><span class="x">${it.mv[1]}</span></div>
-      <div class="rule"></div>
-      <div class="tot"><div class="t">TOTAL<br>1 DATE<br><span style="font-weight:400;font-size:3.6pt;letter-spacing:.14em">SCAN IN APP TO REDEEM</span></div>${QR()}</div>
-      <div class="foot"><span>THANK YOU · COME HUNGRY</span><span>${SERIAL()}</span></div>
-     </div></div>
-    ${T === 'R' ? '<div class="stamp">PAID IN<br>SUGAR</div>' : ''}`,
-
-  move: () => T === 'FA' ? `
-    <div class="bg"></div><img class="burst" src="art/sugar-burst.png"><div class="glow"></div>${SUGAR('sugar', .5)}
-    <div class="fr"></div>
-    <div class="abs sm">SPECIAL MOVE</div><div class="abs big">${it.mv[0]}</div>
-    ${ART()}
-    <div class="abs mx">${it.mv[1]}</div>
-    <div class="panel"></div>
-    <div class="abs nm"><span>${it.name}</span>${BADGE()}</div>
-    ${STATS()}${FOOT()}<div class="holo"></div>` : `
-    <div class="bg"></div>${SUGAR('sugar', 1)}
-    <div class="fr"></div>${T === 'R' ? RING() : ''}
-    <div class="abs hd">${BADGE()}<h1>${it.name}</h1><span class="pill">${it.kick}</span></div>
-    <div class="abs win">${T === 'R' ? '<img class="burst" src="art/sugar-burst.png">' : ''}<div class="art"><img class="sticker" src="${it.art}"></div></div>
-    <div class="abs tag"><span>Petit Beignets · Hwy 249</span><span>Date Power ★★★</span></div>
-    <div class="abs move"><div class="k">✦ Special Move</div><div class="n">${it.mv[0]}</div><div class="x">${it.mv[1]}</div></div>
-    ${STATS()}
-    <div class="abs q">${it.quote}</div>
-    ${FOOT()}${T === 'R' ? '<div class="holo"></div>' : ''}`,
-
-  duo: () => {
-    const iron = c => `<g fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round">
-      <path d="M0 22 H99 M0 26 H99 M0 128 H99"/>
-      ${[...Array(9)].map((_, k) => { const x = 6 + k * 11; return `<path d="M${x} 26 V128"/><path d="M${x} 46 c-5 4 -5 10 0 12 c5 -2 5 -8 0 -12z M${x} 100 c-5 4 -5 10 0 12 c5 -2 5 -8 0 -12z"/><path d="M${x} 70 q5.5 6 11 0 q-5.5 -6 -11 0"/>` }).join('')}
-      ${[...Array(9)].map((_, k) => `<circle cx="${11.5 + k * 11}" cy="36" r="3.4"/><circle cx="${11.5 + k * 11}" cy="118" r="3.4"/>`).join('')}
-      <path d="M0 240 C20 226 30 250 50 236 S80 226 99 240" /><path d="M0 252 C20 238 30 262 50 248 S80 238 99 252"/></g>`
-    const lant = (x, y, s, c1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -26 V-14" stroke="#4a2410" stroke-width="1.4"/><rect x="-6" y="-15" width="12" height="4" rx="1.5" fill="#f2c470" stroke="#4a2410" stroke-width="1.2"/><ellipse cx="0" cy="0" rx="13" ry="12" fill="${c1}" stroke="#4a2410" stroke-width="1.4"/><path d="M-6 -10 Q-9 0 -6 10 M6 -10 Q9 0 6 10 M0 -12 V12" stroke="#4a2410" stroke-width=".9" fill="none" opacity=".6"/><rect x="-6" y="11" width="12" height="4" rx="1.5" fill="#f2c470" stroke="#4a2410" stroke-width="1.2"/><path d="M-3 15 V26 M0 15 V28 M3 15 V26" stroke="#f2c470" stroke-width="1.2"/></g>`
-    const ironC = T === 'R' ? '#ffe2a0' : T === 'FA' ? '#120a1c' : '#4a2410'
-    const lC = T === 'FA' ? '#ffb36a' : '#f6a457'
-    const tiles = `<g opacity="${T === 'FA' ? .0 : .28}" fill="none" stroke="#fff3e0" stroke-width="1">${[...Array(6)].map((_, r) => [...Array(5)].map((_, c) => `<circle cx="${110 + c * 20 + (r % 2) * 10}" cy="${140 + r * 18}" r="9"/>`).join('')).join('')}</g>`
-    const glow = T === 'FA' ? [[120, 40], [150, 30], [180, 44], [20, 36], [55, 28]].map(([x, y]) => `<circle cx="${x}" cy="${y + 8}" r="20" fill="url(#lg)"/>`).join('') : ''
-    return `
-    ${T === 'FA' ? '<div class="night"></div><div class="moon"></div>' : '<div class="l"></div><div class="r"></div>'}
-    <svg class="pat" viewBox="0 0 198 270" preserveAspectRatio="none"><defs><radialGradient id="lg"><stop offset="0" stop-color="#ffb36a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb36a" stop-opacity="0"/></radialGradient></defs>
-      ${tiles}${glow}
-      ${T === 'FA' ? `<g>${iron(ironC)}</g><g transform="translate(99 0)">${iron(ironC)}</g>` : `<g>${iron(ironC)}</g>`}
-      ${T === 'FA' ? [[20, 36, .8], [55, 28, .7], [120, 40, .8], [150, 30, .7], [180, 44, .8]].map(([x, y, s]) => lant(x, y, s, lC)).join('') : [[118, 36, .8], [148, 28, .7], [178, 38, .8]].map(([x, y, s]) => lant(x, y, s, lC)).join('')}
-    </svg>
-    ${T === 'FA' ? ART() : `<div class="abs arch"><div class="art"><img class="sticker" src="${it.art}"></div></div>`}
-    ${T === 'FA' ? '' : `<div class="abs top"><span>NEW ORLEANS</span><span>SÀI GÒN</span></div>`}
-    ${BADGE('abs badge2')}
-    <div class="abs panel"></div>
-    <h1 class="abs">${it.name}</h1>
-    <div class="abs sub">Two cultures, one kitchen · ${it.kick}</div>
-    ${STATS()}
-    <div class="abs mv"><b>✦ ${it.mv[0]}.</b> ${it.mv[1]}</div>
-    ${FOOT()}${T !== 'C' ? (T === 'R' ? RING() : '') + '<div class="holo"></div>' : ''}`
+  postcard: () => {
+    const wave = `<svg class="wave" viewBox="0 0 56 16"><g fill="none" stroke="rgba(60,30,90,.5)" stroke-width=".6">${[2, 6, 10, 14].map(y => `<path d="M0 ${y} q3.5 -2 7 0 t7 0 t7 0 t7 0 t7 0 t7 0 t7 0 t7 0"/>`).join('')}</g></svg>`
+    return `<div class="paper full"></div>
+    <div class="abs win"><img src="art/p-nola.jpg"><div class="tone"></div></div>
+    <div class="abs greet">Greetings from</div>
+    <div class="abs block" style="background-image:url(art/p-nola-block.jpg)">${T === 'SR' ? 'BEIGNETS' : 'BEIGNETS'}</div>
+    ${T === 'SR' ? '<div class="sheet"></div>' : ''}
+    ${T1()}<div class="div"></div>${QUOTE()}
+    <div class="stamp"><div class="in"><img class="badge" src="art/badge.png"></div></div>
+    <div class="pm"><div>HOUSTON<br>TX · 249<br>DATE NIGHT</div></div>${wave}
+    ${READS({ pull:'#2f8a64', push:'#c23a64', align:'#b8861c' })}${FOOT('Postcard')}${T === 'UR' ? '<div class="holo"></div>' : ''}`
   },
 
-  map: () => {
-    const roads = `<svg class="mp" viewBox="0 0 198 270" preserveAspectRatio="none">
-      <g fill="none" stroke="#e8d6b6" stroke-width="5" stroke-linecap="round">
-        <path d="M-10 70 C40 76 80 62 210 74"/><path d="M-10 132 C60 126 120 140 210 128"/><path d="M40 -10 C46 60 30 120 44 280"/><path d="M160 -10 C150 80 170 140 156 280"/><path d="M-10 200 L210 186"/></g>
-      <g fill="none" stroke="#efe2c8" stroke-width="2"><path d="M-10 100 L210 96"/><path d="M90 -10 L96 280"/><path d="M120 -10 C112 60 130 120 118 280"/><path d="M-10 168 L210 162"/></g>
-      <path d="M150 -10 C120 60 110 90 98 112 S60 190 30 280" fill="none" stroke="#f6a457" stroke-width="10" stroke-linecap="round"/>
-      <path d="M150 -10 C120 60 110 90 98 112 S60 190 30 280" fill="none" stroke="#fff3e0" stroke-width="1.2" stroke-dasharray="4 4"/>
-      <g transform="translate(132 46) rotate(-62)"><rect x="-17" y="-6" width="34" height="12" rx="6" fill="#4a2410"/><text x="0" y="2.6" font-family="Mono" font-weight="700" font-size="6.4" fill="#fff8ec" text-anchor="middle">TX-249</text></g>
-      <path d="M150 -10 C150 30 168 40 186 60" fill="none" stroke="#a9cf9a" stroke-width="12" opacity=".5"/>
-      <ellipse cx="30" cy="150" rx="22" ry="14" fill="#cfe2b6" opacity=".7"/>
-      <path d="M22 238 C60 222 70 186 98 112" fill="none" stroke="#c9461c" stroke-width="1.4" stroke-dasharray="1.5 3.5" stroke-linecap="round"/>
-      <g transform="translate(22 238)"><circle r="4" fill="#fff8ec" stroke="#c9461c" stroke-width="1.4"/></g>
-      <text x="166" y="120" font-family="Mono" font-size="5" fill="#b49a76" letter-spacing="1.4" transform="rotate(90 166 120)">NW HOUSTON</text>
-      <g transform="translate(176 26)"><circle r="7" fill="none" stroke="#b49a76" stroke-width=".8"/><path d="M0 -6 L2 0 L0 6 L-2 0Z" fill="#b49a76"/><text y="-8.5" font-family="Mono" font-size="4" fill="#b49a76" text-anchor="middle">N</text></g>
-    </svg>`
-    return `${roads}<div class="grain full"></div>
-    <div class="abs hd"><div class="t"><b>Date Spot No. 001</b>PETIT BEIGNETS &amp; TAPIOCA</div>${BADGE()}</div>
-    ${T === 'FA' ? `<div class="shadow"></div>${ART()}` : `<div class="pin"><div class="head"></div><div class="face"><img src="${it.art}"></div></div>`}
-    <div class="stamp"><div>DATE NIGHT<b>№ 001</b>HWY 249</div></div>
-    ${T === 'R' ? '<div class="stamp2">VISITED<br>WITH YOU</div>' : ''}
-    <div class="abs panel"></div>
-    <h1 class="abs">${it.name}<span class="pill">${it.kick}</span></h1>
-    <div class="abs ad">${VENUE.ad} · ${VENUE.hrs}</div>
-    ${STATS()}
-    <div class="abs mv"><b>✦ ${it.mv[0]}</b><span>${it.mv[1]}</span></div>
-    ${FOOT('Your place → here')}${T === 'R' ? RING() + '<div class="holo"></div>' : T === 'FA' ? '<div class="holo"></div>' : ''}`
+  porc: () => {
+    const c1 = T === 'GR' ? '#b4441c' : '#2b4a8a'
+    const lotus = [...Array(24)].map((_, k) => { const a = k * 15; return `<g transform="rotate(${a} 83 83)"><path d="M83 2 C78 6 78 10 83 13 C88 10 88 6 83 2Z" fill="${c1}" opacity=".85"/><circle cx="83" cy="17" r="1.1" fill="${c1}"/></g>` }).join('')
+    return `<div class="glaze"></div>
+    <svg class="band" viewBox="0 0 166 166">${lotus}</svg>
+    <div class="plate"><img src="art/p-viet.jpg"></div>
+    ${T === 'SR' ? '<div class="panel"></div>' : ''}
+    <h1 class="abs">${it.title}</h1><div class="abs sub">${SUB().toUpperCase()}</div>${QUOTE()}
+    ${READS({ pull:'#2f8a64', push:'#c23a64', align:'#b8861c' })}${FOOT('Porcelain')}${T === 'UR' ? '<div class="holo"></div>' : ''}`
   },
 
-  box: () => {
-    const twine = (c, w) => `<svg class="twine" viewBox="0 0 198 270" preserveAspectRatio="none"><g stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"><path d="M99 30 V168"/><path d="M0 147 H198"/><path d="M99 147 C80 130 70 150 88 154 M99 147 C118 130 128 150 110 154 M96 150 L84 166 M102 150 L114 168"/></g><g stroke="#fff" stroke-width="${w * .3}" fill="none" stroke-dasharray="1.2 2" opacity=".6"><path d="M99 30 V168"/><path d="M0 147 H198"/></g></svg>`
-    return T === 'FA' ? `
-      <div class="stripes"></div><div class="bgdark"></div><img class="burst" src="art/sugar-burst.png">${SUGAR('sugar', .4)}
-      ${ART()}
-      <div class="open"><div class="t">FRESH DAILY</div></div>
-      ${BADGE('abs seal')}
-      <div class="tag"></div>
-      <h1 class="abs">${it.name}<small>${it.kick.toUpperCase()}</small></h1>
-      ${STATS()}
-      <div class="abs mv"><b>✦ ${it.mv[0]}.</b> ${it.mv[1]}</div>
-      ${FOOT()}<div class="holo"></div>` : `
-      <div class="stripes"></div><div class="lid"><div class="t">PETIT BEIGNETS</div></div>
-      <div class="abs win"><div class="paper"></div>${T === 'R' ? '<img class="sug" src="art/sugar.png">' : ''}<div class="art"><img src="${it.art}"></div><div class="gloss"></div></div>
-      ${twine(T === 'R' ? '#d9ad55' : '#b0451a', 2.4)}
-      ${BADGE('seal')}
-      <div class="tag"></div>
-      <h1 class="abs">${it.name}<small>${it.kick.toUpperCase()}</small></h1>
-      ${STATS()}
-      <div class="abs mv"><b>✦ ${it.mv[0]}.</b> ${it.mv[1]}</div>
-      ${FOOT()}${T === 'R' ? RING() + '<div class="holo"></div>' : ''}`
-  },
+  matcha: () => `<div class="jade"></div><div class="tile"></div>
+    <div class="gold" style="background-image:url(art/g-tea${T === 'UR' ? '-pearl' : ''}.png)"></div>
+    <img class="seal badge" src="art/badge.png">
+    ${T === 'SR' ? '<div class="panel"></div>' : ''}
+    <h1 class="abs">${it.title.toUpperCase()}</h1><div class="abs sub">${SUB().toUpperCase()}</div>${QUOTE()}
+    ${READS()}${FOOT('Matcha')}${T === 'UR' ? '<div class="holo"></div>' : ''}`,
+
+  sugar: () => `<div class="bg"></div><img class="full" src="art/sugar.png" style="opacity:.55">
+    <div class="abs win"><div class="g" style="background-image:url(art/g-sugar.png)"></div></div>
+    <h1 class="abs">POWDERED<br>SUGAR</h1><div class="abs sub">✦ THE SPECIAL MOVE ✦</div>${QUOTE()}
+    ${READS()}${FOOT('Secret')}<img class="full" src="art/sugar-spill.png" style="opacity:.5"><div class="ring"></div>`,
 }
-document.getElementById('root').innerHTML = `<div class="card d-${D} t-${T} t0-${T0} i-${I}">${BUILD[D]()}${T0 === 'S' ? '<div class="ring"></div><div class="secret pill">✦ Secret · 1 of 2</div>' : ''}</div>`
+document.getElementById('root').innerHTML = `<div class="card d-${D} t-${T} i-${I}">${BUILD[D]()}</div>`
 </script>
 </body>
 </html>
