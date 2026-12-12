@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Thumbnails">
+<title>Thumbnail post studio</title>
+<meta name="claude:search" content="A studio for making Instagram photo posts that look like a screenshot of your own video: either a published video card (thumbnail, duration badge, bold title, date) or a description sheet (full-bleed photo, heavy title, channel, likes and views). Pick or write a relatable statement about dating, startups, zodiac, the stars, spirituality or a comeback, add a photo, frame it and save a PNG. Includes a statement bank, audio ideas from viral posts, a table of real engagement numbers, a format checklist and a posting queue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday creator tool: quick, confident, a little nocturnal
+   IDEA the post itself: a phone screenshot of a video, lit like a bedroom at 2am
+   PICTURE the live 1080px post, drawn on canvas, large and draggable
+   COLOUR night stage #0b0b0c, paper panels, one hot accent #ff4f00 for the main action
+   TYPE Inter Tight display + Inter text; the post itself in Roboto
+   LAYOUT laptop: post stage left (sticky), controls right; phone: title, post, controls */
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f0,#121213);--panel:light-dark(#ffffff,#1b1b1d);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#62625f,#a3a3a0);--line:light-dark(#dcdcd8,#2d2d30);--stage:#0b0b0c;--acc:#ff4f00;--chip:light-dark(#ececea,#252528)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4vw,44px);text-wrap:balance}
+h2{font-size:20px;margin-bottom:10px}
+header{padding:28px max(4vw,16px) 18px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header p{margin:0;color:var(--mute);max-width:60ch}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;padding:0 max(4vw,16px) 48px;align-items:start}
+.stage{position:sticky;top:12px;background:var(--stage);border-radius:22px;padding:clamp(12px,2.4vw,28px);display:grid;gap:14px}
+.stage canvas{width:100%;height:auto;max-height:78vh;object-fit:contain;display:block;border-radius:10px;touch-action:none;cursor:grab;box-shadow:0 0 0 1px #ffffff14}
+.stage canvas:active{cursor:grabbing}
+.stage .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stage .hint{color:#9a9a96;font-size:13px;margin:0;flex:1 1 200px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.ctl{display:grid;gap:16px}
+label,.lbl{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+.sub{font-size:13px;color:var(--mute);font-weight:400}
+textarea,input[type=text],input[type=date]{width:100%;font:16px/1.4 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+textarea{resize:vertical;min-height:84px;font-weight:600}
+textarea:focus,input:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+button{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--mute)}
+button:disabled{opacity:.5;cursor:default}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff}
+.stage button{background:#1f1f22;border-color:#333;color:#f1f1f1}
+.stage button.go{background:var(--acc);border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:38px;padding:0 13px;border-radius:999px;background:var(--chip);border-color:transparent;font-weight:500;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg{display:inline-flex;background:var(--chip);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;min-height:38px;font-weight:500;font-size:14px;padding:0 12px}
+.seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 2px #0002}
+.bank{display:grid;gap:6px;max-height:300px;overflow:auto;margin-top:10px;padding-right:4px}
+.bank button{text-align:left;min-height:0;padding:10px 12px;line-height:1.35;font-weight:500;border-color:var(--line);background:var(--bg)}
+.bank button[aria-current=true]{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.checks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:14px}
+.checks li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:#c9c9c4;vertical-align:1px}
+.checks li.ok::before{background:#1f9d55}
+.checks li.warn::before{background:var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.audio{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:0;font-size:15px}
+.audio li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+.audio span{color:var(--mute);text-align:right}
+.audio em{font-style:normal;font-size:12px;color:var(--acc);font-weight:600;margin-left:6px;white-space:nowrap}
+.queue{display:grid;gap:6px;margin-top:10px}
+.queue div{display:flex;gap:8px;align-items:center}
+.queue button.t{flex:1;text-align:left;font-weight:500;line-height:1.3;padding:8px 12px;min-height:44px;background:var(--bg)}
+.queue .x{flex:none;width:44px;padding:0}
+.status{min-height:20px;font-size:14px;margin:0;color:#9a9a96}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.thumbs button{padding:0;width:64px;height:40px;border-radius:8px;overflow:hidden;min-height:0}
+.thumbs button[aria-pressed=true]{outline:2px solid var(--acc)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.file{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+dialog{border:0;border-radius:18px;padding:16px;max-width:min(92vw,520px);background:var(--panel);color:var(--ink)}
+dialog img{width:100%;border-radius:8px;display:block;margin:10px 0}
+dialog::backdrop{background:#000a}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.styles button{display:grid;gap:6px;padding:8px;min-height:0;text-align:left;align-content:start;background:var(--bg);border-radius:14px;font-weight:500}
+.styles button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.styles canvas{width:100%;height:auto;border-radius:6px;background:#000;display:block;aspect-ratio:1080/var(--h,900)}
+.styles b{font-size:14px;line-height:1.25}
+.styles small{font-size:12px;color:var(--mute);line-height:1.3}
+.bank small.from{display:block;font-size:12px;color:var(--mute);margin-top:2px;font-weight:400}
+.shapes summary{cursor:pointer;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+#shapes{display:grid;gap:6px}
+#shapes button{text-align:left;min-height:0;padding:10px 12px;line-height:1.35;background:var(--bg);display:grid;gap:3px}
+#shapes b{font-size:15px}
+#shapes span{font-size:13px;color:var(--mute);font-weight:400}
+.how{font-size:15px;margin:0 0 14px;padding-left:18px;display:grid;gap:6px}
+.find{font-family:"Inter Tight",Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.3;margin:0 0 12px;letter-spacing:-.01em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:600;text-align:left;color:var(--mute);font-size:13px;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.t{min-width:170px;line-height:1.35}
+td.t small{display:block;color:var(--mute);font-size:12px}
+.meter{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.meter i{display:block;height:8px;border-radius:4px;background:#1f9d55;min-width:2px}
+.meter i.hot{background:var(--acc)}
+#gen{background:#fff;color:#111;border-color:#fff}
+.dock{display:none}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:520px}
+.modes button{min-height:44px;border-radius:999px;padding:0 8px;font-size:15px}
+.stage .modes button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.cathead{margin:0 0 8px;color:#d6d6d2;font-size:14px;font-weight:600}
+.cathead span{color:#9a9a96;font-weight:500}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px}
+.stage .toggles button{min-height:38px;border-radius:999px;padding:0 12px;font-size:14px;font-weight:500;background:transparent;border-color:#3a3a3e;color:#a3a3a0}
+.stage .toggles button[aria-pressed=true]{background:#2a2a2e;border-color:var(--acc);color:#fff}
+.stage .toggles button.none,.stage .toggles button.all{border-style:dashed}
+@media(max-width:860px){.stage .toggles button{min-height:36px;padding:0 11px;font-size:13.5px}.toggles{gap:5px}}
+@media(max-width:860px){
+  main{grid-template-columns:minmax(0,1fr);gap:14px;padding:0 10px 120px}
+  header{padding:calc(env(safe-area-inset-top) + 14px) 14px 10px}
+  header p{display:none}
+  h1{font-size:24px}
+  .stage{position:static;border-radius:18px;padding:10px;gap:8px}
+  .stage canvas{max-height:64vh;max-height:64svh}
+  .stage .bar button{display:none}
+  .stage .hint{font-size:12px}
+  .panel{padding:14px;border-radius:16px}
+  .bank{max-height:46vh}
+  .dock{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--stage) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #ffffff1a}
+  .dock button{min-height:56px;border-radius:16px;background:#1f1f22;border-color:#333;color:#f1f1f1;font-size:16px;touch-action:manipulation}
+  .dock .go{background:var(--acc);border-color:var(--acc);color:#fff;font-size:18px;font-weight:700}
+  .dock button:active{transform:scale(.97)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Thumbnail post studio</h1></div>
+  <p>A relatable statement, dressed as a video. Post it as a photo, not a reel, with an audio and no caption.</p>
+</header>
+<main>
+  <section class="stage" aria-label="Post preview">
+    <canvas id="cv" width="1080" height="1000" aria-label="Post preview: drag to move the photo"></canvas>
+    <div class="bar">
+      <p class="hint" id="hint">Sample photo. Add yours, then drag on the photo to frame it.</p>
+      <button type="button" id="copyT">Copy title</button>
+      <button type="button" id="gen">Generate</button>
+      <button type="button" class="go" id="save">Save PNG</button>
+    </div>
+    <div class="cattog">
+      <p class="cathead">Generate from · <span id="onCount"></span></p>
+      <div class="toggles" id="toggles" role="group" aria-label="Categories Generate picks from"></div>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </section>
+
+  <div>
+    <section class="panel">
+      <h2>Styles from your inspo</h2>
+      <p class="sub" style="margin:-4px 0 12px">Each one is drawn with your photo and title. Tap to use it, then fine-tune below.</p>
+      <div class="styles" id="styles"></div>
+    </section>
+
+    <section class="panel ctl">
+      <div>
+        <span class="lbl">Layout</span>
+        <div class="seg" id="fmt"></div>
+      </div>
+      <div>
+        <label for="title">Title <span class="sub">— the statement people repost to say “I agree”</span></label>
+        <textarea id="title" maxlength="140" spellcheck="true"></textarea>
+        <div class="row" style="margin-top:8px"><span class="sub">Case</span><div class="seg" id="tcase"></div></div>
+        <ul class="checks" id="checks"></ul>
+      </div>
+      <div>
+        <h2>Statement bank</h2>
+        <div class="chips" id="cats"></div>
+        <div class="row" style="margin-top:10px">
+          <button type="button" id="shuffle">Random one</button>
+          <button type="button" id="mix">Mix categories</button>
+          <button type="button" id="write" hidden>Write 8 new with Claude</button>
+          <button type="button" id="stop" hidden>Stop</button>
+        </div>
+        <p class="sub" id="mixNote" hidden style="margin:10px 0 0"></p>
+        <div class="bank" id="bank"></div>
+        <details class="shapes" style="margin-top:12px">
+          <summary>The shapes your inspo is built on</summary>
+          <p class="sub" style="margin:6px 0 8px">Tap one to start a title in that shape, then fill the blanks.</p>
+          <div id="shapes"></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="panel ctl">
+      <h2>Photo</h2>
+      <p class="sub" style="margin:-6px 0 0">What works in the inspo: a webcam selfie at eye level, plain bedroom wall, soft or dim light, a straight face.</p>
+      <div class="row">
+        <span class="file"><button type="button" tabindex="-1">Add photos</button><input type="file" id="file" accept="image/*" multiple aria-label="Add photos"></span>
+        <button type="button" id="reset">Re-centre</button>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <div>
+        <label for="zoom">Zoom</label>
+        <input type="range" id="zoom" min="0.5" max="3" step="0.01" value="1">
+      </div>
+      <div>
+        <span class="lbl">Mood</span>
+        <div class="seg" id="mood"></div>
+      </div>
+      <div class="two">
+        <div><label for="dark">Darken</label><input type="range" id="dark" min="0" max="0.6" step="0.01" value="0.1"></div>
+        <div><label for="grain">Grain</label><input type="range" id="grain" min="0" max="0.2" step="0.01" value="0.05"></div>
+      </div>
+    </section>
+
+    <section class="panel ctl">
+      <h2>Details</h2>
+      <div class="two">
+        <div><span class="lbl">Size</span><div class="seg" id="size"></div></div>
+        <div id="cardOnly1"><span class="lbl">Look</span><div class="seg" id="theme"></div></div>
+      </div>
+      <div class="two" id="cardOnly2">
+        <div><label for="dur">Duration</label><div class="row"><input type="text" id="dur" style="flex:1;width:auto" inputmode="numeric"><button type="button" id="rdur">Roll</button></div><p class="sub" id="durHint" style="margin:6px 0 0"></p></div>
+        <div><label for="date">Date</label><input type="date" id="date"></div>
+      </div>
+      <div id="cardOnly3" class="two">
+        <div><span class="lbl">Under the title</span><div class="seg" id="meta"></div></div>
+        <div><span class="lbl">Menu dots</span><div class="seg" id="dots"></div></div>
+      </div>
+      <div id="sheetOnly" class="ctl">
+        <div class="two">
+          <div><label for="chan">Channel name</label><input type="text" id="chan" maxlength="30"></div>
+          <div><span class="lbl">Heading</span><div class="seg" id="desc"></div></div>
+        </div>
+        <div><span class="lbl">Channel row</span><div class="seg" id="chanRow"></div></div>
+        <div>
+          <label for="stats">Stats row <span class="sub">— value and word, separated by commas</span></label>
+          <div class="row"><input type="text" id="stats" style="flex:1;width:auto"><button type="button" id="fresh">Just posted</button><button type="button" id="big">Popular</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Audio to match the vibe</h2>
+      <div class="chips" id="vibes"></div>
+      <ul class="audio" id="audio"></ul>
+      <p class="sub" style="margin-top:8px">Search these in Instagram’s audio picker. Slowed, ambient and soft acoustic tracks fit best; <span style="color:var(--acc);font-weight:600">seen</span> marks tracks used on the viral posts in your inspo.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Posting queue</h2>
+      <div class="row">
+        <button type="button" id="add">Add this one</button>
+        <button type="button" id="week">Fill a week from the bank</button>
+      </div>
+      <div class="queue" id="queue"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Why the format works</h2>
+      <ol class="how">
+        <li>The title is a relatable statement, not a topic.</li>
+        <li>Packaging it as a video screenshot makes it look different in the feed.</li>
+        <li>The audio sets the feeling the words land in.</li>
+        <li>People agree by liking, sharing and reposting to story, so expect few comments.</li>
+      </ol>
+      <p class="find" id="finding"></p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Post</th><th class="n">Likes</th><th class="n">Comments</th><th class="n">Shares</th><th class="n">Comments / 1K likes</th></tr></thead>
+          <tbody id="proof"></tbody>
+        </table>
+      </div>
+      <p class="sub" style="margin-top:8px">Numbers as shown in your screenshots, December 2026. Shares include reposts; Facebook shows no repost count.</p>
+    </section>
+  </div>
+</main>
+<nav class="dock" aria-label="Quick actions">
+  <button type="button" id="dCopy">Copy</button>
+  <button type="button" class="go big" id="dGen">Generate</button>
+  <button type="button" id="dSave">Save</button>
+</nav>
+
+<dialog id="dlg">
+  <div class="row" style="justify-content:space-between"><strong>Press and hold the image to save it</strong><button type="button" id="dlgx">Close</button></div>
+  <img id="dlgimg" alt="Your post">
+</dialog>
+
+<script>
+{
+const $ = (id) => document.getElementById(id)
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('ytpost:' + k); return v ? JSON.parse(v) : d } catch { return d } },
+  set(k, v) { try { localStorage.setItem('ytpost:' + k, JSON.stringify(v)) } catch {} },
+}
+const fmtN = (n) => n == null ? '—' : n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : n.toLocaleString('en-US')
+
+// ---- the inspo, as numbers -------------------------------------------------
+const PROOF = [
+  ['they threw me to the wolves and i came back w a fur coat', 'trafficbrokerr · card', 1300000, 1926, 106000 + 271000],
+  ['better alone than someone’s maybe', 'connorpugs · card', 554000, 207, 87500 + 46800],
+  ['right person wrong time is just wrong person and a waste of time', 'taeyaanngg · sheet', 523000, 710, 33700 + 75400],
+  ['I don’t think I’ll ever tell anyone the full story', 'wenevergetyounger · card', 158000, 250, 27100 + 8705],
+  ['being on Hinge in 2026 feels like a dog waiting to be adopted', 'trafficbrokerr · card', 125000, 492, 2852 + 66700],
+  ['In Order to Fall Asleep, You Must First Pretend to Be Asleep', 'andrewjamesjobe · sheet', 92300, 395, 3621 + 39400],
+  ['The fastest way to kill your dream is to ask everyone what they think about it.', 'Facebook · sheet', 66600, 215, 10600],
+  ['the cost of truly loving someone is the inability to love like that again', 'connorpugs · card', 58600, 160, 5683 + 11400],
+  ['they closed every door on me so i bought the building', 'trafficbrokerr · card', 38000, 39, 3021 + 4899],
+  ['It was all cringe until a random kid said “you inspired me to start”', 'shubh__abbi · sheet', 35000, 45, 4424 + 3191],
+  ['People Respect You More When They Don’t See You Often', 'Jettfranzen · Facebook', 15200, 137, 1800],
+  ['All my anger was once love', 'Jettfranzen · Facebook', 7100, 29, 1800],
+  ['You’re not a misunderstood 135-IQ neurodivergent prodigy', 'Jettfranzen · Facebook', 3600, 337, 755],
+]
+
+const CATS = [
+  ['mix', 'Mix'], ['inspo', 'Inspo, exact'], ['harsh', 'Harsh'], ['demons', 'Demons'], ['buddha', 'Buddha'], ['dating', 'Love & loss'], ['monk', 'Monk'], ['scripture', 'Scripture'], ['philosopher', 'Philosopher'], ['stoic', 'Stoic'],
+  ['power', 'Power'], ['comeback', 'Comeback'], ['startups', 'Founder'], ['universe', 'Universe'], ['spirit', 'Spirit'], ['confession', 'Confession'],
+  ['delulu', 'Delulu'], ['insane', 'Insane'], ['fresh', 'Never said before'], ['zodiac', 'Zodiac'], ['taurus', 'Insane Taurus'],
+]
+// Every line is a law, a verdict or a confession: absolute, no hedging, said like it has always been true.
+const BANK = {
+  inspo: [
+    ['the price of loving someone very much is never loving again', 'tender'],
+    ['the cost of truly loving someone is the inability to love like that again', 'hurt'],
+    ['better alone than someone’s maybe', 'hurt'],
+    ['right person wrong time is just wrong person and a waste of time', 'hurt'],
+    ['all my anger was once love', 'hurt'],
+    ['the sun doesn’t care whether the grass appreciates its rays', 'calm'],
+    ['they threw me to the wolves and i came back w a fur coat', 'drive'],
+    ['they closed every door on me so i bought the building', 'drive'],
+    ['i don’t think i’ll ever tell anyone the full story', 'hurt'],
+    ['people respect you more when they don’t see you often', 'calm'],
+    ['the fastest way to kill your dream is to ask everyone what they think about it', 'drive'],
+    ['in order to fall asleep, you must first pretend to be asleep', 'calm'],
+    ['being on hinge in 2026 feels like a dog waiting to be adopted', 'cheeky'],
+  ],
+  harsh: [
+    ['nobody is coming to save you, and that’s the good news', 'drive'],
+    ['if they wanted to, they would have, and they didn’t', 'hurt'],
+    ['they didn’t lose interest, they were never that interested', 'hurt'],
+    ['you miss them because you never really had them', 'hurt'],
+    ['you weren’t too much, you were too available', 'hurt'],
+    ['you didn’t outgrow them, they just never grew', 'hurt'],
+    ['loyalty to the wrong person is slow self-betrayal', 'hurt'],
+    ['you’re still loyal to someone who forgot your birthday', 'hurt'],
+    ['the people you’re waiting on aren’t waiting on you', 'hurt'],
+    ['if you were the one, there wouldn’t be a question', 'hurt'],
+    ['your potential means nothing to anyone but you', 'drive'],
+    ['the grave is full of people who were going to start monday', 'drive'],
+    ['your comfort zone is a grave with good wifi', 'drive'],
+    ['you don’t have a plan, you have a wish', 'drive'],
+    ['you’ll regret the safe choice longer than the wrong one', 'drive'],
+    ['being nice got you used, being clear gets you respected', 'drive'],
+    ['some of the people clapping for you are waiting for the fall', 'drive'],
+    ['the world owes you nothing, it already gave you a pulse', 'drive'],
+  ],
+  demons: [
+    ['i didn’t beat my demons, i outlasted them', 'drive'],
+    ['my demons know my name, and now i know theirs', 'drive'],
+    ['every demon i starved went quiet', 'drive'],
+    ['you can’t kill a demon you keep feeding', 'drive'],
+    ['my demons were loudest the night before i changed', 'drive'],
+    ['the hardest fight i ever won had no audience', 'drive'],
+    ['nobody claps for the battles you win at 3am', 'hurt'],
+    ['i sat with my demons until they had nothing left to say', 'calm'],
+    ['my demons hate how quiet i’ve become', 'drive'],
+    ['i made peace with my demons, now they work for me', 'drive'],
+    ['every scar is a demon that lost', 'drive'],
+    ['my past still knocks, i just stopped opening the door', 'drive'],
+    ['the devil knows my number and i keep not picking up', 'drive'],
+    ['healing is fighting the same demon with better weapons', 'drive'],
+    ['they call it calm, it’s a war i keep winning', 'drive'],
+    ['some nights the only win is not answering the dark', 'hurt'],
+    ['the war nobody saw is the one that made me', 'drive'],
+    ['the darkest version of me still couldn’t stop me', 'drive'],
+  ],
+  buddha: [
+    ['you suffer because you want the river to stand still', 'calm'],
+    ['nothing you lose was ever yours to keep', 'calm'],
+    ['the moment you stop wanting, everything arrives', 'calm'],
+    ['anger is a fire you light in your own house', 'calm'],
+    ['attachment is love that forgot it was free', 'tender'],
+    ['craving is a hunger that eats the one who feeds it', 'calm'],
+    ['peace begins the second you stop needing to win', 'calm'],
+    ['sit long enough and the storm sits down with you', 'calm'],
+    ['impermanence is the only promise the world keeps', 'cosmic'],
+    ['you can’t hold the moon, you can only see it', 'cosmic'],
+    ['the self you defend so hard was never there', 'calm'],
+    ['every desire is a debt you owe the future', 'calm'],
+    ['the quiet mind hears what the loud world misses', 'calm'],
+    ['let it come, let it stay, let it go', 'calm'],
+    ['enlightenment is the end of arguing with what is', 'calm'],
+    ['the wheel keeps turning, the center never moves', 'cosmic'],
+    ['the mind is a wild horse until you stop chasing it', 'calm'],
+    ['every moment spent in the past is a moment never lived', 'calm'],
+  ],
+  dating: [
+    ['the cost of loving someone halfway is losing them completely', 'hurt'],
+    ['love that has to be begged for was never love, it was rent', 'hurt'],
+    ['all my coldness was once patience', 'hurt'],
+    ['you don’t get over them, you just get older around them', 'hurt'],
+    ['the one who loves less always writes the ending', 'hurt'],
+    ['the ones who leave quietly were gone long before', 'hurt'],
+    ['some people only miss you once they run out of people', 'hurt'],
+    ['a heart broken properly never breaks the same way twice', 'tender'],
+    ['every love you lose teaches you a language no one else speaks', 'tender'],
+    ['mixed signals are a clear answer', 'hurt'],
+    ['if it’s confusing, it’s not love, it’s a lesson', 'hurt'],
+    ['you didn’t lose them, you lost who you pretended to be for them', 'hurt'],
+  ],
+  monk: [
+    ['the river never asks the stone to move', 'calm'],
+    ['water wins every argument by never arguing', 'calm'],
+    ['what you cling to is exactly what you suffer for', 'calm'],
+    ['the monk owns nothing and is never robbed', 'calm'],
+    ['the mind that wants nothing cannot be bought', 'calm'],
+    ['you will lose everything you hold, so hold it gently', 'tender'],
+    ['the less you need, the less they can take', 'calm'],
+    ['peace is what’s left when you stop negotiating with the past', 'calm'],
+    ['the moon does not fight the clouds, it waits', 'cosmic'],
+    ['sit still long enough and every answer walks in', 'calm'],
+    ['nothing disturbs the mountain, so the mountain sees everything', 'calm'],
+    ['the bell rings the same for the saint and the thief', 'calm'],
+  ],
+  scripture: [
+    ['some prayers were answered with a no to save your life', 'tender'],
+    ['you can’t pray for rain and then curse the mud', 'calm'],
+    ['the desert is where god speaks the loudest', 'calm'],
+    ['every prodigal son had a father watching the road', 'tender'],
+    ['grace is being loved at your worst by someone who saw it coming', 'tender'],
+    ['the ones who crucify you will sell tickets to your resurrection', 'drive'],
+    ['you were never abandoned, you were set apart', 'calm'],
+    ['the wilderness was never punishment, it was preparation', 'drive'],
+    ['faith is walking in the dark and trusting who turned off the light', 'calm'],
+    ['the storm wasn’t sent to drown you, it was sent to clear the road', 'calm'],
+    ['every miracle started as a situation nobody wanted', 'tender'],
+  ],
+  philosopher: [
+    ['you become whatever you tolerate in silence', 'calm'],
+    ['comfort is the most polite prison ever built', 'drive'],
+    ['every chain you wear was once something you agreed to', 'calm'],
+    ['the herd hates the one who leaves more than it hates the wolf', 'drive'],
+    ['a man with no enemies has never stood for anything', 'drive'],
+    ['you’re not afraid of failing, you’re afraid of being seen trying', 'drive'],
+    ['meaning isn’t found, it’s paid for', 'drive'],
+    ['freedom is terrifying, that’s how you know it’s real', 'cosmic'],
+    ['what you refuse to look at is driving the car', 'calm'],
+    ['the truth costs everything once, the lie costs everything forever', 'calm'],
+    ['the man who fears nothing has nothing left to protect', 'hurt'],
+  ],
+  stoic: [
+    ['whatever can be taken from you was never yours', 'calm'],
+    ['the storm doesn’t insult the mountain', 'calm'],
+    ['you will die, so stop asking for permission', 'drive'],
+    ['nothing outside you can touch what you refuse to hand over', 'calm'],
+    ['the wise man loses the argument and keeps his peace', 'calm'],
+    ['you’re allowed to feel it without obeying it', 'calm'],
+    ['i stopped arguing with things that can’t hear me', 'calm'],
+    ['discipline is remembering what you want while you’re tired', 'drive'],
+    ['the morning doesn’t care how you slept, show up anyway', 'drive'],
+    ['most of what you fear is a rumour your mind started', 'calm'],
+  ],
+  power: [
+    ['silence is the only answer they can’t quote against you', 'calm'],
+    ['people listen harder to the one who speaks once', 'calm'],
+    ['the quietest person in the room has already decided', 'calm'],
+    ['distance doesn’t kill respect, access does', 'calm'],
+    ['the moment you need their approval, they own you', 'drive'],
+    ['real power never has to announce itself', 'calm'],
+    ['whoever can walk away sets the price', 'drive'],
+    ['the less they know, the louder your silence gets', 'calm'],
+    ['the ones who talk about you have already lost to you', 'drive'],
+  ],
+  comeback: [
+    ['they left me in the dark so i learned to see without light', 'drive'],
+    ['they cut my wings so i learned to build planes', 'drive'],
+    ['they laughed at the blueprint, now they pay rent in the building', 'drive'],
+    ['they took my seat at the table so i built the restaurant', 'drive'],
+    ['they made me the villain so i stopped asking to be liked', 'drive'],
+    ['they burned the bridge so i learned to walk on water', 'drive'],
+    ['every no they gave me is framed in my office', 'drive'],
+    ['they called me too much, now they can’t afford me', 'drive'],
+    ['i was the backup plan until i became the plan', 'drive'],
+    ['the version of me you hurt doesn’t live here anymore', 'hurt'],
+  ],
+  startups: [
+    ['the price of building anything new is being misunderstood', 'drive'],
+    ['nobody remembers the ones who were cautious', 'drive'],
+    ['comfort has killed more companies than competition', 'drive'],
+    ['the world rewards the obsessed and forgets the reasonable', 'drive'],
+    ['every empire started as somebody’s embarrassing idea', 'drive'],
+    ['you don’t need permission to be early', 'drive'],
+    ['the hardest part of building is how long it looks like nothing', 'drive'],
+    ['they’ll call it luck once it works', 'drive'],
+    ['the dream doesn’t care how tired you are', 'drive'],
+    ['i’d rather fail at my own thing than succeed at someone else’s', 'drive'],
+  ],
+  universe: [
+    ['the moon is left by the sun every night and still glows', 'cosmic'],
+    ['the stars burn for billions of years and never ask to be seen', 'cosmic'],
+    ['every atom in you survived the death of a star to be here', 'cosmic'],
+    ['the universe doesn’t owe you a reason, only a road', 'cosmic'],
+    ['nothing in the universe stays where it was put', 'cosmic'],
+    ['gravity is just the universe refusing to let go', 'tender'],
+    ['the universe heard you, it’s just checking you meant it', 'cosmic'],
+    ['you were never behind, the universe doesn’t use clocks', 'cosmic'],
+    ['nobody looks at the moon and asks it to be the sun', 'cosmic'],
+    ['the universe is 13.8 billion years old and you’re scared of a text', 'cosmic'],
+  ],
+  spirit: [
+    ['what’s meant for you won’t need you to chase it', 'calm'],
+    ['your soul knew long before your mind admitted it', 'calm'],
+    ['some prayers get answered by the things you lose', 'tender'],
+    ['healing is realising the door was never locked', 'calm'],
+    ['the person you’re becoming is watching what you do today', 'calm'],
+    ['you were never too much, they just had too little room', 'tender'],
+    ['your intuition was right the first time', 'calm'],
+    ['you can’t heal in the same room that hurt you', 'hurt'],
+    ['the soul doesn’t age, it only remembers', 'cosmic'],
+    ['your energy introduces you before you speak', 'calm'],
+    ['some souls recognise each other on sight', 'tender'],
+    ['whatever drains your spirit was never meant for you', 'calm'],
+    ['the soul knows the way home, the mind keeps arguing', 'calm'],
+    ['you’re not falling apart, you’re shedding', 'tender'],
+    ['signs only show up for the ones paying attention', 'cosmic'],
+    ['every ending is your spirit asking for more room', 'calm'],
+    ['you were sent here on purpose, so act like it', 'drive'],
+  ],
+  confession: [
+    ['i never told anyone how close i came to giving up', 'hurt'],
+    ['i’ve forgiven people who never knew they needed it', 'tender'],
+    ['i miss who i was before i knew better', 'hurt'],
+    ['some nights i still talk to the version of you that stayed', 'hurt'],
+    ['i loved you in a way i’ll never explain to anyone after', 'hurt'],
+    ['i don’t think they’ll ever know what that year cost me', 'hurt'],
+    ['i lost everyone the year i found myself', 'hurt'],
+    ['i stopped explaining myself and everything got quieter', 'calm'],
+  ],
+  delulu: [
+    ['delusion is just faith that hasn’t been proven yet', 'cosmic'],
+    ['every great thing was delulu until it worked', 'drive'],
+    ['every prophet looked insane to the village', 'drive'],
+    ['they called it delusion until it called them back', 'drive'],
+    ['the delulu build what the realistic rent', 'drive'],
+    ['i believe it so hard the universe gets embarrassed not to', 'cosmic'],
+    ['i’m not delusional, i’m just early', 'cheeky'],
+    ['delulu isn’t a diagnosis, it’s a business plan', 'cheeky'],
+  ],
+  insane: [
+    ['the sane ones built the cage, the insane ones left it', 'drive'],
+    ['madness is a vision nobody else has seen yet', 'cosmic'],
+    ['they called him insane until he was right', 'drive'],
+    ['normal is a price i was never willing to pay', 'drive'],
+    ['i’m not crazy, i just remember everything', 'cheeky'],
+    ['i don’t overreact, i react to the whole history', 'cheeky'],
+    ['you’ve never met someone who loves this hard on purpose', 'tender'],
+  ],
+  fresh: [
+    ['grief is just love that missed its stop', 'hurt'],
+    ['i keep my heart like a phone on 2%, emergencies only', 'hurt'],
+    ['we were a really good first draft', 'hurt'],
+    ['i miss people the way you miss a step on the stairs', 'hurt'],
+    ['the person you’d call at 3am is the whole answer', 'tender'],
+    ['some people are a perfect song played at the wrong party', 'tender'],
+    ['you can be the best chapter and still miss the sequel', 'hurt'],
+    ['love is two people agreeing to be confused together', 'tender'],
+  ],
+  zodiac: [
+    ['a scorpio’s silence is louder than your apology', 'cheeky'],
+    ['never mistake a capricorn’s patience for permission', 'drive'],
+    ['a cancer will forgive you and still remember the date', 'hurt'],
+    ['when a leo stops performing, they’ve stopped caring', 'hurt'],
+    ['an aquarius never slams the door, that’s how you know it’s forever', 'cosmic'],
+    ['a pisces will drown for you and call it swimming', 'hurt'],
+    ['gemini isn’t two-faced, you’ve only been allowed to meet one', 'cheeky'],
+    ['libra balances everyone’s scales but their own', 'tender'],
+    ['scorpios don’t forgive, they wait', 'cheeky'],
+    ['every sign has a red flag, the trick is picking one you can live with', 'cheeky'],
+  ],
+  taurus: [
+    ['a taurus loves once, completely, and then never like that again', 'tender'],
+    ['a taurus will forgive you and never look at you the same', 'cheeky'],
+    ['don’t confuse a taurus being calm with a taurus being okay', 'cheeky'],
+    ['taurus doesn’t hold grudges, it holds receipts', 'cheeky'],
+    ['the bull is patient until the day it isn’t', 'cheeky'],
+    ['a taurus doesn’t chase, the field comes to the bull', 'drive'],
+    ['you don’t leave a taurus, you get removed from the plan', 'cheeky'],
+    ['a taurus at peace is the most dangerous taurus', 'cheeky'],
+  ],
+}
+// The shapes the inspo titles are built on, with the post that proved each one
+const SHAPES = [
+  ['The price of…', 'the price of ___ is ___', 'the price of loving someone very much is never loving again', '58.6K likes (cost version)'],
+  ['Hidden origin', 'all my ___ was once ___', 'All my anger was once love', '7.1K on Facebook'],
+  ['Indifferent nature', 'the ___ doesn’t care whether the ___', 'The sun doesn’t care whether the grass appreciates its rays', 'connorpugs'],
+  ['Cliché, corrected', '___ is just ___', 'right person wrong time is just wrong person and a waste of time', '523K likes'],
+  ['Verdict', 'better ___ than ___', 'better alone than someone’s maybe', '554K likes'],
+  ['Turned it into power', 'they ___ so i ___', 'they threw me to the wolves and i came back w a fur coat', '1.3M likes'],
+  ['Secret law', 'in order to ___, you must first ___', 'In Order to Fall Asleep, You Must First Pretend to Be Asleep', '92.3K likes'],
+  ['Social law', 'people ___ when you ___', 'People Respect You More When They Don’t See You Often', '15.2K on Facebook'],
+  ['The fastest way', 'the fastest way to ___ is to ___', 'The fastest way to kill your dream is to ask everyone what they think about it.', '66.6K on Facebook'],
+  ['Confession', 'i don’t think i’ll ever ___', 'I don’t think I’ll ever tell anyone the full story', '158K likes'],
+  ['Right now', '___ in 2026 feels like ___', 'being on Hinge in 2026 feels like a dog waiting to be adopted', '125K likes'],
+]
+const CAT_VIBE = { mix: 'drive', harsh: 'hurt', demons: 'drive', buddha: 'calm', inspo: 'hurt', dating: 'hurt', monk: 'calm', scripture: 'calm', philosopher: 'drive', stoic: 'calm', power: 'calm', comeback: 'drive', startups: 'drive', universe: 'cosmic', spirit: 'calm', confession: 'hurt', delulu: 'drive', insane: 'drive', fresh: 'tender', zodiac: 'cheeky', taurus: 'cheeky' }
+const VIBES = [['hurt', 'Hurt'], ['tender', 'Tender'], ['drive', 'Drive'], ['cosmic', 'Cosmic'], ['calm', 'Calm'], ['cheeky', 'Cheeky']]
+// [track, artist, seen on a viral post in the inspo]
+const AUDIO = {
+  hurt: [['Need 2', 'Pinegrove', 1], ['scars', 'Novulent', 1], ['When the Sun Hits', 'Slowdive', 1], ['I Love You So (Acoustic)', 'The Walters', 1]],
+  tender: [['Jacob and the Stone', 'Emile Mosseri', 1], ['Parfum d’étoiles', 'Ichiko Aoba', 1], ['Warmth', 'C418', 1], ['Mystery of Love', 'Sufjan Stevens', 0]],
+  drive: [['RAGING WOLF (SLOWED)', 'Sematary', 1], ['PULSAR (SLOWED)', 'Zynyx, KREZUS', 1], ['Hero (Instrumental)', 'Meego', 1], ['Test & Recognise (Flume Re-work)', 'Seekae', 1]],
+  cosmic: [['Parfum d’étoiles', 'Ichiko Aoba', 1], ['When the Sun Hits', 'Slowdive', 1], ['Cornfield Chase', 'Hans Zimmer', 0], ['Space Song', 'Beach House', 0]],
+  calm: [['safe place inside', 'sunnymingo', 1], ['Warmth', 'C418', 1], ['paper sour', 'oohi', 1], ['trying my best', 'Gimli', 1]],
+  cheeky: [['Sign of the Times', 'Harry Styles', 1], ['Bad Habit', 'Steve Lacy', 0], ['Pink + White', 'Frank Ocean', 0], ['RAGING WOLF (SLOWED)', 'Sematary', 1]],
+}
+const MOODS = { natural: ['Natural', 0, null, 0], day: ['Daylight', 0, '#ffd9a8', 0.08], night: ['Late night', 0.22, '#3a4a7a', 0.18], lamp: ['Lamp', 0.12, '#ff8a3d', 0.16], faded: ['Faded', 0.05, null, 0.45] }
+const SIZES = { t: ['Tight', 0], p: ['4:5', 1350], s: ['1:1', 1080], r: ['9:16 reel', 1920] }
+const FRESH = '0 Likes, 1 Views, 10m Ago', BIG = '38K Likes, 3.1M Views'
+
+const today = new Date()
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+// Real upload lengths: most of the inspo sits between 9 and 18 minutes (9:14, 11:55, 13:08, 14:03, 15:41, 16:41, 17:27),
+// with the odd short one (3:57), and now and then a long video or a podcast over an hour.
+const DUR_BUCKETS = [[0.12, 180, 359], [0.18, 360, 599], [0.5, 600, 1139], [0.12, 1140, 1799], [0.05, 1800, 3599], [0.03, 3600, 7199]]
+function hash(str) { let h = 2166136261; for (const c of str) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) } return h >>> 0 }
+function durFor(seed) {
+  let h = hash(seed), r = (h % 10000) / 10000, b = DUR_BUCKETS[DUR_BUCKETS.length - 1]
+  for (const x of DUR_BUCKETS) { if (r < x[0]) { b = x; break } r -= x[0] }
+  h = hash(seed + '~')
+  let t = b[1] + (h % (b[2] - b[1] + 1))
+  if (t % 60 === 0 || t % 60 === 30) t += 7 + (h % 13) // nothing that looks rounded
+  const hh = Math.floor(t / 3600), mm = Math.floor(t / 60) % 60, ss = String(t % 60).padStart(2, '0')
+  return hh ? `${hh}:${String(mm).padStart(2, '0')}:${ss}` : `${mm}:${ss}`
+}
+const durNow = () => S.durAuto ? durFor(S.title.trim().toLowerCase() + '#' + S.durN) : S.dur
+
+const S = Object.assign({
+  title: BANK.dating[1][0], cat: 'dating', vibe: 'tender', theme: 'dark', size: 't', meta: 'pub', fmt: 'card', tcase: 'as',
+  dots: 'off', chanRow: 'on', chan: 'Hakeem', desc: 'off', stats: FRESH,
+  dur: '15:32', durAuto: true, durN: 0, date: ymd(today), mood: 'lamp', dark: 0.1, grain: 0.05,
+}, store.get('state', {}))
+S.date = S.date || ymd(today)
+// your photos, shipped beside the page: face height (0-1) and a zoom that frames head and shoulders
+// [file, face y, zoom, face x]: indoor webcam shots first (they match the inspo), then daylight selfies
+const MINE = [
+  ['me/w1.jpg', 0.5, 1, 0.5], ['me/w2.jpg', 0.5, 1, 0.5], ['me/w3.jpg', 0.45, 1, 0.5], ['me/w4.jpg', 0.45, 1, 0.5], ['me/w5.jpg', 0.45, 1, 0.5],
+  ['me/w10.jpg', 0.58, 1.15, 0.48], ['me/w11.jpg', 0.6, 1.1, 0.32], ['me/w12.jpg', 0.5, 1.1, 0.56], ['me/w13.jpg', 0.36, 1, 0.62],
+  ['me/w6.jpg', 0.58, 1.1, 0.55], ['me/w7.jpg', 0.62, 1.25, 0.5], ['me/w8.jpg', 0.62, 1.25, 0.62], ['me/w9.jpg', 0.48, 1, 0.5],
+  ['me/1.jpg', 0.47, 0.62, 0.5], ['me/2.jpg', 0.45, 0.62, 0.5], ['me/3.jpg', 0.47, 0.62, 0.5], ['me/4.jpg', 0.56, 0.62, 0.5], ['me/5.jpg', 0.36, 0.62, 0.5],
+]
+const photos = []
+let pick = -1, cam = { zoom: 1, x: 0, y: 0 }, lastLines = 1
+const frame = (p) => p ? { zoom: p.zoom, x: 0, y: 0, fy: p.fy, fx: p.fx ?? 0.5 } : { zoom: 1, x: 0, y: 0 }
+const extra = store.get('extra', {})
+const queue = store.get('queue', [])
+
+// ---- sample photo: a dim room, a figure lit by a lamp ------------------
+function samplePhoto() {
+  const c = document.createElement('canvas'); c.width = 1600; c.height = 900
+  const g = c.getContext('2d')
+  let gr = g.createLinearGradient(0, 0, 1600, 0)
+  gr.addColorStop(0, '#2b2e26'); gr.addColorStop(0.5, '#3c3d33'); gr.addColorStop(1, '#1f201c')
+  g.fillStyle = gr; g.fillRect(0, 0, 1600, 900)
+  g.fillStyle = '#4a4a40'; g.fillRect(150, 0, 90, 900)
+  g.fillStyle = '#2a2a25'; g.fillRect(240, 0, 18, 900)
+  g.fillStyle = '#56564b'; g.fillRect(330, 360, 34, 70)
+  g.fillStyle = '#141512'; g.fillRect(1180, 60, 240, 420)
+  g.fillStyle = '#1d1e1a'; g.fillRect(1196, 76, 208, 388)
+  g.fillStyle = '#2a2236'; g.beginPath(); g.ellipse(800, 1000, 520, 330, 0, 0, Math.PI * 2); g.fill()
+  g.fillStyle = '#8f6e5a'; g.fillRect(745, 520, 110, 130)
+  g.fillStyle = '#a07c66'; g.beginPath(); g.ellipse(800, 420, 150, 190, 0, 0, Math.PI * 2); g.fill()
+  g.fillStyle = '#4a3324'
+  for (let i = 0; i < 14; i++) { g.beginPath(); g.arc(670 + i * 20, 270 + Math.sin(i * 1.7) * 22, 52, 0, Math.PI * 2); g.fill() }
+  gr = g.createRadialGradient(900, 380, 40, 900, 420, 900)
+  gr.addColorStop(0, 'rgba(255,214,170,.28)'); gr.addColorStop(1, 'rgba(0,0,0,.55)')
+  g.fillStyle = gr; g.fillRect(0, 0, 1600, 900)
+  return c
+}
+const SAMPLE = samplePhoto()
+const NOISE = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 200
+  const g = c.getContext('2d'), d = g.createImageData(200, 200)
+  for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255 }
+  g.putImageData(d, 0, 0); return c
+})()
+
+// ---- drawing --------------------------------------------------------------
+const MAIN = $('cv')
+let cv = MAIN, ctx = cv.getContext('2d')
+const W = 1080
+let box = { x: 0, y: 0, w: 0, h: 0 }
+const src = () => pick >= 0 ? photos[pick].img : SAMPLE
+
+function shownTitle() {
+  const t = S.title.trim() || ' '
+  if (S.tcase === 'lower') return t.toLowerCase()
+  if (S.tcase === 'sentence') { const l = t.toLowerCase().replace(/\bi\b/g, 'I'); return l.charAt(0).toUpperCase() + l.slice(1) }
+  if (S.tcase === 'title') return t.split(' ').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+  return t
+}
+function wrap(text, maxW) {
+  const lines = []; let line = ''
+  for (const w of text.split(/\s+/).filter(Boolean)) {
+    const t = line ? line + ' ' + w : w
+    if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w } else line = t
+  }
+  if (line) lines.push(line)
+  return lines
+}
+function fitTitle(weight, start, min, maxW, maxLines) {
+  let fs = start, lines
+  for (; fs >= min; fs -= 2) { ctx.font = `${weight} ${fs}px Roboto, Arial, sans-serif`; lines = wrap(shownTitle(), maxW); if (lines.length <= maxLines) break }
+  return { fs: Math.max(fs, min), lines }
+}
+function metaText() {
+  if (S.meta === 'views') return `${(12 + (S.title.length * 7) % 80)}K views • 2 days ago`
+  const [y, m, d] = S.date.split('-').map(Number)
+  return `${new Date(y, (m || 1) - 1, d || 1).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })} • Published`
+}
+function rr(x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h) }
+
+function drawPhoto(x, y, w, h, r) {
+  box = { x, y, w, h }
+  ctx.save(); rr(x, y, w, h, r); ctx.clip()
+  const s = src(), iw = s.naturalWidth || s.width, ih = s.naturalHeight || s.height
+  const sc = Math.max(w / iw, h / ih) * cam.zoom, dw = iw * sc, dh = ih * sc, ox = (dw - w) / 2, oy = (dh - h) / 2
+  if (cam.fy != null) {
+    cam.y = oy > 0 ? Math.max(-1, Math.min(1, dh * (0.5 - cam.fy) / oy)) : 0
+    cam.x = ox > 0 ? Math.max(-1, Math.min(1, dw * (0.5 - cam.fx) / ox)) : 0
+    cam.fy = null
+  }
+  if (dw < w || dh < h) {
+    // zoomed out past the frame: fill the sides with a soft, dark copy, like a vertical video in a wide player
+    const bs = Math.max(w / iw, h / ih) * 1.1
+    ctx.filter = 'blur(28px)'; ctx.drawImage(s, x + (w - iw * bs) / 2, y + (h - ih * bs) / 2, iw * bs, ih * bs); ctx.filter = 'none'
+    ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(x, y, w, h)
+  }
+  ctx.drawImage(s, x - ox + cam.x * ox, y - oy + cam.y * oy, dw, dh)
+  const m = MOODS[S.mood] || MOODS.natural
+  if (m[3]) { ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = `rgba(128,128,128,${m[3]})`; ctx.fillRect(x, y, w, h) }
+  if (m[2]) { ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.55; ctx.fillStyle = m[2]; ctx.fillRect(x, y, w, h); ctx.globalAlpha = 1 }
+  ctx.globalCompositeOperation = 'source-over'
+  const dk = Math.min(0.8, S.dark + m[1])
+  if (dk) { ctx.fillStyle = `rgba(0,0,0,${dk})`; ctx.fillRect(x, y, w, h) }
+  const vg = ctx.createRadialGradient(x + w / 2, y + h / 2, h * 0.35, x + w / 2, y + h / 2, w * 0.62)
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.3)')
+  ctx.fillStyle = vg; ctx.fillRect(x, y, w, h)
+  if (S.grain) { ctx.globalAlpha = S.grain; ctx.globalCompositeOperation = 'overlay'; ctx.fillStyle = ctx.createPattern(NOISE, 'repeat'); ctx.fillRect(x, y, w, h); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over' }
+  ctx.restore()
+}
+function setHeight(H) { if (cv.height !== H) cv.height = H }
+
+function drawCard() {
+  const dark = S.theme === 'dark', PAD = 44
+  const tw = W - PAD * 2, th = Math.round(tw * 9 / 16), dotW = S.dots === 'on' ? 70 : 0
+  const { fs, lines } = fitTitle(700, 64, 46, tw - 8 - dotW, 3)
+  lastLines = lines.length
+  const lh = Math.round(fs * 1.2), titleH = lines.length * lh, metaFs = 36
+  const contentH = th + 44 + titleH + 18 + metaFs
+  const fixed = SIZES[S.size][1], H = fixed || contentH + PAD + 40
+  setHeight(H)
+  const top = fixed ? Math.round((H - contentH) / 2) : PAD
+  ctx.fillStyle = dark ? '#0f0f0f' : '#ffffff'; ctx.fillRect(0, 0, W, H)
+  drawPhoto(PAD, top, tw, th, 24)
+  const dur = durNow().trim()
+  if (dur) {
+    ctx.font = '500 34px Roboto, Arial, sans-serif'
+    const bw = ctx.measureText(dur).width + 26, bh = 50, bx = PAD + tw - bw - 20, by = top + th - bh - 20
+    ctx.fillStyle = 'rgba(0,0,0,.75)'; rr(bx, by, bw, bh, 10); ctx.fill()
+    ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(dur, bx + 13, by + bh / 2 + 1)
+  }
+  ctx.textBaseline = 'alphabetic'
+  ctx.font = `700 ${fs}px Roboto, Arial, sans-serif`
+  ctx.fillStyle = dark ? '#f1f1f1' : '#0f0f0f'
+  const t0 = top + th + 44
+  lines.forEach((l, i) => ctx.fillText(l, PAD + 2, t0 + fs * 0.92 + i * lh))
+  if (dotW) for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(W - PAD - 14, t0 + 8 + i * 17, 5.5, 0, Math.PI * 2); ctx.fill() }
+  ctx.font = `400 ${metaFs}px Roboto, Arial, sans-serif`
+  ctx.fillStyle = dark ? '#aaaaaa' : '#606060'
+  ctx.fillText(metaText(), PAD + 2, t0 + titleH + 18 + metaFs * 0.8)
+}
+
+function drawSheet() {
+  const PAD = 40, ph = Math.round(W * 9 / 16)
+  const { fs, lines } = fitTitle(900, 58, 42, W - PAD * 2 - 80, 4)
+  lastLines = lines.length
+  const lh = Math.round(fs * 1.24), descH = S.desc === 'on' ? 58 : 0
+  const stats = S.stats.split(',').map((x) => x.trim()).filter(Boolean).slice(0, 4).map((x) => { const i = x.indexOf(' '); return i < 0 ? [x, ''] : [x.slice(0, i), x.slice(i + 1)] })
+  const sheetH = 34 + 10 + 40 + descH + lines.length * lh + 34 + (S.chanRow === 'on' ? 66 : 0) + (stats.length ? 40 + 112 : 0) + 40
+  const contentH = ph + sheetH - 26
+  const fixed = SIZES[S.size][1], H = fixed ? Math.max(fixed, contentH) : contentH
+  setHeight(H)
+  const top = fixed ? Math.max(0, Math.round((H - contentH) / 2)) : 0
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H)
+  drawPhoto(0, top, W, ph, 0)
+  const sy = top + ph - 26
+  ctx.fillStyle = '#121212'; rr(0, sy, W, Math.min(H - sy, sheetH), [28, 28, 0, 0]); ctx.fill()
+  ctx.fillStyle = '#5c5c5c'; rr(W / 2 - 42, sy + 18, 84, 9, 5); ctx.fill()
+  let y = sy + 34 + 10 + 40
+  ctx.fillStyle = '#f5f5f5'; ctx.textBaseline = 'alphabetic'
+  if (descH) { ctx.font = '900 40px Roboto, Arial, sans-serif'; ctx.fillText('Description', PAD, y + 30); y += descH }
+  ctx.font = `900 ${fs}px Roboto, Arial, sans-serif`
+  lines.forEach((l, i) => ctx.fillText(l, PAD, y + fs * 0.9 + i * lh))
+  // close mark beside the first line
+  const cx = W - PAD - 22, cy = y + fs * 0.55
+  ctx.strokeStyle = '#f5f5f5'; ctx.lineWidth = 5; ctx.lineCap = 'round'
+  ctx.beginPath(); ctx.moveTo(cx - 20, cy - 20); ctx.lineTo(cx + 20, cy + 20); ctx.moveTo(cx + 20, cy - 20); ctx.lineTo(cx - 20, cy + 20); ctx.stroke()
+  y += lines.length * lh + 34
+  // channel row: avatar is a circle crop of the photo
+  if (S.chanRow === 'on') {
+  const ar = 32, ax = PAD + ar, ay = y + ar
+  ctx.save(); ctx.beginPath(); ctx.arc(ax, ay, ar, 0, Math.PI * 2); ctx.clip()
+  const s = src(), iw = s.naturalWidth || s.width, ih = s.naturalHeight || s.height, side = Math.min(iw, ih) * 0.55
+  ctx.drawImage(s, (iw - side) / 2, ih * 0.08, side, side, ax - ar, ay - ar, ar * 2, ar * 2)
+  ctx.restore()
+  ctx.font = '500 40px Roboto, Arial, sans-serif'; ctx.fillStyle = '#f5f5f5'; ctx.textBaseline = 'middle'
+  ctx.fillText(S.chan.trim() || 'Your name', ax + ar + 22, ay + 2)
+  ctx.textBaseline = 'alphabetic'
+  y += 66
+  }
+  if (stats.length) {
+    if (S.chanRow !== 'on') y -= 20
+    y += 40
+    const colW = (W - PAD * 2) / 3
+    stats.forEach(([v, l], i) => {
+      const cxm = PAD + colW * i + colW / 2
+      ctx.textAlign = 'center'
+      ctx.font = '900 54px Roboto, Arial, sans-serif'; ctx.fillStyle = '#f5f5f5'; ctx.fillText(v, cxm, y + 48)
+      ctx.font = '400 38px Roboto, Arial, sans-serif'; ctx.fillStyle = '#a8a8a8'; ctx.fillText(l, cxm, y + 100)
+    })
+    ctx.textAlign = 'left'
+  }
+}
+function draw() { if (S.fmt === 'sheet') drawSheet(); else drawCard() }
+
+// ---- title checks (from the study and the inspo numbers) -----------------
+const CALLOUT = /^(you’re not an? |you're not an? |you are not an? |stop |nobody cares|grow up)/i
+function checks() {
+  const t = S.title.trim()
+  const items = [
+    [t.length > 0 && lastLines <= 2, lastLines <= 2 ? 'Fits in one or two lines, like every top post in the inspo' : `Runs to ${lastLines} lines: the biggest posts fit in two`],
+    [!/\?\s*$/.test(t), /\?\s*$/.test(t) ? 'A question asks for comments; a statement gets reposts' : 'A statement people can agree with'],
+    [!CALLOUT.test(t), CALLOUT.test(t) ? 'Calls the reader out: in the inspo that drew 30× the comments and few shares' : 'Says it with the reader, not at them'],
+    [!/[\u{1F300}-\u{1FAFF}#!]/u.test(t), 'No emoji, hashtags or exclamation marks'],
+  ]
+  $('checks').innerHTML = items.map(([ok, txt]) => `<li class="${ok ? 'ok' : 'warn'}">${esc(txt)}</li>`).join('')
+}
+
+// ---- proof table ------------------------------------------------------------
+function renderProof() {
+  const rows = PROOF.map(([t, who, lk, cm, sh]) => ({ t, who, lk, cm, sh, per: cm / lk * 1000 }))
+  const pers = rows.map((r) => r.per).sort((a, b) => a - b), med = pers[Math.floor(pers.length / 2)]
+  const ratio = rows.map((r) => r.sh / r.cm).sort((a, b) => a - b), medR = ratio[Math.floor(ratio.length / 2)]
+  const callout = rows.find((r) => /misunderstood/.test(r.t))
+  $('finding').textContent = `Across ${rows.length} posts, the typical one got ${med.toFixed(1)} comments per 1,000 likes and ${Math.round(medR)}× more shares and reposts than comments. The one title that called the reader out got ${Math.round(callout.per)} per 1,000.`
+  const max = Math.max(...pers)
+  $('proof').innerHTML = rows.map((r) => `<tr><td class="t">${esc(r.t)}<small>${esc(r.who)}</small></td><td class="n">${fmtN(r.lk)}</td><td class="n">${fmtN(r.cm)}</td><td class="n">${fmtN(r.sh)}</td><td class="n"><span class="meter"><i class="${r.per > 20 ? 'hot' : ''}" style="width:${Math.max(2, Math.sqrt(r.per / max) * 70)}px"></i>${r.per.toFixed(1)}</span></td></tr>`).join('')
+}
+
+// ---- the styles seen in the inspo ------------------------------------------
+const STYLES = [
+  { name: 'Published', from: 'connorpugs · Jettfranzen', set: { fmt: 'card', size: 't', theme: 'dark', dots: 'off', meta: 'pub', tcase: 'as' } },
+  { name: 'Published + menu dots', from: 'trafficbrokerr', set: { fmt: 'card', size: 't', theme: 'dark', dots: 'on', meta: 'pub', tcase: 'lower' } },
+  { name: 'Published, Title Case', from: 'Jettfranzen', set: { fmt: 'card', size: 't', theme: 'dark', dots: 'off', meta: 'pub', tcase: 'title' } },
+  { name: 'Sheet, title only', from: 'taeyaanngg', set: { fmt: 'sheet', size: 't', desc: 'off', chanRow: 'off', stats: '', tcase: 'lower' } },
+  { name: 'Sheet + likes, views, ago', from: 'andrewjamesjobe · shubh__abbi', set: { fmt: 'sheet', size: 't', desc: 'off', chanRow: 'on', stats: FRESH, tcase: 'sentence' } },
+  { name: 'Description + big numbers', from: 'Spencer Serafica', set: { fmt: 'sheet', size: 't', desc: 'on', chanRow: 'on', stats: BIG, tcase: 'sentence' } },
+  { name: 'Reel, 9:16', from: 'taeyaanngg', set: { fmt: 'sheet', size: 'r', desc: 'off', chanRow: 'off', stats: '', tcase: 'lower' } },
+]
+const styleOn = (st) => Object.entries(st.set).every(([k, v]) => S[k] === v)
+function drawInto(canvas, set) {
+  const keep = { ...S }, kc = cv, kx = ctx, kb = box, kl = lastLines, kcam = { ...cam }
+  Object.assign(S, set); cv = canvas; ctx = canvas.getContext('2d')
+  try { draw() } finally { Object.assign(S, keep); cv = kc; ctx = kx; box = kb; lastLines = kl; cam = kcam }
+}
+function renderStyles() {
+  const el = $('styles')
+  if (!el.children.length) el.innerHTML = STYLES.map((st, i) => `<button type="button" data-i="${i}"><canvas width="1080" height="900" aria-hidden="true"></canvas><b>${esc(st.name)}</b><small>${esc(st.from)}</small></button>`).join('')
+  ;[...el.children].forEach((b, i) => {
+    const c = b.querySelector('canvas'); drawInto(c, STYLES[i].set); c.style.setProperty('--h', c.height)
+    b.setAttribute('aria-pressed', styleOn(STYLES[i]))
+  })
+}
+let styleT
+const stylesSoon = () => { clearTimeout(styleT); styleT = setTimeout(renderStyles, 250) }
+$('styles').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return
+  Object.assign(S, STYLES[+b.dataset.i].set); buildSegs(); $('stats').value = S.stats; render()
+})
+
+// ---- controls -----------------------------------------------------------
+function seg(id, opts, key) {
+  const el = $(id)
+  el.innerHTML = opts.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${S[key] === v}">${esc(l)}</button>`).join('')
+  el.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S[key] = b.dataset.v; for (const x of el.children) x.setAttribute('aria-pressed', x === b); syncFmt(); render() }
+}
+function syncFmt() {
+  const sheet = S.fmt === 'sheet'
+  for (const id of ['cardOnly1', 'cardOnly2', 'cardOnly3']) $(id).hidden = sheet
+  $('sheetOnly').hidden = !sheet
+}
+const catName = (v) => (CATS.find(([c]) => c === v) || [, v])[1]
+// Mix: pick 3 or 4 random categories and blend their lines into one bank
+function remix(from) {
+  const pool = (from || CATS.map(([v]) => v).filter((v) => v !== 'mix' && BANK[v])).slice().sort(() => Math.random() - 0.5)
+  S.mix = pool.slice(0, 3 + (Math.random() < 0.5 ? 1 : 0))
+  S.mixLines = S.mix.flatMap((c) => BANK[c].map(([t, v]) => [t, v, c])).sort(() => Math.random() - 0.5).slice(0, 18)
+  S.cat = 'mix'
+}
+const bankList = () => {
+  if (S.cat === 'mix') { if (!S.mixLines?.length) remix(); return [...(extra.mix || []), ...S.mixLines] }
+  if (!BANK[S.cat]) S.cat = 'dating'; return [...(extra[S.cat] || []), ...BANK[S.cat]]
+}
+function renderBank() {
+  $('cats').innerHTML = CATS.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${S.cat === v}">${esc(l)}</button>`).join('')
+  const mixing = S.cat === 'mix'
+  $('mixNote').hidden = !mixing
+  if (mixing) $('mixNote').innerHTML = `Mixing <b>${S.mix.map((c) => esc(catName(c))).join(' + ')}</b>`
+  $('bank').innerHTML = bankList().map(([t, , c], i) => `<button type="button" data-i="${i}" aria-current="${t === S.title}">${esc(t)}${mixing && c ? `<small class="from">${esc(catName(c))}</small>` : ''}</button>`).join('')
+}
+function useLine(t, v) { S.title = t; S.vibe = v || CAT_VIBE[S.cat]; $('title').value = t; renderBank(); renderAudio(); render() }
+function renderShapes() {
+  $('shapes').innerHTML = SHAPES.map(([name, tmpl, ex, proof], i) => `<button type="button" data-i="${i}"><b>${esc(name)}: “${esc(tmpl)}”</b><span>${esc(ex)} · ${esc(proof)}</span></button>`).join('')
+}
+$('shapes').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return
+  const t = SHAPES[+b.dataset.i][1], ta = $('title')
+  S.title = t; ta.value = t; renderBank(); render()
+  ta.focus(); const k = t.indexOf('___'); if (k >= 0) ta.setSelectionRange(k, k + 3)
+})
+function renderAudio() {
+  $('vibes').innerHTML = VIBES.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${S.vibe === v}">${esc(l)}</button>`).join('')
+  $('audio').innerHTML = AUDIO[S.vibe].map(([s, a, seen]) => `<li><strong>${esc(s)}${seen ? '<em>seen</em>' : ''}</strong><span>${esc(a)}</span></li>`).join('')
+}
+function renderThumbs() {
+  $('thumbs').innerHTML = photos.length ? [`<button type="button" data-i="-1" aria-pressed="${pick < 0}" aria-label="Sample photo"><img alt="" src="${SAMPLE.toDataURL('image/jpeg', 0.5)}"></button>`, ...photos.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${pick === i}" aria-label="Photo ${i + 1}"><img alt="" src="${p.url}"></button>`)].join('') : ''
+  $('hint').textContent = pick < 0 ? 'Sample photo. Add yours, then drag on the photo to frame it.' : 'Drag on the photo to frame it. Zoom is below.'
+}
+function renderQueue() {
+  $('queue').innerHTML = queue.length ? queue.map((q, i) => `<div><button type="button" class="t" data-i="${i}">${esc(q.title)}</button><button type="button" class="x" data-x="${i}" aria-label="Remove">✕</button></div>`).join('') : '<p class="sub">Lines you add land here, so you can batch a week of posts.</p>'
+}
+let saveT
+function syncDur() {
+  if (document.activeElement !== $('dur')) $('dur').value = durNow()
+  $('durHint').textContent = S.durAuto ? 'Changes with every title, like real uploads. Roll for another, or type one to lock it.' : 'Locked. Roll to go back to a different time for each post.'
+}
+function render() { syncDur(); draw(); stylesSoon(); checks(); clearTimeout(saveT); saveT = setTimeout(() => store.set('state', S), 300) }
+function status(msg, err) { $('status').textContent = msg; $('status').style.color = err ? '#ff7a45' : '#9a9a96' }
+
+$('title').value = S.title
+$('title').addEventListener('input', (e) => { S.title = e.target.value.replace(/\n/g, ' '); renderBank(); render() })
+$('cats').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.cat = b.dataset.v; if (S.cat === 'mix' && !S.mixLines?.length) remix(); S.vibe = CAT_VIBE[S.cat]; renderBank(); renderAudio(); render() })
+$('bank').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const [t, v] = bankList()[+b.dataset.i]; useLine(t, v) })
+$('vibes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.vibe = b.dataset.v; renderAudio(); render() })
+$('mix').addEventListener('click', () => { remix(); const [t, v] = S.mixLines[0]; useLine(t, v); status('Mixing ' + S.mix.map(catName).join(', ') + '.') })
+$('shuffle').addEventListener('click', () => { const list = bankList().filter(([t]) => t !== S.title); const [t, v] = list[Math.floor(Math.random() * list.length)]; useLine(t, v) })
+// Generate draws from the categories toggled on. Presets switch on a set in one tap, with a matching mood.
+const ALLCATS = CATS.map(([v]) => v).filter((v) => v !== 'mix')
+// When only one world is on, its mood comes with it
+const MOOD_OF = { demons: 'night', spirit: 'faded', universe: 'faded', scripture: 'faded', buddha: 'natural', monk: 'natural' }
+const onCats = () => { S.on = (Array.isArray(S.on) ? S.on : ALLCATS).filter((c) => BANK[c]); return S.on }
+const setMood = () => { const m = [...new Set(onCats().map((c) => MOOD_OF[c] || '-'))]; return m.length === 1 && m[0] !== '-' ? m[0] : null }
+function renderModes() {
+  const on = onCats(), all = on.length === ALLCATS.length
+  $('onCount').textContent = all ? 'everything' : on.length ? `${on.length} on` : 'nothing on'
+  $('toggles').innerHTML = `<button type="button" class="all" data-all="1" aria-pressed="${all}">All</button><button type="button" class="none" data-none="1" aria-pressed="${!on.length}">None</button>`
+    + ALLCATS.map((c) => `<button type="button" data-v="${c}" aria-pressed="${!all && on.includes(c)}">${esc(catName(c))}</button>`).join('')
+}
+$('toggles').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return
+  const on = onCats(), all = on.length === ALLCATS.length
+  if (b.dataset.all) S.on = ALLCATS.slice()
+  else if (b.dataset.none) S.on = []
+  else { const c = b.dataset.v; S.on = all ? [c] : on.includes(c) ? on.filter((x) => x !== c) : [...on, c] }
+  renderModes(); store.set('state', S)
+  if (S.on.length) generate(); else render()
+})
+// One tap: a random line from the categories that are on, a random photo, an inspo style, a fresh duration and mood
+function generate() {
+  const cats = onCats(), mood = setMood()
+  if (!cats.length) { status('Turn on at least one category to generate.', true); return }
+  if (cats.length >= 3 && !mood && Math.random() < 0.25) remix(cats); else S.cat = cats[Math.floor(Math.random() * cats.length)]
+  const list = bankList().filter(([t]) => t !== S.title)
+  const [t, v] = list[Math.floor(Math.random() * list.length)]
+  const styles = STYLES.filter((st) => st.set.size !== 'r'), st = styles[Math.floor(Math.random() * styles.length)]
+  const size = S.size; Object.assign(S, st.set); S.size = size
+  S.mood = mood || (Math.random() < 0.6 ? 'natural' : ['night', 'faded'][Math.floor(Math.random() * 2)])
+  S.durAuto = true; S.durN = (S.durN || 0) + 1
+  if (photos.length > 1) { let i; do i = Math.floor(Math.random() * photos.length); while (i === pick); pick = i; cam = frame(photos[pick]); $('zoom').value = cam.zoom; renderThumbs() }
+  buildSegs(); $('stats').value = S.stats
+  useLine(t, v)
+  status(`${S.cat === 'mix' ? 'Mix: ' + S.mix.map(catName).join(' + ') : catName(S.cat)} · ${st.name}`)
+  navigator.vibrate?.(8)
+}
+$('gen').addEventListener('click', generate)
+$('dGen').addEventListener('click', generate)
+$('dSave').addEventListener('click', () => $('save').click())
+$('dCopy').addEventListener('click', () => $('copyT').click())
+function buildSegs() {
+seg('fmt', [['card', 'Published card'], ['sheet', 'Description sheet']], 'fmt')
+seg('tcase', [['as', 'As typed'], ['lower', 'lowercase'], ['sentence', 'Sentence'], ['title', 'Title Case']], 'tcase')
+seg('mood', Object.entries(MOODS).map(([k, v]) => [k, v[0]]), 'mood')
+seg('theme', [['dark', 'Dark'], ['light', 'Light']], 'theme')
+seg('size', Object.entries(SIZES).map(([k, v]) => [k, v[0]]), 'size')
+seg('meta', [['pub', 'Date • Published'], ['views', 'Views • days ago']], 'meta')
+seg('dots', [['off', 'Off'], ['on', 'On']], 'dots')
+seg('desc', [['off', 'Title only'], ['on', '“Description”']], 'desc')
+seg('chanRow', [['on', 'Avatar + name'], ['off', 'Hidden']], 'chanRow')
+syncFmt()
+}
+buildSegs()
+for (const k of ['dark', 'grain']) { $(k).value = S[k]; $(k).addEventListener('input', (e) => { S[k] = +e.target.value; render() }) }
+$('zoom').addEventListener('input', (e) => { cam.zoom = +e.target.value; draw() })
+$('reset').addEventListener('click', () => { cam = frame(photos[pick]); $('zoom').value = cam.zoom; draw() })
+$('dur').addEventListener('input', (e) => { S.dur = e.target.value.slice(0, 10); S.durAuto = false; render() })
+for (const k of ['chan', 'stats']) { $(k).value = S[k]; $(k).addEventListener('input', (e) => { S[k] = e.target.value.slice(0, 60); render() }) }
+$('rdur').addEventListener('click', () => { S.durAuto = true; S.durN = (S.durN || 0) + 1; render() })
+$('fresh').addEventListener('click', () => { S.stats = FRESH; $('stats').value = FRESH; render() })
+$('big').addEventListener('click', () => { S.stats = BIG; $('stats').value = BIG; render() })
+$('date').value = S.date
+$('date').addEventListener('input', (e) => { S.date = e.target.value || ymd(today); render() })
+
+$('file').addEventListener('change', (e) => {
+  const files = [...e.target.files].filter((f) => f.type.startsWith('image/'))
+  let left = files.length
+  const done = () => { if (--left === 0) { renderThumbs(); draw() } }
+  for (const f of files) {
+    const url = URL.createObjectURL(f), img = new Image()
+    img.onload = () => { photos.push({ img, url, zoom: img.naturalHeight > img.naturalWidth ? 0.62 : 1, fy: 0.45 }); pick = photos.length - 1; cam = frame(photos[pick]); $('zoom').value = cam.zoom; done() }
+    img.onerror = () => { status('One file couldn’t be read as an image (HEIC photos may need converting to JPEG).', true); done() }
+    img.src = url
+  }
+  e.target.value = ''
+})
+$('thumbs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.i; cam = frame(photos[pick]); $('zoom').value = cam.zoom; renderThumbs(); draw() })
+
+let drag = null
+const toCanvas = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * cv.height / r.height] }
+cv.addEventListener('pointerdown', (e) => { const [x, y] = toCanvas(e); if (x < box.x || x > box.x + box.w || y < box.y || y > box.y + box.h) return; drag = { x, y, cx: cam.x, cy: cam.y }; cv.setPointerCapture(e.pointerId) })
+cv.addEventListener('pointermove', (e) => {
+  if (!drag) return
+  const [x, y] = toCanvas(e), s = src(), iw = s.naturalWidth || s.width, ih = s.naturalHeight || s.height
+  const sc = Math.max(box.w / iw, box.h / ih) * cam.zoom, ox = Math.abs(iw * sc - box.w) / 2 || 1, oy = Math.abs(ih * sc - box.h) / 2 || 1
+  cam.x = Math.max(-1, Math.min(1, drag.cx + (x - drag.x) / ox)); cam.y = Math.max(-1, Math.min(1, drag.cy + (y - drag.y) / oy)); draw()
+})
+const endDrag = () => { drag = null }
+cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag)
+
+$('add').addEventListener('click', () => { if (!S.title.trim()) return; queue.push({ title: S.title.trim(), vibe: S.vibe, cat: S.cat }); store.set('queue', queue); renderQueue(); status('Added to the queue.') })
+$('week').addEventListener('click', () => {
+  const have = new Set(queue.map((q) => q.title)), pool = []
+  for (const [c] of CATS) for (const [t, v] of [...(extra[c] || []), ...BANK[c]]) if (!have.has(t)) pool.push({ title: t, vibe: v, cat: c })
+  for (let i = 0; i < 7 && pool.length; i++) queue.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0])
+  store.set('queue', queue); renderQueue(); status('Seven lines queued, mixed across topics.')
+})
+$('queue').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return
+  if (b.dataset.x != null) { queue.splice(+b.dataset.x, 1); store.set('queue', queue); renderQueue(); return }
+  const q = queue[+b.dataset.i]; S.cat = q.cat || S.cat; useLine(q.title, q.vibe); window.scrollTo({ top: 0, behavior: 'smooth' })
+})
+
+const fileName = () => (S.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'post') + '.png'
+let downloads = null, sample = null, ctl = null
+$('save').addEventListener('click', async () => {
+  const blob = await new Promise((r) => cv.toBlob(r, 'image/png'))
+  if (downloads) {
+    try { await downloads.save({ filename: fileName(), data: blob }); status(`Saved ${fileName()}.`); return }
+    catch (e) { if (e?.code === 'declined') { status('Save cancelled.'); return } }
+  }
+  const file = new File([blob], fileName(), { type: 'image/png' })
+  if (navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); status('Shared. Pick “Save Image” to put it in Photos.'); return }
+    catch (e) { if (e?.name === 'AbortError') return }
+  }
+  $('dlgimg').src = URL.createObjectURL(blob); $('dlg').showModal()
+})
+$('dlgx').addEventListener('click', () => $('dlg').close())
+$('copyT').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(shownTitle()); status('Title copied.') } catch { $('title').select(); status('Title selected: copy it with your keyboard.') }
+})
+
+const VOICE = {
+  demons: 'Fighting your inner demons and winning: the 3am war nobody sees, starving what tried to eat you, outlasting the dark. Defiant and dark, never glorifying self-harm or despair; the speaker always wins or is still standing.',
+  buddha: 'In the spirit of the Buddha in plain modern words: suffering, craving, attachment, impermanence, the quiet mind, letting go. Calm and absolute. Never quote or reword real sayings and never attribute a line to the Buddha.',
+  spirit: 'The soul, energy, signs, purpose and becoming: spiritual, certain and warm, never preachy.',
+  harsh: 'Brutal truth said once and coldly: no softening, no comfort. It stings because the reader knows it is true about their own life. Harsh about situations and choices, never insulting the reader or any group.',
+  inspo: 'Write new titles in exactly these shapes and this weight, on new subjects.',
+  dating: 'Love and loss as hard laws: the price, the cost, what it turns into. Tender but unflinching.',
+  monk: 'Zen, Buddhist and Taoist weight: rivers, stones, water, mountains, the moon, letting go, wanting nothing. Never quote real teachers or texts.',
+  scripture: 'Biblical and devotional register: prayer, the desert, grace, the prodigal, resurrection, being set apart. Reverent, never mocking, never quoting a real verse.',
+  philosopher: 'Nietzsche, Camus and Kierkegaard energy in plain words: freedom, the herd, comfort as a cage, meaning that is paid for. Never quote them.',
+  power: 'Quiet power: silence, distance, walking away, never announcing yourself.',
+  comeback: 'The "they ___ so i ___" shape: what they did to you became the thing that made you bigger.',
+  startups: 'Founder truths with the weight of a law: obsession, being early, being misunderstood.',
+  confession: 'First person, quiet, heavy: what you never said out loud.',
+  taurus: 'The voice is an unapologetic, slightly unhinged taurus: stubborn, loyal, luxurious, petty, funny.',
+  stoic: 'Quiet, steady stoic wisdom in modern words. Never quote or paraphrase Marcus Aurelius, Seneca or Epictetus.',
+  delulu: 'Delusion as faith: the prophet nobody believed, the vision before the proof. Bold first, a wink second.',
+  insane: 'Unhinged as a badge: refusing normal, the cage and the one who left it. Said proudly. Never about real mental illness.',
+  universe: 'The universe, timing and signs, said with calm certainty.',
+  fresh: 'Every line must be something that has never been said before: no famous quotes, sayings or song lyrics, and no reworded versions of them. Fresh, oddly specific images from everyday life (phones, stairs, emails, parties) that make a big feeling obvious.',
+}
+async function writeLines() {
+  if (!sample) return
+  const mixing = S.cat === 'mix'
+  const cat = mixing ? S.mix.map(catName).join(' × ') : catName(S.cat)
+  const ex = bankList().slice(0, 8).map(([t]) => '- ' + t).join('\n')
+  const voice = mixing ? 'Fuse these voices: each line should carry two of them at once (for example a monk’s calm with a taurus’s pettiness). ' + S.mix.map((c) => VOICE[c] || '').join(' ') : (VOICE[S.cat] || '')
+  const proven = PROOF.slice(0, 10).map((p) => '- ' + p[0]).join('\n')
+  const prompt = `You write titles for an Instagram format: a screenshot of a YouTube video card posted as a photo with music and no caption. The title is the whole post. It must be a bold, relatable one-line statement that people agree with by liking, sharing to a friend and reposting to their story.
+
+Each title must sound like a law that has always been true: absolute, no hedging, no jokes for their own sake, the weight of a monk, a scripture or a philosopher said in plain modern words. Build on these shapes from posts that went viral (use a mix):
+${SHAPES.map(([n, t, ex]) => `- ${n}: "${t}" (like "${ex.toLowerCase()}")`).join('\n')}
+
+Rules: 4 to 14 words, under 75 characters so it fits in two lines; a statement, never a question; no emoji, hashtags or exclamation marks; no hedging words (maybe, sometimes, kind of, probably, i think); plain words; one idea. Say it with the reader, never at them: titles that insult the reader ("you're not a genius") draw arguments instead of shares. Bold but never cruel, never punching down at a group. No clichés like "good vibes only".
+
+Proven titles by other creators, for the bar only (never reuse or lightly reword them):
+${proven}
+
+Topic: ${cat}. ${voice}
+Lines already in the bank (do not repeat):
+${ex}
+
+Write 8 new titles in lowercase. For each, pick the music vibe from: hurt, tender, drive, cosmic, calm, cheeky.
+Reply with only JSON: [{"text": "...", "vibe": "..."}]`
+  ctl = new AbortController()
+  $('write').disabled = true; $('stop').hidden = false; status('Claude is writing… this can take up to a minute.')
+  try {
+    const r = await sample.json(prompt, { signal: ctl.signal, cache: false })
+    const got = (Array.isArray(r) ? r : []).map((x) => [String(x?.text || '').toLowerCase().replace(/[#!]/g, '').trim().slice(0, 120), VIBES.some(([v]) => v === x?.vibe) ? x.vibe : CAT_VIBE[S.cat]]).filter(([t]) => t)
+    if (!got.length) throw { code: 'invalid_json' }
+    extra[S.cat] = [...got, ...(extra[S.cat] || [])].slice(0, 40); store.set('extra', extra)
+    renderBank(); status(`${got.length} new lines at the top of the bank. Read them before posting.`)
+  } catch (e) {
+    const c = e?.code
+    if (c === 'cancelled' || e?.name === 'AbortError') status('Stopped.')
+    else if (c === 'not_granted') { $('write').hidden = true; status('Claude isn’t available here; the bank still works.', true) }
+    else if (c === 'rate_limited') status('Claude is busy right now. Try again in a minute.', true)
+    else status('Couldn’t get usable lines back. Try again.', true)
+  } finally { $('write').disabled = false; $('stop').hidden = true }
+}
+$('write').addEventListener('click', writeLines)
+$('stop').addEventListener('click', () => ctl?.abort())
+
+Promise.all(MINE.map(([url, fy, zoom, fx]) => new Promise((res) => { const img = new Image(); img.onload = () => res({ img, url, zoom, fy, fx }); img.onerror = () => res(null); img.src = url }))).then((list) => {
+  const got = list.filter(Boolean); if (!got.length) return
+  photos.unshift(...got); pick = 0; cam = frame(photos[0]); $('zoom').value = cam.zoom
+  if (S.mood === 'lamp' || S.mood === 'day') { S.mood = 'natural'; seg('mood', Object.entries(MOODS).map(([k, v]) => [k, v[0]]), 'mood') }
+  renderThumbs(); render()
+})
+renderModes(); renderShapes(); syncFmt(); renderBank(); renderAudio(); renderThumbs(); renderQueue(); renderProof(); render()
+Promise.all([document.fonts?.load('700 64px Roboto'), document.fonts?.load('900 58px Roboto')]).then(render, render)
+document.fonts?.ready.then(render)
+if (window.claude?.use) {
+  claude.use('sample').then((s) => { sample = s; if (s) $('write').hidden = false })
+  claude.use('downloads').then((d) => { downloads = d })
+}
+}
+</script>
+</body>
+</html>
