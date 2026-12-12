@@ -17,7 +17,10 @@
   --ink-2:#6b6b66;
   --rule:#0e0e0e;
   --hair:#d9d7d0;
-  --blue:#0b2fd6;     /* the one colour: an ultramarine */
+  --blue:#0b2fd6;     /* ultramarine */
+  --leaf:url(art/gold-leaf.jpg) 0 0/900px 900px;  /* laid gold leaf: a material, never a gradient */
+  --gold-ink:#7d5c14; /* gold for small type on light walls */
+  --gold:#d6b25e;     /* gold for type after dark */
   --f:'Archivo','Helvetica Neue',Arial,system-ui,sans-serif;
   --g:max(3vw,16px);
 }
@@ -215,7 +218,45 @@ tbody tr{transition:background-color .3s}
 .lamp::after{content:"";position:absolute;top:6px;left:-34%;right:-34%;height:340px;background:radial-gradient(ellipse 50% 60% at 50% 0,rgba(255,238,210,.26),rgba(255,238,210,.07) 55%,transparent 75%);pointer-events:none;mix-blend-mode:screen}
 .night figure img{box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
 
+/* ---------- gold leaf: lapis and gold ---------- */
+.leaf{background:var(--leaf);position:relative;isolation:isolate}
+.leaf::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle 520px at var(--mx,30%) var(--my,20%),rgba(255,250,230,.55),rgba(255,240,200,.12) 45%,transparent 70%);mix-blend-mode:soft-light;transition:background .2s}
+.leaf>*{position:relative}
+.gilt{background:var(--leaf);background-attachment:fixed;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.btn-leaf{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;font:600 12px/1 var(--f);font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;color:#1a1306;background:var(--leaf);box-shadow:inset 0 0 0 1px rgba(60,40,6,.35)}
+.btn-leaf:hover{filter:brightness(1.08) saturate(1.1)}
+header.top .r a.btn-leaf{padding:9px 14px}
+.mast .sub{border-top:0;position:relative}
+.mast .sub::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--leaf)}
+.mast .sub{padding-top:16px}
+.prog i{background:var(--leaf)}
+#loupe{box-shadow:0 0 0 2px #c9a24a,0 0 0 3px rgba(40,26,4,.6),0 24px 50px -10px rgba(0,0,0,.5)}
+.essay .facts{border-top:4px solid transparent;border-image:var(--leaf) 4 / 4px 0 0 0 / 0 stretch}
+.essay .facts b.gilt{padding-bottom:.06em}
+
+/* the interlude: one wall laid entirely in leaf */
+.mono{min-height:78svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-content:space-between;padding:clamp(28px,4vw,56px) var(--g);color:#1a1306}
+.mono .k{grid-column:1/-1;display:flex;justify-content:space-between;font-size:13px;border-top:1px solid rgba(26,19,6,.55);padding-top:10px}
+.mono h2{grid-column:1/11;font:500 clamp(48px,8.4vw,150px)/.86 var(--f);font-stretch:125%;letter-spacing:-.05em;text-transform:uppercase;margin:clamp(40px,8vh,90px) 0}
+.mono>p:not(.k):not(.r){grid-column:1/6;font-size:17px;line-height:1.45;max-width:34ch}
+.mono .r{grid-column:9/13;align-self:end;justify-self:end;font-size:13px;text-align:right}
+
+/* the letter: gilt type on ultramarine */
+.letter h2.gilt{font-weight:600}
+.letter form.sub{border-color:#d6b25e}
+.letter form.sub button{background:var(--leaf);color:#1a1306;border-left:0}
+.letter form.sub button:hover{background:var(--leaf);filter:brightness(1.1);color:#1a1306}
+
+/* after hours: brass and gilt */
+.night .kick{color:var(--gold)}
+.night h2 em{font-style:normal}
+.night ul{border-top:1px solid var(--gold)}
+.lamp{background:var(--leaf);box-shadow:0 1px 0 rgba(0,0,0,.6)}
+.night .go .btn-leaf{font-size:12.5px;padding:14px 20px}
+.end-band{height:6px;background:var(--leaf);margin:40px calc(-1 * var(--g)) 0}
+
 @media (max-width:980px){
+  .mono h2,.mono p,.mono .r{grid-column:1/-1}.mono .r{justify-self:start;text-align:left;margin-top:24px}
   .closer{height:auto}
   .closer .stage{position:static;height:auto;padding:40px var(--g) 56px}
   .closer .view,.closer .side{grid-column:1/-1}
@@ -266,7 +307,7 @@ tbody tr{transition:background-color .3s}
     </nav>
     <div class="r">
       <span class="hide mute">Houston · Dallas · Austin</span>
-      <a class="u" href="#letter">Subscribe</a>
+      <a class="btn-leaf" href="#letter">Subscribe</a>
       <button class="menu-b" id="menu" type="button">Menu</button>
     </div>
   </div>
@@ -327,6 +368,13 @@ tbody tr{transition:background-color .3s}
   <div id="rlist"></div>
 </section>
 
+<section class="mono leaf" aria-label="Forty seats">
+  <p class="k"><span>Evenings</span><span>Houston · Dallas · Austin · Galveston</span></p>
+  <h2>Forty seats, never more.</h2>
+  <p>Every evening is capped at forty, so the room stays a conversation and members still know each other by name.</p>
+  <p class="r"><a class="u" href="#evenings">See the evenings</a></p>
+</section>
+
 <section aria-label="Essay" id="essay">
   <div class="sh">
     <h2>The essay</h2>
@@ -347,9 +395,9 @@ tbody tr{transition:background-color .3s}
         <p>Women now lead many of the state’s largest practices, and much of that shift is theirs. This issue follows it through six rooms, from travel to the bench.</p>
       </div>
       <div class="facts">
-        <div><b>0%</b><span>state income tax in Texas</span></div>
-        <div><b>6</b><span>departments in this issue</span></div>
-        <div><b>40</b><span>seats, at most, at any evening</span></div>
+        <div><b class="gilt">0%</b><span>state income tax in Texas</span></div>
+        <div><b class="gilt">6</b><span>departments in this issue</span></div>
+        <div><b class="gilt">40</b><span>seats, at most, at any evening</span></div>
       </div>
       <p class="src">Mock-up copy, drawn from the site’s June 2024 article on Texas attorney earnings.</p>
     </div>
@@ -381,7 +429,7 @@ tbody tr{transition:background-color .3s}
 </section>
 
 <section class="letter" id="letter" aria-label="The letter">
-  <h2>The letter</h2>
+  <h2 class="gilt">The letter</h2>
   <div class="r">
     <p>Every other Sunday at 7 a.m. What we are reading, where we are travelling, and which evenings still have seats. Four minutes to read. No sponsors.</p>
     <div>
@@ -410,7 +458,7 @@ tbody tr{transition:background-color .3s}
       <li><b>Print edition</b><span>The journal, four times a year, delivered.</span></li>
       <li><b>Eligibility</b><span>Attorneys practising in Texas, and their partners.</span></li>
     </ul>
-    <p class="go"><a class="u" href="#membership">Ask for an introduction</a></p>
+    <p class="go"><a class="btn-leaf" href="#membership">Ask for an introduction</a></p>
   </div>
 </section>
 
@@ -427,6 +475,7 @@ tbody tr{transition:background-color .3s}
     <h4>Works shown. All in the public domain, linked to their collections.</h4>
     <ol id="prov"></ol>
   </div>
+  <div class="end-band" aria-hidden="true"></div>
   <div class="end"><span class="wm">Affluent Attorney</span><span>© 2026. A redesign concept.</span></div>
 </footer>
 <div id="loupe" aria-hidden="true"></div>
@@ -569,6 +618,12 @@ if (matchMedia('(pointer:fine)').matches) {
   });
   tb.addEventListener('pointerleave', () => pk.classList.remove('on'));
 }
+
+// light moves across the leaf with the cursor
+document.querySelectorAll('.leaf').forEach(el => el.addEventListener('pointermove', e => {
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}));
 
 document.getElementById('menu').addEventListener('click', () => document.getElementById('rooms').scrollIntoView({behavior:'smooth'}));
 document.getElementById('sub').addEventListener('submit', e => {
