@@ -1,0 +1,506 @@
+[
+  {
+    "file": "hero-estate-panorama.jpg",
+    "title": "A Panoramic Landscape with a Country Estate",
+    "creator": "Philips Koninck",
+    "source": "met",
+    "license": "public domain (CC0)",
+    "landing": "https://www.metmuseum.org/art/collection/search/436830",
+    "w": 2000,
+    "h": 1650,
+    "focus": [
+      0.5,
+      0.7
+    ],
+    "mood": "Vast cloud-filled Dutch sky over flat estate land; big-sky, ranch-like calm with a high band of open sky for type.",
+    "suggested_use": "Cover-story hero (option A); also Finance & Real Estate",
+    "dominant_colours": [
+      "#222018",
+      "#9b9b8d",
+      "#b5b29e"
+    ]
+  },
+  {
+    "file": "hero-twilight-sound.jpg",
+    "title": "Twilight on the Sound, Darien, Connecticut",
+    "creator": "John Frederick Kensett",
+    "source": "met",
+    "license": "public domain (CC0)",
+    "landing": "https://www.metmuseum.org/art/collection/search/11329",
+    "w": 2000,
+    "h": 916,
+    "focus": [
+      0.62,
+      0.6
+    ],
+    "mood": "Ultra-wide hush of rose-gold twilight over still water and a dark tree line; whisper-quiet, very spare.",
+    "suggested_use": "Cover-story hero (option B, ultra-wide band); quote band",
+    "dominant_colours": [
+      "#af8357",
+      "#999579",
+      "#573027"
+    ]
+  },
+  {
+    "file": "quote-sunset-sea.jpg",
+    "title": "Sunset on the Sea",
+    "creator": "John Frederick Kensett",
+    "source": "met",
+    "license": "public domain (CC0)",
+    "landing": "https://www.metmuseum.org/art/collection/search/11325",
+    "w": 2000,
+    "h": 1347,
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "mood": "Pure amber horizon over a calm sea; almost abstract, a perfect backdrop for a single line of serif type.",
+    "suggested_use": "Quote band / pull-quote background",
+    "dominant_colours": [
+      "#806747",
+      "#615a40",
+      "#a2763f"
+    ]
+  },
+  {
+    "file": "travel-summer-lake.jpg",
+    "title": "Summer Day on Conesus Lake",
+    "creator": "John Frederick Kensett",
+    "source": "met",
+    "license": "public domain (CC0)",
+    "landing": "https://www.metmuseum.org/art/collection/search/11323",
+    "w": 2000,
+    "h": 1314,
+    "focus": [
+      0.35,
+      0.65
+    ],
+    "mood": "Pale silvery lake, tall trees and a lazy picnic shore; unhurried summer leisure with a wide pale sky.",
+    "suggested_use": "Travel & Lifestyle; newsletter header; secondary hero",
+    "dominant_colours": [
+      "#c2beb3",
+      "#382e21",
+      "#68562f"
+    ]
+  },
+  {
+    "file": "travel-venice-salute.jpg",
+    "title": "Santa Maria della Salute, Sunset",
+    "creator": "William Stanley Haseltine",
+    "source": "met",
+    "license": "public domain (CC0)",
+    "landing": "https://www.metmuseum.org/art/collection/search/11020",
+    "w": 2000,
+    "h": 1244,
+    "focus": [
+      0.4,
+      0.45
+    ],
+    "mood": "Golden-hour Venice: the domed Salute silhouetted behind russet sails and glittering water.",
+    "suggested_use": "Travel & Lifestyle / Watercraft feature card",
+    "dominant_colours": [
+      "#8a745b",
+      "#3f2b1b",
+      "#5c5349"
+    ]
+  },
+  {
+    "file": "watercraft-sails.jpg",
+    "title": "Fishing and Sailing Boats under a Broad Sky",
+    "creator": "Salomon van Ruysdael",
+    "source": "commons",
+    "license": "PDM-owner",
+    "landing": "https://commons.wikimedia.org/wiki/File:Fishing_and_Sailing_Boats_under_a_Broad_Sky_(SM_1112).png",
+    "w": 1920,
+    "h": 1272,
+    "focus": [
+      0.65,
+      0.6
+    ],
+    "mood": "Low Dutch horizon, white sails and a towering sky; composed, cool, maritime.",
+    "suggested_use": "Watercraft & yachts; Transportation",
+    "dominant_colours": [
+      "#55574c",
+      "#61665d",
+      "#727665"
+    ]
+  },
+  {
+    "file": "finance-greenwich-moonlight.jpg",
+    "title": "The Thames and Greenwich Hospital by Moonlight",
+    "creator": "Henry Pether",
+    "source": "commons",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:The_Thames_and_Greenwich_Hospital_by_Moonlight_RMG_BHC3870.tiff",
+    "w": 1920,
+    "h": 1245,
+    "focus": [
+      0.75,
+      0.5
+    ],
+    "mood": "Silver moonlight on a colonnaded riverfront and tall ships; institutional, permanent, serene.",
+    "suggested_use": "Finance & Real Estate (architecture, columns, commerce)",
+    "dominant_colours": [
+      "#2d312f",
+      "#505963",
+      "#656e7d"
+    ]
+  },
+  {
+    "file": "finance-harbour-sunset.jpg",
+    "title": "Landscape at Sunset with Fishermen Returning with Their Catch",
+    "creator": "Joseph Vernet",
+    "source": "commons",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:Landscape_at_Sunset_with_Fishermen_Returning_with_Their_Catch_by_Joseph_Vernet.JPG",
+    "w": 1920,
+    "h": 1336,
+    "focus": [
+      0.6,
+      0.5
+    ],
+    "mood": "Classical harbour at golden hour: a temple portico, a tall ship and a low sun; trade and prosperity, softly lit.",
+    "suggested_use": "Finance & Real Estate (harbours, commerce)",
+    "dominant_colours": [
+      "#272319",
+      "#574e36",
+      "#ad9158"
+    ]
+  },
+  {
+    "file": "realestate-frederiksborg.jpg",
+    "title": "Frederiksborg Castle by Moonlight",
+    "creator": "Johan Christian Dahl",
+    "source": "commons",
+    "license": "CC0",
+    "landing": "https://commons.wikimedia.org/wiki/File:J.C._Dahl,_Frederiksborg_Slot_i_m%C3%A5neskin,_1817,_0189NMK,_Nivaagaards_Malerisamling.jpg",
+    "w": 1920,
+    "h": 1339,
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "mood": "A brick-red Renaissance castle on its lake at dusk; heritage and inherited property.",
+    "suggested_use": "Finance & Real Estate (estates); Home & Outdoors",
+    "dominant_colours": [
+      "#27201d",
+      "#958c89",
+      "#b6a79a"
+    ]
+  },
+  {
+    "file": "home-salisbury-cathedral.jpg",
+    "title": "Salisbury Cathedral from the Bishop's Grounds",
+    "creator": "John Constable",
+    "source": "met",
+    "license": "public domain (CC0)",
+    "landing": "https://www.metmuseum.org/art/collection/search/435922",
+    "w": 1915,
+    "h": 1501,
+    "focus": [
+      0.45,
+      0.45
+    ],
+    "mood": "English parkland framed by great trees with a spire beyond; green, pastoral, old-money countryside.",
+    "suggested_use": "Home & Outdoors (grounds, gardens); Leaders & Legal (institution)",
+    "dominant_colours": [
+      "#2d261c",
+      "#504028",
+      "#7b7c73"
+    ]
+  },
+  {
+    "file": "home-garden-house.jpg",
+    "title": "The Artist's House at Argenteuil",
+    "creator": "Claude Monet",
+    "source": "aic",
+    "license": "public domain",
+    "landing": "https://www.artic.edu/artworks/16554",
+    "w": 1686,
+    "h": 1377,
+    "focus": [
+      0.6,
+      0.5
+    ],
+    "mood": "Sunlit family house with blue-and-white planters and a garden path; warm, domestic, gracious.",
+    "suggested_use": "Home & Outdoors (gardens, country house)",
+    "dominant_colours": [
+      "#7f8176",
+      "#515547",
+      "#5a6a54"
+    ]
+  },
+  {
+    "file": "home-interior-hammershoi.jpg",
+    "title": "Interior. Strandgade 30",
+    "creator": "Vilhelm Hammershøi",
+    "source": "commons",
+    "license": "PDM-owner",
+    "landing": "https://commons.wikimedia.org/wiki/File:Interior._Strandgade_30_(SM_2402).png",
+    "w": 1669,
+    "h": 2000,
+    "focus": [
+      0.45,
+      0.5
+    ],
+    "mood": "Grey panelled rooms, open white doors and a figure in shadow; the very definition of quiet luxury.",
+    "suggested_use": "Home & Outdoors (interiors); About section",
+    "dominant_colours": [
+      "#4c493c",
+      "#2f2f2a",
+      "#424137"
+    ]
+  },
+  {
+    "file": "wine-decanter-table.jpg",
+    "title": "Still Life: Corner of a Table",
+    "creator": "Henri Fantin-Latour",
+    "source": "aic",
+    "license": "public domain",
+    "landing": "https://www.artic.edu/artworks/75507",
+    "w": 1686,
+    "h": 1290,
+    "focus": [
+      0.35,
+      0.35
+    ],
+    "mood": "Crystal decanter, red wine and silver on white linen against deep green; refined, cool and calm.",
+    "suggested_use": "Wine & Spirits department lead",
+    "dominant_colours": [
+      "#2f322a",
+      "#b5bbb2",
+      "#38382f"
+    ]
+  },
+  {
+    "file": "wine-champagne-luncheon.jpg",
+    "title": "Luncheon Still Life",
+    "creator": "John F. Francis",
+    "source": "commons",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:John_F._Francis_-_Luncheon_Still_Life_-_Google_Art_Project.jpg",
+    "w": 1920,
+    "h": 1589,
+    "focus": [
+      0.55,
+      0.55
+    ],
+    "mood": "Champagne, sherry glasses, fruit and nuts on a linen table before a column and open sky; celebratory but composed.",
+    "suggested_use": "Wine & Spirits; Events & Social (dinners)",
+    "dominant_colours": [
+      "#171815",
+      "#453621",
+      "#5a5545"
+    ]
+  },
+  {
+    "file": "events-salon-interior.jpg",
+    "title": "Curiosity",
+    "creator": "Gerard ter Borch the Younger",
+    "source": "met",
+    "license": "public domain (CC0)",
+    "landing": "https://www.metmuseum.org/art/collection/search/435714",
+    "w": 1617,
+    "h": 2000,
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "mood": "Silk gowns, a carved column mantel and a brass chandelier in a dark-blue salon; intimate high society.",
+    "suggested_use": "Events & Social / salon invitation image",
+    "dominant_colours": [
+      "#191b1e",
+      "#372f28",
+      "#2a221b"
+    ]
+  },
+  {
+    "file": "lifestyle-tea-tissot.jpg",
+    "title": "Tea",
+    "creator": "James Tissot",
+    "source": "met",
+    "license": "public domain (CC0)",
+    "landing": "https://www.metmuseum.org/art/collection/search/438098",
+    "w": 1439,
+    "h": 2000,
+    "focus": [
+      0.5,
+      0.3
+    ],
+    "mood": "A poised woman in black serving from a silver samovar by a harbour window; fashion, ritual and polish.",
+    "suggested_use": "Travel & Lifestyle (Fashion); Events & Social",
+    "dominant_colours": [
+      "#544c3e",
+      "#1e1b18",
+      "#716956"
+    ]
+  },
+  {
+    "file": "newsletter-man-writing.jpg",
+    "title": "Man Writing a Letter",
+    "creator": "Gabriel Metsu",
+    "source": "commons",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:Man_Writing_a_Letter_by_Gabri%C3%ABl_Metsu.jpg",
+    "w": 1557,
+    "h": 2000,
+    "focus": [
+      0.6,
+      0.4
+    ],
+    "mood": "Light through leaded glass onto a writer at a Turkey-carpet desk, globe and gilt frame behind; studious, correspondent.",
+    "suggested_use": "Newsletter sign-up (letters/writing desk); Leaders & Legal",
+    "dominant_colours": [
+      "#1e1817",
+      "#422722",
+      "#4f453e"
+    ]
+  },
+  {
+    "file": "portrait-woman-writing.jpg",
+    "title": "Portrait of a Woman (writing)",
+    "creator": "Adélaïde Labille-Guiard",
+    "source": "commons",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_woman_by_Ad%C3%A9la%C3%AFde_Labille-Guiard_-_1787.jpg",
+    "w": 1613,
+    "h": 2000,
+    "focus": [
+      0.45,
+      0.35
+    ],
+    "mood": "An 18th-century woman in ivory silk at her writing table, quill in hand, meeting our gaze; intelligent and self-possessed.",
+    "suggested_use": "Women portrait #1; Leaders & Legal; newsletter alt",
+    "dominant_colours": [
+      "#181411",
+      "#4b3b2d",
+      "#3e271a"
+    ]
+  },
+  {
+    "file": "portrait-woman-hanneman.jpg",
+    "title": "Portrait of a Woman",
+    "creator": "Adriaen Hanneman",
+    "source": "met",
+    "license": "public domain (CC0)",
+    "landing": "https://www.metmuseum.org/art/collection/search/436630",
+    "w": 1289,
+    "h": 1788,
+    "focus": [
+      0.45,
+      0.3
+    ],
+    "mood": "Pearls, lace collar and black silk against an umber ground; composed authority, pure old money.",
+    "suggested_use": "Women portrait #2; About / Leaders & Legal",
+    "dominant_colours": [
+      "#151210",
+      "#2f2417",
+      "#3d301e"
+    ]
+  },
+  {
+    "file": "portrait-woman-sargent.jpg",
+    "title": "Mrs. Charles Gifford Dyer (Mary Anthony)",
+    "creator": "John Singer Sargent",
+    "source": "aic",
+    "license": "public domain",
+    "landing": "https://www.artic.edu/artworks/110879",
+    "w": 1384,
+    "h": 2000,
+    "focus": [
+      0.6,
+      0.3
+    ],
+    "mood": "Sargent's seated woman in black against oxblood; reflective, intelligent, quietly formidable.",
+    "suggested_use": "Women portrait #3; Leaders & Legal feature",
+    "dominant_colours": [
+      "#12140f",
+      "#3c2a1d",
+      "#462c1d"
+    ]
+  },
+  {
+    "file": "leaders-portrait-batoni.jpg",
+    "title": "Portrait of Thomas Orde, later 1st Baron Bolton",
+    "creator": "Pompeo Batoni",
+    "source": "commons",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:Portrait_of_Thomas_Orde,_later_Orde-Powlett_and_1st_Baron_Bolton_(1746%E2%80%931807)_(by_Pompeo_Girolamo_Batoni).jpg",
+    "w": 1477,
+    "h": 2000,
+    "focus": [
+      0.45,
+      0.25
+    ],
+    "mood": "Green silk coat, gold braid, a book in hand, leaning on a stone plinth; Grand-Tour poise.",
+    "suggested_use": "Leaders & Legal (dignified portrait)",
+    "dominant_colours": [
+      "#120e0b",
+      "#0b0907",
+      "#1e1b13"
+    ]
+  },
+  {
+    "file": "technology-orrery.jpg",
+    "title": "A Philosopher Lecturing on the Orrery",
+    "creator": "Joseph Wright of Derby",
+    "source": "commons",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:Wright_of_Derby,_The_Orrery.jpg",
+    "w": 1920,
+    "h": 1348,
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "mood": "Candlelit faces around a brass orrery; precision instruments, wonder and Enlightenment science.",
+    "suggested_use": "Luxury & Technology department lead",
+    "dominant_colours": [
+      "#141317",
+      "#0a0a0c",
+      "#1a191c"
+    ]
+  },
+  {
+    "file": "texas-horses-sky.jpg",
+    "title": "Horses in a Meadow Landscape",
+    "creator": "Ludwig Benno Fay",
+    "source": "commons",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:Horses_in_a_Meadow_Landscape_by_Ludwig_Benno_Fay.jpg",
+    "w": 1920,
+    "h": 1380,
+    "focus": [
+      0.45,
+      0.7
+    ],
+    "mood": "Horses galloping through tall grass under a heaped grey-white sky; ranch country, open and free.",
+    "suggested_use": "Travel/Texas; Transportation; Texas-feel section",
+    "dominant_colours": [
+      "#444232",
+      "#a4aeab",
+      "#666351"
+    ]
+  },
+  {
+    "file": "texas-wheat-field.jpg",
+    "title": "The Wheat Field",
+    "creator": "George Inness",
+    "source": "commons",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:George_Inness_-_The_Wheat_Field_-_1978.74_-_Cleveland_Museum_of_Art.tiff",
+    "w": 1920,
+    "h": 1268,
+    "focus": [
+      0.5,
+      0.65
+    ],
+    "mood": "A golden field beneath a brooding storm-green sky; open plains and big weather.",
+    "suggested_use": "Travel/Texas; contact section background",
+    "dominant_colours": [
+      "#2e2d24",
+      "#5e4e29",
+      "#987021"
+    ]
+  }
+]
