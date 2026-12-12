@@ -18,7 +18,8 @@
   --rule:#0e0e0e;
   --hair:#d9d7d0;
   --blue:#0b2fd6;     /* ultramarine */
-  --leaf:url(art/gold-leaf.jpg) 0 0/900px 900px;  /* laid gold leaf: a material, never a gradient */
+  --leaf:linear-gradient(180deg,#fff8d6 0%,#f6d77f 16%,#d2a23a 38%,#8c5c12 50%,#c8932c 60%,#f3cf6e 76%,#fff2b8 88%,#c08f2f 100%); /* polished gold */
+  --shine:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%);
   --gold-ink:#7d5c14; /* gold for small type on light walls */
   --gold:#d6b25e;     /* gold for type after dark */
   --f:'Archivo','Helvetica Neue',Arial,system-ui,sans-serif;
@@ -218,34 +219,49 @@ tbody tr{transition:background-color .3s}
 .lamp::after{content:"";position:absolute;top:6px;left:-34%;right:-34%;height:340px;background:radial-gradient(ellipse 50% 60% at 50% 0,rgba(255,238,210,.26),rgba(255,238,210,.07) 55%,transparent 75%);pointer-events:none;mix-blend-mode:screen}
 .night figure img{box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
 
-/* ---------- gold leaf: lapis and gold ---------- */
-.leaf{background:var(--leaf);position:relative;isolation:isolate}
-.leaf::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle 520px at var(--mx,30%) var(--my,20%),rgba(255,250,230,.55),rgba(255,240,200,.12) 45%,transparent 70%);mix-blend-mode:soft-light;transition:background .2s}
-.leaf>*{position:relative}
-.gilt{background:var(--leaf);background-attachment:fixed;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.btn-leaf{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;font:600 12px/1 var(--f);font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;color:#1a1306;background:var(--leaf);box-shadow:inset 0 0 0 1px rgba(60,40,6,.35)}
-.btn-leaf:hover{filter:brightness(1.08) saturate(1.1)}
+/* ---------- polished gold, carved frames, sparkle ---------- */
+.gilt{background:var(--shine) -200% 0/250% 100% no-repeat,var(--leaf);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:glint 6s 1.5s ease-in-out infinite;filter:drop-shadow(0 1px 0 rgba(70,44,6,.55)) drop-shadow(0 2px 6px rgba(120,80,10,.25))}
+@keyframes glint{0%,55%{background-position:-200% 0,0 0}85%,100%{background-position:300% 0,0 0}}
+.btn-leaf{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;font:700 12px/1 var(--f);font-stretch:125%;letter-spacing:.1em;text-transform:uppercase;color:#1a1204;background:var(--shine) -200% 0/250% 100% no-repeat,var(--leaf);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(90,55,5,.6),0 0 0 1px #8a5d14,0 6px 16px -6px rgba(140,90,10,.6);animation:glint 5s ease-in-out infinite;text-shadow:0 1px 0 rgba(255,240,190,.6)}
+.btn-leaf:hover{filter:brightness(1.1)}
 header.top .r a.btn-leaf{padding:9px 14px}
-.mast .sub{border-top:0;position:relative}
-.mast .sub::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--leaf)}
-.mast .sub{padding-top:16px}
+.mast .sub{border-top:0;position:relative;padding-top:18px}
+.mast .sub::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--leaf);box-shadow:0 1px 0 rgba(90,55,5,.5)}
+.mast h1 span.gilt{padding-bottom:.04em;animation:rise 1.1s cubic-bezier(.2,.75,.1,1) both,glint 6s 1.8s ease-in-out infinite}
+.mast h1 span.gilt:last-child{animation-delay:.14s,2s}
 .prog i{background:var(--leaf)}
-#loupe{box-shadow:0 0 0 2px #c9a24a,0 0 0 3px rgba(40,26,4,.6),0 24px 50px -10px rgba(0,0,0,.5)}
-.essay .facts{border-top:4px solid transparent;border-image:var(--leaf) 4 / 4px 0 0 0 / 0 stretch}
-.essay .facts b.gilt{padding-bottom:.06em}
+#loupe{box-shadow:0 0 0 3px #e4bf5f,0 0 0 4px #7a5210,0 24px 50px -10px rgba(0,0,0,.5)}
+.essay .facts{border-top:5px solid transparent;border-image:var(--leaf) 5 / 5px 0 0 0 / 0 stretch}
 
-/* the interlude: one wall laid entirely in leaf */
-.mono{min-height:78svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-content:space-between;padding:clamp(28px,4vw,56px) var(--g);color:#1a1306}
-.mono .k{grid-column:1/-1;display:flex;justify-content:space-between;font-size:13px;border-top:1px solid rgba(26,19,6,.55);padding-top:10px}
-.mono h2{grid-column:1/11;font:500 clamp(48px,8.4vw,150px)/.86 var(--f);font-stretch:125%;letter-spacing:-.05em;text-transform:uppercase;margin:clamp(40px,8vh,90px) 0}
+/* the frame: carved, burnished gilt, drawn from art/frame-gilt.jpg */
+.gf{--fw:clamp(30px,4.4vw,76px);display:block;width:fit-content;max-width:100%;position:relative;border:var(--fw) solid #b8892c;border-image:url(art/frame-gilt.jpg) 200 round;box-shadow:0 2px 0 rgba(0,0,0,.25),0 38px 70px -28px rgba(0,0,0,.65),0 12px 24px -12px rgba(0,0,0,.4)}
+.gf.sm{--fw:clamp(18px,2vw,32px)}
+.gf>img{display:block}
+.gf::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 6px 8px 18px rgba(0,0,0,.55)}
+.gf::before{content:"";position:absolute;inset:calc(-1 * var(--fw));padding:var(--fw);pointer-events:none;z-index:2;background:var(--shine) -200% 0/220% 100% no-repeat;mix-blend-mode:soft-light;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);-webkit-mask-composite:xor;animation:sweep 7s ease-in-out infinite}
+@keyframes sweep{0%,40%{background-position:-200% 0}80%,100%{background-position:300% 0}}
+.spk{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;z-index:3;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(circle,#fff 0 1.2px,rgba(255,246,210,.95) 2.2px,rgba(255,226,140,0) 8px),linear-gradient(#fff,#fff) center/100% 1.4px no-repeat,linear-gradient(#fff,#fff) center/1.4px 100% no-repeat;
+  -webkit-mask:radial-gradient(circle,#000 18%,transparent 68%);mask:radial-gradient(circle,#000 18%,transparent 68%);animation:twinkle 3.6s ease-in-out infinite}
+.spk.b{width:40px;height:40px;margin:-20px 0 0 -20px}
+@keyframes twinkle{0%,70%,100%{opacity:0;transform:scale(.2) rotate(0)}80%{opacity:1;transform:scale(1) rotate(30deg)}90%{opacity:.4;transform:scale(.6) rotate(55deg)}}
+.js .im{background:none;padding:0;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+.js .im .gf{max-height:100%}
+.js .im img{max-height:calc(var(--jh,260px));width:auto}
+
+/* the interlude: polished gold on black */
+.mono{min-height:78svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-content:space-between;padding:clamp(28px,4vw,56px) var(--g);color:#efe6cf;background:radial-gradient(ellipse 70% 60% at 30% 45%,#221a0c,#0a0907 70%);position:relative;overflow:hidden}
+.mono .k{grid-column:1/-1;display:flex;justify-content:space-between;font-size:13px;border-top:1px solid #b8892c;padding-top:10px;color:#d9bd7a}
+.mono h2{grid-column:1/11;font:600 clamp(48px,8.4vw,150px)/.88 var(--f);font-stretch:125%;letter-spacing:-.045em;text-transform:uppercase;margin:clamp(40px,8vh,90px) 0;position:relative}
 .mono>p:not(.k):not(.r){grid-column:1/6;font-size:17px;line-height:1.45;max-width:34ch}
 .mono .r{grid-column:9/13;align-self:end;justify-self:end;font-size:13px;text-align:right}
+.mono .r a{color:#e8c56a}
 
 /* the letter: gilt type on ultramarine */
 .letter h2.gilt{font-weight:600}
 .letter form.sub{border-color:#d6b25e}
-.letter form.sub button{background:var(--leaf);color:#1a1306;border-left:0}
-.letter form.sub button:hover{background:var(--leaf);filter:brightness(1.1);color:#1a1306}
+.letter form.sub button{background:var(--shine) -200% 0/250% 100% no-repeat,var(--leaf);color:#1a1204;border-left:0;animation:glint 5s ease-in-out infinite}
+.letter form.sub button:hover{background:var(--leaf);filter:brightness(1.1);color:#1a1204}
 
 /* after hours: brass and gilt */
 .night .kick{color:var(--gold)}
@@ -282,6 +298,10 @@ header.top .r a.btn-leaf{padding:9px 14px}
   header.top .row{grid-template-columns:auto 1fr auto}
   header.top .r{grid-column:3}
   header.top .r .hide{display:none}
+  header.top .row{gap:10px}
+  header.top .wm{font-size:11px;letter-spacing:.04em}
+  header.top .r{gap:12px}
+  header.top .r a.btn-leaf{padding:8px 10px;font-size:10.5px;letter-spacing:.06em}
   .sh p{grid-column:1/-1}.sh .act{grid-column:1/-1;justify-self:start}
   .essay .facts{grid-template-columns:minmax(0,1fr)}
   .mem li{grid-template-columns:minmax(0,1fr);gap:2px}
@@ -298,7 +318,7 @@ header.top .r a.btn-leaf{padding:9px 14px}
 
 <header class="top">
   <div class="row">
-    <a class="wm" href="#top">Affluent Attorney</a>
+    <a class="wm gilt" href="#top">Affluent Attorney</a>
     <nav aria-label="Main">
       <a href="#rooms">Viewing rooms</a>
       <a href="#essay">Journal</a>
@@ -316,7 +336,7 @@ header.top .r a.btn-leaf{padding:9px 14px}
 <main id="top">
 
 <section class="mast" aria-label="Masthead">
-  <h1 id="mh" aria-label="Affluent Attorney"><span>Affluent</span> <span>Attorney</span></h1>
+  <h1 id="mh" aria-label="Affluent Attorney"><span class="gilt">Affluent</span> <span class="gilt">Attorney</span></h1>
   <div class="sub">
     <span>Winter 2026, issue 14</span>
     <span>A journal and evenings for attorneys in Texas</span>
@@ -368,9 +388,9 @@ header.top .r a.btn-leaf{padding:9px 14px}
   <div id="rlist"></div>
 </section>
 
-<section class="mono leaf" aria-label="Forty seats">
+<section class="mono" aria-label="Forty seats">
   <p class="k"><span>Evenings</span><span>Houston · Dallas · Austin · Galveston</span></p>
-  <h2>Forty seats, never more.</h2>
+  <h2 class="gilt" id="fortyh">Forty seats, never more.</h2>
   <p>Every evening is capped at forty, so the room stays a conversation and members still know each other by name.</p>
   <p class="r"><a class="u" href="#evenings">See the evenings</a></p>
 </section>
@@ -529,7 +549,7 @@ const STORIES = [
   ['wine-champagne-luncheon.jpg','Wine and spirits','The case for opening the good bottle on a Tuesday'],
 ];
 document.getElementById('jgrid').innerHTML = STORIES.map(([f,k,t]) =>
-  `<a class="js" href="#essay"><div class="im"><img src="art/${esc(f)}" alt="${esc(title(f))}, ${esc(name(f))}" loading="lazy"></div>
+  `<a class="js" href="#essay"><div class="im"><img class="lp sm" src="art/${esc(f)}" alt="${esc(title(f))}, ${esc(name(f))}" loading="lazy"></div>
    <div class="k"><span>${esc(k)}</span><span>${esc(name(f))}</span></div><h3>${esc(t)}</h3></a>`).join('');
 
 // provenance: every work on the page, with its collection
@@ -619,11 +639,27 @@ if (matchMedia('(pointer:fine)').matches) {
   tb.addEventListener('pointerleave', () => pk.classList.remove('on'));
 }
 
-// light moves across the leaf with the cursor
-document.querySelectorAll('.leaf').forEach(el => el.addEventListener('pointermove', e => {
-  const r = el.getBoundingClientRect();
-  el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-}));
+// every painting hangs in a carved gilt frame that catches the light
+{
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const sparkle = (host, n, big) => { for (let i = 0; i < n; i++) {
+    const sp = document.createElement('i'); sp.className = 'spk' + (big && Math.random() < .4 ? ' b' : '');
+    const side = Math.floor(rnd(0, 4)), t = rnd(6, 94) + '%', off = 'calc(var(--fw) / -2)';
+    if (side === 0) { sp.style.left = t; sp.style.top = off; } else if (side === 1) { sp.style.left = t; sp.style.top = 'calc(100% + var(--fw) / 2)'; }
+    else if (side === 2) { sp.style.top = t; sp.style.left = off; } else { sp.style.top = t; sp.style.left = 'calc(100% + var(--fw) / 2)'; }
+    if (Math.random() < .35) { const c = [['0','0'],['100%','0'],['0','100%'],['100%','100%']][Math.floor(rnd(0,4))]; sp.style.left = `calc(${c[0]} ${c[0]==='0'?'-':'+'} var(--fw) * .3)`; sp.style.top = `calc(${c[1]} ${c[1]==='0'?'-':'+'} var(--fw) * .3)`; }
+    sp.style.animationDelay = rnd(0, 3.6).toFixed(2) + 's'; sp.style.animationDuration = rnd(2.8, 4.6).toFixed(2) + 's';
+    host.appendChild(sp);
+  }};
+  document.querySelectorAll('img.lp').forEach(im => {
+    const f = document.createElement('span'); f.className = 'gf' + (im.classList.contains('sm') ? ' sm' : '');
+    im.replaceWith(f); f.appendChild(im); sparkle(f, im.classList.contains('sm') ? 2 : 5, !im.classList.contains('sm'));
+  });
+  // a scatter of light across the gold headline
+  const fh = document.getElementById('fortyh');
+  for (let i = 0; i < 9; i++) { const sp = document.createElement('i'); sp.className = 'spk' + (i % 3 ? '' : ' b'); sp.style.left = rnd(2, 70) + '%'; sp.style.top = rnd(8, 92) + '%'; sp.style.animationDelay = rnd(0, 3.6).toFixed(2) + 's'; fh.appendChild(sp); }
+  const mh = document.getElementById('mh');
+}
 
 document.getElementById('menu').addEventListener('click', () => document.getElementById('rooms').scrollIntoView({behavior:'smooth'}));
 document.getElementById('sub').addEventListener('submit', e => {
