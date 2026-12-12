@@ -112,6 +112,12 @@ td.t small{display:block;color:var(--mute);font-size:12px}
 .modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:520px}
 .modes button{min-height:44px;border-radius:999px;padding:0 8px;font-size:15px}
 .stage .modes button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.cattog summary{color:#d6d6d2;font-size:14px;font-weight:600;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:4px}
+.cattog summary span{color:#9a9a96;font-weight:500}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px}
+.stage .toggles button{min-height:38px;border-radius:999px;padding:0 12px;font-size:14px;font-weight:500;background:transparent;border-color:#3a3a3e;color:#a3a3a0}
+.stage .toggles button[aria-pressed=true]{background:#2a2a2e;border-color:var(--acc);color:#fff}
+.stage .toggles button.none{border-style:dashed}
 @media(max-width:860px){
   main{grid-template-columns:minmax(0,1fr);gap:14px;padding:0 10px 120px}
   header{padding:calc(env(safe-area-inset-top) + 14px) 14px 10px}
@@ -144,7 +150,11 @@ td.t small{display:block;color:var(--mute);font-size:12px}
       <button type="button" id="gen">Generate</button>
       <button type="button" class="go" id="save">Save PNG</button>
     </div>
-    <div class="modes" id="modes" role="group" aria-label="Generate mode"></div>
+    <div class="modes" id="modes" role="group" aria-label="Generate presets"></div>
+    <details class="cattog" id="cattog">
+      <summary>Categories for Generate · <span id="onCount"></span></summary>
+      <div class="toggles" id="toggles" role="group" aria-label="Categories Generate picks from"></div>
+    </details>
     <p class="status" id="status" role="status"></p>
   </section>
 
@@ -896,8 +906,8 @@ function syncFmt() {
 }
 const catName = (v) => (CATS.find(([c]) => c === v) || [, v])[1]
 // Mix: pick 3 or 4 random categories and blend their lines into one bank
-function remix() {
-  const pool = CATS.map(([v]) => v).filter((v) => v !== 'mix' && BANK[v]).sort(() => Math.random() - 0.5)
+function remix(from) {
+  const pool = (from || CATS.map(([v]) => v).filter((v) => v !== 'mix' && BANK[v])).slice().sort(() => Math.random() - 0.5)
   S.mix = pool.slice(0, 3 + (Math.random() < 0.5 ? 1 : 0))
   S.mixLines = S.mix.flatMap((c) => BANK[c].map(([t, v]) => [t, v, c])).sort(() => Math.random() - 0.5).slice(0, 18)
   S.cat = 'mix'
@@ -949,26 +959,41 @@ $('bank').addEventListener('click', (e) => { const b = e.target.closest('button'
 $('vibes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.vibe = b.dataset.v; renderAudio(); render() })
 $('mix').addEventListener('click', () => { remix(); const [t, v] = S.mixLines[0]; useLine(t, v); status('Mixing ' + S.mix.map(catName).join(', ') + '.') })
 $('shuffle').addEventListener('click', () => { const list = bankList().filter(([t]) => t !== S.title); const [t, v] = list[Math.floor(Math.random() * list.length)]; useLine(t, v) })
-// Modes keep Generate inside one world, with a matching mood
+// Generate draws from the categories toggled on. Presets switch on a set in one tap, with a matching mood.
+const ALLCATS = CATS.map(([v]) => v).filter((v) => v !== 'mix')
 const MODES = [
-  ['all', 'All', null, null],
+  ['all', 'All', ALLCATS, null],
   ['demons', 'Demons', ['demons'], 'night'],
   ['spirit', 'Spirit', ['spirit', 'universe', 'scripture'], 'faded'],
   ['buddha', 'Buddha', ['buddha', 'monk'], 'natural'],
 ]
-function renderModes() { $('modes').innerHTML = MODES.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${(S.mode || 'all') === v}">${esc(l)}</button>`).join('') }
-$('modes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.mode = b.dataset.v; renderModes(); generate() })
-// One tap: a random line from any category, a random photo, an inspo style, a fresh duration and mood
+const onCats = () => { S.on = (Array.isArray(S.on) ? S.on : ALLCATS).filter((c) => BANK[c]); return S.on }
+const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x))
+const activeMode = () => MODES.find(([, , c]) => sameSet(c, onCats()))
+function renderModes() {
+  const on = onCats(), m = activeMode()
+  $('modes').innerHTML = MODES.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${m?.[0] === v}">${esc(l)}</button>`).join('')
+  $('onCount').textContent = on.length === ALLCATS.length ? 'all on' : `${on.length} on`
+  $('toggles').innerHTML = ALLCATS.map((c) => `<button type="button" data-v="${c}" aria-pressed="${on.includes(c)}">${esc(catName(c))}</button>`).join('')
+    + `<button type="button" class="none" data-none="1">None</button>`
+}
+$('modes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.on = MODES.find(([v]) => v === b.dataset.v)[2].slice(); renderModes(); generate() })
+$('toggles').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return
+  if (b.dataset.none) S.on = []
+  else { const c = b.dataset.v, on = onCats(); S.on = on.includes(c) ? on.filter((x) => x !== c) : [...on, c] }
+  renderModes(); render(); store.set('state', S)
+})
+// One tap: a random line from the categories that are on, a random photo, an inspo style, a fresh duration and mood
 function generate() {
-  const cats = CATS.map(([v]) => v).filter((v) => v !== 'mix' && BANK[v])
-  const mode = MODES.find(([v]) => v === (S.mode || 'all'))
-  if (mode[2]) S.cat = mode[2][Math.floor(Math.random() * mode[2].length)]
-  else if (Math.random() < 0.25) remix(); else S.cat = cats[Math.floor(Math.random() * cats.length)]
+  const cats = onCats(), mode = activeMode()
+  if (!cats.length) { status('Turn on at least one category to generate.', true); return }
+  if (cats.length >= 3 && !mode?.[3] && Math.random() < 0.25) remix(cats); else S.cat = cats[Math.floor(Math.random() * cats.length)]
   const list = bankList().filter(([t]) => t !== S.title)
   const [t, v] = list[Math.floor(Math.random() * list.length)]
   const styles = STYLES.filter((st) => st.set.size !== 'r'), st = styles[Math.floor(Math.random() * styles.length)]
   const size = S.size; Object.assign(S, st.set); S.size = size
-  S.mood = mode[3] || (Math.random() < 0.6 ? 'natural' : ['night', 'faded'][Math.floor(Math.random() * 2)])
+  S.mood = mode?.[3] || (Math.random() < 0.6 ? 'natural' : ['night', 'faded'][Math.floor(Math.random() * 2)])
   S.durAuto = true; S.durN = (S.durN || 0) + 1
   if (photos.length > 1) { let i; do i = Math.floor(Math.random() * photos.length); while (i === pick); pick = i; cam = frame(photos[pick]); $('zoom').value = cam.zoom; renderThumbs() }
   buildSegs(); $('stats').value = S.stats
@@ -1132,6 +1157,7 @@ Promise.all(MINE.map(([url, fy, zoom, fx]) => new Promise((res) => { const img =
   if (S.mood === 'lamp' || S.mood === 'day') { S.mood = 'natural'; seg('mood', Object.entries(MOODS).map(([k, v]) => [k, v[0]]), 'mood') }
   renderThumbs(); render()
 })
+if (innerWidth > 860) $('cattog').open = true
 renderModes(); renderShapes(); syncFmt(); renderBank(); renderAudio(); renderThumbs(); renderQueue(); renderProof(); render()
 Promise.all([document.fonts?.load('700 64px Roboto'), document.fonts?.load('900 58px Roboto')]).then(render, render)
 document.fonts?.ready.then(render)

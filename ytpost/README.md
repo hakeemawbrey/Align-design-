@@ -87,3 +87,5 @@ Note: the exact inspo titles belong to the creators who posted them. Use them as
 - **Buddha:** Buddha and Monk lines, with the natural mood.
 
 Demons and Buddha are also categories in the statement bank.
+
+**Categories for Generate:** under the presets, every category is a toggle. Generate only picks from the ones that are on. The presets (All, Demons, Spirit, Buddha) switch on a set in one tap, and "None" clears them all so you can build your own set. With 3 or more categories on, Generate sometimes mixes them. The toggles are remembered between visits.
