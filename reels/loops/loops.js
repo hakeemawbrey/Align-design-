@@ -22,9 +22,12 @@
     [/\b(nobody|no one|most people|99% of people|people) (tells?|knows?|realizes?|talks? about|gets? (this|it) wrong|miss(es)?|notices?)\b/i, 'tease', 'hints at something hidden'],
     [/\b(the (one|biggest|real|only|weird|crazy|hidden|secret) (secret|mistake|reason|thing|trick|problem|part|sign))\b/i, 'tease', 'names a mystery'],
     [/\b(you won'?t believe|guess what|can you guess|what happened next|and then\b.*\bhappened|plot twist|the twist)\b/i, 'tease', 'teases what happens next'],
+    [/^(but|except|only)\b(?! here'?s)/i, 'tease', 'adds a twist'],
     [/\b(secret|catch|twist|problem|truth) is\s*[:…]?\s*$/i, 'tease', 'stops right before the answer'],
   ]
   const CLOSERS = /\b(the answer|turns out|it turns out|here'?s why|that'?s why|that'?s the|the reason (is|was|why)|because|so that'?s|now you know|which (means|is why)|the (secret|trick|truth|catch|twist|problem) (is|was)|spoiler|here it is|remember (when|how) i said|like i (said|promised)|as promised|it was|it'?s (actually|simple|because)|the real reason|that'?s how)\b/i
+  // statements that leave something unexplained: "My brother went missing for two days."
+  const IMPLIED = /\b(missing|disappeared|vanished|found (his|her|my|their|a|an|the)|quit|got fired|fired me|lost (my|his|her|everything)|crashed|one-way|married|divorced|banned|arrested|caught|didn'?t know|hadn'?t|wasn'?t supposed|weird|strange|stranger|suddenly|mystery|envelope|without telling|in my name|police|voicemail|\$\d[\d,.]*k?|\d+ (million|thousand)|for (two|three|\d+) (days|weeks|months|years))\b/i
   const CTA = /\b(comment|let me know|tell me|which one are you|what would you do|drop (a|your)|follow|save this|share this|send this|tag (a|someone|your)|link in bio)\b/i
   const SERIES = /\b(part (2|two|ii)|next video|next part|follow (for|to see) (part|the rest|what)|to be continued)\b/i
 
@@ -83,9 +86,10 @@
     const loops = []
     const at = (i) => lines[i]
 
+    if (opt.loops) for (const l of opt.loops) if (l.open < lines.length) loops.push({ ...l, close: l.close != null && l.close < lines.length ? l.close : null })
     // explicit markers
     const stack = []
-    for (const ln of lines) for (const mk of ln.marks) {
+    if (!opt.loops) for (const ln of lines) for (const mk of ln.marks) {
       if (mk.k === 'open') { const lp = { kind: 'marked', open: ln.i, close: null, why: mk.name ? `marked "${mk.name}"` : 'marked open', name: mk.name }; loops.push(lp); stack.push(lp) }
       else {
         let k = -1
@@ -94,7 +98,7 @@
       }
     }
 
-    if (auto) {
+    if (auto && !opt.loops) {
       for (const ln of lines) {
         if (ln.marks.length) continue
         const s = plain(ln.text)
@@ -111,7 +115,9 @@
         }
         if (/:\s*$/.test(s)) { loops.push({ kind: 'tease', open: ln.i, close: null, why: 'sets up what comes next', colon: true }); continue }
         if (/(\.\.\.|…|—|--|\bbut|\band then|\buntil)\s*["”’]?$/i.test(s)) { loops.push({ kind: 'cliff', open: ln.i, close: null, why: 'cuts off mid-thought' }); continue }
-        for (const [re, kind, why] of OPENERS) if (re.test(s)) { loops.push({ kind, open: ln.i, close: null, why }); break }
+        let hit = false
+        for (const [re, kind, why] of OPENERS) if (re.test(s)) { loops.push({ kind, open: ln.i, close: null, why }); hit = true; break }
+        if (!hit && !late && IMPLIED.test(s) && !/^(so|that'?s|because)\b/i.test(s)) loops.push({ kind: 'implied', open: ln.i, close: null, why: 'leaves something unexplained' })
       }
 
       const opensAt = new Set(loops.map((l) => l.open))
@@ -128,6 +134,10 @@
             if (/:\s*$/.test(at(j).text) || at(j).words <= 4) j = Math.min(j + 1, lines.length - 1)
             lp.close = j; lp.closeWhy = countdown ? 'reaches number one' : `delivers item ${lp.n}`
           } else lp.note = items.length ? `only ${new Set(items.map((x) => x[1])).size} of ${lp.n} items found` : 'no numbered items found'
+          continue
+        }
+        if (lp.kind === 'implied') {
+          for (let j = lp.open + 1; j < lines.length; j++) if (at(j).words > 2 && !/\?\s*$/.test(at(j).text)) { lp.close = j; lp.closeWhy = 'follows up'; lp.weak = true; break }
           continue
         }
         if (lp.kind === 'cliff' || lp.kind === 'tease') {
@@ -189,6 +199,7 @@
 
     // checks
     const checks = []
+    let chain = null
     const add = (level, title, detail, line) => checks.push({ level, title, detail, line })
     const real = loops.filter((l) => !['cta', 'series'].includes(l.kind))
     const hook = real.find((l) => at(l.open).t0 < 3)
@@ -201,14 +212,16 @@
     const main = hook && (real.filter((l) => at(l.open).t0 < 3).sort((a, b) => (b.close ?? 1e9) - (a.close ?? 1e9))[0])
     if (main && main.close !== null) {
       const p = at(main.close).t0 / total
-      if (p < 0.4) add('warn', 'The hook pays off early', `Its payoff lands at ${Math.round(p * 100)}% of the video (line ${main.close + 1}). Once the main question is answered, viewers have a reason to leave. Hold it until the last third.`, main.close)
+      const next = loops.some((o) => o.id !== main.id && o.open <= main.close + 1 && o.open >= main.open && (o.close === null || o.close > main.close))
+      if (p < 0.4 && next) add('good', 'The hook hands off to a new question', `It's answered at line ${main.close + 1}, but a new loop is already open, so viewers keep going.`, main.close)
+      else if (p < 0.4) add('warn', 'The hook pays off early', `Its payoff lands at ${Math.round(p * 100)}% of the video (line ${main.close + 1}). Once the main question is answered, viewers have a reason to leave. Hold it until the last third.`, main.close)
       else add('good', 'The hook pays off late', `Its payoff lands at ${Math.round(p * 100)}% of the video (line ${main.close + 1}).`, main.close)
     }
 
     for (const lp of real.filter((l) => l.close === null)) {
       add('bad', `Line ${lp.open + 1} opens a loop that never closes`, `It ${lp.why}${lp.note ? ` (${lp.note})` : ''}, but the script never pays it off. Viewers who waited feel cheated. Answer it, or cut it.`, lp.open)
     }
-    for (const lp of real.filter((l) => l.weak)) add('warn', `Check that line ${lp.close + 1} answers line ${lp.open + 1}`, `"${plain(at(lp.open).text)}" — no clear answer was found, so the next line is assumed to answer it. If it doesn't, add one, or mark it with [open] and [close].`, lp.open)
+    for (const lp of real.filter((l) => l.weak && l.kind === 'question')) add('warn', `Check that line ${lp.close + 1} answers line ${lp.open + 1}`, `"${plain(at(lp.open).text)}" — no clear answer was found, so the next line is assumed to answer it. If it doesn't, add one, or mark it with [open] and [close].`, lp.open)
 
     const ending = (gp) => gp.to === lines.length - 1 && gp.from > 0
     for (const gp of gaps) {
@@ -229,6 +242,17 @@
     if (handoffs) add('good', `${handoffs} loop${handoffs > 1 ? 's hand' : ' hands'} off cleanly`, 'Another loop was open when it closed, or opened right after, so attention carries straight through.', null)
     if (drops) add('warn', `${drops} payoff${drops > 1 ? 's leave' : ' leaves'} nothing open`, 'After these payoffs no other loop is running and the video keeps going. Open the next question before you answer the current one.', null)
 
+    // the chain: every line answers something and gives viewers something new to wonder about
+    const mid = lines.slice(1, -1)
+    if (mid.length >= 3) {
+      const both = mid.filter((ln) => real.some((l) => l.close === ln.i) && real.some((l) => l.open === ln.i))
+      const share = both.length / mid.length
+      const r = Math.round(share * 100)
+      if (share >= 0.6) add('good', 'Lines chain together', `${both.length} of ${mid.length} middle lines answer something and open something new (${r}%).`, null)
+      else add('warn', `Only ${both.length} of ${mid.length} middle lines chain`, 'The strongest scripts make every line answer the last question and raise a new one, so there is never a moment to leave. Rewrite the flat lines so each one leaves something unexplained.', mid.find((ln) => !both.includes(ln))?.i ?? null)
+      chain = share
+    }
+
     const per = real.length / Math.max(total, 1) * 15
     if (real.length && per < 1 && total > 20) add('warn', 'Few loops for the length', `${real.length} loop${real.length > 1 ? 's' : ''} in ${fmt(total)}. Aim for a new open question about every 10–15 s.`, null)
     if (loops.some((l) => l.kind === 'cta')) add('good', 'Ends on a question for the comments', 'An open question at the end is fine: it pushes viewers to comment instead of leaving them hanging.', loops.find((l) => l.kind === 'cta').open)
@@ -244,7 +268,7 @@
     score = Math.max(0, Math.min(100, Math.round(score)))
     const order = { bad: 0, warn: 1, good: 2 }
     checks.sort((a, b) => order[a.level] - order[b.level])
-    return { lines, loops, gaps, checks, score, total, covered }
+    return { lines, loops, gaps, checks, score, total, covered, chain }
   }
 
   // Pull the spoken text out of a reel JSON script (beats with head/sub/say/vo/line/text), or return text as-is.

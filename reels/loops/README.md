@@ -1,5 +1,10 @@
 # Loop check
 
+The rule, from the seo.bros "how to keep retention" reel: **every line should
+answer something and give viewers something new to wonder about.** "My brother
+went missing" (what happened?) → "We found his car at the airport" (why?) →
+"He bought a one-way ticket to Vegas" (why Vegas?) → … and they can't scroll.
+
 Checks a short-video script for **open and closed loops**. A loop opens when the
 script makes the viewer want something: a question, a promised list ("3 signs…"),
 a tease ("here's the thing nobody tells you"), a delay ("I'll show you in a
@@ -34,10 +39,19 @@ ignored. The command exits with 1 if any script scores under 50.
 - **Unclosed loops:** every question, tease or list gets paid off. A question for the
   comments, or a "part 2" tease, may stay open at the end on purpose.
 - **Dead zones:** stretches with nothing open longer than the idle limit (5 s by default).
+- **Chain:** most middle lines both answer an earlier loop and open a new one.
 - **Hand-offs:** the next loop opens before, or right after, the current one closes.
 - **Ending:** under 4 s of outro after the last payoff.
 
 Timing is estimated from word count at 160 words per minute.
+
+## Ask Claude
+
+The built-in check finds loops from wording: questions, teases, lists, colons,
+"but…" twists, and some unexplained statements ("went missing", "one-way
+ticket"). It can't always tell when a plain sentence leaves viewers curious. On
+the published page, **Ask Claude to read it** has Claude name what each line makes
+the viewer wonder and which line answers it, and draws those loops instead.
 
 ## When it misreads a line
 
