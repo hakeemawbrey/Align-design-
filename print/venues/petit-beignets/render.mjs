@@ -23,6 +23,9 @@ export const CARDS = [
 const HERO = (q) => `file://${D}hero.html?${q}`
 const HDIRS = [['dust', 'sugar', 'p=sugar'], ['neon', 'place'], ['chrome', 'beignet'], ['glass', 'place'], ['patent', 'beignet'], ['royal', 'beignet'], ['ukiyo', 'matcha'], ['flash', 'sugar'], ['riso', 'banhmi']]
 for (const [d, i, x] of HDIRS) for (const [t, n] of [['C', 41], ['GR', 8], ['SR', 1]]) CARDS.push([`hero-${d}-${t}`, HERO(`d=${d}&t=${t}&i=${i}&n=${n}&${x || ''}`)])
+const ODIRS = [['pop', 'sugar'], ['poster', 'place'], ['crate', 'beignet'], ['sun', 'tapioca'], ['lino', 'coffee'], ['riso2', 'matcha']]
+for (const [d, i] of ODIRS) for (const [t, n] of [['C', 41], ['GR', 8], ['SR', 1]]) CARDS.push([`or-${d}-${t}`, HERO(`d=${d}&t=${t}&i=${i}&n=${n}`)])
+for (const i of ['beignet', 'tapioca', 'sugar', 'coffee']) CARDS.push([`or-riso2-${i}`, HERO(`d=riso2&t=C&i=${i}&n=23`)])
 for (const [p, i] of [['matcha', 'matcha'], ['taro', 'tapioca'], ['cocoa', 'coffee'], ['thai', 'tapioca']]) CARDS.push([`hero-dust-${p}`, HERO(`d=dust&t=C&i=${i}&p=${p}&n=17`)])
 if (import.meta.url === `file://${process.argv[1]}`) {
   const b = await chromium.launch()

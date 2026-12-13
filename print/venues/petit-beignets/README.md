@@ -50,3 +50,8 @@ The mascot is the hero of every card, remade in nine art processes, each at C / 
 - `hero.py [name…]` builds the art layers in `art/h-*` from `art/mascot.png`: dust (5 powders), chrome / gold / holo, glass, patent, riso, flash, royal (mascot in the 1901 Royal St. photochrom), ukiyo (woodblock mascot in Hokusai's tea fields).
 - `hero.html?d=dust|neon|chrome|glass|patent|royal|ukiyo|flash|riso&t=C|GR|SR&i=<item>&p=<powder>` is the card template.
 - `node render.mjs hero-` renders them to `out/`, then `python3 preview.py` and `python3 page.py` for the review page in `page/`.
+
+## v4 · orange round (current lead)
+
+- `orange.py [riso pop cut lino]` builds `art/h-o-*`: two-drum riso mascots in five second inks, pop-art mascot, flat screenprint cut-outs (cream, navy-engraved, orange, black) and a linocut in orange, cream and gold.
+- `hero.html?d=riso2|pop|poster|crate|sun|lino` are the new directions; `node render.mjs or-` renders them.

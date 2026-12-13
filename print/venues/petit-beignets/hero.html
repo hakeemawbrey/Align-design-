@@ -149,6 +149,86 @@ html, body { background:#1a120c; } body { padding:20px; }
 .d-riso.t-SR .big { font-size:80pt; top:2pt; }
 .d-riso.t-SR .art { left:-30pt; width:258pt; top:40pt; }
 .d-riso.t-SR .panel { background:rgba(248,240,226,.94); box-shadow:inset 0 0 0 .6pt #54281a; }
+
+/* ===== orange round ===== */
+.hv { font-family:Heavy; font-weight:900; }
+/* 10 RISO MENU: two drums, the word in the second ink, the mascot overprinted in orange */
+.d-riso2 { background:#f8f0e2; --ink:#3a1c10; --ink2:rgba(58,28,16,.65); }
+.d-riso2 .word { position:absolute; left:-6pt; right:-6pt; top:8pt; text-align:center; font-family:Heavy; font-weight:900; font-size:58pt; line-height:.84; letter-spacing:-.02em; color:#ff6c28; mix-blend-mode:multiply; opacity:.92; }
+.d-riso2 .word.o { color:var(--k2); transform:translate(1.4pt,1.4pt); opacity:.0; }
+.d-riso2 .art { position:absolute; left:16pt; width:166pt; top:44pt; mix-blend-mode:multiply; }
+.d-riso2 .tt h1 { font-family:Heavy; font-weight:900; font-size:15pt; letter-spacing:-.01em; color:var(--k2); }
+.d-riso2 .reg { position:absolute; width:7pt; height:7pt; border:.5pt solid var(--k2); border-radius:50%; }
+.d-riso2 .reg::before, .d-riso2 .reg::after { content:''; position:absolute; background:var(--k2); left:50%; top:-2pt; bottom:-2pt; width:.5pt; } .d-riso2 .reg::after { top:50%; left:-2pt; right:-2pt; width:auto; height:.5pt; bottom:auto; }
+.d-riso2 .drums { position:absolute; left:18pt; bottom:30pt; font-family:Mono; font-size:3.6pt; letter-spacing:.2em; text-transform:uppercase; color:var(--k2); display:none; }
+.d-riso2.t-GR .word:not(.o) { background:linear-gradient(100deg,#a8742a,#f7dc8f 30%,#b98531 52%,#ffefb5 72%,#a8742a); -webkit-background-clip:text; background-clip:text; color:transparent; mix-blend-mode:normal; opacity:1; }
+.d-riso2.t-SR { background:#ff7a30; }
+.d-riso2.t-SR .word { font-size:84pt; top:2pt; color:#fff1dc; mix-blend-mode:normal; opacity:1; } .d-riso2.t-SR .word.o { display:none; }
+.d-riso2.t-SR .art { left:-28pt; width:254pt; top:44pt; mix-blend-mode:normal; }
+.d-riso2.t-SR .panel { background:rgba(248,240,226,.95); box-shadow:inset 0 0 0 .6pt var(--k2); }
+
+/* 11 POP: comic panel, Ben-Day dots, the owner's line in a speech bubble */
+.d-pop { background:#ff8a2a; --ink:#1a0c06; --ink2:rgba(26,12,6,.7); }
+.d-pop .bg { position:absolute; inset:0; background:radial-gradient(circle, #e8401c 0 1.15pt, transparent 1.3pt) 0 0/4.2pt 4.2pt, #ff8a2a; }
+.d-pop svg.fx { position:absolute; inset:0; width:100%; height:100%; }
+.d-pop .art { position:absolute; left:20pt; width:150pt; top:40pt; }
+.d-pop .cap { position:absolute; left:12pt; right:12pt; top:152pt; bottom:12pt; background:#fff4d6; border:1.1pt solid #120a06; border-radius:7pt; }
+.d-pop .tt h1 { font-family:Heavy; font-weight:900; font-size:16pt; letter-spacing:-.01em; color:#120a06; }
+.d-pop:not(.t-SR) .tt { top:158pt; } .d-pop:not(.t-SR) .q { top:174pt; } .d-pop:not(.t-SR) .reads { top:194pt; }
+.d-pop.t-SR .art { left:-20pt; width:236pt; top:44pt; }
+.d-pop.t-SR .panel { background:#fff4d6; border:1.1pt solid #120a06; }
+
+/* 12 POSTER: Swiss, an orange field and the street number as the picture */
+.d-poster { background:#f26a1b; --ink:#2a0f04; --ink2:rgba(42,15,4,.7); }
+.d-poster .num { position:absolute; left:-8pt; top:-22pt; font-family:Heavy; font-weight:900; font-size:132pt; line-height:1; letter-spacing:-.07em; color:#fff1dc; }
+.d-poster .art { position:absolute; left:58pt; width:150pt; top:62pt; filter:drop-shadow(-2pt 3pt 0 rgba(42,15,4,.9)); }
+.d-poster .col { position:absolute; left:18pt; top:110pt; font-family:Mono; font-size:4pt; line-height:1.55; letter-spacing:.12em; text-transform:uppercase; color:#2a0f04; }
+.d-poster .rule { position:absolute; left:18pt; right:18pt; top:154pt; height:.8pt; background:#2a0f04; }
+.d-poster .tt h1 { font-family:Heavy; font-weight:900; font-size:16pt; letter-spacing:-.02em; color:#2a0f04; }
+.d-poster.t-GR .num { background:linear-gradient(100deg,#a8742a,#f7dc8f 30%,#b98531 52%,#ffefb5 72%,#a8742a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.d-poster.t-SR { background:#120c0a; --ink:#fff1dc; --ink2:rgba(255,241,220,.7); }
+.d-poster.t-SR .num { color:#f26a1b; font-size:170pt; top:-30pt; }
+.d-poster.t-SR .art { left:10pt; width:200pt; top:66pt; filter:none; }
+.d-poster.t-SR .col { color:#fff1dc; top:20pt; left:auto; right:18pt; text-align:right; }
+.d-poster.t-SR .panel { background:#f26a1b; } .d-poster.t-SR .panel ~ .tt h1, .d-poster.t-SR .panel ~ * { color:#2a0f04; }
+
+/* 13 CRATE: an old citrus-crate label */
+.d-crate { background:#1c244a; }
+.d-crate .crl { position:absolute; left:12pt; right:12pt; top:12pt; height:142pt; border-radius:9pt; overflow:hidden; box-shadow:0 0 0 1pt #f6e2b8, 0 0 0 2.2pt #1c244a, 0 0 0 2.8pt #f6e2b8;
+  background:repeating-conic-gradient(from -90deg at 50% 112%, #f26a1b 0 4deg, #ff9a3c 4deg 8deg); }
+.d-crate .crl::after { content:''; position:absolute; inset:0; background:radial-gradient(70% 55% at 50% 100%, rgba(255,214,140,.55), transparent 70%); }
+.d-crate svg.ttl { position:absolute; left:12pt; top:12pt; width:174pt; height:60pt; z-index:2; }
+.d-crate .art { position:absolute; left:34pt; width:130pt; top:52pt; z-index:2; filter:drop-shadow(0 2pt 0 #1c244a); }
+.d-crate .ribbon { position:absolute; left:56pt; right:56pt; top:134pt; height:12pt; z-index:3; background:#f6e2b8; color:#1c244a; border:.8pt solid #1c244a; border-radius:2pt; text-align:center; font-family:Mono; font-weight:700; font-size:4.4pt; letter-spacing:.3em; line-height:11pt; }
+.d-crate .tt h1 { color:#f6e2b8; }
+.d-crate.t-GR .crl { background:repeating-conic-gradient(from -90deg at 50% 112%, #b98531 0 4deg, #f7dc8f 4deg 8deg); }
+.d-crate.t-SR .crl { inset:0; top:0; height:auto; border-radius:0; box-shadow:none; }
+.d-crate.t-SR svg.ttl { top:14pt; } .d-crate.t-SR .art { left:9pt; width:180pt; top:52pt; } .d-crate.t-SR .ribbon { display:none; }
+.d-crate.t-SR .panel { background:rgba(28,36,74,.94); box-shadow:inset 0 0 0 .7pt #f6e2b8; }
+
+/* 14 SEVENTIES: sunset stripes */
+.d-sun { background:#f6e7c8; --ink:#4a1c0a; --ink2:rgba(74,28,10,.7); }
+.d-sun .bg { position:absolute; inset:0; background:radial-gradient(circle at 50% 150pt, #f6e7c8 0 40pt, #f6b13a 40pt 61pt, #f2782a 61pt 82pt, #c8461a 82pt 103pt, #7a2a10 103pt 124pt, #f6e7c8 124pt); }
+.d-sun .cut { position:absolute; left:0; right:0; top:150pt; bottom:0; background:#f6e7c8; }
+.d-sun .art { position:absolute; left:36pt; width:126pt; top:76pt; }
+.d-sun .tt h1 { font-family:Heavy; font-weight:900; font-size:14pt; letter-spacing:-.02em; color:#c8461a; -webkit-text-stroke:.0pt; text-shadow:1.2pt 1.2pt 0 #4a1c0a; }
+.d-sun .hello { position:absolute; left:0; right:0; top:18pt; text-align:center; font-family:Heavy; font-weight:900; font-size:8pt; letter-spacing:.02em; color:#7a2a10; }
+.d-sun.t-GR .bg { background:radial-gradient(circle at 50% 150pt, #f6e7c8 0 40pt, #ffe9a8 40pt 61pt, #e7c068 61pt 82pt, #b98531 82pt 103pt, #7a5418 103pt 124pt, #f6e7c8 124pt); }
+.d-sun.t-SR .bg { background:repeating-radial-gradient(circle at 50% 150pt, #f6b13a 0 16pt, #f2782a 16pt 32pt, #c8461a 32pt 48pt, #7a2a10 48pt 64pt, #f6e7c8 64pt 80pt); }
+.d-sun.t-SR .cut { display:none; } .d-sun.t-SR .art { left:-14pt; width:226pt; top:52pt; }
+.d-sun.t-SR .panel { background:rgba(246,231,200,.96); box-shadow:inset 0 0 0 .7pt #4a1c0a; }
+
+/* 15 LINOCUT: one orange ink, hand-pulled */
+.d-lino { background:#f6ecd8; --ink:#3a1606; --ink2:rgba(58,22,6,.65); }
+.d-lino .frame { position:absolute; left:13pt; right:13pt; top:13pt; height:142pt; border-radius:9pt; border:3pt solid #ec5c1a; filter:url(#rough); }
+.d-lino .ink { position:absolute; left:22pt; width:154pt; top:36pt; }
+.d-lino .word { position:absolute; left:0; right:0; top:21pt; text-align:center; font-family:Cinzel; font-weight:900; font-size:8pt; letter-spacing:.34em; color:#ec5c1a; filter:url(#rough); }
+.d-lino .tt h1 { color:#ec5c1a; }
+.d-lino.t-GR .frame { background:none; border-color:#c99a3e; }
+.d-lino.t-SR { background:#ec5c1a; --ink:#fff1dc; --ink2:rgba(255,241,220,.75); }
+.d-lino.t-SR .frame { display:none; } .d-lino.t-SR .word { color:#fff1dc; }
+.d-lino.t-SR .ink { left:-20pt; width:238pt; top:34pt; }
+.d-lino.t-SR .panel { background:#fff1dc; } .d-lino.t-SR .panel ~ * { --ink:#3a1606; --ink2:rgba(58,22,6,.65); color:#3a1606; } .d-lino.t-SR .panel ~ .tt h1 { color:#ec5c1a; }
 </style>
 </head>
 <body>
@@ -158,11 +238,12 @@ html, body { background:#1a120c; } body { padding:20px; }
 const Q = new URLSearchParams(location.search)
 const D = Q.get('d') || 'dust', T = Q.get('t') || 'C', I = Q.get('i') || 'place', N = Number(Q.get('n') || 1), PW = Q.get('p') || 'sugar'
 const V = VENUES['petit-beignets'], it = V.items[I]
-const dark = ['dust', 'neon', 'chrome', 'glass', 'patent'].includes(D) || (D === 'flash' && T === 'SR')
-const HEX = dark ? { pull:'#7fd8b0', push:'#f07aa0', align:'#f2c75c' } : { pull:'#2f8a64', push:'#c23a64', align:'#b8861c' }
+const dark = ['dust', 'neon', 'chrome', 'glass', 'patent', 'crate'].includes(D) || (D === 'flash' && T === 'SR') || (D === 'poster' && T === 'SR' && false)
+const onOr = D === 'poster' || D === 'pop'
+const HEX = onOr ? { pull:'#0d6a44', push:'#a8123c', align:'#7a4e00' } : dark ? { pull:'#7fd8b0', push:'#f07aa0', align:'#f2c75c' } : { pull:'#2f8a64', push:'#c23a64', align:'#b8861c' }
 const LAB = { pull:'SPARK', push:'CLASH', align:'ALIGN' }
 const dots = (n, c) => `<span class="dots">${[1, 2, 3].map(i => `<span class="dot" style="border-color:${c};${i <= n ? `background:${c}` : 'opacity:.5'}"></span>`).join('')}</span>`
-const SET = { dust:'Dusted', neon:'After Hours', chrome:'Chrome', glass:'Cathedral', patent:'Patent', royal:'Royal St.', ukiyo:'Tea Hills', flash:'Flash', riso:'Riso' }[D]
+const SET = { dust:'Dusted', neon:'After Hours', chrome:'Chrome', glass:'Cathedral', patent:'Patent', royal:'Royal St.', ukiyo:'Tea Hills', flash:'Flash', riso:'Riso', riso2:'Riso', pop:'Pop', poster:'Poster', crate:'Crate label', sun:'Seventies', lino:'Linocut' }[D]
 const TEXT = (title = it.title, sub = SET) => `${T === 'SR' ? '<div class="panel"></div>' : ''}
   <div class="abs tt"><h1>${title}</h1><span>${sub}</span></div>
   <div class="abs q">“${it.general}”</div>
@@ -202,8 +283,34 @@ const BUILD = {
     return `${T === 'SR' ? '' : '<div class="paper full"></div>'}<img class="art" src="art/h-flash.png">${deco}${TOP('Flash · Sheet No. 1')}${TEXT()}${GOLDRING()}`
   },
   riso: () => `<div class="paper full"></div><div class="big">BEIG<br>NETS</div><img class="art" src="art/h-riso.png">${TEXT()}${GOLDRING()}`,
+  riso2: () => {
+    const K = { beignet:['#54281a', 'BEIG<br>NETS', 'brown'], matcha:['#267a48', 'MAT<br>CHA', 'green'], tapioca:['#683aa0', 'BO<br>BA', 'purple'], sugar:['#ff4896', 'SUG<br>AR', 'fluoro pink'], coffee:['#186084', 'CÀ<br>PHÊ', 'teal'] }
+    const art = { beignet:'beignet', matcha:'matcha', tapioca:'taro', sugar:'sugar', coffee:'coffee' }[I]
+    const [k2, w, nm] = K[I]; const sh = { 'fluoro pink':'pink' }[nm] || nm
+    return `<div class="paper full"></div><div class="word o">${w}</div><div class="word">${w}</div><img class="art" src="art/h-o-riso-${art}.png">
+      ${T === 'SR' ? '' : '<span class="reg" style="right:14pt;top:14pt"></span><span class="reg" style="left:14pt;top:14pt"></span>'}${TEXT(it.title, 'Riso · + ' + sh)}${GOLDRING()}`.replace(/^/, (window.CARDSTYLE = `--k2:${k2}`, ''))
+  },
+  pop: () => {
+    const burst = Array.from({ length: 28 }, (_, i) => { const a = i/28*Math.PI*2, r = i % 2 ? 54 : 74; return `${(96 + Math.cos(a)*r*1.05).toFixed(1)},${(92 + Math.sin(a)*r*.8).toFixed(1)}` }).join(' ')
+    const gold = T === 'GR'
+    return `<div class="bg"></div><svg class="fx" viewBox="0 0 198 270"><defs><linearGradient id="pg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#a8742a"/><stop offset=".35" stop-color="#f7dc8f"/><stop offset=".6" stop-color="#b98531"/><stop offset="1" stop-color="#ffefb5"/></linearGradient></defs>
+      <polygon points="${burst}" fill="${gold ? 'url(#pg)' : '#ffd84a'}" stroke="#120a06" stroke-width="1.2" stroke-linejoin="round"/>
+      <g transform="translate(${T === 'SR' ? 104 : 110} 14)"><path d="M0 0 H74 Q80 0 80 6 V30 Q80 36 74 36 H30 L16 48 L20 36 H6 Q0 36 0 30 V6 Q0 0 6 0Z" fill="#fff" stroke="#120a06" stroke-width="1.1"/>
+      <text x="40" y="15.5" font-family="Heavy" font-weight="900" font-size="10" text-anchor="middle" fill="#120a06">HAHA!</text><text x="40" y="27" font-family="Heavy" font-weight="900" font-size="6.4" text-anchor="middle" fill="#e8401c">SPECIAL MOVE!</text></g>
+      ${T === 'SR' ? '' : `<text x="14" y="40" font-family="Heavy" font-weight="900" font-size="17" fill="#fff" stroke="#120a06" stroke-width="1.2" paint-order="stroke" transform="rotate(-10 14 40)">POOF!</text>`}</svg>
+      <img class="art" src="art/h-o-pop.png">${T === 'SR' ? '' : '<div class="cap"></div>'}${TEXT(it.title, 'Pop · No. 1')}${GOLDRING()}`
+  },
+  poster: () => `<div class="num">249</div><img class="art" src="art/h-o-cut-${T === 'SR' ? 'black' : 'cream'}.png">
+    <div class="col">Petit Beignets<br>&amp; Tapioca<br>22490 Hwy 249<br>NW Houston<br>Daily 11–8</div>${T === 'SR' ? '' : '<div class="rule"></div>'}${TEXT(it.title, it.name || 'Date spot')}${GOLDRING()}`,
+  crate: () => `<div class="crl"></div><svg class="ttl" viewBox="0 0 174 60"><defs><path id="arc" d="M14 52 Q87 6 160 52"/></defs>
+      <text font-family="Cinzel" font-weight="900" font-size="15" letter-spacing="1.2" fill="#f6e2b8" stroke="#1c244a" stroke-width="2.6" paint-order="stroke" text-anchor="middle"><textPath href="#arc" startOffset="50%">PETIT BEIGNETS</textPath></text></svg>
+    <img class="art" src="art/h-o-cut-navy.png"><div class="ribbon">HOUSTON · TX</div>${TEXT(it.title, 'Crate label')}${GOLDRING()}`,
+  sun: () => `<div class="bg"></div><div class="cut"></div><div class="hello">${T === 'SR' ? '' : 'BOBA WORTH THE DETOUR'}</div><img class="art" src="art/h-o-cut-cream.png">${TEXT(it.title, 'Seventies')}${GOLDRING()}`,
+  lino: () => `<svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
+    <div class="paper full"></div><div class="frame"></div><div class="word">HAND · PULLED</div><img class="ink" src="art/h-o-lino${T === 'SR' ? '-cream' : T === 'GR' ? '-gold' : ''}.png">${TEXT(it.title, 'Linocut')}${GOLDRING()}`,
 }
-document.getElementById('root').innerHTML = `<div class="card d-${D} t-${T}">${BUILD[D]()}</div>`
+const BODY_ = BUILD[D]()
+document.getElementById('root').innerHTML = `<div class="card d-${D} t-${T}" style="${window.CARDSTYLE || ''}">${BODY_}</div>`
 </script>
 </body>
 </html>

@@ -27,11 +27,21 @@ HERO = [
   ('flash', 'Flash', 'Powdered Sugar', 'A tattoo-shop flash sheet: bold outline, banner, stars. The kind of thing people would actually get inked.'),
   ('riso', 'Riso', 'Bánh Mì', 'Two-ink risograph: orange halftone and brown, under a giant overprinted BEIG/NETS.'),
 ]
+ORANGE = [
+  ('riso2', 'Riso menu series', 'Your favourite, made into a series. The giant word is always the orange drum. The mascot is printed in a second ink that changes with the menu item: brown for beignets, green for matcha, purple for boba, fluoro pink for powdered sugar, teal for cà phê. The secret prints on orange paper with the word in cream.'),
+  ('pop', 'Pop · “Haha, special move!”', 'A comic panel in orange Ben-Day dots, with the owner’s line in a speech bubble and a POOF! of sugar. Gold rare gets a gold burst; the secret is the mascot at full size.'),
+  ('poster', 'Poster · 249', 'A Swiss poster: an orange field and the street number as the picture, with the address set in mono. Gold rare has gold numerals; the secret is orange on black.'),
+  ('crate', 'Crate label', 'An old citrus-crate label: orange sunburst, arched name, navy frame, the mascot with engraved shading. Gold rare turns the rays gold.'),
+  ('sun', 'Seventies', 'Sunset stripes in brown, rust, orange and mustard behind a flat cream mascot, with “Boba worth the detour” on top.'),
+  ('lino', 'Linocut', 'One orange ink, hand-carved: the body is cut in contour lines that follow its own shape. Gold rare prints in gold; the secret flips to cream ink on orange.'),
+]
+RMENU = [('or-riso2-beignet', 'Beignets · brown'), ('or-riso2-C', 'Matcha · green'), ('or-riso2-tapioca', 'Boba · purple'), ('or-riso2-sugar', 'Sugar · pink'), ('or-riso2-coffee', 'Cà phê · teal')]
 POW = [('hero-dust-C', 'Sugar'), ('hero-dust-matcha', 'Matcha'), ('hero-dust-taro', 'Taro'), ('hero-dust-thai', 'Thai tea'), ('hero-dust-cocoa', 'Cocoa')]
+orange = ''.join(f'<section><h2>{t}</h2><p>{d}</p><div class="row">{"".join(fig(f"or-{k}-{x}", n) for x, n in TIERS)}</div>' + (f'<div class="row five">{"".join(fig(n, c) for n, c in RMENU)}</div>' if k == 'riso2' else '') + '</section>' for k, t, d in ORANGE)
 hero = ''.join(f'<section><h2>{t}</h2><p>{d}</p><div class="row">{"".join(fig(f"hero-{k}-{x}", n) for x, n in TIERS)}</div></section>' for k, t, _, d in HERO)
 page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Petit Beignets venue edition</title>
-<meta name="claude:search" content="Design review of collectible date cards for a Houston café that serves beignets, matcha, boba and bánh mì. The café's mascot is shown in nine art styles (powdered sugar, chrome, neon, stained glass, patent drawing, vintage photo, woodblock print, tattoo flash, riso), each at common, gold rare and secret rare, plus flavour variants and the earlier round for comparison. Laid out as rows of trading cards on a dark cocoa page with orange accents.">
+<meta name="claude:search" content="Design review of collectible date cards for a Houston café that serves beignets, matcha, boba and bánh mì. Leads with six orange print styles (a riso menu series in five inks, pop art, Swiss poster, crate label, seventies stripes, linocut), then the café's mascot in nine art styles (powdered sugar, chrome, neon, stained glass, patent drawing, vintage photo, woodblock print, tattoo flash, riso), each at common, gold rare and secret rare, plus flavour variants and the earlier round for comparison. Laid out as rows of trading cards on a dark cocoa page with orange accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
 <style>
 :root{{color-scheme:dark;--bg:#1d120b;--bg2:#28180e;--ink:#f6ecdf;--mut:#c4ae98;--or:#ef8636}}
@@ -67,10 +77,12 @@ footer{{color:var(--mut);font-size:15px;padding:24px 0 48px}}
 </style></head><body>
 <header><div class="w hero"><div><img class="badge" src="img/badge.webp" alt="Petit Beignets badge">
 <h1>Petit Beignets venue edition</h1>
-<p>Round three. Their mascot is the star of every card now, the way Sun Wukong carries Celestial: one character, remade in nine different art processes, each with a common, a gold rare and a secret.</p>
-<p>Collect the beignet in sugar, chrome, neon, stained glass, a patent drawing, a 1901 New Orleans photo, a Hokusai print, tattoo flash and riso. Orange leads.</p></div>
-<div class="fan">{"".join(f'<img src="img/{use(n)}.webp" alt="">' for n in ["hero-chrome-GR", "hero-dust-SR", "hero-neon-SR"])}</div></div></header>
+<p>Round four: orange first. Riso was the favourite, so it is now a menu series, joined by five more orange-led print styles: pop art, a Swiss poster, a crate label, seventies stripes and a linocut.</p>
+<p>Each has a common, a gold rare and a secret. Round three, the mascot in nine processes, is further down.</p></div>
+<div class="fan">{"".join(f'<img src="img/{use(n)}.webp" alt="">' for n in ["or-pop-C", "or-riso2-SR", "or-poster-GR"])}</div></div></header>
 <main class="w">
+{orange}
+<section><h2 style="font-size:40px;padding-top:24px">Round three · the mascot in nine processes</h2></section>
 {hero}
 <section><h2>Dusted · the powder set</h2><p>The sugar stencil in the flavours on their menu. These are the commons people trade to complete a row.</p>
 <div class="row five">{"".join(fig(n, c) for n, c in POW)}</div></section>
