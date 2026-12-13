@@ -71,6 +71,7 @@ window.VENUES = {
     document.head.appendChild(st)
     for (const o of document.querySelectorAll('.orb')) o.outerHTML = `<img class="vbadge" src="${v.badge}" alt="">`
     if (q.get('vfx')) applyVFX(q.get('vfx'), v)
+    if (q.has('rules')) applyRules(q.get('item') || 'place', v)
   })
 })()
 
@@ -138,4 +139,45 @@ function applyVFX(fx, v) {
     add(art, `<div class="fx" style="left:7pt;top:6pt;width:32pt;height:32pt;border-radius:50%;background:radial-gradient(circle,#fff6e4 0 55%,transparent 56%),conic-gradient(#a8742a,#f7dc8f,#b98531,#ffefb5,#a8742a);transform:rotate(-12deg);display:grid;place-items:center;box-shadow:0 1pt 2pt rgba(60,20,0,.35)">
       <div style="text-align:center;font-family:var(--mono);color:#7a3a10;line-height:1.15"><div style="font-size:3pt;letter-spacing:.18em">OPENING</div><div style="font-family:var(--serif);font-style:italic;font-size:7.4pt;letter-spacing:0">Night</div><div style="font-size:3pt;letter-spacing:.18em">2026</div></div></div>`)
   }
+}
+
+// ---- card-game body (?rules): a type line and a rules box in place of the sign reads, like the Sanman Studios event cards ----
+const RULES = {
+  place: { type: 'Venue — Date Spot', text: '<b>Your table is ready.</b> Play at <b>Petit Beignets &amp; Tapioca</b>, 22490 Hwy 249, any day 11AM–8PM. When this card enters, order for each other.',
+    flavor: '“Powdered sugar is a love language.”', stat: 'ATK 11AM / DEF 8PM' },
+  sugar: { type: 'Special Move — Instant', text: '<b>Play any time at the table.</b> Dust everyone within reach. Every player who laughs draws a beignet.',
+    flavor: '“Haha, special move.” — the owner', stat: 'SUGAR ∞ / DIGNITY 0' },
+  beignet: { type: 'Treat — Fusion', text: '<b>Hot, three to a plate.</b>', fuse: ['matcha', 'Matcha', 'Find its holder. Together, claim something sweet at the counter.'], stat: 'HOT 3 / SWEET 3' },
+  matcha: { type: 'Drink — Fusion', text: '<b>Calm on top, strong underneath.</b>', fuse: ['beignet', 'Beignets', 'Find its holder. Together, claim something sweet at the counter.'], stat: 'CALM 3 / STRONG 3' },
+  tapioca: { type: 'Item — Two Straws', text: '<b>Equip to one cup.</b> Both players drink at once. Reach the pearls together and you are Aligned.',
+    flavor: '“Boba worth the detour.”', stat: 'PEARLS 12 / STRAWS 2' },
+  coffee: { type: 'Ritual — After Dark', text: '<b>Play after 6PM.</b> Slow drip: skip your next turn to keep talking. The right one waits.',
+    flavor: '“Strong, slow and sweet at the bottom.”', stat: 'DRIP 1 / KICK 3' },
+  banhmi: { type: 'Item — Two Cultures', text: '<b>When this card enters, split it in half.</b> Each half counts as a whole.',
+    flavor: '“Bánh mì done right.”', stat: 'CRUNCH 3 / CILANTRO ?' },
+}
+function applyRules(item, v) {
+  const r = RULES[item] || RULES.place, A = '../venues/petit-beignets/', card = document.querySelector('.card.front'), trim = card.querySelector('.trim')
+  for (const sel of ['.badges', '.general', '.rule', '.reads']) card.querySelector(sel)?.remove()
+  const st = document.createElement('style'); st.textContent = `
+    .vtype{position:absolute;left:14pt;right:14pt;top:137pt;height:13pt;border-radius:3.5pt;display:flex;align-items:center;justify-content:space-between;padding:0 3pt 0 6pt;
+      background:linear-gradient(180deg,rgba(255,236,214,.16),rgba(60,18,4,.28));box-shadow:inset 0 0 0 .55pt rgba(255,226,196,.55);font-family:var(--serif);font-size:7.6pt;color:#fff1e0}
+    .vtype .coin{width:9.5pt;height:9.5pt;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:4.4pt;font-weight:700;color:#4a2a06;
+      background:radial-gradient(circle at 35% 30%,#fff6d0,#f2c75c 45%,#b98531);box-shadow:0 .4pt 1pt rgba(40,10,0,.5)}
+    .vrules{position:absolute;left:14pt;right:14pt;top:153.5pt;height:77pt;border-radius:4pt;padding:5.6pt 7pt 5pt;display:flex;flex-direction:column;
+      background:linear-gradient(170deg,#fffaf0,#f7e8d2);box-shadow:inset 0 0 0 .5pt rgba(120,60,20,.35),0 1pt 3pt rgba(40,10,0,.3);color:#2a1206;font-family:var(--serif)}
+    .vrules .tx{font-size:7.1pt;line-height:1.22}
+    .vrules .hr{height:.5pt;background:rgba(120,60,20,.25);margin:4pt 0 3.4pt}
+    .vrules .fl{font-style:italic;font-size:6.6pt;line-height:1.2;color:#6a4632}
+    .vrules .stat{margin-top:auto;text-align:right;font-weight:700;font-size:6.6pt;letter-spacing:.02em}
+    .vrules .fuse{display:flex;gap:5pt;align-items:center}
+    .vrules .fuse img{width:24pt;height:24pt;border-radius:3pt;object-fit:cover;box-shadow:0 0 0 .7pt #b98531}
+    .vrules .fuse small{display:block;font-family:var(--mono);font-size:3.8pt;letter-spacing:.2em;color:#a0701e}
+    .vrules .fuse b{display:block;font-size:8.2pt;line-height:1.1}
+    .vrules .fuse i{display:block;font-size:6.2pt;line-height:1.15;color:#6a4632}`
+  if (new URLSearchParams(location.search).get('vfx') === 'gold') st.textContent += `.vtype{color:#3a2208;background:linear-gradient(180deg,rgba(255,248,220,.5),rgba(150,100,30,.25));box-shadow:inset 0 0 0 .55pt #7a5418}`
+  document.head.appendChild(st)
+  const fuse = r.fuse ? `<div class="hr"></div><div class="fuse"><img src="${A}win/logo-${r.fuse[0]}.png"><div><small>FUSE WITH</small><b>${r.fuse[1]}</b><i>${r.fuse[2]}</i></div></div>` : ''
+  trim.insertAdjacentHTML('beforeend', `<div class="vtype"><span>${r.type}</span><span class="coin">2</span></div>
+    <div class="vrules"><div class="tx">${r.text}</div>${r.flavor ? `<div class="hr"></div><div class="fl">${r.flavor}</div>` : ''}${fuse}<div class="stat">${r.stat}</div></div>`)
 }

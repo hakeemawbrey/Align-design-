@@ -43,6 +43,17 @@ logo = f'''<section><h2>The OG card ladder, orange, with their logo</h2><p>Our r
 <div class="row five">{"".join(fig(n, c) for n, c in LOGO_L)}</div>
 <p style="margin-top:22px">The menu set at common: the same orange glow, washed from one corner with each item’s colour.</p>
 <div class="row six">{"".join(fig(n, c) for n, c in LOGO_M)}</div></section>'''
+RULES = [('rules-place-plain', 'Date Spot · common'), ('rules-place-popout', 'Date Spot · frame break'), ('rules-sugar-gold', 'Special Move · gold'), ('rules-place-promo', 'Date Spot · Opening Night promo'),
+  ('rules-beignet-holo', 'Beignets · fuses with Matcha'), ('rules-matcha-holo', 'Matcha · fuses with Beignets'), ('rules-tapioca-reverse', 'Tapioca · Two Straws'), ('rules-coffee-etched', 'Cà Phê · After Dark'), ('rules-banhmi-extended', 'Bánh Mì · Two Cultures')]
+rules = f'''<section><h2>Card-game rules, like the Sanman Studios cards</h2><p>The body of the card is now played like a game card, the way the Jan 9 beta party cards were. Spark, Clash and Align are gone. Each card gets a type line (“Venue — Date Spot”, “Special Move — Instant”), a gold coin for a party of two, a rules box written as card text, a flavour line and a playful stat line. Beignets and Matcha are a fusion pair: each names its partner, so two holders find each other and claim something at the counter.</p>
+<div class="row five">{"".join(fig(n, c) for n, c in RULES[:5])}</div>
+<div class="row" style="--n:4;max-width:none">{"".join(fig(n, c) for n, c in RULES[5:])}</div>
+<ul><li><b>Date Spot.</b> “Your table is ready… When this card enters, order for each other.” ATK 11AM / DEF 8PM, their hours.</li>
+<li><b>Powdered Sugar, Special Move — Instant.</b> “Dust everyone within reach. Every player who laughs draws a beignet.” “Haha, special move.” — the owner. SUGAR ∞ / DIGNITY 0.</li>
+<li><b>Tapioca, Item — Two Straws.</b> “Reach the pearls together and you are Aligned.”</li>
+<li><b>Cà Phê, Ritual — After Dark.</b> “Skip your next turn to keep talking. The right one waits.”</li>
+<li><b>Bánh Mì, Item — Two Cultures.</b> “Split it in half. Each half counts as a whole.” CRUNCH 3 / CILANTRO ?</li></ul>
+<p style="margin-top:10px">All card text is a draft, and the fusion reward is a placeholder until the offer is set.</p></section>'''
 TCG = [
   ('tcg-reverse', 'Reverse holo', 'Everything foil except the art. A common upgrade most TCGs use so even “bulk” pulls shine.'),
   ('tcg-holo', 'Holo rare', 'Only the art window is foil, with sugar sparkles. The classic first chase card.'),
@@ -101,10 +112,11 @@ footer{{color:var(--mut);font-size:15px;padding:24px 0 48px}}
 </style></head><body>
 <header><div class="w hero"><div><img class="badge" src="img/badge.webp" alt="Petit Beignets badge">
 <h1>Petit Beignets venue edition</h1>
-<p>Latest: our OG card in Petit Beignets orange with their logo, pushed with techniques studied from other TCGs: holo and reverse holo, textured foil, extended and full art, a frame break where the mascot climbs out, gold, a serialized 1/1 and an event promo.</p>
+<p>Latest: the card body plays like a real card game, the way the Sanman Studios Jan 9 cards did: type line, rules text, flavour, stats and fusion pairs. It sits on our OG card in Petit Beignets orange, with the TCG finishes studied below.</p>
 <p>Below that: the orange print styles (the riso menu series, pop, poster, crate, seventies, linocut) and round three, the mascot in nine processes.</p></div>
-<div class="fan">{"".join(f'<img src="img/{use(n)}.webp" alt="">' for n in ["tcg-holo", "tcg-popout", "tcg-gold"])}</div></div></header>
+<div class="fan">{"".join(f'<img src="img/{use(n)}.webp" alt="">' for n in ["rules-beignet-holo", "rules-place-popout", "rules-sugar-gold"])}</div></div></header>
 <main class="w">
+{rules}
 {tcg}
 {logo}
 <section><h2 style="font-size:40px;padding-top:24px">Round four · orange print styles</h2></section>
