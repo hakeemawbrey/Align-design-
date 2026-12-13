@@ -1,15 +1,44 @@
-# Petit Beignets · venue date card pilot
+# Petit Beignets · venue edition
 
-Pilot date cards for Petit Beignets & Tapioca (22490 State Hwy 249, Ste A, NW Houston).
+Date-spot cards for Petit Beignets & Tapioca (22490 State Hwy 249, Ste A, NW Houston), in the house family with Flora and Celestial.
 
-- `cards.html?d=<dir>&t=C|R|FA|S&i=<item>`: one card per URL.
-  - Directions: pop (Sugar Rush), ticket (Order Ticket / Golden Ticket), move (Special Move), duo (Two Cultures), map (Date Spot), box (Pastry Box).
-  - Items: beignet, matcha, boba, banhmi, sugar (the secret card).
-- `node render.mjs [prefix]` renders 600 dpi print PNGs with bleed into `out/`.
-- `python3 preview.py` writes trimmed, round-cornered previews to `preview/`.
-- `python3 sheet.py sheet.jpg name...` makes a contact sheet.
-- `prep.py` builds `art/` from the logo screenshots in `src/`: the logo, mascot and badge cut-outs, plus the powdered-sugar textures.
-- The matcha, boba and bánh mì characters (`art/*.svg`) are original and drawn in the mascot's style.
-- `page/index.html` is the design review page.
+## The house frame
 
-For print, replace `src/` with the shop's original logo file. The current cut-outs come from an Instagram screenshot.
+The house frame is `print/houston-cards/cards.html`, which loads `print/venues/venue.js`. That file holds the copy, the orange palette and the warm pearl border. It also puts the venue badge where the element orb sits.
+
+- The rarity ladder (C, MR silver, GR gold, UR pearl, SR gold on cream) is a set of finishes on archival plates.
+- `windows.py` crops the plates, makes their line masks and writes `window.html` using the art board's CSS. `node windows.mjs` then saves `win/*.png`.
+
+## Alternate directions
+
+The alternate directions are in `cards.html?d=neon|postcard|porc|matcha|sugar&t=C|GR|SR&i=<item>`:
+
+- neon: After Hours
+- postcard: a photochrom-tinted New Orleans postcard
+- porc: Vietnamese porcelain
+- matcha: gold leaf on jade
+- sugar: the secret Powdered Sugar card
+
+Their art comes from:
+
+- `alt_art.py`: the photochrom tint, the plate cut-out and red glaze, and the gold and pearl leaf prints.
+- `prep.py`: the logo, badge and mascot cut-outs, the sugar textures and the neon mascot.
+
+## Build commands
+
+- `node render.mjs [prefix]`: renders 600 dpi print PNGs with bleed into `out/`.
+- `python3 preview.py`: writes round-cornered previews.
+- `python3 sheet.py`: makes contact sheets.
+- `python3 page.py`: builds the review page.
+
+## Sources
+
+Archival plates are in `src/plates/` (public domain or CC0), with details in `src/plates/sources.json`. They come from:
+
+- Library of Congress (Detroit Publishing Co.)
+- The Met
+- Cleveland Museum of Art
+- Wellcome Collection (Bentley & Trimen)
+- Merian, via the Biodiversity Heritage Library
+
+For print, replace the logo cut-outs with the shop's original logo file.

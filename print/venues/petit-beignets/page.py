@@ -22,6 +22,7 @@ dirs = ''.join(f'<section><h2>{t}</h2><p>{d}</p><div class="row">{"".join(fig(f"
 page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Petit Beignets venue edition</title>
 <meta name="claude:search" content="Design review of collectible date cards for a Houston café that serves beignets, matcha, boba and bánh mì. Shows the house card frame with a rarity ladder, a menu set, and four alternate card styles: neon sign, vintage postcard, porcelain dish and gold-on-jade matcha, plus a secret powdered-sugar card. Laid out as rows of trading cards on a dark cocoa page with orange accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
 <style>
 :root{{color-scheme:dark;--bg:#1d120b;--bg2:#28180e;--ink:#f6ecdf;--mut:#c4ae98;--or:#ef8636}}
 *{{box-sizing:border-box;min-width:0}}
