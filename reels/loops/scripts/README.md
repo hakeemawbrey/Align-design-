@@ -1,98 +1,144 @@
-# Align reel scripts: open and closed loops
+# Reel scripts: open and closed loops
 
-Six talking-head scripts built on the rule from the seo.bros retention reel: **every line answers the last question and leaves a new one.** Each line shows the question it should leave in the viewer's head; a blank means the line is a payoff or the close.
+Talking-head scripts built on the rule from the seo.bros retention reel: every line answers the last question and leaves a new one. They also follow what makes a video worth watching, not just hard to leave: a surprising or true claim up front, answers that get stranger, a sign people see themselves in, and a punchline instead of a lesson.
 
-They follow `reels/bold/SPEC.md`: second person, "the Align app" once and only on a real feature, no "compatible", numbers spelled out, a shareable last line. About 40–50 s each at a normal speaking pace.
+No script pitches the app. Put Align in the caption (for example: "Find your big three in the Align app"), so the video earns the follow first. Each follows `reels/bold/SPEC.md`: second person, numbers spelled out, no invented statistics, a shareable last line.
 
-Check one: `node reels/loops/check.mjs reels/loops/scripts/01-face-last.txt`, or paste it into the Loop check page and press **Ask Claude to read it**. The built-in check reads wording, so it undercounts loops that come from what a plain sentence leaves unsaid.
+The built-in loop check scores these low (about 40–70). It misses payoffs held back for several lines, so use the page's Ask Claude button for a real read.
 
-## Mystery cards: `01-face-last.txt`
+## The thirteenth sign
 
-| # | Line | Viewer now wonders |
-|---|---|---|
-| 1 | You matched with someone, and you have no idea what they look like. | What do they look like? |
-| 2 | All you get is their chart, and one line in it makes you nervous. | Which line? |
-| 3 | Scorpio moon. They'll notice everything you don't say. | So how do you act? |
-| 4 | So you stop performing, and something strange happens. | What happens? |
-| 5 | They start doing it too, until day three, when they ask the question nobody asks first. | What do they ask? |
-| 6 | What are you scared of? | …and what would you say? |
-| 7 | You answer honestly, and the veil starts to lift. | What do they look like? |
-| 8 | You both aligned, and now you finally see their face. |  |
-| 9 | It's the last thing you learned about them, not the first. |  |
-| 10 | That's a mystery card in the Align app: chart first, face last. |  |
-| 11 | Would you date someone before you saw them? | (comments) |
+`01-thirteenth-sign.txt` · A true fact that unsettles people's sense of their sign, and ends on a Scorpio joke, so Scorpios tag each other.
 
-## Talk cards: `02-talk-card.txt`
+> There's a thirteenth zodiac constellation, and the Sun spends more time in it than in Scorpio.  
+> It's called Ophiuchus, the serpent bearer, and it sits right between Scorpio and Sagittarius.  
+> Every year, the Sun crosses it for about eighteen days.  
+> Scorpio's own constellation? The Sun's there for about a week.  
+> So why have you never heard of it?  
+> Because the zodiac was split into twelve equal slices, to match twelve months.  
+> The sky was never that tidy, and Ophiuchus just didn't get a slice.  
+> Which means if you're a Scorpio, the Sun barely stops by your constellation.  
+> One week, in and out, and nobody even knows it was there.  
+> Honestly? That's the most Scorpio thing I've ever heard.  
 
-| # | Line | Viewer now wonders |
-|---|---|---|
-| 1 | You both get the same question tonight, and you can't see their answer. | What did they write? |
-| 2 | Not until you answer too, and this question is a hard one. | What's the question? |
-| 3 | What's something you've never told a date? | What do you say? |
-| 4 | You type the real answer, then delete it. | Why delete it? |
-| 5 | Because if they answer safe and you answer honest, you're the one exposed. | So do you send it? |
-| 6 | So you type it again, hit send, and wait. | Do they answer? |
-| 7 | Ten minutes. Nothing. | Did they bail? |
-| 8 | Then their answer appears, and you read it twice. | What did it say? |
-| 9 | It's almost exactly what you wrote. |  |
-| 10 | That's a talk card in the Align app: both answer, neither sees until both do. |  |
-| 11 | What would you put? |  |
+Facts to check: The Sun crosses Ophiuchus for about 18 days a year (late Nov to mid Dec) and the constellation Scorpius for about 7, using the official constellation boundaries.
 
-## Dealbreakers: `03-dealbreaker.txt`
+## Mercury never went backward
 
-| # | Line | Viewer now wonders |
-|---|---|---|
-| 1 | Most first dates skip the one question that ends things on date five. | What question? |
-| 2 | It's not your sign, and it's not your job. | Then what is it? |
-| 3 | It's the thing you'd never bend on, and you've been too polite to say it. | Like what? |
-| 4 | Kids. Moving away. Wanting family close by. | Why does that matter so early? |
-| 5 | And if you wait until date five, here's what happens. | What happens? |
-| 6 | You're already attached to someone whose answer was always no. | So what's the fix? |
-| 7 | The fix feels rude, but it's the kindest thing you can do. | What is it? |
-| 8 | Say it first. That's why dealbreakers go up front in the Align app, before anyone says hi. |  |
-| 9 | What's your one dealbreaker? |  |
+`02-mercury-never.txt` · Everyone knows retrograde; almost nobody knows it's an illusion. The ending is a hot take people send to the friend who blames Mercury.
 
-## Zodiac fact: `04-wrong-sign.txt`
+> Mercury has never once moved backward, and people still blame it for their ex texting.  
+> About three times a year, for about three weeks, it just looks like it does.  
+> Here's why.  
+> Mercury is faster than us, and it laps Earth on the inside track.  
+> As it passes between us and the Sun, it seems to slide backward against the stars.  
+> Astrology calls that retrograde, and says it scrambles communication.  
+> Use it as a lens: a reason to reread a text before you hit send.  
+> But here's the part nobody wants to hear.  
+> Mercury didn't send that three AM text.  
+> You did.  
+> Send this to whoever's blaming Mercury right now.  
 
-| # | Line | Viewer now wonders |
-|---|---|---|
-| 1 | The Sun probably wasn't in your sign's constellation the day you were born. | Wait, then what's my sign? |
-| 2 | And it's not astrology's mistake. It's Earth's. | How is it Earth's fault? |
-| 3 | Earth wobbles on its axis, like a spinning top slowing down. | So what? |
-| 4 | One wobble takes about twenty-six thousand years, and it slowly shifts the whole sky. | How much has it moved? |
-| 5 | In the last two thousand years, the stars have slid almost a whole sign. | So why does nobody fix it? |
-| 6 | So why did nobody fix the signs? | Why? |
-| 7 | Because Western astrology was never following the stars. | Then what does it follow? |
-| 8 | It follows the seasons. Aries starts at the spring equinox, every single year. | So is my sign wrong? |
-| 9 | So your sign isn't wrong. It's a calendar, not a star map. |  |
-| 10 | Send this to the friend who swears they're secretly a different sign. |  |
+Facts to check: Mercury retrograde happens about three times a year for about three weeks. It is apparent motion as Mercury passes between Earth and the Sun.
 
-## Push / Pull / Align: `05-push-pull-align.txt`
+## Your sun sign is the least interesting thing about you
 
-| # | Line | Viewer now wonders |
-|---|---|---|
-| 1 | Two people can fight about the same thing for opposite reasons. | What thing? Why opposite? |
-| 2 | Like a Leo and a Capricorn planning one birthday. | What happens? |
-| 3 | One wants a big party. The other wants a quiet dinner. And both end up feeling unloved. | Why does that happen? |
-| 4 | That's a push: the place you'll rub. But it's only a third of the story. | What's the rest? |
-| 5 | There's also a pull: what you secretly want from each other. | What do they want? |
-| 6 | The Leo wants the Capricorn's steadiness. The Capricorn wants the Leo's spark. | And the last part? |
-| 7 | And the last part is the one most people miss. | What is it? |
-| 8 | Where you already move the same way: both loyal, both all in once you choose. |  |
-| 9 | That's the Push, Pull, Align reading in the Align app. Not a verdict. A map. |  |
-| 10 | Send this to the Leo and Capricorn you know. |  |
+`03-sun-sign.txt` · A strong opinion that starts arguments and makes everyone comment their big three.
 
-## Tonight's deck: `06-tonights-deck.txt`
+> Your sun sign is the least interesting thing about you, and it's not close.  
+> Everyone born in the same month or so shares it.  
+> Your moon sign changes every two and a half days.  
+> Your rising sign changes about every two hours.  
+> So twins born an hour apart can walk into a room completely differently.  
+> Because in astrology, your rising is the first thing people meet.  
+> Your moon is who you are when no one's watching.  
+> So when someone says "you don't seem like a Gemini"...  
+> They're probably right. They just met your rising.  
+> Comment your big three. Let's see who's been hiding behind their sun.  
 
-| # | Line | Viewer now wonders |
-|---|---|---|
-| 1 | Your deck disappears every night, and that's the best part. | Why is that good? |
-| 2 | Because when yesterday's people are gone for good, something changes in you. | What changes? |
-| 3 | You stop swiping like there's always someone better. | So what do you do instead? |
-| 4 | You actually read the charts, and one card stops you. | Why that card? |
-| 5 | Their moon is in your sun sign, and their dealbreakers are yours. | So what do you do? |
-| 6 | So you align, and you go to sleep not knowing. | Did they align back? |
-| 7 | In the morning, the veil is up. | Meaning? |
-| 8 | They aligned back, and they picked you from a deck that's already gone. |  |
-| 9 | That's tonight's deck in the Align app: fewer people, more attention. |  |
-| 10 | How many people did you swipe past today? |  |
+Facts to check: The Moon changes sign about every two and a half days; the rising sign about every two hours.
+
+## Leo is a group of strangers
+
+`04-leo-strangers.txt` · Real astronomy plus a sign roast that Leos will repost because it flatters them.
+
+> The stars in your sign have never met, and some of them aren't even close.  
+> Take Leo. Its brightest star, Regulus, is about seventy-nine light years away.  
+> The tip of its tail, Denebola, is about thirty-six.  
+> They only line up because of where we're standing.  
+> And it gets stranger.  
+> The light you see from Regulus tonight left it about seventy-nine years ago.  
+> So you're not looking at Leo. You're looking at an old photo of it.  
+> Which makes the sign that loves attention exactly what you'd expect.  
+> A group of strangers who look good together from far away.  
+> Send this to a Leo. They'll take it as a compliment.  
+
+Facts to check: Regulus is about 79 light years away, Denebola about 36.
+
+## Venus is a slow burn
+
+`05-venus-slow-burn.txt` · Three escalating Venus facts, then reframes slow daters as a slow burn. Made to be tagged.
+
+> The planet of love spins backward, and that's not even the strange part.  
+> On Venus, the Sun rises in the west.  
+> And one day there lasts longer than its entire year.  
+> So how long would a date on Venus last?  
+> If you met at sunrise, the Sun wouldn't set for about fifty-eight Earth days.  
+> Fifty-eight days of daylight, for one date.  
+> So the next time someone says you're moving too slow...  
+> Remember, the planet of love takes two months to get from sunrise to sunset.  
+> It's not slow. It's a slow burn.  
+> Tag the slowest texter you know.  
+
+Facts to check: Venus spins retrograde, its sidereal day (about 243 Earth days) is longer than its year (about 225), and sunrise to sunset takes about 58 Earth days.
+
+## Every sign's text
+
+`06-scorpio-text.txt` · Fast identity humor; everyone waits for Scorpio, held to the end.
+
+> Every sign has one text they always send, and Scorpio's is the scariest.  
+> Aries: "wait, are you up?" at eleven fifty-nine.  
+> Gemini: four texts in a row, four different topics.  
+> Virgo: "quick question," followed by a paragraph.  
+> Libra: "I don't mind, you pick," and they absolutely mind.  
+> Pisces: one song lyric, and nothing else.  
+> But Scorpio sends one word.  
+> "ok."  
+> With a period.  
+> And you know exactly what that means.  
+> Which one have you gotten?  
+
+Facts to check: No facts: pure humor.
+
+## Your sign isn't the constellation
+
+`07-wrong-sign.txt` · Kept from the first batch; surprising, true, no pitch.
+
+> The Sun probably wasn't in your sign's constellation the day you were born.  
+> And it's not astrology's mistake. It's Earth's.  
+> Earth wobbles on its axis, like a spinning top slowing down.  
+> One wobble takes about twenty-six thousand years, and it slowly shifts the whole sky.  
+> In the last two thousand years, the stars have slid almost a whole sign.  
+> So why did nobody fix the signs?  
+> Because Western astrology was never following the stars.  
+> It follows the seasons. Aries starts at the spring equinox, every single year.  
+> So your sign isn't wrong. It's a calendar, not a star map.  
+> Send this to the friend who swears they're secretly a different sign.  
+
+Facts to check: Precession: one wobble takes about 26,000 years; the signs follow the seasons (the tropical zodiac), so Aries starts at the March equinox.
+
+## The dealbreaker on date five
+
+`08-dealbreaker.txt` · Kept from the first batch, now without the app line. Relatable pain, and a clear ending.
+
+> Most first dates skip the one question that ends things on date five.  
+> It's not your sign, and it's not your job.  
+> It's the thing you'd never bend on, and you've been too polite to say it.  
+> Kids. Moving away. Wanting family close by.  
+> And if you wait until date five, here's what happens.  
+> You're already attached to someone whose answer was always no.  
+> The fix feels rude, but it's the kindest thing you can do.  
+> So say it first, before anyone even says hi.  
+> What's your one dealbreaker?  
+
+Facts to check: No facts: advice.
