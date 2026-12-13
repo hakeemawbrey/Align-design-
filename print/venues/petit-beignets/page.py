@@ -39,10 +39,28 @@ RMENU = [('or-riso2-beignet', 'Beignets · brown'), ('or-riso2-C', 'Matcha · gr
 POW = [('hero-dust-C', 'Sugar'), ('hero-dust-matcha', 'Matcha'), ('hero-dust-taro', 'Taro'), ('hero-dust-thai', 'Thai tea'), ('hero-dust-cocoa', 'Cocoa')]
 LOGO_L = [(f'logo-place-{t}', TN[t]) for t in ['C', 'MR', 'GR', 'UR', 'SR']]
 LOGO_M = [('logo-beignet-C', 'Beignets'), ('logo-matcha-C', 'Matcha'), ('logo-tapioca-C', 'Tapioca'), ('logo-coffee-C', 'Cà Phê'), ('logo-banhmi-C', 'Bánh Mì'), ('logo-sugar-C', 'Powdered Sugar')]
-logo = f'''<section><h2>The OG card, orange, with their logo</h2><p>Our regular card frame, in Petit Beignets orange, with their logo in the middle of the art window. Each step up the ladder changes the window: a warm orange glow dusted with powdered sugar for common, then satin silver, polished gold, pearl, and a gold-stamped logo on cream for the secret.</p>
+logo = f'''<section><h2>The OG card ladder, orange, with their logo</h2><p>Our regular card frame, in Petit Beignets orange, with their logo in the middle of the art window. Each step up the ladder changes the window: a warm orange glow dusted with powdered sugar for common, then satin silver, polished gold, pearl, and a gold-stamped logo on cream for the secret.</p>
 <div class="row five">{"".join(fig(n, c) for n, c in LOGO_L)}</div>
 <p style="margin-top:22px">The menu set at common: the same orange glow, washed from one corner with each item’s colour.</p>
 <div class="row six">{"".join(fig(n, c) for n, c in LOGO_M)}</div></section>'''
+TCG = [
+  ('tcg-reverse', 'Reverse holo', 'Everything foil except the art. A common upgrade most TCGs use so even “bulk” pulls shine.'),
+  ('tcg-holo', 'Holo rare', 'Only the art window is foil, with sugar sparkles. The classic first chase card.'),
+  ('tcg-etched', 'Textured foil', 'An embossed lattice of stars and sugar grains you can feel, foil showing through it.'),
+  ('tcg-extended', 'Extended art', 'The window runs to the panel’s edges. Same card, more picture.'),
+  ('tcg-fullart', 'Full art', 'The orange glow is the whole card; the logo sits big and the text rides on a soft fade.'),
+  ('tcg-popout', 'Frame break', 'The mascot climbs out over the frame and the title drops into the window. The card people will show off.'),
+  ('tcg-gold', 'Gold', 'Top rarity: the whole card in one metal, the logo stamped in gold. Two in the run.'),
+  ('tcg-serial', 'Serialized 1/1', 'The frame break plus foil and a gold “1/1 pilot” plate. Exactly one exists, the grail.'),
+  ('tcg-promo', 'Event promo', 'An “Opening Night 2026” foil stamp, only handed out at the launch date night.'),
+]
+LADDER2 = [('Common', 'Orange glow', 44), ('Reverse holo', 'All but art in foil', 24), ('Holo', 'Foil art', 14), ('Textured', 'Embossed foil', 8), ('Full art / Extended', '', 6), ('Frame break', 'Alt art', 2), ('Gold', '', 1), ('Serialized 1/1', '', 1)]
+tcg = f'''<section><h2>Studied from other TCGs</h2><p>The big trading card games build the chase out of finish, not just colour. Their common pattern: plain commons, then foil on the art, foil everywhere but the art, textured foil, art that breaks out of the frame or fills the card, a gold rare, and a tiny numbered run. These are those techniques on our OG card with the Petit Beignets logo. On press, the shimmer here becomes real foil, emboss and spot gloss.</p>
+<div class="row five">{"".join(fig(n, t) for n, t, _ in TCG[:5])}</div>
+<div class="row" style="--n:4;max-width:none">{"".join(fig(n, t) for n, t, _ in TCG[5:])}</div>
+<ul>{"".join(f"<li><b>{t}.</b> {d}</li>" for _, t, d in TCG)}</ul>
+<p style="margin-top:14px">A ladder for the 100-card pilot, the way the TCGs weight it:</p>
+<div class="plan">{"".join(f'<div class="bar"><span>{t}</span><i style="width:{n*2}%"></i><b>{n}</b></div>' for t, _, n in LADDER2)}</div></section>'''
 orange = ''.join(f'<section><h2>{t}</h2><p>{d}</p><div class="row">{"".join(fig(f"or-{k}-{x}", n) for x, n in TIERS)}</div>' + (f'<div class="row five">{"".join(fig(n, c) for n, c in RMENU)}</div>' if k == 'riso2' else '') + '</section>' for k, t, d in ORANGE)
 hero = ''.join(f'<section><h2>{t}</h2><p>{d}</p><div class="row">{"".join(fig(f"hero-{k}-{x}", n) for x, n in TIERS)}</div></section>' for k, t, _, d in HERO)
 page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -72,7 +90,7 @@ figure{{margin:0}} figure img{{width:100%;height:auto;display:block;filter:drop-
 figcaption{{font-size:15px;color:var(--mut);text-align:center;margin-top:8px}}
 .band{{background:var(--bg2);margin-top:40px;padding:8px 0 40px}}
 .plan{{display:grid;gap:8px;margin-top:16px;max-width:720px}}
-.bar{{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:12px;align-items:center}}
+.bar{{display:grid;grid-template-columns:11em minmax(0,1fr) 3em;gap:12px;align-items:center}}
 .bar i{{display:block;height:14px;border-radius:7px;background:var(--or)}}
 .bar b{{text-align:right;font-variant-numeric:tabular-nums}}
 ul{{max-width:72ch;color:var(--mut);padding-left:20px}} li{{margin:6px 0}}
@@ -83,10 +101,11 @@ footer{{color:var(--mut);font-size:15px;padding:24px 0 48px}}
 </style></head><body>
 <header><div class="w hero"><div><img class="badge" src="img/badge.webp" alt="Petit Beignets badge">
 <h1>Petit Beignets venue edition</h1>
-<p>Latest: our regular card in Petit Beignets orange, with their logo in the middle of the art window, across the full rarity ladder and the menu set.</p>
+<p>Latest: our OG card in Petit Beignets orange with their logo, pushed with techniques studied from other TCGs: holo and reverse holo, textured foil, extended and full art, a frame break where the mascot climbs out, gold, a serialized 1/1 and an event promo.</p>
 <p>Below that: the orange print styles (the riso menu series, pop, poster, crate, seventies, linocut) and round three, the mascot in nine processes.</p></div>
-<div class="fan">{"".join(f'<img src="img/{use(n)}.webp" alt="">' for n in ["logo-place-C", "logo-place-GR", "logo-place-SR"])}</div></div></header>
+<div class="fan">{"".join(f'<img src="img/{use(n)}.webp" alt="">' for n in ["tcg-holo", "tcg-popout", "tcg-gold"])}</div></div></header>
 <main class="w">
+{tcg}
 {logo}
 <section><h2 style="font-size:40px;padding-top:24px">Round four · orange print styles</h2></section>
 {orange}

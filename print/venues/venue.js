@@ -70,5 +70,72 @@ window.VENUES = {
       .vbadge{width:21pt;height:21pt;border-radius:50%;box-shadow:0 0 0 .6pt #fff3e3,0 0 4pt rgba(255,190,120,.6)}`
     document.head.appendChild(st)
     for (const o of document.querySelectorAll('.orb')) o.outerHTML = `<img class="vbadge" src="${v.badge}" alt="">`
+    if (q.get('vfx')) applyVFX(q.get('vfx'), v)
   })
 })()
+
+// ---- TCG-study variants of the house card (?vfx=holo|reverse|etched|extended|popout|fullart|gold|serial|promo) ----
+// Each borrows a common trading-card technique; on press, the shimmer layers become real foil, spot gloss or emboss.
+function applyVFX(fx, v) {
+  const A = '../venues/petit-beignets/', card = document.querySelector('.card.front'), trim = card.querySelector('.trim')
+  const art = card.querySelector('.art'), img = art.querySelector('img'), pan = card.querySelector('.ppanel')
+  const add = (parent, html) => { parent.insertAdjacentHTML('beforeend', html) }
+  const css = (t) => { const st = document.createElement('style'); st.textContent = t; document.head.appendChild(st) }
+  const star = (c) => `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><path d='M6 1.2 L7 5 L10.8 6 L7 7 L6 10.8 L5 7 L1.2 6 L5 5Z' fill='${c}'/><circle cx='18' cy='18' r='1.3' fill='${c}'/></svg>`
+  const SPARK = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><g fill='white'><path d='M8 3 L9 7 L13 8 L9 9 L8 13 L7 9 L3 8 L7 7Z'/><path d='M41 30 L41.6 32.4 L44 33 L41.6 33.6 L41 36 L40.4 33.6 L38 33 L40.4 32.4Z'/><circle cx='27' cy='14' r='.8'/><circle cx='52' cy='8' r='.6'/><circle cx='18' cy='47' r='.9'/><circle cx='50' cy='52' r='.7'/><circle cx='32' cy='50' r='.5'/></g></svg>`
+  const RAINBOW = 'linear-gradient(115deg, transparent 12%, rgba(255,110,190,.55) 26%, rgba(110,220,255,.55) 36%, rgba(255,240,120,.55) 46%, rgba(140,255,170,.5) 55%, transparent 68%), linear-gradient(115deg, transparent 58%, rgba(255,180,120,.45) 72%, rgba(200,150,255,.45) 80%, transparent 92%)'
+  css(`.fx{position:absolute;pointer-events:none}`)
+  if (fx === 'holo') {            // holo rare: the art window is foil, the rest stays matte
+    add(art, `<div class="fx" style="inset:0;background:${RAINBOW};mix-blend-mode:color-dodge;opacity:.5"></div>
+      <div class="fx" style="inset:0;background:url(&quot;${SPARK}&quot;) 0 0/22pt;mix-blend-mode:screen;opacity:.7"></div>`)
+  }
+  if (fx === 'reverse') {         // reverse holo: everything but the window is foil
+    add(pan, `<div class="fx" style="inset:0;background:${RAINBOW};mix-blend-mode:soft-light;opacity:.7"></div>
+      <div class="fx" style="inset:0;background:url(&quot;${SPARK}&quot;) 0 0/26pt;mix-blend-mode:screen;opacity:.3"></div>`)
+    css(`.art{box-shadow:0 0 0 .8pt #fff3e3, 0 2pt 6pt rgba(60,20,0,.4)}`)
+  }
+  if (fx === 'etched') {          // textured foil: an embossed star-and-sugar lattice across the panel, foil showing through it
+    const m = star('black')
+    add(pan, `<div class="fx" style="inset:0;background:linear-gradient(135deg,#fff3d6,#ffc98e 30%,#fff 48%,#ffb46a 66%,#fff1d8);-webkit-mask:url(&quot;${m}&quot;) 0 0/9pt;mask:url(&quot;${m}&quot;) 0 0/9pt;opacity:.28;mix-blend-mode:screen"></div>
+      <div class="fx" style="inset:0;background:url(&quot;${star('rgba(60,20,0,.55)')}&quot;) .35pt .35pt/9pt;mix-blend-mode:multiply;opacity:.2"></div>`)
+    css(`.art{box-shadow:0 0 0 .9pt #ffe7c7}`)
+  }
+  if (fx === 'extended') {        // extended art: the window runs to the panel's edges
+    img.src = A + 'win/logo-C-wide.png'
+    css(`.art{left:-1pt!important;right:-1pt!important;top:36pt!important;height:98pt!important;border-radius:0!important}.art .edge{display:none}`)
+  }
+  if (fx === 'popout' || fx === 'serial') {   // frame break: the character steps out of the window
+    img.src = A + 'win/logo-bg-C.png'
+    const top = card.querySelector('.f-top > div'), title = top.querySelector('.f-animal').textContent, sub = top.querySelector('.f-dates').textContent
+    top.style.visibility = 'hidden'
+    add(trim, `<div class="fx" style="left:8pt;right:8pt;top:0;height:132.5pt;overflow:hidden"><img src="${A}art/mascot.png" style="position:absolute;left:12pt;top:13pt;width:140pt;filter:drop-shadow(0 0 .9pt #fff3e3) drop-shadow(0 0 .9pt #fff3e3) drop-shadow(0 3pt 3pt rgba(60,20,0,.45))"></div>
+      <div class="fx" style="left:14pt;right:14pt;top:110pt;text-align:center"><div class="f-animal" style="font-size:12.5pt">${title}</div><div class="f-dates" style="margin-top:1.6pt">${sub}</div></div>`)
+    css(`.vbadge{position:relative;z-index:3}.art{box-shadow:0 0 0 .9pt #fff1e0}`)
+    if (fx === 'serial') {         // serialized: a one-of-one, numbered in foil
+      add(art, `<div class="fx" style="inset:0;background:${RAINBOW};mix-blend-mode:color-dodge;opacity:.55"></div>`)
+      add(trim, `<div class="fx" style="right:17pt;top:113pt;width:24pt;height:16pt;border-radius:4pt;background:linear-gradient(125deg,#a8742a,#f7dc8f 30%,#b98531 52%,#ffefb5 72%,#a8742a);box-shadow:0 1pt 2pt rgba(60,20,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mono);color:#3a2208">
+        <b style="font-size:6.6pt;line-height:1;letter-spacing:.04em">1/1</b><span style="font-size:2.6pt;letter-spacing:.2em;margin-top:1pt">PILOT</span></div>`)
+      const ser = card.querySelector('.serial'); ser.innerHTML = '<b style="font-weight:700;letter-spacing:.12em">1/1</b> · № 001/001'
+    }
+  }
+  if (fx === 'fullart') {         // full art: the picture is the whole card, text sits on it
+    pan.style.background = `url(${A}win/logo-full.png) center/cover, #e0782e`
+    add(pan, `<div class="fx" style="left:0;right:0;bottom:0;height:50%;background:linear-gradient(180deg,transparent,rgba(70,22,4,.7) 22%,rgba(50,14,2,.88))"></div>`)
+    art.style.background = 'transparent'; img.style.display = 'none'; art.querySelector('.edge')?.remove()
+    add(trim, `<img class="fx" src="${A}art/logo.png" style="left:38pt;top:31pt;width:104pt;filter:drop-shadow(0 0 1pt #fff3e3) drop-shadow(0 0 1pt #fff3e3) drop-shadow(0 0 .6pt #fff3e3) drop-shadow(0 3pt 4pt rgba(60,20,0,.45))">`)
+  }
+  if (fx === 'gold') {            // gold: the whole card in one metal, the logo stamped
+    img.src = A + 'win/logo-SR.png'
+    const G = 'linear-gradient(125deg,#9c6a24,#e9c77a 18%,#fff0c0 30%,#c7984a 44%,#8a5e1c 58%,#e3bd68 72%,#fff2c8 84%,#a8742a)'
+    card.querySelector('.pearl').style.background = G
+    pan.style.background = 'linear-gradient(160deg,#f3d88e,#d8a94e 35%,#f7e3a6 55%,#c1903f 80%,#e8c574)'
+    add(pan, `<div class="fx" style="inset:0;background:url(&quot;${SPARK}&quot;) 0 0/26pt;mix-blend-mode:screen;opacity:.6"></div>`)
+    css(`.card.front{--ink:#3a2208!important;--ink-2:#5a3a12!important;--label-1:#2e1a06;--align:#6a4410}
+      .f-dates{color:#5a3a12!important}.ppanel-edge{background:#7a5418!important}.chip{background:rgba(255,240,200,.35)!important;border-color:#6a4410!important}
+      .read .lab{filter:brightness(.55) saturate(1.4)}.dot{filter:brightness(.55) saturate(1.4)}.art{box-shadow:0 0 0 .9pt #7a5418}.rule{background:linear-gradient(90deg,#6a4410,transparent)!important}`)
+  }
+  if (fx === 'promo') {           // event promo: a foil stamp on the art, like a launch-night stamp
+    add(art, `<div class="fx" style="left:7pt;top:6pt;width:32pt;height:32pt;border-radius:50%;background:radial-gradient(circle,#fff6e4 0 55%,transparent 56%),conic-gradient(#a8742a,#f7dc8f,#b98531,#ffefb5,#a8742a);transform:rotate(-12deg);display:grid;place-items:center;box-shadow:0 1pt 2pt rgba(60,20,0,.35)">
+      <div style="text-align:center;font-family:var(--mono);color:#7a3a10;line-height:1.15"><div style="font-size:3pt;letter-spacing:.18em">OPENING</div><div style="font-family:var(--serif);font-style:italic;font-size:7.4pt;letter-spacing:0">Night</div><div style="font-size:3pt;letter-spacing:.18em">2026</div></div></div>`)
+  }
+}

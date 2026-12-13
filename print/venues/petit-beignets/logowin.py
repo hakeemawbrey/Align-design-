@@ -70,3 +70,13 @@ for n, acc in [('beignet', [255, 214, 160]), ('matcha', [120, 168, 84]), ('tapio
     bg = glow([255, 166, 88], [238, 118, 40], [180, 72, 20])
     bg = bg*(1 - w[..., None]*.9) + np.array(acc, np.float32)*w[..., None]*.9
     save(vignette(place(grain(dust(bg)), CREAM), .3), n)
+
+# ---- extra windows for the TCG-study variants ----
+def setsize(w, h, gcy=None):
+    global W, H, yy, xx, cx, cy, ang, rad
+    W, H = w, h; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); cx, cy = W/2, (H/2 if gcy is None else gcy)
+    ang = np.arctan2(yy - cy, xx - cx); rad = np.hypot(xx - cx, yy - cy)/np.hypot(W/2, H/2)
+def cbg(): return grain(dust(glow([255, 170, 92], [240, 122, 42], [176, 70, 18])))
+setsize(1269, 798); save(vignette(cbg(), .3), 'bg-C')                        # the window with no logo (frame break)
+setsize(1400, 798); save(vignette(place(cbg(), CREAM), .3), 'C-wide')         # extended art
+setsize(1367, 1967, 1967*.26); save(vignette(cbg(), .25), 'full')             # full art, the whole panel
