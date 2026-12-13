@@ -143,17 +143,17 @@ function applyVFX(fx, v) {
 
 // ---- card-game body (?rules): a type line and a rules box in place of the sign reads, like the Sanman Studios event cards ----
 const RULES = {
-  place: { type: 'Venue — Date Spot', text: '<b>Your table is ready.</b> Play at <b>Petit Beignets &amp; Tapioca</b>, 22490 Hwy 249, any day 11AM–8PM. When this card enters, order for each other.',
+  place: { type: 'Date — Petit Beignets', text: '<b>Your table is ready.</b> Play at <b>Petit Beignets &amp; Tapioca</b>, 22490 Hwy 249, any day 11AM–8PM. When this card enters, order for each other.',
     flavor: '“Powdered sugar is a love language.”', stat: 'ATK 11AM / DEF 8PM' },
-  sugar: { type: 'Special Move — Instant', text: '<b>Play any time at the table.</b> Dust everyone within reach. Every player who laughs draws a beignet.',
+  sugar: { type: 'Date — Special Move', text: '<b>Play any time at the table.</b> Dust everyone within reach. Every player who laughs draws a beignet.',
     flavor: '“Haha, special move.” — the owner', stat: 'SUGAR ∞ / DIGNITY 0' },
-  beignet: { type: 'Treat — Fusion', text: '<b>Hot, three to a plate.</b>', fuse: ['matcha', 'Matcha', 'Find its holder. Together, claim something sweet at the counter.'], stat: 'HOT 3 / SWEET 3' },
-  matcha: { type: 'Drink — Fusion', text: '<b>Calm on top, strong underneath.</b>', fuse: ['beignet', 'Beignets', 'Find its holder. Together, claim something sweet at the counter.'], stat: 'CALM 3 / STRONG 3' },
-  tapioca: { type: 'Item — Two Straws', text: '<b>Equip to one cup.</b> Both players drink at once. Reach the pearls together and you are Aligned.',
+  beignet: { type: 'Date — Fusion', text: '<b>Hot, three to a plate.</b>', fuse: ['matcha', 'Matcha', 'Find its holder. Together, claim something sweet at the counter.'], stat: 'HOT 3 / SWEET 3' },
+  matcha: { type: 'Date — Fusion', text: '<b>Calm on top, strong underneath.</b>', fuse: ['beignet', 'Beignets', 'Find its holder. Together, claim something sweet at the counter.'], stat: 'CALM 3 / STRONG 3' },
+  tapioca: { type: 'Date — Two Straws', text: '<b>Equip to one cup.</b> Both players drink at once. Reach the pearls together and you are Aligned.',
     flavor: '“Boba worth the detour.”', stat: 'PEARLS 12 / STRAWS 2' },
-  coffee: { type: 'Ritual — After Dark', text: '<b>Play after 6PM.</b> Slow drip: skip your next turn to keep talking. The right one waits.',
+  coffee: { type: 'Date — After Dark', text: '<b>Play after 6PM.</b> Slow drip: skip your next turn to keep talking. The right one waits.',
     flavor: '“Strong, slow and sweet at the bottom.”', stat: 'DRIP 1 / KICK 3' },
-  banhmi: { type: 'Item — Two Cultures', text: '<b>When this card enters, split it in half.</b> Each half counts as a whole.',
+  banhmi: { type: 'Date — Two Cultures', text: '<b>When this card enters, split it in half.</b> Each half counts as a whole.',
     flavor: '“Bánh mì done right.”', stat: 'CRUNCH 3 / CILANTRO ?' },
 }
 function applyRules(item, v) {

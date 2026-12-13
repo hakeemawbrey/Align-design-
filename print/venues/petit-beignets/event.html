@@ -89,14 +89,14 @@ const Q = new URLSearchParams(location.search), S = Q.get('s') || 'classic'
 const BADGE = 'art/badge.png', W = (k) => `win/logo-${k}.png`
 const VENUE = '<b>Petit Beignets &amp; Tapioca</b>, 22490 Hwy 249'
 const CARDS = {
-  table:  { name:'Table for Two', coin:'11·8', win:'C', type:'Venue — Date Spot', rules:`<b>You’re invited.</b> Play at ${VENUE}, daily 11AM–8PM. When this card enters, order for each other.`, fl:'“Powdered sugar is a love language.”', n:'041', rar:'◆ RARE' },
-  special:{ name:'Special Move', coin:'11·8', win:'sugar', type:'Venue — Instant', rules:'<b>Play any time at the table.</b> Dust everyone within reach. Every player who laughs draws a beignet.', fl:'“Haha, special move.” — the owner', n:'007', rar:'◆ RARE' },
-  bite:   { name:'First Bite', coin:'11·8', win:'beignet', type:'Venue — Fusion', fuse:['matcha', 'Green Light'], n:'012', rar:'◆ FUSION' },
-  green:  { name:'Green Light', coin:'11·8', win:'matcha', type:'Venue — Fusion', fuse:['beignet', 'First Bite'], n:'013', rar:'◆ FUSION' },
-  straws: { name:'Two Straws', coin:'11·8', win:'tapioca', type:'Venue — Fusion', fuse:['coffee', 'Slow Drip'], n:'033', rar:'◆ FUSION' },
-  drip:   { name:'Slow Drip', coin:'11·8', win:'coffee', type:'Venue — Fusion', fuse:['tapioca', 'Two Straws'], n:'034', rar:'◆ FUSION' },
-  rush:   { name:'Sugar Rush', coin:'11·8', type:'Venue — Special Move', rules:'<b>Play any time at the table.</b> Dust everyone within reach. Every player who laughs draws a beignet.', fl:'“Haha, special move.” — the owner', n:'001', rar:'★ SECRET RARE', hero:'mascot' },
-  sweet:  { name:'Table for Two', coin:'11·8', type:'Venue — Date Spot', rules:`<b>You’re invited.</b> Play at ${VENUE}, daily 11AM–8PM. When this card enters, order for each other.`, fl:'“Two people, one plate, extra sugar.”', n:'051', rar:'★ RARE', hero:'logo' },
+  table:  { name:'Table for Two', coin:'11·8', win:'C', type:'Date — Petit Beignets', rules:`<b>You’re invited.</b> Play at ${VENUE}, daily 11AM–8PM. When this card enters, order for each other.`, fl:'“Powdered sugar is a love language.”', n:'041', rar:'◆ RARE' },
+  special:{ name:'Special Move', coin:'11·8', win:'sugar', type:'Date — Instant', rules:'<b>Play any time at the table.</b> Dust everyone within reach. Every player who laughs draws a beignet.', fl:'“Haha, special move.” — the owner', n:'007', rar:'◆ RARE' },
+  bite:   { name:'First Bite', coin:'11·8', win:'beignet', type:'Date — Fusion', fuse:['matcha', 'Green Light'], n:'012', rar:'◆ FUSION' },
+  green:  { name:'Green Light', coin:'11·8', win:'matcha', type:'Date — Fusion', fuse:['beignet', 'First Bite'], n:'013', rar:'◆ FUSION' },
+  straws: { name:'Two Straws', coin:'11·8', win:'tapioca', type:'Date — Fusion', fuse:['coffee', 'Slow Drip'], n:'033', rar:'◆ FUSION' },
+  drip:   { name:'Slow Drip', coin:'11·8', win:'coffee', type:'Date — Fusion', fuse:['tapioca', 'Two Straws'], n:'034', rar:'◆ FUSION' },
+  rush:   { name:'Sugar Rush', coin:'11·8', type:'Date — Special Move', rules:'<b>Play any time at the table.</b> Dust everyone within reach. Every player who laughs draws a beignet.', fl:'“Haha, special move.” — the owner', n:'001', rar:'★ SECRET RARE', hero:'mascot' },
+  sweet:  { name:'Table for Two', coin:'11·8', type:'Date — Petit Beignets', rules:`<b>You’re invited.</b> Play at ${VENUE}, daily 11AM–8PM. When this card enters, order for each other.`, fl:'“Two people, one plate, extra sugar.”', n:'051', rar:'★ RARE', hero:'logo' },
 }
 const c = CARDS[Q.get('c') || 'table']
 const NAME = () => `<div class="a name"><b>${c.name}</b><span class="coin">${c.coin}</span></div>`

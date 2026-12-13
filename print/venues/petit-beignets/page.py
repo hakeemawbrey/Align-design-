@@ -44,7 +44,7 @@ logo = f'''<section><h2>The OG card ladder, orange, with their logo</h2><p>Our r
 <p style="margin-top:22px">The menu set at common: the same orange glow, washed from one corner with each item’s colour.</p>
 <div class="row six">{"".join(fig(n, c) for n, c in LOGO_M)}</div></section>'''
 EVS = [
-  ('Classic event card', 'Direction A from the Sanman Studios cards: a real card frame in the shop’s orange. A name bar with a gold “11·8” coin for their hours (like the “1·9” date coin), the art window, a type line with their badge as the set symbol, a cream rules box with the invite as card text and a flavour line, and a collector line: 041/100 · PB-249 · ◆ RARE.', [('ev-classic-table', 'Table for Two'), ('ev-classic-special', 'Special Move')]),
+  ('Classic event card', 'Direction A from the Sanman Studios cards: a real card frame in the shop’s orange. A name bar with a gold “11·8” coin for their hours (like the “1·9” date coin), the art window, a type line (every card is a Date: “Date — Petit Beignets”, “Date — Fusion”) with their badge as the set symbol, a cream rules box with the invite as card text and a flavour line, and a collector line: 041/100 · PB-249 · ◆ RARE.', [('ev-classic-table', 'Table for Two'), ('ev-classic-special', 'Special Move')]),
   ('Fusion pairs', 'Direction B: each card names its partner, with a thumbnail of it in the rules box. Two holders find each other and claim something sweet at the counter. ATK 11AM / DEF 8PM, their hours.', [('ev-fusion-bite', 'First Bite · fuses with Green Light'), ('ev-fusion-green', 'Green Light · fuses with First Bite'), ('ev-fusion-straws', 'Two Straws · fuses with Slow Drip'), ('ev-fusion-drip', 'Slow Drip · fuses with Two Straws')]),
   ('Full-art secret rare', 'Direction C, and the style the final launch cards used: borderless art with a gold edge, a holo sheen, and the text on frosted glass. ★ SECRET RARE for #1, ★ RARE for the rest.', [('ev-full-rush', 'Sugar Rush · secret rare'), ('ev-full-sweet', 'Table for Two · rare')]),
   ('Poster invite and the shared back', 'The original “now” card, a picture with the invite centred on it, and one shared back for every card: the Align mark, the seed of life and the QR code, in the venue’s orange.', [('ev-invite-table', 'Poster invite'), ('ev-back-table', 'Shared back')]),
@@ -53,14 +53,14 @@ ev = '<section><h2 style="font-size:40px">Every Sanman Studios style, for Petit 
   f'<section><h2>{t}</h2><p>{d}</p><div class="row" style="--n:{max(3, len(c))};max-width:none">{"".join(fig(n, cap) for n, cap in c)}</div></section>' for t, d, c in EVS)
 RULES = [('rules-place-plain', 'Date Spot · common'), ('rules-place-popout', 'Date Spot · frame break'), ('rules-sugar-gold', 'Special Move · gold'), ('rules-place-promo', 'Date Spot · Opening Night promo'),
   ('rules-beignet-holo', 'Beignets · fuses with Matcha'), ('rules-matcha-holo', 'Matcha · fuses with Beignets'), ('rules-tapioca-reverse', 'Tapioca · Two Straws'), ('rules-coffee-etched', 'Cà Phê · After Dark'), ('rules-banhmi-extended', 'Bánh Mì · Two Cultures')]
-rules = f'''<section><h2>Card-game rules, like the Sanman Studios cards</h2><p>The body of the card is now played like a game card, the way the Jan 9 beta party cards were. Spark, Clash and Align are gone. Each card gets a type line (“Venue — Date Spot”, “Special Move — Instant”), a gold coin for a party of two, a rules box written as card text, a flavour line and a playful stat line. Beignets and Matcha are a fusion pair: each names its partner, so two holders find each other and claim something at the counter.</p>
+rules = f'''<section><h2>Card-game rules, like the Sanman Studios cards</h2><p>The body of the card is now played like a game card, the way the Jan 9 beta party cards were. Spark, Clash and Align are gone. Each card gets a type line, and every card’s type is Date (“Date — Petit Beignets”, “Date — Special Move”), a gold coin for a party of two, a rules box written as card text, a flavour line and a playful stat line. Beignets and Matcha are a fusion pair: each names its partner, so two holders find each other and claim something at the counter.</p>
 <div class="row five">{"".join(fig(n, c) for n, c in RULES[:5])}</div>
 <div class="row" style="--n:4;max-width:none">{"".join(fig(n, c) for n, c in RULES[5:])}</div>
 <ul><li><b>Date Spot.</b> “Your table is ready… When this card enters, order for each other.” ATK 11AM / DEF 8PM, their hours.</li>
-<li><b>Powdered Sugar, Special Move — Instant.</b> “Dust everyone within reach. Every player who laughs draws a beignet.” “Haha, special move.” — the owner. SUGAR ∞ / DIGNITY 0.</li>
-<li><b>Tapioca, Item — Two Straws.</b> “Reach the pearls together and you are Aligned.”</li>
-<li><b>Cà Phê, Ritual — After Dark.</b> “Skip your next turn to keep talking. The right one waits.”</li>
-<li><b>Bánh Mì, Item — Two Cultures.</b> “Split it in half. Each half counts as a whole.” CRUNCH 3 / CILANTRO ?</li></ul>
+<li><b>Powdered Sugar, Date — Special Move.</b> “Dust everyone within reach. Every player who laughs draws a beignet.” “Haha, special move.” — the owner. SUGAR ∞ / DIGNITY 0.</li>
+<li><b>Tapioca, Date — Two Straws.</b> “Reach the pearls together and you are Aligned.”</li>
+<li><b>Cà Phê, Date — After Dark.</b> “Skip your next turn to keep talking. The right one waits.”</li>
+<li><b>Bánh Mì, Date — Two Cultures.</b> “Split it in half. Each half counts as a whole.” CRUNCH 3 / CILANTRO ?</li></ul>
 <p style="margin-top:10px">All card text is a draft, and the fusion reward is a placeholder until the offer is set.</p></section>'''
 TCG = [
   ('tcg-reverse', 'Reverse holo', 'Everything foil except the art. A common upgrade most TCGs use so even “bulk” pulls shine.'),
