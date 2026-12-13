@@ -62,6 +62,11 @@ h2:first-child{margin-top:2px}
 .rows button{display:flex;justify-content:space-between;align-items:center;text-align:left;font-weight:500;min-height:40px}
 .rows button b{font-weight:800}
 .btnrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#askX{width:100%;border:1px solid var(--line);background:transparent;border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.4;resize:vertical;min-height:96px}
+.pri{background:var(--red);color:#fff}.pri:disabled{opacity:.5}
+#askOut{margin-top:10px;font-size:14px;border-radius:12px}#askOut:empty{display:none}
+#askOut.busy,#askOut.ok,#askOut.err{padding:10px 12px;background:var(--chip)}#askOut.ok{border-left:4px solid #1fb38a}#askOut.err{border-left:4px solid var(--red)}
+#askEx button{font-size:14px;line-height:1.3;padding:8px 10px;gap:8px}
 .tg{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 .tg input{width:20px;height:20px;accent-color:var(--red)}
 #selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;background:var(--panel);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.22);padding:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:min(760px,calc(100vw - 24px));margin-left:161px}
@@ -115,8 +120,17 @@ body.walk #joy{left:338px}
  <div class="acts lens" id="lens"><button data-l="1" aria-pressed="false" title="Like your eyes or the phone 1× camera">1× eye</button><button data-l="0.5" aria-pressed="true" title="Like the phone 0.5× ultra-wide your tour photos used">0.5× wide</button></div>
 </header>
 <aside id="panel">
- <div class="tabs" role="tablist"><button data-t="add" aria-selected="true">Add</button><button data-t="layout" aria-selected="false">Layout</button><button data-t="views" aria-selected="false">Views</button><button id="sheetT" aria-label="Collapse panel">▾</button></div>
- <div class="pane" id="p-add"></div>
+ <div class="tabs" role="tablist"><button data-t="ask" aria-selected="true">Ask</button><button data-t="add" aria-selected="false">Add</button><button data-t="layout" aria-selected="false">Layout</button><button data-t="views" aria-selected="false">Views</button><button id="sheetT" aria-label="Collapse panel">▾</button></div>
+ <div class="pane" id="p-ask">
+  <h2>Tell it where things go</h2>
+  <textarea id="askX" rows="4" maxlength="1200" placeholder="e.g. DJ on the cyc, 8 cocktail tables around the dance floor, bar next to the barn door"></textarea>
+  <div class="btnrow"><button id="askGo" class="pri">Arrange it</button><button id="askStop" hidden>Stop</button></div>
+  <div id="askOut" aria-live="polite"></div>
+  <h2>Try one of these</h2>
+  <div class="rows" id="askEx"></div>
+  <p class="note">Claude reads the floor plan and the current layout, then adds, moves or removes items for you. Every change can be undone. Each request uses the Claude account of whoever types it.</p>
+ </div>
+ <div class="pane" id="p-add" hidden></div>
  <div class="pane" id="p-layout" hidden></div>
  <div class="pane" id="p-views" hidden>
   <h2>Walk to</h2>
@@ -512,11 +526,69 @@ $('#dlgOk').onclick=()=>{try{const s=JSON.parse($('#dlgX').value);const a=(Array
 $('#spots').innerHTML=SPOTS.map((s,i)=>`<button data-spot="${i}"><span>${s[0]}</span><b>→</b></button>`).join('')+`<button data-spot="ov"><span>Back to the dollhouse overview</span><b>→</b></button>`;
 $('#spots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.spot==='ov'){orb.t.set(22,0,50);orb.th=-.5;orb.ph=.85;orb.dist=122;setMode('orbit')}else goSpot(SPOTS[+b.dataset.spot]);if(innerWidth<=760)setSheet(true)});
 [['optCut','cut'],['optMezz','mezz'],['optLbl','lbl'],['optRoof','roof'],['optPpl','ppl']].forEach(([id,k])=>$('#'+id).addEventListener('change',e=>{opts[k]=e.target.checked;applyVis()}));
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;document.querySelectorAll('.tabs [data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));['add','layout','views'].forEach(t=>$('#p-'+t).hidden=t!==b.dataset.t);if(innerWidth<=760)setSheet(false)});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;document.querySelectorAll('.tabs [data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));['ask','add','layout','views'].forEach(t=>$('#p-'+t).hidden=t!==b.dataset.t);if(innerWidth<=760)setSheet(false)});
 function setSheet(min){$('#panel').classList.toggle('min',min);document.body.classList.toggle('sheetmin',min);$('#sheetT').textContent=min?'▴':'▾';$('#sheetT').setAttribute('aria-label',min?'Expand panel':'Collapse panel')}
 $('#sheetT').onclick=()=>setSheet(!$('#panel').classList.contains('min'));
 if(innerWidth<=760)setSheet(true);
 $('#modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)setMode(b.dataset.m)});
+/* ---------- ask Claude to arrange ---------- */
+const ASK_EX=['Put 10 cocktail tables around the dance floor, leaving a clear path from the entry','Move the bar next to the barn door, against the brick wall','Set up a lounge in the break room with two sofas, a rug and a coffee table','Add a check-in desk just inside the entrance with a coat rack beside it','Line the cyc with 4 pink uplights and put the neon sign above the DJ'];
+$('#askEx').innerHTML=ASK_EX.map((t,i)=>`<button data-ex="${i}"><span>${esc(t)}</span><b>↵</b></button>`).join('');
+$('#askEx').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b){$('#askX').value=ASK_EX[+b.dataset.ex];$('#askX').focus()}});
+const askHist=[];let askCtl=null,sampleFn=undefined;
+const deg=r=>Math.round(((r||0)*180/PI%360+360)%360);
+function planText(){return `You are arranging furniture for a party in a warehouse photo studio. Units are feet. Coordinates: x runs west to east (x=0 is the west wall, x=44 the east brick wall); z runs north to south (z=0 is the back of the building, z=112 the street front). Floor height 0.
+
+ROOMS AND FIXED FEATURES
+- Photo studio (main party room): x 0-44, z 37-93, 2,461 sq ft, about 14 ft walls with arched trusses.
+- Cyc wall: white coved photo floor x 0-14, z 37-67, along the west wall and the north-west corner. Good backdrop for a DJ or stage.
+- East wall of the studio (x=44, z 37-93) is painted white brick.
+- Barn door from studio to break room: opening x 32.5-38.5 on the wall z=37. Keep 4 ft clear in front of it on both sides.
+- Studio front wall z=93: door to the coffee rooms at x 27.5-30.5 (keep clear); open to the entry corridor at x 0-6.5. Colored backdrop paper rolls hang on this wall at x 31-38.
+- Entry corridor: x 0-6.5, z 93-112; the street door is at x 1.5-4.5 on z=112. Guests walk in here and turn north into the studio at about x 3, z 93. Keep this path clear.
+- Coffee bar rooms (extra cost, do not use unless asked): room A x 6.5-27.3, z 93-112; room B x 27.3-44, z 93-112 with street double doors at x 33.5-39.5.
+- Break room + kitchen: x 12.5-44, z 14.5-37, 785 sq ft. Kitchen counters, range and fridge fill x 41.4-44, z 15-37 (place nothing there). Yellow spiral stair centered x 26.5, z 19.5, radius 3.5 (keep clear). Red stair to the mezzanine runs x 15-22, z 34-37 (keep clear, and keep its foot at x 22-25 clear). Hall to the restroom opens at x 31.3-36, z 14.5.
+- Under the mezzanine (bath x 0-12.5 z 17-27.5, storage x 0-12.5 z 27.5-37) and the back rooms (z 0-14.5: storage, lounge, restroom, mech) are not party space unless asked.
+- Mezzanine deck x 0-15, z 17-37 at height 9.5 ft, reached by the red stair; only place things there when asked, with "y":9.5.
+
+ITEM TYPES (t: name, width along x by depth along z at rotation 0, notes). The FRONT of every item faces +z (south) at rotation 0. r is degrees: 0 front faces south (toward the street), 90 faces east (brick wall), 180 faces north (break room), 270 faces west (cyc). An item backed against the east wall faces west (r 270, x = 44 - depth/2). Backed against the west wall: r 90, x = depth/2. Against the north studio wall z=37: r 0, z = 37 + depth/2. Against the z=93 wall: r 180, z = 93 - depth/2. When rotated 90 or 270, width and depth swap on the floor.
+${CAT.map(d=>`- ${d.t}: ${d.n}, ${d.w} x ${d.d}${d.seats?`, seats ${d.seats}`:''}${d.col?', has a color c':''}${d.tx?', label is the text shown on it':''}${{dj:', DJ stands behind (north of) it at r 0',bar:', bartenders work behind it; includes a back bar 3 ft behind',sign:', mounted 8 ft up on a wall, put its back on a wall',backdrop:', guests pose in front of it',booth:', kiosk at the front, backdrop panel at the back',screen:', stands 1.5 ft deep, faces the audience',uplight:', small floor light that washes the wall behind it, place 1 ft from a wall',zone:', a flat text label painted on the floor to name an area',rug:', flat, furniture can sit on it',dance:', flat, people dance on it',person:', a 5 ft 8 in figure for scale'}[d.t]||''}`).join('\n')}
+Colors (c) must be one of: ${PAL.join(', ')}.
+
+CURRENT LAYOUT (id, t, x, z, r degrees, y, label, c)
+${items.length?items.map(i=>`${i.id}, ${i.t}, ${i.x}, ${i.z}, ${deg(i.r)}, ${i.y||0}, ${JSON.stringify(i.label||'')}, ${i.c||''}`).join('\n'):'(empty)'}
+
+RULES
+- x, z are the item's center. Keep items inside the room asked for, not overlapping walls, fixtures, stairs, doors or each other (rugs, dance floors and zone labels may sit under furniture). Leave walkways at least 4 ft wide from the entry through the studio to the barn door and the bar.
+- Space cocktail tables about 6-8 ft apart. Sofas around a rug face each other or the coffee table.
+- Only change what the request asks for. Move existing items rather than adding duplicates when the request names something already placed. Remove items only when asked.
+- If the request can't be done (no room, unclear), do as much as makes sense and say what you left out.
+${askHist.length?'\nEARLIER REQUESTS IN THIS SESSION (already applied to the layout above)\n'+askHist.map(h=>'- '+h).join('\n'):''}
+
+Reply with only JSON in this shape:
+{"reply":"one or two plain sentences saying what you changed","ops":[{"do":"add","t":"cocktail","x":30,"z":70,"r":0},{"do":"move","id":12,"x":40,"z":45,"r":270},{"do":"remove","id":3},{"do":"edit","id":5,"label":"VIP","c":"#ff7ab6"}]}
+"add" may also carry "label", "c" and "y". "move" may carry any of x, z, r, y.`}
+function applyOps(ops){const prev=snapshot();let n=0;const num=v=>Number.isFinite(+v)?+v:null;
+ for(const o of Array.isArray(ops)?ops:[]){if(!o||typeof o!=='object')continue;
+  if(o.do==='add'&&D[o.t]){const x=num(o.x),z=num(o.z);if(x===null||z===null)continue;const it={id:nid++,t:o.t,x:snap(clamp(x,0,44)),z:snap(clamp(z,0,112)),y:num(o.y)===9.5?9.5:0,r:(num(o.r)||0)*PI/180,label:String(o.label||'').slice(0,40),c:PAL.includes(o.c)?o.c:''};items.push(it);n++}
+  else{const it=byId(num(o.id));if(!it)continue;
+   if(o.do==='remove'){items=items.filter(i=>i!==it);n++}
+   else if(o.do==='move'){if(num(o.x)!==null)it.x=snap(clamp(+o.x,0,44));if(num(o.z)!==null)it.z=snap(clamp(+o.z,0,112));if(num(o.r)!==null)it.r=+o.r*PI/180;if(num(o.y)!==null)it.y=+o.y===9.5?9.5:0;n++}
+   else if(o.do==='edit'){if(o.label!==undefined)it.label=String(o.label).slice(0,40);if(PAL.includes(o.c))it.c=o.c;n++}}}
+ select(null);renderAll();commit(prev);return n}
+async function getSample(){if(sampleFn!==undefined)return sampleFn;try{sampleFn=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){sampleFn=null}return sampleFn}
+const askMsg={not_granted:'Claude wasn’t allowed for this page, so Ask is off for now. You can still place things by hand.',sampling_disabled:'Claude isn’t available on this account.',rate_limited:'Too many requests for the moment — wait a minute and try again.',session_expired:'Sign in to Claude again, then try once more.',refused:'Claude couldn’t do that one. Try wording it differently.',invalid_json:'The answer came back garbled. Try again, or ask for fewer changes at once.',empty_completion:'No answer came back. Try a shorter request.'};
+function askSay(t,cls=''){const o=$('#askOut');o.className=cls;o.textContent=t}
+async function ask(){const q=$('#askX').value.trim();if(!q){$('#askX').focus();return}
+ const sm=await getSample();if(!sm){askSay('Ask works when this page is open in Claude (claude.ai or the Claude app). You can still place things by hand from the Add tab.','err');return}
+ askCtl=new AbortController();$('#askGo').disabled=true;$('#askStop').hidden=false;askSay('Reading the floor plan and your layout… this can take up to a minute.','busy');
+ try{const res=await sm.json(planText()+'\n\nREQUEST: '+q,{signal:askCtl.signal,cache:false});
+  const n=applyOps(res&&res.ops);const reply=String(res&&res.reply||'');askHist.push(q);if(askHist.length>6)askHist.shift();
+  askSay((reply||'Done.')+(n?` (${n} change${n>1?'s':''} — Undo at the top reverses ${n>1?'them':'it'}.)`:''),'ok');if(n)$('#askX').value='';if(n&&mode==='walk')toast('Layout updated')}
+ catch(e){if(e&&e.code==='cancelled')askSay('Stopped. Nothing was changed.');else askSay(askMsg[e&&e.code]||'Something went wrong reaching Claude. Try again in a moment.','err')}
+ finally{$('#askGo').disabled=false;$('#askStop').hidden=true;askCtl=null}}
+$('#askGo').onclick=ask;$('#askStop').onclick=()=>askCtl&&askCtl.abort();
+$('#askX').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();ask()}});
 $('#lens').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;opts.lens=b.dataset.l;setMode('walk')});
 $('#undo').onclick=undo;$('#redo').onclick=redo;
 $('#measure').onclick=()=>{measuring=!measuring;$('#measure').setAttribute('aria-pressed',measuring);if(!measuring)clearMeas();hint()};
