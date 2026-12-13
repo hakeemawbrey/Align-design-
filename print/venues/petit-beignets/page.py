@@ -38,10 +38,10 @@ ORANGE = [
 RMENU = [('or-riso2-beignet', 'Beignets · brown'), ('or-riso2-C', 'Matcha · green'), ('or-riso2-tapioca', 'Boba · purple'), ('or-riso2-sugar', 'Sugar · pink'), ('or-riso2-coffee', 'Cà phê · teal')]
 POW = [('hero-dust-C', 'Sugar'), ('hero-dust-matcha', 'Matcha'), ('hero-dust-taro', 'Taro'), ('hero-dust-thai', 'Thai tea'), ('hero-dust-cocoa', 'Cocoa')]
 LOGO_L = [(f'logo-place-{t}', TN[t]) for t in ['C', 'MR', 'GR', 'UR', 'SR']]
-LOGO_M = [('logo-beignet-C', 'Beignets · cream rays'), ('logo-matcha-C', 'Matcha · green rays'), ('logo-tapioca-C', 'Tapioca · taro rays'), ('logo-coffee-C', 'Cà Phê · coffee rays'), ('logo-banhmi-C', 'Bánh Mì · chili rays'), ('logo-sugar-C', 'Powdered Sugar · white rays')]
-logo = f'''<section><h2>The OG card, orange, with their logo</h2><p>Our regular card frame, in Petit Beignets orange, with their logo in the middle of the art window. Each step up the ladder changes the window: an orange sunburst for common, then silver, gold, pearl, and a gold-stamped logo on cream for the secret.</p>
+LOGO_M = [('logo-beignet-C', 'Beignets'), ('logo-matcha-C', 'Matcha'), ('logo-tapioca-C', 'Tapioca'), ('logo-coffee-C', 'Cà Phê'), ('logo-banhmi-C', 'Bánh Mì'), ('logo-sugar-C', 'Powdered Sugar')]
+logo = f'''<section><h2>The OG card, orange, with their logo</h2><p>Our regular card frame, in Petit Beignets orange, with their logo in the middle of the art window. Each step up the ladder changes the window: a warm orange glow dusted with powdered sugar for common, then satin silver, polished gold, pearl, and a gold-stamped logo on cream for the secret.</p>
 <div class="row five">{"".join(fig(n, c) for n, c in LOGO_L)}</div>
-<p style="margin-top:22px">The menu set at common: the same orange burst, with each item’s colour in every other ray.</p>
+<p style="margin-top:22px">The menu set at common: the same orange glow, washed from one corner with each item’s colour.</p>
 <div class="row six">{"".join(fig(n, c) for n, c in LOGO_M)}</div></section>'''
 orange = ''.join(f'<section><h2>{t}</h2><p>{d}</p><div class="row">{"".join(fig(f"or-{k}-{x}", n) for x, n in TIERS)}</div>' + (f'<div class="row five">{"".join(fig(n, c) for n, c in RMENU)}</div>' if k == 'riso2' else '') + '</section>' for k, t, d in ORANGE)
 hero = ''.join(f'<section><h2>{t}</h2><p>{d}</p><div class="row">{"".join(fig(f"hero-{k}-{x}", n) for x, n in TIERS)}</div></section>' for k, t, _, d in HERO)

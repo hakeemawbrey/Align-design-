@@ -29,31 +29,44 @@ def place(bg, ring, ring_px=26, h=.86, logo_rgb=None, shadow=.45):
 def vignette(img, k=.38): return img*(1 - k*np.clip(rad - .35, 0, 1)[..., None]**1.2)
 def save(img, n): Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).save(f'win/logo-{n}.png', optimize=True); print('win', n)
 
-R = rays()
-# C: orange sunburst, cream sticker edge
-bg = ramp(R*.8 + (1 - rad)*.2, [[226, 98, 28], [244, 132, 52], [255, 176, 96]])
-save(vignette(place(bg, np.array([255, 246, 228], np.float32))), 'C')
-# MR: silver rays on cocoa, silver edge
-sil = ramp((xx/W*.6 + yy/H*.4)*2.4 % 1, [[150, 150, 158], [236, 238, 244], [170, 172, 182], [255, 255, 255], [150, 150, 158]])
-bg = ramp((1 - rad)*.6, [[34, 18, 10], [74, 38, 18]])*(1 - R[..., None]*.55) + sil*R[..., None]*.55
-save(vignette(place(bg, sil)), 'MR')
-# GR: gold rays on deep orange-brown, gold edge
-gold = ramp((xx/W*.7 + yy/H*.5)*2.2 % 1, [[168, 116, 42], [247, 220, 143], [185, 133, 49], [255, 239, 181], [168, 116, 42]])
-bg = ramp((1 - rad), [[90, 30, 8], [190, 82, 22]])*(1 - R[..., None]*.6) + gold*R[..., None]*.6
-save(vignette(place(bg, gold, 30)), 'GR')
-# UR: pearl, a soft iridescent burst, pearl edge
-pearl = ramp(((ang/np.pi + 1)/2*3 + rad*.8) % 1, [[255, 214, 236], [214, 246, 255], [255, 246, 196], [214, 255, 226], [255, 220, 200], [232, 214, 255], [255, 214, 236]])
-bg = ramp(R*.6 + (1 - rad)*.4, [[240, 120, 46], [255, 170, 100]])*.55 + pearl*.45
-save(vignette(place(bg, pearl, 30), .25), 'UR')
-# SR: gold-stamped logo on cream, faint orange rays
+rng = np.random.default_rng(5)
+def specks(dens=.004, blur=.9, big=.0006):
+    f = (rng.random((H, W)) < dens).astype(np.float32); f = cv2.GaussianBlur(f, (0, 0), blur)*2.2
+    b = cv2.dilate((rng.random((H, W)) < big).astype(np.uint8), np.ones((4, 4), np.uint8)).astype(np.float32)
+    return np.clip(f + cv2.GaussianBlur(b, (0, 0), 1.2), 0, 1)
+def grain(img, k=6): return img + (rng.random((H, W, 1)).astype(np.float32) - .5)*k
+def glow(c0, c1, c2):              # smooth radial light behind the logo
+    return ramp(np.clip(1 - rad*1.15, 0, 1)**1.3, [c2, c1, c0])
+def sheen(stops, tilt=.35):         # one broad, soft light sweep across foil
+    t = np.clip((xx/W + yy/H*tilt)/(1 + tilt), 0, 1)
+    return ramp(t, stops)
+def dust(img, col=(255, 250, 240), k=.75):
+    sp = specks()*np.clip(1.15 - rad, .25, 1); return img*(1 - sp[..., None]*k) + np.array(col, np.float32)*sp[..., None]*k
+
+CREAM = np.array([255, 246, 228], np.float32)
+# C: warm orange glow, a dusting of powdered sugar
+save(vignette(place(grain(dust(glow([255, 170, 92], [240, 122, 42], [176, 70, 18]))), CREAM), .3), 'C')
+# MR: satin silver
+sil = sheen([[118, 120, 128], [214, 216, 224], [250, 251, 255], [180, 182, 192], [124, 126, 134]])
+bg = grain(sil*(.78 + .22*(1 - rad))[..., None] + specks(.0015)[..., None]*60, 5)
+save(vignette(place(bg, sil[::-1, ::-1].copy()), .3), 'MR')
+# GR: polished gold
+gold = sheen([[150, 98, 30], [226, 180, 92], [255, 236, 170], [196, 144, 56], [132, 84, 22]])
+bg = grain(gold*(.8 + .2*(1 - rad))[..., None] + specks(.0018)[..., None]*70, 5)
+save(vignette(place(bg, gold[::-1, ::-1].copy(), 30), .3), 'GR')
+# UR: pearl, a smooth iridescent wash over warm orange
+pearl = ramp(np.clip((xx/W*.8 + yy/H*.5)/1.3, 0, 1), [[255, 206, 182], [255, 222, 236], [222, 236, 255], [236, 255, 236], [255, 240, 204], [255, 200, 170]])
+bg = grain(glow([255, 178, 112], [246, 140, 70], [214, 100, 40])*.4 + pearl*.6 + specks(.0015)[..., None]*50, 4)
+save(vignette(place(bg, pearl[::-1].copy(), 30), .2), 'UR')
+# SR: gold-stamped logo on cream, letterpress paper
 def stamp(rgb, a):
     lum = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)/255
-    g = ramp(np.clip(lum**1.8*.95 + (xx/W)*.12, 0, 1), [[70, 40, 8], [168, 116, 42], [232, 196, 110], [255, 239, 181], [255, 250, 226]])
-    return g
-bg = ramp(R*.25 + (1 - rad)*.2, [[246, 232, 206], [252, 242, 222], [255, 220, 180]])
-save(vignette(place(bg, gold, 22, logo_rgb=stamp, shadow=.25), .18), 'SR')
-# menu commons: the orange burst with the item's own accent in the alternate rays
-for n, acc in [('beignet', [255, 236, 200]), ('matcha', [128, 176, 92]), ('tapioca', [164, 120, 200]), ('coffee', [110, 62, 34]), ('banhmi', [214, 66, 48]), ('sugar', [255, 255, 255])]:
-    bg = np.array([236, 112, 36], np.float32)*(1 - R[..., None]*.55) + np.array(acc, np.float32)*R[..., None]*.55
-    bg = bg*(.88 + .12*(1 - rad))[..., None]
-    save(vignette(place(bg, np.array([255, 246, 228], np.float32))), n)
+    return ramp(np.clip(lum**1.8*.95 + (xx/W)*.12, 0, 1), [[70, 40, 8], [168, 116, 42], [232, 196, 110], [255, 239, 181], [255, 250, 226]])
+bg = grain(glow([255, 250, 236], [248, 236, 212], [232, 214, 184]), 8)
+save(vignette(place(bg, gold, 22, logo_rgb=stamp, shadow=.25), .15), 'SR')
+# menu commons: the orange glow, washed from one corner with the item's colour, sugar dusting
+for n, acc in [('beignet', [255, 214, 160]), ('matcha', [120, 168, 84]), ('tapioca', [156, 112, 196]), ('coffee', [96, 52, 28]), ('banhmi', [208, 60, 44]), ('sugar', [255, 248, 236])]:
+    w = np.clip(1 - np.hypot(xx/W - 1.0, yy/H - 1.0)/1.0, 0, 1)**1.1
+    bg = glow([255, 166, 88], [238, 118, 40], [180, 72, 20])
+    bg = bg*(1 - w[..., None]*.9) + np.array(acc, np.float32)*w[..., None]*.9
+    save(vignette(place(grain(dust(bg)), CREAM), .3), n)
