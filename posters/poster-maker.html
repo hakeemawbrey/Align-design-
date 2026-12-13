@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zodiac cheater posters</title>
+<meta name="claude:search" content="A poster maker with thirty-six DIY party flyers (clean and spicy zodiac versions plus juicy relationship-drama call-outs, each tied to a zodiac sign), in the style of the viral 'you cheated on me, scan the QR code' street posters. Paste an event link once and every QR code updates; preview each poster on neon paper colors, edit the wording, and download print-ready letter-size PDFs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efeee9,#121212);--ink:light-dark(#111,#f1f1ee);--soft:light-dark(#5c5c58,#a8a8a2);--line:light-dark(#d4d3cc,#2e2e2c);--card:light-dark(#fff,#1d1d1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Arimo,Helvetica,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 16px 8px}
+h1{font-size:clamp(40px,7vw,76px);line-height:.92;letter-spacing:-.05em;font-weight:400;margin:0 0 6px;text-shadow:0 0 3px currentColor}
+.sub{color:var(--soft);margin:0 0 20px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.bar label{font-size:14px;font-weight:700;display:block;margin-bottom:6px}
+.url{flex:1 1 320px}
+input,textarea{width:100%;font:16px Arial,Arimo,sans-serif;padding:11px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Arial,Arimo,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.chip i{width:16px;height:16px;border-radius:50%;border:1px solid #0003}
+.chip[aria-pressed=true]{border-color:var(--ink)}
+button{cursor:pointer}
+.go{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:700 15px Arial,Arimo,sans-serif}
+.go:disabled{opacity:.5}
+.ghost{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:none;color:var(--ink);font:700 15px Arial,Arimo,sans-serif}
+:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+.note{font-size:14px;color:var(--soft);margin:10px 2px 0;min-height:21px}
+main{max-width:1240px;margin:0 auto;padding:16px 16px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px}
+.card{border:0;padding:0;background:none;color:var(--ink);text-align:left;font:inherit}
+.paper{display:block;aspect-ratio:8.5/11;border-radius:4px;box-shadow:0 2px 0 #0002,0 10px 24px #0002;overflow:hidden;transition:transform .15s}
+.card:hover .paper{transform:rotate(-1deg) translateY(-3px)}
+.paper canvas{display:block;width:100%;height:100%;mix-blend-mode:multiply}
+.name{display:block;margin-top:10px;font-weight:700;font-size:15px}
+dialog{border:0;padding:0;max-width:min(1100px,96vw);width:100%;background:var(--card);color:var(--ink);border-radius:16px}
+dialog::backdrop{background:#000b}
+.lb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px;padding:20px}
+.big{display:flex;align-items:center;justify-content:center;gap:10px}
+.big .paper{height:min(78vh,900px);width:auto;max-width:100%}
+.nav{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font:700 20px Arial}
+.side{display:flex;flex-direction:column;gap:14px}
+.side h2{margin:0;font-size:30px;letter-spacing:-.04em;font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font:700 22px Arial}
+#png{max-width:100%;border:1px solid var(--line);display:none}
+@media(max-width:760px){.lb{grid-template-columns:1fr}.big .paper{height:auto;width:100%}}
+@media(prefers-reduced-motion:reduce){.paper{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>i know you cheated</h1>
+<p class="sub">36 diy party posters: clean and spicy ones for every sign, plus a juicy set of relationship drama, every one with a zodiac twist. print in black ink on neon paper.</p>
+<div class="bar">
+<div class="url"><label for="u">your event link (every QR code goes here)</label><input id="u" type="url" placeholder="https://your-event-link.com" autocomplete="off"></div>
+<div><label>preview on paper</label><div class="chips" id="papers"></div></div>
+<div><label>posters</label><div class="chips" id="sets"></div></div>
+<button class="go" id="all">download all 12 (pdf)</button>
+</div>
+<p class="note" id="msg"></p>
+</header>
+<main id="grid"></main>
+
+<dialog id="dlg">
+<button class="x" id="close" aria-label="Close">×</button>
+<div class="lb">
+<div class="big"><button class="nav" id="prev" aria-label="Previous poster">‹</button><span class="paper" id="bigp"><canvas id="bigc"></canvas></span><button class="nav" id="next" aria-label="Next poster">›</button></div>
+<div class="side">
+<h2 id="ttl"></h2>
+<div><label for="eh"><b>big text</b> (one line per row)</label><textarea id="eh" rows="4"></textarea></div>
+<div><label for="eb"><b>small text</b> (one line per row)</label><textarea id="eb" rows="3"></textarea></div>
+<div class="row"><button class="go" id="one">download pdf</button><button class="ghost" id="pngb">show image</button><button class="ghost" id="reset">reset text</button></div>
+<img id="png" alt="Poster image: press and hold or right-click to save">
+</div>
+</div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const P=[
+['aries',['aries,','i know you','cheated','on me'],['i know it’s because you’re an aries.','impulsive. here’s the proof']],
+['taurus',['taurus,','you cheated','on me'],['and you still won’t admit it.','stubborn. here’s the proof']],
+['gemini',['alex,','you cheated','on me','(again)'],['classic gemini. two faces, two phones.','receipts below']],
+['cancer',['cancer,','you cried','and cheated','anyway'],['crying first doesn’t make you the victim.','here’s the proof']],
+['leo',['to the leo','who cheated','on me'],['i’m leaving the proof here so','everyone can see what you did']],
+['virgo',['virgo,','you cheated','on me','neatly'],['you even color-coded it.','here’s the proof']],
+['libra',['libra,','you couldn’t','pick one','so you didn’t'],['i know it’s because you’re a libra.','here’s the proof']],
+['scorpio',['scorpio,','i know you','cheated','on me'],['i know it’s because you’re a scorpio.','here’s the proof']],
+['sagittarius',['to the','sagittarius','who cheated','on me'],['you said you needed freedom.','scan to see what you did with it']],
+['capricorn',['capricorn,','you cheated','on your','lunch break'],['scheduled it and everything.','here’s the proof']],
+['aquarius',['aquarius,','blocking','you wasn’t','enough'],['you said you needed space.','scan to see where you really went']],
+['pisces',['pisces,','i know you','cheated','on me'],['and you’re gonna say it was a dream.','here’s the proof']],
+['aries spicy',['aries','you bitch','i know you','cheated'],['i know it’s because you’re an aries.','here’s the proof']],
+['taurus spicy',['taurus','you stubborn','bitch'],['you still won’t admit it.','here’s the proof']],
+['gemini spicy',['gemini','you two-faced','bitch'],['both of you cheated on me.','receipts below']],
+['cancer spicy',['cancer','you crying','bitch'],['you cried and cheated anyway.','here’s the proof']],
+['leo spicy',['leo','you dramatic','bitch'],['you cheated and made it about you.','here’s the proof']],
+['virgo spicy',['virgo','you judgy','bitch'],['criticized me, then cheated on me.','here’s the proof']],
+['libra spicy',['libra','you fake','bitch'],['couldn’t pick one so you picked both.','here’s the proof']],
+['scorpio spicy',['scorpio','you bitch','i know you','cheated'],['i know it’s because you’re a scorpio.','here’s the proof']],
+['sagittarius spicy',['sagittarius','you messy','bitch'],['you said you needed freedom.','scan to see what you did with it']],
+['capricorn spicy',['capricorn','you cold','bitch'],['scheduled the cheating and everything.','here’s the proof']],
+['aquarius spicy',['aquarius','you weird','bitch'],['you said you needed space.','scan to see where you really went']],
+['pisces spicy',['pisces','you lying','bitch'],['and you’re gonna say it was a dream.','here’s the proof']],
+['cousin juicy',['you said','she was','your cousin'],['textbook gemini behavior.','here’s the proof']],
+['texts juicy',['jordan,','i saw','the texts'],['should’ve known. you’re a scorpio.','scan for the receipts']],
+['best friend juicy',['you cheated','on me with','my best friend'],['both of you are libras.','here’s the proof']],
+['gym juicy',['your “gym”','has a','name'],['she’s a leo, by the way.','here’s the proof']],
+['the boys juicy',['you were','“with the boys”','all weekend'],['the boys posted without you.','typical sagittarius. here’s the proof']],
+['3am juicy',['you liked','her pics','at 3am'],['you’re an aquarius and it shows.','here’s the proof']],
+['contact juicy',['your ex','is still','in your phone'],['cancers never let go of an ex.','here’s the proof']],
+['gift juicy',['you bought','her the','same gift'],['same necklace. same card. lazy taurus.','here’s the proof']],
+['not what it looks like juicy',['“it’s not','what it','looks like”'],['spoken like a true pisces.','here’s the proof']],
+['second phone juicy',['i know','about the','second phone'],['capricorns always have a backup plan.','scan to see who you were texting']],
+['birthday juicy',['you cheated','on me at','my birthday'],['at my own party. only an aries.','here’s the proof']],
+['wife juicy',['chris,','your wife','says hi'],['she’s a virgo. she made a spreadsheet.','here’s the proof']]
+];
+const SETS=['all','clean','spicy','juicy'];
+const cat=i=>{const t=P[i][0].split(' ').pop();return t==='spicy'||t==='juicy'?t:'clean'};
+const PAPERS=[['mix',null],['pink','#ff7ac8'],['green','#86ff6e'],['yellow','#fff35a'],['orange','#ffad5c'],['white','#ffffff']];
+const MIX=['#ff7ac8','#86ff6e','#fff35a','#ffad5c'];
+const F='Arial, Arimo, Helvetica, sans-serif', W=816, H=1056, PLACE='https://your-event-link.com';
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let set=store.get('pp-set','clean'),url=store.get('pp-url',''), paper=store.get('pp-paper','mix'), edits=store.get('pp-edits',{}), cur=0, qr=null, dl=null;
+
+const vis=()=>P.map((_,i)=>i).filter(i=>set==='all'||cat(i)===set);
+const fname=i=>P[i][0].replace(/ /g,'-')+'-poster.pdf';
+const text=i=>{const e=edits[P[i][0]];return {h:e?e.h:P[i][1], b:e?e.b:P[i][2]}};
+const paperOf=i=>paper==='mix'?MIX[i%4]:PAPERS.find(p=>p[0]===paper)[1];
+
+function makeQR(){
+  qr=null;
+  if(!window.qrcode)return;
+  const q=qrcode(0,'M');q.addData(url.trim()||PLACE);q.make();
+  const n=q.getModuleCount(),m=[];
+  for(let r=0;r<n;r++){m.push([]);for(let c=0;c<n;c++)m[r].push(q.isDark(r,c))}
+  qr=m;
+}
+
+function draw(cv,i,scale){
+  cv.width=Math.round(W*scale);cv.height=Math.round(H*scale);
+  const x=cv.getContext('2d');x.setTransform(scale,0,0,scale,0,0);
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#000';x.textAlign='center';x.textBaseline='alphabetic';
+  const t=text(i),pad=48,maxW=W-pad*2,sq=.9;
+  const hl=t.h.filter(s=>s.trim()).length?t.h.filter(s=>s.trim()):[' '];
+  x.font='400 100px '+F;
+  const widest=Math.max(...hl.map(s=>x.measureText(s).width))*sq/100;
+  let size=Math.min(150,maxW/widest,430/(hl.length*.9));
+  const lh=size*.9;
+  x.font='400 '+size+'px '+F;
+  x.save();x.shadowColor='#000';x.shadowBlur=3*scale;
+  hl.forEach((s,k)=>{x.save();x.translate(W/2,pad+size*.78+k*lh);x.scale(sq,1);x.fillText(s,0,0);x.restore()});
+  x.restore();
+  const top=pad+size*.78+(hl.length-1)*lh+size*.22+28;
+  const bl=t.b.filter(s=>s.trim());
+  let bs=28;x.font='400 '+bs+'px '+F;
+  const bw=Math.max(0,...bl.map(s=>x.measureText(s).width));
+  if(bw>maxW){bs=bs*maxW/bw;x.font='400 '+bs+'px '+F}
+  const blh=bs*1.25;
+  bl.forEach((s,k)=>x.fillText(s,W/2,H-pad-(bl.length-1-k)*blh));
+  const bottom=H-pad-(bl.length?(bl.length-1)*blh+bs+28:0);
+  if(qr){
+    const n=qr.length,side=Math.max(160,Math.min(460,bottom-top,maxW)),cell=side/n,ox=(W-side)/2,oy=top+(bottom-top-side)/2;
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr[r][c])x.fillRect(ox+c*cell,oy+r*cell,cell+.6/scale,cell+.6/scale);
+  }else{x.font='700 24px '+F;x.fillText('qr code loading…',W/2,(top+bottom)/2)}
+}
+
+function renderGrid(){
+  $('grid').innerHTML=vis().map(i=>[P[i],i]).map(([p,i])=>`<button class="card" data-i="${i}"><span class="paper" style="background:${paperOf(i)}"><canvas></canvas></span><span class="name">${p[0]}</span></button>`).join('');
+  paintGrid();
+}
+function paintGrid(){
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  document.querySelectorAll('.card').forEach(b=>{
+    const i=+b.dataset.i,cv=b.querySelector('canvas'),w=cv.parentNode.clientWidth||250;
+    b.querySelector('.paper').style.background=paperOf(i);
+    draw(cv,i,w*dpr/W);
+  });
+}
+function paintBig(){
+  const t=text(cur);
+  $('ttl').textContent=P[cur][0];
+  $('bigp').style.background=paperOf(cur);
+  const h=$('bigp').clientHeight||800;
+  draw($('bigc'),cur,Math.min(2,(h/H)*(window.devicePixelRatio||1)));
+  $('png').style.display='none';
+}
+function openLB(i){
+  cur=i;
+  const t=text(cur);$('eh').value=t.h.join('\n');$('eb').value=t.b.join('\n');
+  if(!$('dlg').open)$('dlg').showModal();
+  requestAnimationFrame(paintBig);
+}
+function saveEdit(){
+  edits[P[cur][0]]={h:$('eh').value.split('\n'),b:$('eb').value.split('\n')};
+  store.set('pp-edits',edits);paintBig();paintGrid();
+}
+const msg=s=>{$('msg').textContent=s};
+
+async function pdf(list,name){
+  if(!window.jspdf){msg('pdf maker is still loading, try again in a moment');return}
+  const doc=new jspdf.jsPDF({unit:'pt',format:'letter'}),cv=document.createElement('canvas');
+  list.forEach((i,k)=>{if(k)doc.addPage();draw(cv,i,3);doc.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,612,792)});
+  const data=new Uint8Array(doc.output('arraybuffer'));
+  if(!dl){msg('downloads are not available in this view. open a poster and use "show image" to save it instead.');return}
+  try{await dl.save({filename:name,data});msg('saved '+name)}catch(e){msg('download was cancelled or blocked')}
+}
+
+$('papers').innerHTML=PAPERS.map(p=>`<button class="chip" data-p="${p[0]}" aria-pressed="${p[0]===paper}"><i style="background:${p[1]||'conic-gradient(#ff7ac8 0 25%,#86ff6e 0 50%,#fff35a 0 75%,#ffad5c 0)'}"></i>${p[0]}</button>`).join('');
+$('papers').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;paper=b.dataset.p;store.set('pp-paper',paper);document.querySelectorAll('#papers .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));paintGrid()});
+$('u').value=url;
+let ut;$('u').addEventListener('input',e=>{clearTimeout(ut);ut=setTimeout(()=>{url=e.target.value;store.set('pp-url',url);makeQR();paintGrid();msg(url.trim()?'every QR code now goes to '+url.trim():'')},250)});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)openLB(+b.dataset.i)});
+const step=d=>{const v=vis(),k=v.indexOf(cur);openLB(v[(k+d+v.length)%v.length])};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('close').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('dlg').addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+let et;['eh','eb'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(et);et=setTimeout(saveEdit,200)}));
+$('reset').onclick=()=>{delete edits[P[cur][0]];store.set('pp-edits',edits);openLB(cur);paintGrid()};
+$('pngb').onclick=()=>{const cv=document.createElement('canvas');draw(cv,cur,2);$('png').src=cv.toDataURL('image/png');$('png').style.display='block'};
+$('one').onclick=()=>pdf([cur],fname(cur));
+$('all').onclick=async()=>{$('all').disabled=true;msg('making your pdf…');await new Promise(r=>setTimeout(r,30));await pdf(vis(),'zodiac-posters-'+set+'.pdf');$('all').disabled=false};
+
+const setUI=()=>{document.querySelectorAll('#sets .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.s===set));$('all').textContent='download all '+vis().length+' (pdf)'};
+$('sets').innerHTML=SETS.map(s=>`<button class="chip" data-s="${s}">${s==='all'?'all '+P.length:s}</button>`).join('');
+$('sets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;set=b.dataset.s;store.set('pp-set',set);setUI();renderGrid()});
+setUI();makeQR();renderGrid();
+const ro=new ResizeObserver(()=>{clearTimeout(ro.t);ro.t=setTimeout(paintGrid,120)});ro.observe($('grid'));
+document.fonts&&document.fonts.load('400 40px Arimo').then(()=>{paintGrid()}).catch(()=>{});
+if(!window.qrcode)window.addEventListener('load',()=>{makeQR();paintGrid()});
+window.claude&&claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
+}
+</script>
+</body>
+</html>
