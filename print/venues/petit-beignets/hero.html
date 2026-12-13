@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Petit Beignets · the mascot set</title>
+<!-- The venue edition with their mascot as the hero, in a different art process per direction (art from hero.py).
+     ?d=dust|neon|chrome|glass|patent|royal|ukiyo|flash|riso &t=C|GR|SR &i=<item> &p=sugar|matcha|taro|cocoa (dust powder) &n=7
+     198 x 270 pt with 9 pt bleed; trim 180 x 252 pt, 9 pt corner radius. Copy from ../venue.js. -->
+<style>
+@font-face { font-family:Garamond; src:url(fonts/eb-garamond-latin-400-normal.woff2); }
+@font-face { font-family:Garamond; font-style:italic; src:url(fonts/eb-garamond-latin-400-italic.woff2); }
+@font-face { font-family:Garamond; font-weight:500; src:url(fonts/eb-garamond-latin-500-normal.woff2); }
+@font-face { font-family:Mono; src:url(fonts/space-mono-latin-400-normal.woff2); }
+@font-face { font-family:Mono; font-weight:700; src:url(fonts/space-mono-latin-700-normal.woff2); }
+@font-face { font-family:Cinzel; font-weight:700; src:url(fonts/cinzel-latin-700-normal.woff2); }
+@font-face { font-family:Cinzel; font-weight:900; src:url(fonts/cinzel-latin-900-normal.woff2); }
+@font-face { font-family:Neon; src:url(fonts/monoton-latin-400-normal.woff2); }
+@font-face { font-family:Heavy; font-weight:900; src:url(fonts/inter-tight-latin-900-normal.woff2); }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { background:#1a120c; } body { padding:20px; }
+.card { position:relative; width:198pt; height:270pt; overflow:hidden; font-family:Garamond; --ink:#f6ecdf; --ink2:rgba(246,236,223,.7); color:var(--ink); }
+.abs { position:absolute; } .full { position:absolute; inset:0; width:100%; height:100%; } .cover { object-fit:cover; }
+/* text block, shared by every direction */
+.tt { left:18pt; right:18pt; top:161pt; display:flex; justify-content:space-between; align-items:baseline; gap:6pt; }
+.tt h1 { font-family:Cinzel; font-weight:900; font-size:14.5pt; letter-spacing:.04em; line-height:1; white-space:nowrap; }
+.tt span { font-family:Mono; font-size:3.9pt; letter-spacing:.2em; text-transform:uppercase; color:var(--ink2); white-space:nowrap; }
+.q { left:18pt; right:18pt; top:176pt; font-style:italic; font-size:6.5pt; line-height:1.15; }
+.reads { left:18pt; right:17pt; top:196pt; display:flex; flex-direction:column; gap:1.8pt; }
+.read { display:flex; align-items:flex-start; } .read .k { width:24pt; flex-shrink:0; display:flex; flex-direction:column; gap:1.3pt; padding-top:1pt; }
+.read .lab { font-family:Mono; font-weight:700; font-size:4.1pt; letter-spacing:.14em; line-height:1; }
+.dots { display:flex; gap:1.2pt; padding-left:2.2pt; } .dot { width:2.1pt; height:2.1pt; border-radius:50%; border:.45pt solid; }
+.read .t { flex:1; font-size:5.9pt; line-height:1.1; }
+.foot { left:18pt; right:18pt; bottom:16pt; display:flex; justify-content:space-between; font-family:Mono; font-size:3.9pt; letter-spacing:.16em; text-transform:uppercase; color:var(--ink2); white-space:nowrap; }
+.foot b { color:var(--ink); }
+.top { left:17pt; right:17pt; top:15pt; display:flex; justify-content:space-between; align-items:center; font-family:Mono; font-size:3.9pt; letter-spacing:.22em; text-transform:uppercase; color:var(--ink2); }
+.top img { width:17pt; height:17pt; border-radius:50%; }
+/* full art: text sits on a panel at the foot */
+.t-SR .panel { position:absolute; left:14pt; right:14pt; bottom:14pt; height:78pt; border-radius:9pt; }
+.t-SR .tt { top:auto; bottom:73pt; } .t-SR .q { display:none; } .t-SR .reads { top:auto; bottom:27pt; } .t-SR .foot { bottom:19pt; }
+.ring { position:absolute; inset:10pt; border-radius:11pt; padding:1.3pt; background:linear-gradient(125deg,#a8742a,#f2d27e 18%,#fff3c8 30%,#c99a3e 44%,#8a5e1c 56%,#e8c46e 70%,#fff0bd 80%,#a8742a); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; }
+.holo { position:absolute; inset:0; pointer-events:none; mix-blend-mode:soft-light; opacity:.55; background:linear-gradient(115deg, transparent 15%, #ffd1f0 28%, #b8f3ff 36%, #fff6b0 44%, transparent 56%), linear-gradient(115deg, transparent 55%, #c8ffd8 65%, #ffd0b0 72%, transparent 82%); }
+.paper::after { content:''; position:absolute; inset:0; pointer-events:none; mix-blend-mode:multiply; opacity:.55;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .32  0 0 0 .25 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); background-size:120pt; }
+.gold-tx { background:linear-gradient(100deg,#a8742a,#f7dc8f 30%,#b98531 52%,#ffefb5 72%,#a8742a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+/* 1 DUST: the mascot sifted in powder through a stencil */
+.d-dust { background:var(--g0); }
+.d-dust .bg { position:absolute; inset:0; background:radial-gradient(75% 55% at 50% 32%, var(--g1), var(--g0) 70%, var(--g2)); }
+.d-dust .art { position:absolute; left:4pt; width:190pt; top:30pt; }
+.d-dust .tt h1 { color:transparent; background:url(art/sugar-fill.png) 0 0/90pt; -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 0 .7pt rgba(255,255,255,.5)); }
+.d-dust.t-GR .tt h1 { background:linear-gradient(100deg,#a8742a,#f7dc8f 30%,#b98531 52%,#ffefb5 72%,#a8742a); -webkit-background-clip:text; background-clip:text; filter:none; }
+.d-dust.t-SR .art { left:-26pt; width:250pt; top:22pt; }
+.d-dust.t-SR .panel { background:rgba(0,0,0,.45); box-shadow:inset 0 0 0 .6pt rgba(255,255,255,.25); backdrop-filter:blur(2pt); }
+
+/* 2 NEON */
+.d-neon { background:#0c0806; }
+.d-neon .bg { position:absolute; inset:0; background:radial-gradient(70% 45% at 50% 32%, rgba(239,134,54,.22), transparent 70%), repeating-linear-gradient(0deg, #1a110c 0 6.4pt, #0d0806 6.4pt 7pt), #140d09; }
+.d-neon .bg::after { content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg, rgba(0,0,0,.6) 0 .6pt, transparent .6pt 13pt); -webkit-mask:repeating-linear-gradient(0deg, transparent 0 7pt, #000 7pt 14pt); }
+.d-neon .bg::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg, rgba(0,0,0,.6) 0 .6pt, transparent .6pt 13pt) 6.5pt 0; -webkit-mask:repeating-linear-gradient(0deg, #000 0 7pt, transparent 7pt 14pt); }
+.d-neon .sign { position:absolute; left:16pt; right:16pt; top:16pt; height:140pt; border-radius:9pt; overflow:hidden; background:#070504; box-shadow:0 0 0 .8pt #ff8a3c, 0 0 8pt 1pt rgba(255,128,48,.55), inset 0 0 14pt rgba(255,128,48,.22); }
+.d-neon .sign img { position:absolute; left:14pt; top:4pt; width:138pt; mix-blend-mode:screen; }
+.d-neon .word { position:absolute; left:0; right:0; bottom:8pt; text-align:center; font-family:Neon; font-size:15pt; color:#fff6ea; text-shadow:0 0 2pt #fff, 0 0 5pt #ffb35a, 0 0 12pt #ff7a1a, 0 0 22pt #ff5a00; }
+.d-neon .open { position:absolute; right:9pt; top:8pt; font-family:Mono; font-weight:700; font-size:4.6pt; letter-spacing:.3em; color:#ffe9f2; text-shadow:0 0 2pt #fff, 0 0 5pt #ff4fa8, 0 0 10pt #ff1f8a; }
+.d-neon .tt h1 { color:#fff6ea; text-shadow:0 0 4pt rgba(255,140,60,.6); }
+.d-neon.t-GR .sign { box-shadow:0 0 0 .8pt #ffd25a, 0 0 8pt 1pt rgba(255,190,60,.7), inset 0 0 14pt rgba(255,190,60,.25); }
+.d-neon.t-GR .word { text-shadow:0 0 2pt #fff, 0 0 5pt #ffe08a, 0 0 12pt #ffb000, 0 0 22pt #ff9a00; }
+.d-neon.t-SR .big { position:absolute; left:4pt; top:16pt; width:190pt; mix-blend-mode:screen; }
+.d-neon.t-SR .word { top:138pt; bottom:auto; font-size:20pt; }
+.d-neon.t-SR .open { right:22pt; top:22pt; }
+.d-neon.t-SR .panel { background:rgba(12,8,6,.86); box-shadow:0 0 0 .7pt #ff8a3c, 0 0 8pt rgba(255,128,48,.45); }
+
+/* 3 CHROME: polished metal, studio lit */
+.d-chrome { background:#b4400c; }
+.d-chrome .bg { position:absolute; inset:0; background:radial-gradient(60% 40% at 50% 30%, #ffb36a, #ef8636 45%, #a8380a 100%); }
+.d-chrome .floor { position:absolute; left:0; right:0; top:120pt; height:40pt; background:radial-gradient(50% 30% at 50% 50%, rgba(80,20,0,.45), transparent 70%); }
+.d-chrome .art { position:absolute; left:6pt; width:186pt; top:22pt; filter:drop-shadow(0 6pt 6pt rgba(80,20,0,.4)); }
+.d-chrome .tt h1 { color:#fff6ea; }
+.d-chrome.t-GR { background:#0d0907; } .d-chrome.t-GR .bg { background:radial-gradient(60% 40% at 50% 32%, #3a2414, #120c08 70%, #070504); }
+.d-chrome.t-GR .tt h1 { background:linear-gradient(100deg,#a8742a,#f7dc8f 30%,#b98531 52%,#ffefb5 72%,#a8742a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.d-chrome.t-SR .bg { background:conic-gradient(from 200deg at 50% 38%, #ffd1f0, #b8f3ff, #fff6b0, #c8ffd8, #ffd0b0, #e0c8ff, #ffd1f0); }
+.d-chrome.t-SR .bg::after { content:''; position:absolute; inset:0; background:repeating-conic-gradient(from 0deg at 50% 38%, rgba(255,255,255,.35) 0 3deg, transparent 3deg 9deg); }
+.d-chrome.t-SR .art { left:-24pt; width:246pt; top:26pt; }
+.d-chrome.t-SR .panel { background:rgba(20,14,30,.72); box-shadow:inset 0 0 0 .6pt rgba(255,255,255,.4); }
+
+/* 4 CATHEDRAL: a stained-glass window */
+.d-glass { background:#281a14; }
+.d-glass .win { position:absolute; left:0; right:0; top:-6pt; height:162pt; -webkit-mask-image:linear-gradient(#000 88%,transparent); mask-image:linear-gradient(#000 88%,transparent); }
+.d-glass .win img { width:100%; height:100%; object-fit:cover; object-position:50% 10%; }
+.d-glass .tt h1 { color:#f3e2c4; }
+.d-glass.t-GR .win img { filter:saturate(1.2) brightness(1.08); }
+.d-glass.t-GR .tt h1 { background:linear-gradient(100deg,#a8742a,#f7dc8f 30%,#b98531 52%,#ffefb5 72%,#a8742a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.d-glass.t-SR .win { top:-10pt; height:290pt; -webkit-mask-image:none; mask-image:none; } .d-glass.t-SR .win img { object-position:50% 0%; }
+.d-glass.t-SR .panel { background:rgba(40,26,20,.86); box-shadow:inset 0 0 0 .6pt rgba(243,226,196,.5); }
+
+/* 5 PATENT: a technical figure */
+.d-patent { background:#1d4f9a; --ink:#f2f6ff; --ink2:rgba(242,246,255,.7); }
+.d-patent .grid { position:absolute; inset:0; background:linear-gradient(rgba(255,255,255,.08) .5pt, transparent .5pt) 0 0/9pt 9pt, linear-gradient(90deg, rgba(255,255,255,.08) .5pt, transparent .5pt) 0 0/9pt 9pt; }
+.d-patent .art { position:absolute; left:26pt; width:146pt; top:52pt; }
+.d-patent svg.call { position:absolute; inset:0; width:100%; height:100%; }
+.d-patent .head { left:18pt; right:18pt; top:17pt; font-family:Mono; font-size:3.9pt; letter-spacing:.16em; line-height:1.6; text-transform:uppercase; }
+.d-patent .head b { display:block; font-family:Garamond; font-style:italic; font-size:11pt; letter-spacing:0; text-transform:none; line-height:1.1; }
+.d-patent .tt h1 { font-family:Garamond; font-style:italic; font-weight:400; font-size:15pt; letter-spacing:0; }
+.d-patent.t-GR { background:#d9661f; } .d-patent.t-GR .grid { background:linear-gradient(rgba(255,255,255,.12) .5pt, transparent .5pt) 0 0/9pt 9pt, linear-gradient(90deg, rgba(255,255,255,.12) .5pt, transparent .5pt) 0 0/9pt 9pt; }
+.d-patent.t-SR { background:#0c0a08; --ink:#f2d27e; --ink2:rgba(242,210,126,.7); }
+.d-patent.t-SR .art { filter:sepia(1) saturate(4) hue-rotate(-12deg) brightness(.95); left:10pt; width:178pt; top:44pt; }
+.d-patent.t-SR svg.call { filter:sepia(1) saturate(4) hue-rotate(-12deg); }
+.d-patent.t-SR .panel { background:rgba(12,10,8,.9); box-shadow:inset 0 0 0 .6pt rgba(242,210,126,.6); }
+
+/* 6 ROYAL ST.: the mascot in a 1901 photochrom */
+.d-royal { background:#f1e6d2; --ink:#3a2012; --ink2:rgba(58,32,18,.65); }
+.d-royal .win { position:absolute; left:14pt; right:14pt; top:14pt; height:142pt; border-radius:6pt; overflow:hidden; box-shadow:0 0 0 2pt #fffaf0, 0 0 0 2.5pt rgba(90,50,20,.4); }
+.d-royal .win img { width:100%; height:100%; object-fit:cover; object-position:64% 50%; }
+.d-royal .cap { position:absolute; left:8pt; bottom:6pt; font-family:Garamond; font-style:italic; font-size:7pt; color:#fffaf0; text-shadow:0 1pt 2pt rgba(0,0,0,.7); }
+.d-royal.t-C .win img { filter:sepia(.85) saturate(.9) contrast(1.05); }
+.d-royal.t-GR .win { box-shadow:0 0 0 2pt #fffaf0, 0 0 0 3pt #c99a3e, 0 0 0 3.5pt #8a5e1c; }
+.d-royal.t-SR .win { left:0; right:0; top:0; height:270pt; border-radius:0; box-shadow:none; } .d-royal.t-SR .win img { object-position:66% 50%; }
+.d-royal.t-SR .cap { left:22pt; top:22pt; bottom:auto; font-size:9pt; }
+.d-royal.t-SR .panel { background:rgba(247,239,224,.94); }
+
+/* 7 UKIYO: a woodblock of the tea hills */
+.d-ukiyo { background:#efe4cc; --ink:#24304e; --ink2:rgba(36,48,78,.65); }
+.d-ukiyo .win { position:absolute; left:14pt; right:14pt; top:14pt; height:142pt; border-radius:4pt; overflow:hidden; box-shadow:0 0 0 .7pt #24304e; }
+.d-ukiyo .win img { width:100%; height:100%; object-fit:cover; object-position:56% 50%; }
+.d-ukiyo .slip { position:absolute; right:7pt; top:7pt; writing-mode:vertical-rl; background:#f6efdc; border:.6pt solid #24304e; padding:4pt 2.2pt; font-family:Cinzel; font-weight:700; font-size:5.6pt; letter-spacing:.14em; color:#24304e; }
+.d-ukiyo .slip i { font-style:normal; color:#c4421c; }
+.d-ukiyo .seal { position:absolute; left:8pt; bottom:8pt; width:14pt; height:14pt; border-radius:2pt; background:#c4421c; color:#f6efdc; font-family:Cinzel; font-weight:900; font-size:5pt; display:grid; place-items:center; line-height:1; text-align:center; }
+.d-ukiyo .tt h1 { color:#24304e; }
+.d-ukiyo.t-GR .win { box-shadow:0 0 0 .7pt #24304e, 0 0 0 2.4pt #efe4cc, 0 0 0 3.2pt #c99a3e; }
+.d-ukiyo.t-SR .win { left:0; right:0; top:0; height:270pt; border-radius:0; box-shadow:none; } .d-ukiyo.t-SR .win img { object-position:52% 50%; }
+.d-ukiyo.t-SR .slip { right:20pt; top:20pt; font-size:7pt; }
+.d-ukiyo.t-SR .panel { background:rgba(246,239,220,.94); box-shadow:inset 0 0 0 .6pt #24304e; }
+
+/* 8 FLASH: a tattoo-shop flash sheet */
+.d-flash { background:#efe2c4; --ink:#1a1210; --ink2:rgba(26,18,16,.6); }
+.d-flash .art { position:absolute; left:18pt; width:162pt; top:30pt; }
+.d-flash svg.deco { position:absolute; inset:0; width:100%; height:100%; }
+.d-flash .tt h1 { font-family:Cinzel; color:#1a1210; }
+.d-flash.t-SR { background:#14100e; --ink:#f6ead2; --ink2:rgba(246,234,210,.65); }
+.d-flash.t-SR .art { left:-4pt; width:206pt; top:20pt; }
+.d-flash.t-SR .tt h1 { color:#f6ead2; }
+.d-flash.t-SR .panel { background:rgba(20,16,14,.9); box-shadow:inset 0 0 0 .6pt rgba(246,234,210,.4); }
+
+/* 9 RISO: a two-drum print */
+.d-riso { background:#f8f0e2; --ink:#54281a; --ink2:rgba(84,40,26,.65); }
+.d-riso .big { position:absolute; left:-6pt; right:-6pt; top:8pt; text-align:center; font-family:Heavy; font-weight:900; font-size:56pt; line-height:.84; letter-spacing:-.02em; color:#ff6c28; mix-blend-mode:multiply; opacity:.92; }
+.d-riso .art { position:absolute; left:14pt; width:170pt; top:44pt; mix-blend-mode:multiply; }
+.d-riso .tt h1 { font-family:Heavy; font-weight:900; letter-spacing:-.01em; font-size:15pt; color:#54281a; }
+.d-riso.t-GR .big { background:linear-gradient(100deg,#a8742a,#f7dc8f 30%,#b98531 52%,#ffefb5 72%,#a8742a); -webkit-background-clip:text; background-clip:text; color:transparent; mix-blend-mode:normal; }
+.d-riso.t-SR .big { font-size:80pt; top:2pt; }
+.d-riso.t-SR .art { left:-30pt; width:258pt; top:40pt; }
+.d-riso.t-SR .panel { background:rgba(248,240,226,.94); box-shadow:inset 0 0 0 .6pt #54281a; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../venue.js"></script>
+<script>
+const Q = new URLSearchParams(location.search)
+const D = Q.get('d') || 'dust', T = Q.get('t') || 'C', I = Q.get('i') || 'place', N = Number(Q.get('n') || 1), PW = Q.get('p') || 'sugar'
+const V = VENUES['petit-beignets'], it = V.items[I]
+const dark = ['dust', 'neon', 'chrome', 'glass', 'patent'].includes(D) || (D === 'flash' && T === 'SR')
+const HEX = dark ? { pull:'#7fd8b0', push:'#f07aa0', align:'#f2c75c' } : { pull:'#2f8a64', push:'#c23a64', align:'#b8861c' }
+const LAB = { pull:'SPARK', push:'CLASH', align:'ALIGN' }
+const dots = (n, c) => `<span class="dots">${[1, 2, 3].map(i => `<span class="dot" style="border-color:${c};${i <= n ? `background:${c}` : 'opacity:.5'}"></span>`).join('')}</span>`
+const SET = { dust:'Dusted', neon:'After Hours', chrome:'Chrome', glass:'Cathedral', patent:'Patent', royal:'Royal St.', ukiyo:'Tea Hills', flash:'Flash', riso:'Riso' }[D]
+const TEXT = (title = it.title, sub = SET) => `${T === 'SR' ? '<div class="panel"></div>' : ''}
+  <div class="abs tt"><h1>${title}</h1><span>${sub}</span></div>
+  <div class="abs q">“${it.general}”</div>
+  <div class="abs reads">${['pull', 'push', 'align'].map(k => `<div class="read"><span class="k"><span class="lab" style="color:${HEX[k]}">${LAB[k]}</span>${dots(it.strength[k], HEX[k])}</span><span class="t">${it[k]}</span></div>`).join('')}</div>
+  <div class="abs foot"><span>Petit Beignets · Hwy 249</span><span><b>${T}</b> · № ${String(N).padStart(3, '0')}/${V.run}</span></div>`
+const TOP = (l = 'Venue edition') => `<div class="abs top"><span>${l}</span><img src="art/badge.png"></div>`
+const GOLDRING = () => T === 'GR' ? '<div class="ring"></div>' : T === 'SR' ? '<div class="holo"></div>' : ''
+const POW = { sugar:['#2a160c', '#4a2612', '#170a04'], matcha:['#16301c', '#2c5a34', '#0b1a0f'], taro:['#24183a', '#3e2a5e', '#140c22'], cocoa:['#2e1a10', '#5a3420', '#160b05'], thai:['#0f2a2e', '#1f4a50', '#081618'] }[PW]
+
+const BUILD = {
+  dust: () => `<div class="bg" style="--g0:${POW[0]};--g1:${POW[1]};--g2:${POW[2]}"></div><img class="full" src="art/sugar.png" style="opacity:.35">
+    <img class="art" src="art/h-dust-${PW}.png">${TOP(PW === 'sugar' ? 'The special move' : 'Dusted · ' + PW)}${TEXT()}${GOLDRING()}`,
+  neon: () => T === 'SR' ? `<div class="bg"></div><img class="big" src="art/neon.png"><div class="word">beignets</div><div class="open">OPEN LATE</div>${TEXT()}` : `
+    <div class="bg"></div><div class="sign"><img src="art/${T === 'GR' ? 'neon-gold' : 'neon'}.png"><div class="word">beignets</div><div class="open">OPEN LATE</div></div>${TEXT()}${GOLDRING()}`,
+  chrome: () => `<div class="bg"></div><div class="floor"></div><img class="art" src="art/h-chrome${T === 'GR' ? '-gold' : T === 'SR' ? '-holo' : ''}.png">${TOP(T === 'GR' ? 'Solid gold' : T === 'SR' ? 'Prism' : 'Chrome')}${TEXT()}${GOLDRING()}`,
+  glass: () => `<div class="win"><img src="art/h-glass.jpg"></div>${TEXT()}${GOLDRING()}`,
+  patent: () => {
+    const c = 'rgba(242,246,255,.85)'
+    const call = (x1, y1, x2, y2, lab) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width=".5" fill="none"/><circle cx="${x1}" cy="${y1}" r=".9" fill="${c}"/><text x="${x2 + (x2 > 99 ? 2 : -2)}" y="${y2 + 1.4}" font-family="Mono" font-size="3.9" fill="${c}" text-anchor="${x2 > 99 ? 'start' : 'end'}" letter-spacing=".3">${lab}</text>`
+    const svg = T === 'SR' ? '' : `<svg class="call" viewBox="0 0 198 270">${call(78, 92, 40, 66, 'A')}${call(112, 98, 160, 66, 'B')}${call(64, 112, 34, 140, 'C')}${call(152, 132, 168, 148, 'D')}
+      <path d="M30 154 H168 M30 151 V157 M168 151 V157" stroke="${c}" stroke-width=".5"/><text x="99" y="152.6" font-family="Mono" font-size="3.6" fill="${c}" text-anchor="middle">2 3/4 IN · ONE SERVING</text></svg>`
+    return `<div class="grid"></div><div class="abs head"><b>Beignet, with arms.</b>US Pat. No. 249 · Fig. 1, front elevation<br>A. sugar · B. smile · C. blush · D. arm for sharing</div>
+    <img class="art" src="art/h-patent.png">${svg}${TEXT(it.title, 'Patent No. 249')}${GOLDRING()}`
+  },
+  royal: () => `<div class="win"><img src="art/h-royal.jpg"><div class="cap">Royal St., New Orleans, 1901</div></div>${TEXT()}${GOLDRING()}`,
+  ukiyo: () => `<div class="paper full"></div><div class="win"><img src="art/h-ukiyo.jpg"><div class="slip">PETIT <i>·</i> BEIGNETS</div>${T === 'SR' ? '' : '<div class="seal">PB<br>249</div>'}</div>${TEXT()}${GOLDRING()}`,
+  flash: () => {
+    const ink = T === 'SR' ? '#f6ead2' : '#1a1210', red = '#d9342b', gold = T === 'GR' ? 'url(#gd)' : '#f2b33d'
+    const star = (x, y, r) => `<path d="M${x} ${y - r} L${x + r*.3} ${y - r*.3} L${x + r} ${y} L${x + r*.3} ${y + r*.3} L${x} ${y + r} L${x - r*.3} ${y + r*.3} L${x - r} ${y} L${x - r*.3} ${y - r*.3}Z" fill="${gold}" stroke="${ink}" stroke-width="1"/>`
+    const by = T === 'SR' ? 140 : 132
+    const deco = `<svg class="deco" viewBox="0 0 198 270"><defs><linearGradient id="gd" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#a8742a"/><stop offset=".35" stop-color="#f7dc8f"/><stop offset=".6" stop-color="#b98531"/><stop offset="1" stop-color="#ffefb5"/></linearGradient></defs>
+      ${star(34, 40, 7)}${star(164, 34, 9)}${star(172, 112, 5)}${star(24, 112, 5)}${star(150, 60, 4)}
+      <g stroke="${ink}" stroke-width="1.2" stroke-linejoin="round">
+        <path d="M26 ${by} L44 ${by - 6} L44 ${by + 12} L26 ${by + 18} L32 ${by + 6}Z" fill="${red}"/><path d="M172 ${by} L154 ${by - 6} L154 ${by + 12} L172 ${by + 18} L166 ${by + 6}Z" fill="${red}"/>
+        <path d="M40 ${by - 8} Q99 ${by - 18} 158 ${by - 8} L158 ${by + 10} Q99 ${by} 40 ${by + 10}Z" fill="${T === 'SR' ? '#f6ead2' : '#fbf3e0'}"/></g>
+      <text x="99" y="${by + 3.6}" font-family="Cinzel" font-weight="900" font-size="9.4" fill="${T === 'SR' ? '#14100e' : red}" text-anchor="middle" letter-spacing=".6">POWDERED SUGAR</text></svg>`
+    return `${T === 'SR' ? '' : '<div class="paper full"></div>'}<img class="art" src="art/h-flash.png">${deco}${TOP('Flash · Sheet No. 1')}${TEXT()}${GOLDRING()}`
+  },
+  riso: () => `<div class="paper full"></div><div class="big">BEIG<br>NETS</div><img class="art" src="art/h-riso.png">${TEXT()}${GOLDRING()}`,
+}
+document.getElementById('root').innerHTML = `<div class="card d-${D} t-${T}">${BUILD[D]()}</div>`
+</script>
+</body>
+</html>

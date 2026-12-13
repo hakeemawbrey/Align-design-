@@ -20,9 +20,10 @@ export const CARDS = [
   ['house-matcha-GR', `${HOUSE}&item=matcha&rarity=GR&n=4&${W('matcha-GR')}`],
   ['house-sugar-SR', `${HOUSE}&item=sugar&rarity=SR&n=1&${W('sugar-SR')}`],
 ]
-const dirs = [['neon', 'place'], ['postcard', 'place'], ['porc', 'banhmi'], ['matcha', 'matcha']]
-for (const [d, i] of dirs) for (const [t, n] of [['C', 41], ['GR', 8], ['SR', 1]]) CARDS.push([`${d}-${t}`, `file://${D}cards.html?d=${d}&t=${t}&i=${i}&n=${n}`])
-CARDS.push(['sugar-SR', `file://${D}cards.html?d=sugar&t=SR&i=sugar&n=1`])
+const HERO = (q) => `file://${D}hero.html?${q}`
+const HDIRS = [['dust', 'sugar', 'p=sugar'], ['neon', 'place'], ['chrome', 'beignet'], ['glass', 'place'], ['patent', 'beignet'], ['royal', 'beignet'], ['ukiyo', 'matcha'], ['flash', 'sugar'], ['riso', 'banhmi']]
+for (const [d, i, x] of HDIRS) for (const [t, n] of [['C', 41], ['GR', 8], ['SR', 1]]) CARDS.push([`hero-${d}-${t}`, HERO(`d=${d}&t=${t}&i=${i}&n=${n}&${x || ''}`)])
+for (const [p, i] of [['matcha', 'matcha'], ['taro', 'tapioca'], ['cocoa', 'coffee'], ['thai', 'tapioca']]) CARDS.push([`hero-dust-${p}`, HERO(`d=dust&t=C&i=${i}&p=${p}&n=17`)])
 if (import.meta.url === `file://${process.argv[1]}`) {
   const b = await chromium.launch()
   const p = await b.newPage({ viewport: { width: 320, height: 420 }, deviceScaleFactor: 600 / 96 })

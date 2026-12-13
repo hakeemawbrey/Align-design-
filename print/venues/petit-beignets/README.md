@@ -42,3 +42,11 @@ Archival plates are in `src/plates/` (public domain or CC0), with details in `sr
 - Merian, via the Biodiversity Heritage Library
 
 For print, replace the logo cut-outs with the shop's original logo file.
+
+## v3 · mascot hero set (current)
+
+The mascot is the hero of every card, remade in nine art processes, each at C / GR / SR.
+
+- `hero.py [name…]` builds the art layers in `art/h-*` from `art/mascot.png`: dust (5 powders), chrome / gold / holo, glass, patent, riso, flash, royal (mascot in the 1901 Royal St. photochrom), ukiyo (woodblock mascot in Hokusai's tea fields).
+- `hero.html?d=dust|neon|chrome|glass|patent|royal|ukiyo|flash|riso&t=C|GR|SR&i=<item>&p=<powder>` is the card template.
+- `node render.mjs hero-` renders them to `out/`, then `python3 preview.py` and `python3 page.py` for the review page in `page/`.
