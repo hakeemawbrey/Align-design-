@@ -37,11 +37,17 @@ ORANGE = [
 ]
 RMENU = [('or-riso2-beignet', 'Beignets · brown'), ('or-riso2-C', 'Matcha · green'), ('or-riso2-tapioca', 'Boba · purple'), ('or-riso2-sugar', 'Sugar · pink'), ('or-riso2-coffee', 'Cà phê · teal')]
 POW = [('hero-dust-C', 'Sugar'), ('hero-dust-matcha', 'Matcha'), ('hero-dust-taro', 'Taro'), ('hero-dust-thai', 'Thai tea'), ('hero-dust-cocoa', 'Cocoa')]
+LOGO_L = [(f'logo-place-{t}', TN[t]) for t in ['C', 'MR', 'GR', 'UR', 'SR']]
+LOGO_M = [('logo-beignet-C', 'Beignets · cream rays'), ('logo-matcha-C', 'Matcha · green rays'), ('logo-tapioca-C', 'Tapioca · taro rays'), ('logo-coffee-C', 'Cà Phê · coffee rays'), ('logo-banhmi-C', 'Bánh Mì · chili rays'), ('logo-sugar-C', 'Powdered Sugar · white rays')]
+logo = f'''<section><h2>The OG card, orange, with their logo</h2><p>Our regular card frame, in Petit Beignets orange, with their logo in the middle of the art window. Each step up the ladder changes the window: an orange sunburst for common, then silver, gold, pearl, and a gold-stamped logo on cream for the secret.</p>
+<div class="row five">{"".join(fig(n, c) for n, c in LOGO_L)}</div>
+<p style="margin-top:22px">The menu set at common: the same orange burst, with each item’s colour in every other ray.</p>
+<div class="row six">{"".join(fig(n, c) for n, c in LOGO_M)}</div></section>'''
 orange = ''.join(f'<section><h2>{t}</h2><p>{d}</p><div class="row">{"".join(fig(f"or-{k}-{x}", n) for x, n in TIERS)}</div>' + (f'<div class="row five">{"".join(fig(n, c) for n, c in RMENU)}</div>' if k == 'riso2' else '') + '</section>' for k, t, d in ORANGE)
 hero = ''.join(f'<section><h2>{t}</h2><p>{d}</p><div class="row">{"".join(fig(f"hero-{k}-{x}", n) for x, n in TIERS)}</div></section>' for k, t, _, d in HERO)
 page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Petit Beignets venue edition</title>
-<meta name="claude:search" content="Design review of collectible date cards for a Houston café that serves beignets, matcha, boba and bánh mì. Leads with six orange print styles (a riso menu series in five inks, pop art, Swiss poster, crate label, seventies stripes, linocut), then the café's mascot in nine art styles (powdered sugar, chrome, neon, stained glass, patent drawing, vintage photo, woodblock print, tattoo flash, riso), each at common, gold rare and secret rare, plus flavour variants and the earlier round for comparison. Laid out as rows of trading cards on a dark cocoa page with orange accents.">
+<meta name="claude:search" content="Design review of collectible date cards for a Houston café that serves beignets, matcha, boba and bánh mì. Leads with the house card frame in orange with the café's logo in the art window at five rarities and six menu commons, then six orange print styles (a riso menu series in five inks, pop art, Swiss poster, crate label, seventies stripes, linocut), then the café's mascot in nine art styles (powdered sugar, chrome, neon, stained glass, patent drawing, vintage photo, woodblock print, tattoo flash, riso), each at common, gold rare and secret rare, plus flavour variants and the earlier round for comparison. Laid out as rows of trading cards on a dark cocoa page with orange accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
 <style>
 :root{{color-scheme:dark;--bg:#1d120b;--bg2:#28180e;--ink:#f6ecdf;--mut:#c4ae98;--or:#ef8636}}
@@ -77,10 +83,12 @@ footer{{color:var(--mut);font-size:15px;padding:24px 0 48px}}
 </style></head><body>
 <header><div class="w hero"><div><img class="badge" src="img/badge.webp" alt="Petit Beignets badge">
 <h1>Petit Beignets venue edition</h1>
-<p>Round four: orange first. Riso was the favourite, so it is now a menu series, joined by five more orange-led print styles: pop art, a Swiss poster, a crate label, seventies stripes and a linocut.</p>
-<p>Each has a common, a gold rare and a secret. Round three, the mascot in nine processes, is further down.</p></div>
-<div class="fan">{"".join(f'<img src="img/{use(n)}.webp" alt="">' for n in ["or-pop-C", "or-riso2-SR", "or-poster-GR"])}</div></div></header>
+<p>Latest: our regular card in Petit Beignets orange, with their logo in the middle of the art window, across the full rarity ladder and the menu set.</p>
+<p>Below that: the orange print styles (the riso menu series, pop, poster, crate, seventies, linocut) and round three, the mascot in nine processes.</p></div>
+<div class="fan">{"".join(f'<img src="img/{use(n)}.webp" alt="">' for n in ["logo-place-C", "logo-place-GR", "logo-place-SR"])}</div></div></header>
 <main class="w">
+{logo}
+<section><h2 style="font-size:40px;padding-top:24px">Round four · orange print styles</h2></section>
 {orange}
 <section><h2 style="font-size:40px;padding-top:24px">Round three · the mascot in nine processes</h2></section>
 {hero}

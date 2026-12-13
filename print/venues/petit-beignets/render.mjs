@@ -20,6 +20,9 @@ export const CARDS = [
   ['house-matcha-GR', `${HOUSE}&item=matcha&rarity=GR&n=4&${W('matcha-GR')}`],
   ['house-sugar-SR', `${HOUSE}&item=sugar&rarity=SR&n=1&${W('sugar-SR')}`],
 ]
+const LW = (k) => `artimg=../venues/petit-beignets/win/logo-${k}.png`
+for (const [t, n] of [['C', 41], ['MR', 19], ['GR', 8], ['UR', 3], ['SR', 1]]) CARDS.push([`logo-place-${t}`, `${HOUSE}&item=place&rarity=${t}&n=${n}&${LW(t)}`])
+for (const [i, n] of [['beignet', 12], ['matcha', 27], ['tapioca', 33], ['coffee', 50], ['banhmi', 6], ['sugar', 2]]) CARDS.push([`logo-${i}-C`, `${HOUSE}&item=${i}&rarity=C&n=${n}&${LW(i)}`])
 const HERO = (q) => `file://${D}hero.html?${q}`
 const HDIRS = [['dust', 'sugar', 'p=sugar'], ['neon', 'place'], ['chrome', 'beignet'], ['glass', 'place'], ['patent', 'beignet'], ['royal', 'beignet'], ['ukiyo', 'matcha'], ['flash', 'sugar'], ['riso', 'banhmi']]
 for (const [d, i, x] of HDIRS) for (const [t, n] of [['C', 41], ['GR', 8], ['SR', 1]]) CARDS.push([`hero-${d}-${t}`, HERO(`d=${d}&t=${t}&i=${i}&n=${n}&${x || ''}`)])
