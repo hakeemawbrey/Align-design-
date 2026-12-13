@@ -19,7 +19,7 @@
     [/\b(i'?ll|i will|i'?m (gonna|going to)|let me) (tell|show|explain|reveal|get to|break down)\b/i, 'delay', 'promises to show you later'],
     [/\b(in a (sec|second|minute|moment|bit)|but first|before (i|we) (tell|show|get))\b/i, 'delay', 'puts the answer on hold'],
     [/\bhere'?s (the|what|why|how)\b|\bthis is (what|why|how)\b|\bheres (the|what|why|how)\b/i, 'tease', 'sets up a reveal'],
-    [/\b(nobody|no one|most people|99% of people|people) (tells?|knows?|realizes?|talks? about|gets? (this|it) wrong|miss(es)?|notices?)\b/i, 'tease', 'hints at something hidden'],
+    [/\b(nobody|no one|most people|99% of people|people) (asks?|tells?|knows?|realizes?|talks? about|gets? (this|it) wrong|miss(es)?|notices?)\b/i, 'tease', 'hints at something hidden'],
     [/\b(the (one|biggest|real|only|weird|crazy|hidden|secret) (secret|mistake|reason|thing|trick|problem|part|sign))\b/i, 'tease', 'names a mystery'],
     [/\b(you won'?t believe|guess what|can you guess|what happened next|and then\b.*\bhappened|plot twist|the twist)\b/i, 'tease', 'teases what happens next'],
     [/^(but|except|only)\b(?! here'?s)/i, 'tease', 'adds a twist'],
@@ -27,7 +27,7 @@
   ]
   const CLOSERS = /\b(the answer|turns out|it turns out|here'?s why|that'?s why|that'?s the|the reason (is|was|why)|because|so that'?s|now you know|which (means|is why)|the (secret|trick|truth|catch|twist|problem) (is|was)|spoiler|here it is|remember (when|how) i said|like i (said|promised)|as promised|it was|it'?s (actually|simple|because)|the real reason|that'?s how)\b/i
   // statements that leave something unexplained: "My brother went missing for two days."
-  const IMPLIED = /\b(missing|disappeared|vanished|found (his|her|my|their|a|an|the)|quit|got fired|fired me|lost (my|his|her|everything)|crashed|one-way|married|divorced|banned|arrested|caught|didn'?t know|hadn'?t|wasn'?t supposed|weird|strange|stranger|suddenly|mystery|envelope|without telling|in my name|police|voicemail|\$\d[\d,.]*k?|\d+ (million|thousand)|for (two|three|\d+) (days|weeks|months|years))\b/i
+  const IMPLIED = /\b(missing|disappeared|vanished|found (his|her|my|their|a|an|the)|quit|got fired|fired me|lost (my|his|her|everything)|crashed|one-way|married|divorced|banned|arrested|caught|didn'?t know|hadn'?t|wasn'?t supposed|weird|strange|stranger|suddenly|mystery|envelope|without telling|in my name|police|voicemail|\$\d[\d,.]*k?|\d+ (million|thousand)|for (two|three|\d+) (days|weeks|months|years)|no idea|not knowing|something (strange|weird|unexpected|changes|shifts)|the (best|worst|hard|strange) part|the (one|last) (question|thing|part|card)|makes you (nervous|wonder|pause)|stops you|disappears|gone for good|a hard one|then delete|read it twice|probably wasn'?t|it'?s not (your|the|a) \w+'?s? (mistake|fault)|only (a|half|part) (third|of))\b/i
   const CTA = /\b(comment|let me know|tell me|which one are you|what would you do|drop (a|your)|follow|save this|share this|send this|tag (a|someone|your)|link in bio)\b/i
   const SERIES = /\b(part (2|two|ii)|next video|next part|follow (for|to see) (part|the rest|what)|to be continued)\b/i
 
