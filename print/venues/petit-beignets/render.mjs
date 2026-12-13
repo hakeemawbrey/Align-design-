@@ -27,6 +27,9 @@ for (const [fx, t, n, w, i] of [['holo', 'HR', 14, 'C', 'place'], ['reverse', 'R
   CARDS.push([`tcg-${fx}`, `${HOUSE}&item=${i}&rarity=${t}&n=${n}&${LW(w)}&vfx=${fx}`])
 for (const [i, fx, t, n, w] of [['place', 'popout', 'AA', 3, 'C'], ['sugar', 'gold', 'GD', 2, 'SR'], ['beignet', 'holo', 'HR', 14, 'beignet'], ['matcha', 'holo', 'HR', 15, 'matcha'], ['tapioca', 'reverse', 'RH', 22, 'tapioca'], ['coffee', 'etched', 'TX', 9, 'coffee'], ['banhmi', 'extended', 'EX', 11, 'C'], ['place', 'promo', 'PR', 30, 'C'], ['place', '', 'C', 41, 'C']])
   CARDS.push([`rules-${i}-${fx || 'plain'}`, `${HOUSE}&item=${i}&rarity=${t}&n=${n}&${LW(w)}${fx ? '&vfx=' + fx : ''}&rules`])
+const EV = (q) => `file://${D}event.html?${q}`
+for (const [s, c] of [['classic', 'table'], ['classic', 'special'], ['fusion', 'bite'], ['fusion', 'green'], ['fusion', 'straws'], ['fusion', 'drip'], ['full', 'rush'], ['full', 'sweet'], ['invite', 'table'], ['back', 'table']])
+  CARDS.push([`ev-${s}-${c}`, EV(`s=${s}&c=${c}`)])
 const HERO = (q) => `file://${D}hero.html?${q}`
 const HDIRS = [['dust', 'sugar', 'p=sugar'], ['neon', 'place'], ['chrome', 'beignet'], ['glass', 'place'], ['patent', 'beignet'], ['royal', 'beignet'], ['ukiyo', 'matcha'], ['flash', 'sugar'], ['riso', 'banhmi']]
 for (const [d, i, x] of HDIRS) for (const [t, n] of [['C', 41], ['GR', 8], ['SR', 1]]) CARDS.push([`hero-${d}-${t}`, HERO(`d=${d}&t=${t}&i=${i}&n=${n}&${x || ''}`)])

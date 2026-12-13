@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Petit Beignets · event card styles</title>
+<!-- The Sanman Studios (Jan 9 beta party) card directions, rebuilt for the Petit Beignets venue edition.
+     ?s=classic|fusion|full|invite|back &c=<card id>    198 x 270 pt with 9 pt bleed; trim 180 x 252 pt, 9 pt corner radius. -->
+<style>
+@font-face { font-family:Garamond; src:url(fonts/eb-garamond-latin-400-normal.woff2); }
+@font-face { font-family:Garamond; font-weight:500; src:url(fonts/eb-garamond-latin-500-normal.woff2); }
+@font-face { font-family:Garamond; font-style:italic; src:url(fonts/eb-garamond-latin-400-italic.woff2); }
+@font-face { font-family:Mono; src:url(fonts/space-mono-latin-400-normal.woff2); }
+@font-face { font-family:Mono; font-weight:700; src:url(fonts/space-mono-latin-700-normal.woff2); }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { background:#1a120c; } body { padding:20px; }
+.card { position:relative; width:198pt; height:270pt; overflow:hidden; font-family:Garamond; color:#fff1e0; }
+.t { position:absolute; left:9pt; top:9pt; width:180pt; height:252pt; }
+.a { position:absolute; }
+/* shared pieces */
+.name { left:8pt; right:8pt; top:8pt; height:21pt; border-radius:4.5pt; display:flex; align-items:center; justify-content:space-between; padding:0 3pt 0 7pt;
+  background:linear-gradient(180deg,rgba(255,226,196,.18),rgba(60,16,2,.25)); box-shadow:inset 0 0 0 .6pt rgba(255,226,196,.45); }
+.name b { font-weight:500; font-size:12pt; letter-spacing:.005em; }
+.coin { width:16pt; height:16pt; border-radius:50%; display:grid; place-items:center; font-family:Mono; font-size:4.3pt; color:#4a2a06; letter-spacing:.02em;
+  background:radial-gradient(circle at 35% 30%,#fff6d0,#f2c75c 45%,#b98531); box-shadow:0 .5pt 1.4pt rgba(40,10,0,.5); }
+.type { display:flex; align-items:center; justify-content:space-between; font-size:8pt; }
+.type img { width:10pt; height:10pt; border-radius:50%; box-shadow:0 0 0 .5pt #f2c75c; }
+.rules { font-size:7.3pt; line-height:1.25; }
+.rules b { font-weight:500; }
+.fl { font-style:italic; font-size:6.8pt; line-height:1.2; }
+.hr { height:.5pt; margin:4.5pt 0 4pt; }
+.coll { left:9pt; right:9pt; bottom:6.5pt; display:flex; justify-content:space-between; font-family:Mono; font-size:3.9pt; letter-spacing:.14em; color:rgba(255,236,214,.75); white-space:nowrap; }
+.art img { width:100%; height:100%; object-fit:cover; display:block; }
+.grain::after { content:''; position:absolute; inset:0; pointer-events:none; mix-blend-mode:overlay; opacity:.35;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+/* A · CLASSIC: a real card frame in the shop's orange */
+.s-classic, .s-fusion { background:linear-gradient(170deg,#9a3e12,#6a2408 55%,#3e1404); }
+.s-classic .art, .s-fusion .art { left:8pt; right:8pt; top:33pt; height:104pt; border-radius:4pt; overflow:hidden; box-shadow:inset 0 0 0 .6pt rgba(255,226,196,.5), 0 1pt 3pt rgba(30,8,0,.45); }
+.s-classic .type, .s-fusion .type { position:absolute; left:8pt; right:8pt; top:141pt; height:15pt; border-radius:4pt; padding:0 3pt 0 7pt;
+  background:linear-gradient(180deg,rgba(255,226,196,.16),rgba(60,16,2,.25)); box-shadow:inset 0 0 0 .6pt rgba(255,226,196,.45); }
+.s-classic .box, .s-fusion .box { position:absolute; left:10pt; right:10pt; top:160pt; bottom:17pt; border-radius:4pt; padding:7pt 8pt 6pt; display:flex; flex-direction:column;
+  background:linear-gradient(170deg,#fffaf0,#f4e4cc); color:#2a1206; box-shadow:0 1pt 3pt rgba(30,8,0,.4); }
+.box .hr { background:rgba(120,60,20,.25); } .box .fl { color:#6a4632; }
+.stat { margin-top:auto; text-align:right; font-weight:500; font-size:7.2pt; letter-spacing:.02em; }
+.fuse { display:flex; gap:6pt; align-items:center; }
+.fuse img { width:27pt; height:27pt; border-radius:3pt; object-fit:cover; box-shadow:0 0 0 .7pt #b98531; flex-shrink:0; }
+.fuse small { display:block; font-family:Mono; font-size:3.9pt; letter-spacing:.2em; color:#a0701e; }
+.fuse b { display:block; font-weight:500; font-size:9pt; line-height:1.1; }
+.fuse i { display:block; font-size:6.4pt; line-height:1.15; color:#6a4632; }
+
+/* C · FULL ART: borderless, gold edge, holo sheen, text on frosted glass */
+.s-full { background:#d8692a; }
+.s-full .bg { position:absolute; inset:0; }
+.s-full .bg img { width:100%; height:100%; object-fit:cover; }
+.s-full .hero { position:absolute; left:45pt; width:108pt; top:42pt; filter:drop-shadow(0 0 1pt #fff3e3) drop-shadow(0 0 1pt #fff3e3) drop-shadow(0 4pt 5pt rgba(60,20,0,.4)); }
+.s-full .holo { position:absolute; inset:0; pointer-events:none; mix-blend-mode:soft-light; opacity:.85;
+  background:linear-gradient(115deg,transparent 10%,rgba(255,120,200,.7) 24%,rgba(120,220,255,.7) 34%,rgba(255,240,120,.7) 44%,transparent 58%),linear-gradient(115deg,transparent 56%,rgba(200,150,255,.6) 70%,rgba(255,190,130,.6) 80%,transparent 92%); }
+.s-full .edge { position:absolute; inset:9pt; border-radius:9pt; pointer-events:none; box-shadow:inset 0 0 0 3.6pt #d9ac52, inset 0 0 0 1.2pt #fff0bd, inset 0 0 0 4.2pt #7a5418; }
+.s-full .name { background:rgba(50,14,2,.42); backdrop-filter:blur(3pt); }
+.s-full .glass { position:absolute; left:8pt; right:8pt; top:158pt; bottom:18pt; border-radius:5pt; padding:7pt 8pt;
+  background:linear-gradient(170deg,rgba(70,22,4,.55),rgba(40,10,2,.62)); backdrop-filter:blur(4pt); box-shadow:inset 0 0 0 .6pt rgba(255,226,196,.4); }
+.s-full .glass .hr { background:rgba(255,226,196,.3); } .s-full .glass .fl { color:rgba(255,236,214,.8); }
+
+/* NOW · the poster invite: picture first, the invite centred on it */
+.s-invite { background:#d8692a; }
+.s-invite .bg { position:absolute; inset:0; } .s-invite .bg img { width:100%; height:100%; object-fit:cover; }
+.s-invite .hero { position:absolute; left:45pt; width:108pt; top:26pt; filter:drop-shadow(0 0 1pt #fff3e3) drop-shadow(0 0 1pt #fff3e3) drop-shadow(0 4pt 5pt rgba(60,20,0,.4)); }
+.s-invite .fade { position:absolute; left:0; right:0; bottom:0; height:52%; background:linear-gradient(180deg,transparent,rgba(60,16,2,.78) 35%,rgba(40,10,0,.9)); }
+.s-invite .inv { position:absolute; left:16pt; right:16pt; top:152pt; text-align:center; }
+.s-invite .inv small { display:block; font-family:Mono; font-size:4.6pt; letter-spacing:.32em; color:#f2c75c; }
+.s-invite .inv h1 { font-style:italic; font-weight:400; font-size:23pt; line-height:1; margin:5pt 0 4pt; }
+.s-invite .inv p { font-size:7.6pt; line-height:1.3; color:rgba(255,236,214,.88); }
+.s-invite .inv .ln { width:40pt; height:.5pt; margin:6pt auto 5pt; background:linear-gradient(90deg,transparent,#f2c75c,transparent); }
+
+/* BACK · one shared back for every card, in the venue's orange */
+.s-back { background:radial-gradient(70% 50% at 50% 44%,#b8501a,#6a2208 60%,#3a1004); }
+.s-back .line { position:absolute; inset:15pt; border-radius:7pt; box-shadow:inset 0 0 0 .5pt rgba(255,226,196,.3); }
+.s-back .wm { position:absolute; left:0; right:0; top:34pt; text-align:center; font-style:italic; font-size:30pt; color:#ffe9d2; }
+.s-back svg.sol { position:absolute; left:45pt; top:76pt; width:108pt; height:108pt; }
+.s-back .qr { position:absolute; left:77pt; top:196pt; width:44pt; height:44pt; padding:3pt; border-radius:4pt; background:#fff6ea; box-shadow:0 0 0 .6pt rgba(255,226,196,.6); }
+.s-back .qr img { width:100%; height:100%; display:block; }
+.s-back .ed { position:absolute; left:0; right:0; top:183pt; text-align:center; font-family:Mono; font-size:4.2pt; letter-spacing:.3em; color:rgba(255,226,196,.7); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const Q = new URLSearchParams(location.search), S = Q.get('s') || 'classic'
+const BADGE = 'art/badge.png', W = (k) => `win/logo-${k}.png`
+const VENUE = '<b>Petit Beignets &amp; Tapioca</b>, 22490 Hwy 249'
+const CARDS = {
+  table:  { name:'Table for Two', coin:'11·8', win:'C', type:'Venue — Date Spot', rules:`<b>You’re invited.</b> Play at ${VENUE}, daily 11AM–8PM. When this card enters, order for each other.`, fl:'“Powdered sugar is a love language.”', n:'041', rar:'◆ RARE' },
+  special:{ name:'Special Move', coin:'11·8', win:'sugar', type:'Venue — Instant', rules:'<b>Play any time at the table.</b> Dust everyone within reach. Every player who laughs draws a beignet.', fl:'“Haha, special move.” — the owner', n:'007', rar:'◆ RARE' },
+  bite:   { name:'First Bite', coin:'11·8', win:'beignet', type:'Venue — Fusion', fuse:['matcha', 'Green Light'], n:'012', rar:'◆ FUSION' },
+  green:  { name:'Green Light', coin:'11·8', win:'matcha', type:'Venue — Fusion', fuse:['beignet', 'First Bite'], n:'013', rar:'◆ FUSION' },
+  straws: { name:'Two Straws', coin:'11·8', win:'tapioca', type:'Venue — Fusion', fuse:['coffee', 'Slow Drip'], n:'033', rar:'◆ FUSION' },
+  drip:   { name:'Slow Drip', coin:'11·8', win:'coffee', type:'Venue — Fusion', fuse:['tapioca', 'Two Straws'], n:'034', rar:'◆ FUSION' },
+  rush:   { name:'Sugar Rush', coin:'11·8', type:'Venue — Special Move', rules:'<b>Play any time at the table.</b> Dust everyone within reach. Every player who laughs draws a beignet.', fl:'“Haha, special move.” — the owner', n:'001', rar:'★ SECRET RARE', hero:'mascot' },
+  sweet:  { name:'Table for Two', coin:'11·8', type:'Venue — Date Spot', rules:`<b>You’re invited.</b> Play at ${VENUE}, daily 11AM–8PM. When this card enters, order for each other.`, fl:'“Two people, one plate, extra sugar.”', n:'051', rar:'★ RARE', hero:'logo' },
+}
+const c = CARDS[Q.get('c') || 'table']
+const NAME = () => `<div class="a name"><b>${c.name}</b><span class="coin">${c.coin}</span></div>`
+const COLL = () => `<div class="a coll"><span>${c.n}/100 · PB-249 · ${c.rar}</span><span>Prod. Align</span></div>`
+const BUILD = {
+  classic: () => `<div class="t">${NAME()}<div class="a art grain"><img src="${W(c.win)}"></div>
+    <div class="type"><span>${c.type}</span><img src="${BADGE}"></div>
+    <div class="box"><div class="rules">${c.rules}</div><div class="hr"></div><div class="fl">${c.fl}</div></div>${COLL()}</div>`,
+  fusion: () => {
+    const p = CARDS[Object.keys(CARDS).find(k => CARDS[k].name === c.fuse[1])]
+    return `<div class="t">${NAME()}<div class="a art grain"><img src="${W(c.win)}"></div>
+    <div class="type"><span>${c.type}</span><img src="${BADGE}"></div>
+    <div class="box"><div class="rules"><b>You’re invited.</b> ${VENUE} · daily 11AM–8PM</div><div class="hr"></div>
+      <div class="fuse"><img src="${W(p.win)}"><div><small>FUSE WITH</small><b>${c.fuse[1]}</b><i>Find its holder. Together, claim something sweet at the counter.</i></div></div>
+      <div class="stat">ATK 11AM / DEF 8PM</div></div>${COLL()}</div>`
+  },
+  full: () => `<div class="bg"><img src="win/logo-full.png"></div><img class="hero" src="art/${c.hero === 'mascot' ? 'mascot' : 'logo'}.png" style="${c.hero === 'mascot' ? 'left:10pt;width:178pt;top:62pt' : ''}">
+    <div class="holo"></div><div class="t">${NAME()}<div class="glass"><div class="type"><span>${c.type}</span><img src="${BADGE}"></div><div class="hr"></div>
+      <div class="rules">${c.rules}</div><div class="hr"></div><div class="fl">${c.fl}</div></div>${COLL()}</div><div class="edge"></div>`,
+  invite: () => `<div class="bg"><img src="win/logo-full.png"></div><img class="hero" src="art/logo.png"><div class="fade"></div>
+    <div class="t"><div class="inv"><small>YOU’RE INVITED</small><h1>Table for two</h1><p>at Petit Beignets &amp; Tapioca</p><div class="ln"></div><p>22490 Hwy 249 · NW Houston<br>Daily 11AM–8PM · bring this card</p></div>
+    <div class="a coll"><span>041/100 · PB-249</span><span>Prod. Align</span></div></div>`,
+  back: () => {
+    const R = 18, cs = [[0, 0], ...[0, 60, 120, 180, 240, 300].map(a => [Math.cos(a*Math.PI/180)*R, Math.sin(a*Math.PI/180)*R])]
+    const outer = [0, 60, 120, 180, 240, 300].map(a => [Math.cos((a + 30)*Math.PI/180)*R*1.732, Math.sin((a + 30)*Math.PI/180)*R*1.732])
+    const dots = ['#c27bff', '#4f7dff', '#3fc6ff', '#3fd07a', '#f2c75c', '#ff8a3c', '#ff4a4a']
+    return `<div class="line"></div><div class="wm">Align</div>
+    <svg class="sol" viewBox="-54 -54 108 108"><defs><radialGradient id="g"><stop offset="0" stop-color="#ffb46a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb46a" stop-opacity="0"/></radialGradient></defs>
+      <circle r="52" fill="url(#g)"/>${outer.map(([x, y]) => `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${R}" fill="none" stroke="rgba(255,226,196,.28)" stroke-width=".6"/>`).join('')}
+      <circle r="${R*2}" fill="none" stroke="rgba(255,236,214,.85)" stroke-width=".8"/>${cs.map(([x, y]) => `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${R}" fill="none" stroke="rgba(255,236,214,.7)" stroke-width=".6"/>`).join('')}
+      ${dots.map((d, i) => `<circle cx="0" cy="${(-27 + i*9).toFixed(1)}" r="2.6" fill="${d}" style="filter:drop-shadow(0 0 2px ${d})"/>`).join('')}</svg>
+    <div class="ed">PETIT BEIGNETS EDITION</div><div class="qr"><img src="art/qr.svg"></div>`
+  },
+}
+document.getElementById('root').innerHTML = `<div class="card s-${S}">${BUILD[S]()}</div>`
+</script>
+</body>
+</html>
