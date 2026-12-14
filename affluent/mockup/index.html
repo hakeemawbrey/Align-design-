@@ -234,8 +234,45 @@ header.top .r a.btn-leaf{padding:9px 14px}
 .essay .facts{border-top:5px solid transparent;border-image:var(--leaf) 5 / 5px 0 0 0 / 0 stretch}
 
 /* the frame: carved, burnished gilt, drawn from art/frame-gilt.jpg */
-.gf{--fw:clamp(30px,4.4vw,76px);display:block;width:fit-content;max-width:100%;position:relative;border:var(--fw) solid #b8892c;border-image:url(art/frame-gilt.jpg) 200 round;box-shadow:0 2px 0 rgba(0,0,0,.25),0 38px 70px -28px rgba(0,0,0,.65),0 12px 24px -12px rgba(0,0,0,.4)}
+.gf{--fw:clamp(30px,4.4vw,76px);display:block;width:fit-content;max-width:100%;position:relative;border:var(--fw) solid #b8892c;border-image:url(art/frame-gilt-a.jpg) 200 round;box-shadow:0 2px 0 rgba(0,0,0,.25),0 38px 70px -28px rgba(0,0,0,.65),0 12px 24px -12px rgba(0,0,0,.4)}
 .gf.sm{--fw:clamp(18px,2vw,32px)}
+.gf.fb{border-image-source:url(art/frame-gilt-b.jpg)}
+.gf.fc{border-image-source:url(art/frame-gilt-c.jpg)}
+.gf>img{cursor:zoom-in}
+
+/* silk damask on the painted walls */
+.rooms,.salon{background-image:url(art/damask.svg);background-size:112px 168px}
+
+/* ---------- the salon: frame to frame, floor to ceiling ---------- */
+.salon{background-color:#4a1411;color:#f1e6d6;padding-bottom:clamp(64px,8vw,120px);box-shadow:inset 0 40px 80px -40px rgba(0,0,0,.6),inset 0 -40px 80px -40px rgba(0,0,0,.6)}
+.salon .sh{border-top:0;position:relative}
+.salon .sh::before{content:"";position:absolute;left:var(--g);right:var(--g);top:0;height:5px;background:var(--leaf)}
+.salon .sh p{color:inherit;opacity:.75}
+.salon .sh h2{padding-top:12px}
+.hang{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:6px;column-gap:clamp(12px,1.3vw,20px);grid-auto-flow:dense;padding:clamp(10px,2vw,30px) var(--g) 0;align-items:start}
+.pc{display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;cursor:zoom-in}
+.pc .gf{--fw:clamp(12px,1.4vw,26px);width:100%;max-width:none}
+.pc .gf img{width:100%;height:auto}
+.plq{margin-top:8px;display:inline-block;padding:4px 12px 3px;font:700 9.5px/1.2 var(--f);font-stretch:125%;letter-spacing:.16em;text-transform:uppercase;color:#2e1d04;background:var(--leaf);text-shadow:0 1px 0 rgba(255,245,210,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(90,55,5,.5),0 2px 4px rgba(0,0,0,.55);white-space:nowrap}
+.pc:hover .plq,.pc:focus-visible .plq{filter:brightness(1.12)}
+
+/* ---------- private viewing: the lightbox ---------- */
+#lb{position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse 60% 70% at 50% 42%,#2a2016,#0a0806 72%);color:#efe6d6;display:grid;grid-template-columns:72px 1fr 72px;align-items:center;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+#lb.on{opacity:1;visibility:visible;transition:opacity .45s}
+#lb figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-self:center;max-width:100%}
+#lb .gf{--fw:clamp(24px,3.4vw,58px)}
+#lb .gf img{max-width:none;object-fit:contain}
+#lb figcaption{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:20px;text-align:center;font-size:13px}
+#lb figcaption .t{font:500 18px/1.2 var(--f);font-stretch:112%}
+#lb figcaption .c{color:#b9ad99}
+#lb figcaption a{color:#e8c56a}
+#lb button{background:none;border:0;color:#efe6d6;font:400 28px/1 var(--f);cursor:pointer;width:72px;height:72px}
+#lb button:hover{color:#e8c56a}
+#lb .x{position:absolute;top:10px;right:14px;font-size:15px;width:auto;padding:0 12px;letter-spacing:.08em;text-transform:uppercase;font-stretch:125%}
+#lb .cnt{position:absolute;top:28px;left:24px;font-size:12.5px;color:#b9ad99}
+body.lb-open{overflow:hidden}
+#lb :focus-visible,.salon :focus-visible,.night :focus-visible,.mono :focus-visible{outline-color:#e4bf5f}
+@media (max-width:700px){#lb{grid-template-columns:44px 1fr 44px}#lb button{width:44px}}
 .gf>img{display:block}
 .gf::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 6px 8px 18px rgba(0,0,0,.55)}
 .gf::before{content:"";position:absolute;inset:calc(-1 * var(--fw));padding:var(--fw);pointer-events:none;z-index:2;background:var(--shine) -200% 0/220% 100% no-repeat;mix-blend-mode:soft-light;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);-webkit-mask-composite:xor;animation:sweep 7s ease-in-out infinite}
@@ -321,6 +358,7 @@ header.top .r a.btn-leaf{padding:9px 14px}
     <a class="wm gilt" href="#top">Affluent Attorney</a>
     <nav aria-label="Main">
       <a href="#rooms">Viewing rooms</a>
+      <a href="#salon">Salon</a>
       <a href="#essay">Journal</a>
       <a href="#evenings">Evenings</a>
       <a href="#membership">Membership</a>
@@ -395,6 +433,15 @@ header.top .r a.btn-leaf{padding:9px 14px}
   <p class="r"><a class="u" href="#evenings">See the evenings</a></p>
 </section>
 
+<section class="salon" id="salon" aria-label="The salon">
+  <div class="sh">
+    <h2>The salon</h2>
+    <p>Twenty-four works from public collections, hung the old way: frame to frame, floor to ceiling. Select any work for a private viewing.</p>
+    <a class="act u" href="#prov">Provenance</a>
+  </div>
+  <div class="hang" id="hang"></div>
+</section>
+
 <section aria-label="Essay" id="essay">
   <div class="sh">
     <h2>The essay</h2>
@@ -403,7 +450,7 @@ header.top .r a.btn-leaf{padding:9px 14px}
   </div>
   <div class="essay">
     <figure>
-      <img class="lp" src="art/portrait-woman-sargent.jpg" alt="A seated woman in black against a dark red ground, by John Singer Sargent" width="1384" height="2000" loading="lazy">
+      <img class="lp fb" src="art/portrait-woman-sargent.jpg" alt="A seated woman in black against a dark red ground, by John Singer Sargent" width="1384" height="2000" loading="lazy">
       <figcaption class="lbl"><b>John Singer Sargent</b> (1856–1925)<span>Mrs. Charles Gifford Dyer</span><span>Art Institute of Chicago, public domain</span></figcaption>
     </figure>
     <div class="txt">
@@ -466,7 +513,7 @@ header.top .r a.btn-leaf{padding:9px 14px}
 <section class="mem night" id="membership" aria-label="Membership">
   <figure>
     <span class="lamp" aria-hidden="true"></span>
-    <img class="lp" src="art/home-interior-hammershoi.jpg" alt="An empty grey interior with open white doors, by Vilhelm Hammershøi" width="1669" height="2000" loading="lazy">
+    <img class="lp fc" src="art/home-interior-hammershoi.jpg" alt="An empty grey interior with open white doors, by Vilhelm Hammershøi" width="1669" height="2000" loading="lazy">
     <figcaption class="lbl"><b>Vilhelm Hammershøi</b> (1864–1916)<span>Interior. Strandgade 30</span><span>Public domain</span></figcaption>
   </figure>
   <div class="txt">
@@ -498,6 +545,13 @@ header.top .r a.btn-leaf{padding:9px 14px}
   <div class="end-band" aria-hidden="true"></div>
   <div class="end"><span class="wm">Affluent Attorney</span><span>© 2026. A redesign concept.</span></div>
 </footer>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Private viewing">
+  <span class="cnt" id="lbn"></span>
+  <button class="x" type="button" id="lbx">Close</button>
+  <button type="button" id="lbp" aria-label="Previous work">←</button>
+  <figure><span class="gf" id="lbf"><img id="lbi" alt=""></span><figcaption><span class="plq" id="lbq"></span><span class="t" id="lbt"></span><span class="c" id="lbc"></span><a class="u" id="lbl" href="#">View at the collection</a></figcaption></figure>
+  <button type="button" id="lbnx" aria-label="Next work">→</button>
+</div>
 <div id="loupe" aria-hidden="true"></div>
 <img id="peek" alt="" aria-hidden="true">
 
@@ -522,7 +576,7 @@ document.getElementById('rlist').innerHTML = ROOMS.map(([f,t,n,d,w,i],k) =>
   `<article class="rm" data-w="${w}" data-i="${i}">
      <div class="rt rv"><p class="no"><span>Room ${pad(k+1)}</span><span>of ${pad(ROOMS.length)}</span></p><h3>${esc(t)}</h3><p class="ds">${esc(d)}</p>
        <p class="mt"><span>${esc(n)}</span><a class="u" href="#essay">Enter the room</a></p></div>
-     <figure class="rf rv"><img class="lp" src="art/${esc(f)}" alt="${esc(title(f))}, ${esc(name(f))}" loading="lazy">
+     <figure class="rf rv"><img class="lp${['',' fb',' fc'][k%3]}" src="art/${esc(f)}" alt="${esc(title(f))}, ${esc(name(f))}" loading="lazy">
        <figcaption class="lbl"><b>${esc(name(f))}</b><span>${esc(title(f))}</span><span>${esc(C[f]?.source_name)}, public domain</span></figcaption></figure>
    </article>`).join('');
 document.getElementById('fd').innerHTML = ROOMS.map(r => `<li><a href="#rooms">${esc(r[1])}</a></li>`).join('');
@@ -549,13 +603,8 @@ const STORIES = [
   ['wine-champagne-luncheon.jpg','Wine and spirits','The case for opening the good bottle on a Tuesday'],
 ];
 document.getElementById('jgrid').innerHTML = STORIES.map(([f,k,t]) =>
-  `<a class="js" href="#essay"><div class="im"><img class="lp sm" src="art/${esc(f)}" alt="${esc(title(f))}, ${esc(name(f))}" loading="lazy"></div>
+  `<a class="js" href="#essay"><div class="im"><img class="lp sm${[' fb',' fc','',' fb'][STORIES.findIndex(s=>s[0]===f)]}" src="art/${esc(f)}" alt="${esc(title(f))}, ${esc(name(f))}" loading="lazy"></div>
    <div class="k"><span>${esc(k)}</span><span>${esc(name(f))}</span></div><h3>${esc(t)}</h3></a>`).join('');
-
-// provenance: every work on the page, with its collection
-const files = [...new Set([...document.querySelectorAll('main img')].map(i => i.getAttribute('src').replace('art/','')))];
-document.getElementById('prov').innerHTML = files.filter(f => C[f]).map(f =>
-  `<li><a href="${esc(C[f].landing)}"><b>${esc(name(f))}</b><span>${esc(title(f))}</span><span>${esc(C[f].source_name)}</span></a></li>`).join('');
 
 // the masthead is set to the exact width of the page, like a printed cover
 const mh = document.getElementById('mh'), parts = [...mh.children];
@@ -639,6 +688,34 @@ if (matchMedia('(pointer:fine)').matches) {
   tb.addEventListener('pointerleave', () => pk.classList.remove('on'));
 }
 
+// the salon: every work in the collection, hung frame to frame
+const ALL = (window.CREDITS || []).map(c => c.file);
+const plq = n => { n = n.replace(/\s+the (Younger|Elder)$/i, ''); const w = n.split(' '); const o = w.indexOf('of'); if (o > 0) return w.slice(o - 1).join(' '); const i = w.findIndex((x, k) => k > 0 && /^(van|de|der|ter|la)$/i.test(x)); return i > 0 ? w.slice(i).join(' ') : w.at(-1); };
+{
+  const hang = document.getElementById('hang');
+  const order = [...ALL].sort((a, b) => (a.charCodeAt(3) * 7 + a.length * 13) % 11 - (b.charCodeAt(3) * 7 + b.length * 13) % 11);
+  hang.innerHTML = order.map((f, k) => `<button type="button" class="pc" data-f="${esc(f)}" aria-label="View ${esc(title(f))}, ${esc(name(f))}"><img class="lp sm${'abc'[k % 3] === 'a' ? '' : ' f' + 'abc'[k % 3]}" src="art/${esc(f)}" alt="${esc(title(f))}, ${esc(name(f))}" loading="lazy"><span class="plq">${esc(plq(name(f)))}</span></button>`).join('');
+  const AR = {}; (window.CREDITS || []).forEach(c => AR[c.file] = (c.w && c.h) ? c.w / c.h : 1.3);
+  const lay = () => {
+    const cols = matchMedia('(max-width:700px)').matches ? 6 : 12;
+    hang.style.gridTemplateColumns = `repeat(${cols},minmax(0,1fr))`;
+    const cw = (hang.clientWidth - parseFloat(getComputedStyle(hang).paddingLeft) * 2 - (cols - 1) * parseFloat(getComputedStyle(hang).columnGap)) / cols;
+    const gap = parseFloat(getComputedStyle(hang).columnGap);
+    hang.querySelectorAll('.pc').forEach(pc => {
+      const ar = AR[pc.dataset.f] || 1.3;
+      const k = [...hang.children].indexOf(pc), mul = [1.35,.75,1,.65,1.15,.85,1.5,.7,1][k % 9];
+      const base = cols === 6 ? (ar > 1.15 ? 4 : 3) : (ar > 1.75 ? 4.5 : ar > 1.15 ? 3.6 : 2.7);
+      const span = Math.max(2, Math.min(cols === 6 ? 6 : 6, Math.round(base * mul)));
+      const w = span * cw + (span - 1) * gap;
+      const fw = parseFloat(getComputedStyle(pc.querySelector('.gf') || pc).getPropertyValue('--fw')) || 20;
+      const h = (w - 2 * fw) / ar + 2 * fw + 8 + 20 + gap;
+      pc.style.gridColumn = `span ${span}`; pc.style.gridRow = `span ${Math.ceil(h / 6)}`;
+    });
+  };
+  window.__layHang = lay;
+  new ResizeObserver(lay).observe(hang);
+}
+
 // every painting hangs in a carved gilt frame that catches the light
 {
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -652,14 +729,59 @@ if (matchMedia('(pointer:fine)').matches) {
     host.appendChild(sp);
   }};
   document.querySelectorAll('img.lp').forEach(im => {
-    const f = document.createElement('span'); f.className = 'gf' + (im.classList.contains('sm') ? ' sm' : '');
+    const f = document.createElement('span'); f.className = 'gf' + (im.classList.contains('sm') ? ' sm' : '') + (im.classList.contains('fb') ? ' fb' : '') + (im.classList.contains('fc') ? ' fc' : '');
     im.replaceWith(f); f.appendChild(im); sparkle(f, im.classList.contains('sm') ? 2 : 5, !im.classList.contains('sm'));
   });
   // a scatter of light across the gold headline
   const fh = document.getElementById('fortyh');
   for (let i = 0; i < 9; i++) { const sp = document.createElement('i'); sp.className = 'spk' + (i % 3 ? '' : ' b'); sp.style.left = rnd(2, 70) + '%'; sp.style.top = rnd(8, 92) + '%'; sp.style.animationDelay = rnd(0, 3.6).toFixed(2) + 's'; fh.appendChild(sp); }
-  const mh = document.getElementById('mh');
+  window.__layHang && window.__layHang();
 }
+
+// private viewing: any painting opens full screen, framed, on a dark wall
+{
+  const lb = document.getElementById('lb'), lbi = document.getElementById('lbi'), lbf = document.getElementById('lbf');
+  let at = 0, back = null;
+  const fitLb = () => {
+    const c = C[ALL[at]] || {}, ar = (c.w && c.h) ? c.w / c.h : 1.3;
+    const fw = parseFloat(getComputedStyle(lbf).borderTopWidth) || 40, side = innerWidth <= 700 ? 88 : 144;
+    const maxW = Math.min(innerWidth - side - 2 * fw, 1400), maxH = innerHeight - 200 - 2 * fw;
+    let w = maxW, h = w / ar; if (h > maxH) { h = maxH; w = h * ar; }
+    lbi.style.width = Math.round(w) + 'px'; lbi.style.height = Math.round(h) + 'px';
+  };
+  addEventListener('resize', () => lb.classList.contains('on') && fitLb());
+  const show = k => {
+    at = (k + ALL.length) % ALL.length; const f = ALL[at], c = C[f] || {};
+    lbi.src = 'art/' + f; lbi.alt = `${title(f)}, ${name(f)}`; fitLb();
+    lbf.className = 'gf' + ['', ' fb', ' fc'][at % 3];
+    document.getElementById('lbq').textContent = name(f);
+    document.getElementById('lbt').textContent = title(f);
+    document.getElementById('lbc').textContent = `${c.creator || ''} · ${c.source_name || ''}, public domain`;
+    document.getElementById('lbl').href = c.landing || '#';
+    document.getElementById('lbn').textContent = `${at + 1} of ${ALL.length}`;
+  };
+  const open = f => { back = document.activeElement; show(Math.max(0, ALL.indexOf(f))); lb.classList.add('on'); document.body.classList.add('lb-open'); document.getElementById('lbx').focus(); };
+  const close = () => { lb.classList.remove('on'); document.body.classList.remove('lb-open'); back?.focus?.(); };
+  document.addEventListener('click', e => {
+    const pc = e.target.closest('.pc'); const im = e.target.closest('main .gf img');
+    if (pc) { e.preventDefault(); open(pc.dataset.f); }
+    else if (im) { e.preventDefault(); open(im.getAttribute('src').replace('art/', '')); }
+  });
+  document.getElementById('lbx').addEventListener('click', close);
+  document.getElementById('lbp').addEventListener('click', () => show(at - 1));
+  document.getElementById('lbnx').addEventListener('click', () => show(at + 1));
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'Tab') { const fs = [...lb.querySelectorAll('button,a')]; const i = fs.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); fs.at(-1).focus(); } else if (!e.shiftKey && i === fs.length - 1) { e.preventDefault(); fs[0].focus(); } }
+  });
+}
+
+// provenance: every work on the page, with its collection
+const files = [...new Set([...document.querySelectorAll('main img')].map(i => i.getAttribute('src').replace('art/','')))];
+document.getElementById('prov').innerHTML = files.filter(f => C[f]).map(f =>
+  `<li><a href="${esc(C[f].landing)}"><b>${esc(name(f))}</b><span>${esc(title(f))}</span><span>${esc(C[f].source_name)}</span></a></li>`).join('');
 
 document.getElementById('menu').addEventListener('click', () => document.getElementById('rooms').scrollIntoView({behavior:'smooth'}));
 document.getElementById('sub').addEventListener('submit', e => {

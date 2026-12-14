@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="240" viewBox="0 0 160 240">
+  <defs>
+    <g id="f">
+      <path d="M0-40C12-26 14-10 0 4C-14-10-12-26 0-40Z"/>
+      <path d="M0 4C18-4 32 6 34 24C22 18 10 16 0 24C-10 16-22 18-34 24C-32 6-18-4 0 4Z"/>
+      <path d="M-6 24C-4 34 4 34 6 24L4 46H-4Z"/>
+      <path d="M-22-14C-30-26-26-38-16-42C-18-32-14-22-6-16C-12-12-18-12-22-14Z"/>
+      <path d="M22-14C30-26 26-38 16-42C18-32 14-22 6-16C12-12 18-12 22-14Z"/>
+      <circle cy="-50" r="4"/>
+    </g>
+    <g id="s"><path d="M0-14C6-8 6 0 0 6C-6 0-6-8 0-14Z"/><path d="M0 6C8 4 12 8 12 14C6 12 2 12 0 16C-2 12-6 12-12 14C-12 8-8 4 0 6Z"/></g>
+  </defs>
+  <g fill="#fff" fill-opacity=".045">
+    <use href="#f" x="80" y="66"/><use href="#f" x="80" y="186" transform="rotate(180 80 186)"/>
+    <use href="#s" x="0" y="126"/><use href="#s" x="160" y="126"/><use href="#s" x="0" y="6"/><use href="#s" x="160" y="6"/><use href="#s" x="80" y="126" transform="rotate(180 80 126)"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-opacity=".035" stroke-width="2">
+    <path d="M80 0C134 36 134 84 80 120C26 156 26 204 80 240"/><path d="M80 0C26 36 26 84 80 120C134 156 134 204 80 240"/>
+  </g>
+</svg>
