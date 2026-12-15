@@ -120,6 +120,14 @@ To go through the 1,068 inspiration posts (download them, mark each one use / ma
 A hosted copy runs at **https://claude.ai/artifact/V4y14GqpBoBrv6VwAM7NYD**.
 It is private to the owner until shared from the page's Share menu.
 
+## Deploy the beta on Vercel
+
+`app/vercel.json` builds the beta (`npm run build:beta`, output `dist-beta`),
+the same build as the **Align Beta** artifact. In Vercel, import this repository
+and set **Root Directory** to `app`; everything else comes from `vercel.json`.
+Leave the Supabase env vars unset for the on-device demo, or add them to use
+Supabase (see Backend above).
+
 ## Run it
 
 ```bash
