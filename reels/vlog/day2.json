@@ -49,12 +49,14 @@
       "to": 17.8,
       "scene": "phone",
       "clip": "match",
-      "clipStart": 26,
+      "clipStart": 10,
       "opts": {
         "eyebrow": "Blind dating",
         "headline": "Fall for the chart.<br>The face comes after."
       },
-      "line": "…a little bit of blind dating to even out the playing field."
+      "line": "…a little bit of blind dating to even out the playing field.",
+      "clipSpeed": 0.68,
+      "note": "face-down cards only: the clip flips to show real photos at frame 60, so it stops at 56"
     },
     {
       "id": "ai",
