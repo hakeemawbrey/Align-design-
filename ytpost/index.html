@@ -980,13 +980,64 @@ $('toggles').addEventListener('click', (e) => {
   renderModes(); store.set('state', S)
   if (S.on.length) generate(); else render()
 })
-// One tap: a random line from the categories that are on, a random photo, an inspo style, a fresh duration and mood
-function generate() {
-  const cats = onCats(), mood = setMood()
-  if (!cats.length) { status('Turn on at least one category to generate.', true); return }
-  if (cats.length >= 3 && !mood && Math.random() < 0.25) remix(cats); else S.cat = cats[Math.floor(Math.random() * cats.length)]
-  const list = bankList().filter(([t]) => t !== S.title)
-  const [t, v] = list[Math.floor(Math.random() * list.length)]
+// Brand-new lines: Claude writes them in the background into a pool, Generate takes from it.
+// Every line Generate has shown is remembered, so nothing repeats.
+const norm = (t) => String(t).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim()
+const used = new Set(store.get('used', []))
+const known = () => new Set([...Object.values(BANK).flat().map(([t]) => norm(t)), ...PROOF.map((p) => norm(p[0])), ...used])
+let pool = store.get('pool', []), filling = null
+const fits = (it, on) => it.cats.every((c) => on.includes(c))
+const markUsed = (t) => { used.add(norm(t)); store.set('used', [...used].slice(-3000)) }
+function refill() {
+  if (!sample || filling) return filling
+  const on = onCats(); if (!on.length) return null
+  const shuffled = on.slice().sort(() => Math.random() - 0.5)
+  const cats = on.length > 1 && Math.random() < 0.35 ? shuffled.slice(0, 2) : shuffled.slice(0, 1)
+  const avoid = [...cats.flatMap((c) => [...(extra[c] || []), ...BANK[c]].map(([t]) => t)), ...pool.map((it) => it.t)].sort(() => Math.random() - 0.5).slice(0, 40)
+  const recent = [...used].slice(-25)
+  filling = sample.json(linesPrompt(cats, 10, [...avoid, ...recent], cats.length > 1), { cache: false })
+    .then((r) => {
+      const seen = known(), add = []
+      for (const x of Array.isArray(r) ? r : []) {
+        const t = String(x?.text || '').toLowerCase().replace(/[#!?"“”]/g, '').replace(/\s+/g, ' ').trim()
+        if (t.length < 12 || t.length > 85 || seen.has(norm(t)) || pool.some((it) => norm(it.t) === norm(t))) continue
+        seen.add(norm(t)); add.push({ t, v: VIBES.some(([v]) => v === x?.vibe) ? x.vibe : CAT_VIBE[cats[0]], cats })
+      }
+      pool.push(...add); pool = pool.slice(-80); store.set('pool', pool)
+      // keep them in the bank too, so good ones are easy to find again
+      extra[cats[0]] = [...add.map((it) => [it.t, it.v]), ...(extra[cats[0]] || [])].slice(0, 60); store.set('extra', extra)
+      return add.length
+    })
+    .catch((e) => { if (e?.code === 'not_granted') sample = null; return 0 })
+    .finally(() => { filling = null })
+  return filling
+}
+const topUp = () => { const on = onCats(); if (pool.filter((it) => fits(it, on)).length < 5) refill() }
+function bankPick(cats) {
+  const all = cats.flatMap((c) => [...(extra[c] || []), ...BANK[c]].map(([t, v]) => [t, v, c]))
+  let fresh = all.filter(([t]) => !used.has(norm(t)) && t !== S.title)
+  if (!fresh.length) { all.forEach(([t]) => used.delete(norm(t))); fresh = all.filter(([t]) => t !== S.title) }
+  return fresh[Math.floor(Math.random() * fresh.length)]
+}
+let busy = false
+async function generate() {
+  if (busy) return
+  const on = onCats(), mood = setMood()
+  if (!on.length) { status('Turn on at least one category to generate.', true); return }
+  let it = pool.find((x) => fits(x, on) && !used.has(norm(x.t)))
+  if (!it && sample) {
+    busy = true; $('dGen').disabled = $('gen').disabled = true; status('Writing brand-new lines…')
+    await refill(); busy = false; $('dGen').disabled = $('gen').disabled = false
+    it = pool.find((x) => fits(x, on) && !used.has(norm(x.t)))
+  }
+  let t, v, label
+  if (it) {
+    pool = pool.filter((x) => x !== it); store.set('pool', pool)
+    ;[t, v] = [it.t, it.v]; S.cat = it.cats[0]; label = 'New · ' + it.cats.map(catName).join(' × ')
+  } else {
+    const [bt, bv, bc] = bankPick(on); [t, v] = [bt, bv]; S.cat = bc; label = catName(bc) + (sample ? '' : ' · from the bank')
+  }
+  markUsed(t)
   const styles = STYLES.filter((st) => st.set.size !== 'r'), st = styles[Math.floor(Math.random() * styles.length)]
   const size = S.size; Object.assign(S, st.set); S.size = size
   S.mood = mood || (Math.random() < 0.6 ? 'natural' : ['night', 'faded'][Math.floor(Math.random() * 2)])
@@ -994,8 +1045,9 @@ function generate() {
   if (photos.length > 1) { let i; do i = Math.floor(Math.random() * photos.length); while (i === pick); pick = i; cam = frame(photos[pick]); $('zoom').value = cam.zoom; renderThumbs() }
   buildSegs(); $('stats').value = S.stats
   useLine(t, v)
-  status(`${S.cat === 'mix' ? 'Mix: ' + S.mix.map(catName).join(' + ') : catName(S.cat)} · ${st.name}`)
+  status(`${label} · ${st.name}`)
   navigator.vibrate?.(8)
+  topUp()
 }
 $('gen').addEventListener('click', generate)
 $('dGen').addEventListener('click', generate)
@@ -1105,29 +1157,31 @@ const VOICE = {
   universe: 'The universe, timing and signs, said with calm certainty.',
   fresh: 'Every line must be something that has never been said before: no famous quotes, sayings or song lyrics, and no reworded versions of them. Fresh, oddly specific images from everyday life (phones, stairs, emails, parties) that make a big feeling obvious.',
 }
-async function writeLines() {
-  if (!sample) return
-  const mixing = S.cat === 'mix'
-  const cat = mixing ? S.mix.map(catName).join(' × ') : catName(S.cat)
-  const ex = bankList().slice(0, 8).map(([t]) => '- ' + t).join('\n')
-  const voice = mixing ? 'Fuse these voices: each line should carry two of them at once (for example a monk’s calm with a taurus’s pettiness). ' + S.mix.map((c) => VOICE[c] || '').join(' ') : (VOICE[S.cat] || '')
+function linesPrompt(cats, n, avoid, fuse) {
+  const cat = cats.map(catName).join(' × ')
+  const voice = (fuse && cats.length > 1 ? 'Fuse these voices: each line should carry two of them at once (for example a monk’s calm with a taurus’s pettiness). ' : '') + cats.map((c) => VOICE[c] || '').join(' ')
   const proven = PROOF.slice(0, 10).map((p) => '- ' + p[0]).join('\n')
-  const prompt = `You write titles for an Instagram format: a screenshot of a YouTube video card posted as a photo with music and no caption. The title is the whole post. It must be a bold, relatable one-line statement that people agree with by liking, sharing to a friend and reposting to their story.
+  return `You write titles for an Instagram format: a screenshot of a YouTube video card posted as a photo with music and no caption. The title is the whole post. It must be a bold, relatable one-line statement that people agree with by liking, sharing to a friend and reposting to their story.
 
 Each title must sound like a law that has always been true: absolute, no hedging, no jokes for their own sake, the weight of a monk, a scripture or a philosopher said in plain modern words. Build on these shapes from posts that went viral (use a mix):
-${SHAPES.map(([n, t, ex]) => `- ${n}: "${t}" (like "${ex.toLowerCase()}")`).join('\n')}
+${SHAPES.map(([nm, t, ex]) => `- ${nm}: "${t}" (like "${ex.toLowerCase()}")`).join('\n')}
 
-Rules: 4 to 14 words, under 75 characters so it fits in two lines; a statement, never a question; no emoji, hashtags or exclamation marks; no hedging words (maybe, sometimes, kind of, probably, i think); plain words; one idea. Say it with the reader, never at them: titles that insult the reader ("you're not a genius") draw arguments instead of shares. Bold but never cruel, never punching down at a group. No clichés like "good vibes only".
+Rules: 4 to 14 words, under 75 characters so it fits in two lines; a statement, never a question; no emoji, hashtags or exclamation marks; no hedging words (maybe, sometimes, kind of, probably, i think); plain words; one idea. Say it with the reader, never at them: titles that insult the reader ("you're not a genius") draw arguments instead of shares. Bold but never cruel, never punching down at a group. No clichés like "good vibes only". Never use a famous quote, saying or lyric, or a reworded one: every line must be new.
 
 Proven titles by other creators, for the bar only (never reuse or lightly reword them):
 ${proven}
 
 Topic: ${cat}. ${voice}
-Lines already in the bank (do not repeat):
-${ex}
+Lines already written (never repeat or lightly reword any of them; find new images and new angles):
+${avoid.map((t) => '- ' + t).join('\n')}
 
-Write 8 new titles in lowercase. For each, pick the music vibe from: hurt, tender, drive, cosmic, calm, cheeky.
+Write ${n} new titles in lowercase, each on a different idea. For each, pick the music vibe from: hurt, tender, drive, cosmic, calm, cheeky.
 Reply with only JSON: [{"text": "...", "vibe": "..."}]`
+}
+async function writeLines() {
+  if (!sample) return
+  const mixing = S.cat === 'mix'
+  const prompt = linesPrompt(mixing ? S.mix : [S.cat], 8, bankList().slice(0, 12).map(([t]) => t), mixing)
   ctl = new AbortController()
   $('write').disabled = true; $('stop').hidden = false; status('Claude is writing… this can take up to a minute.')
   try {
@@ -1157,7 +1211,7 @@ renderModes(); renderShapes(); syncFmt(); renderBank(); renderAudio(); renderThu
 Promise.all([document.fonts?.load('700 64px Roboto'), document.fonts?.load('900 58px Roboto')]).then(render, render)
 document.fonts?.ready.then(render)
 if (window.claude?.use) {
-  claude.use('sample').then((s) => { sample = s; if (s) $('write').hidden = false })
+  claude.use('sample').then((s) => { sample = s; if (s) { $('write').hidden = false; topUp() } })
   claude.use('downloads').then((d) => { downloads = d })
 }
 }
