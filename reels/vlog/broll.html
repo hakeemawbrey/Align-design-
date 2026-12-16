@@ -57,11 +57,12 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #120a2
 .tcard { position: absolute; left: 50%; width: 620px; height: 930px; margin-left: -310px; perspective: 2400px; }
 .tcard .flip { position: absolute; inset: 0; transform-style: preserve-3d; }
 .tcard .face, .tcard .back { position: absolute; inset: 0; border-radius: 40px; backface-visibility: hidden; overflow: hidden; }
-.tcard .back { background: linear-gradient(160deg, #6a4bd0, #3b2490 55%, #2a1870); border: 14px solid transparent;
-  background-clip: padding-box; box-shadow: 0 0 0 14px #8f74ec inset, 0 30px 100px rgba(5,2,15,.7); display: grid; place-items: center; }
-.tcard .back .mark { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-.tcard .back .mark i { width: 22px; height: 22px; border-radius: 50%; display: block; box-shadow: 0 0 18px currentColor; }
-.tcard .back .cword { font: italic 400 70px var(--serif); color: #f8edff; margin-top: 30px; }
+.tcard .back { padding: 25px; background: linear-gradient(160deg, #c8b4ff 0%, #6b4bd0 30%, #f2d784 52%, #6b4bd0 72%, #c8b4ff 100%); box-shadow: 0 30px 100px rgba(5,2,15,.7); }
+.tcard .back .field { position: relative; width: 100%; height: 100%; border-radius: 18px; overflow: hidden;
+  background: radial-gradient(90% 60% at 30% 10%, rgba(140,80,220,.55) 0%, transparent 60%), radial-gradient(80% 50% at 80% 100%, rgba(110,50,200,.45) 0%, transparent 70%), linear-gradient(160deg, #3b1d78 0%, #2a1460 45%, #3a1a7a 100%); }
+.tcard .back .bmark { position: absolute; left: 50%; top: 44%; width: 410px; height: 410px; transform: translate(-50%, -50%); }
+.tcard .back .bmark svg { width: 100%; height: 100%; overflow: visible; }
+.tcard .back .cword { position: absolute; left: 0; right: 0; top: 74%; text-align: center; font: italic 400 74px/1 var(--serif); color: rgba(241,233,255,.92); }
 .tcard .face { transform: rotateY(180deg); background: radial-gradient(120% 70% at 50% 18%, #3a2470, #1e1240 55%, #140a2e); box-shadow: 0 30px 100px rgba(5,2,15,.7); }
 .tcard .face::before { content: ''; position: absolute; inset: 0; border-radius: 40px; padding: 10px; background: var(--foil);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
@@ -78,9 +79,9 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #120a2
 .sign img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sign span { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 400 17px var(--mono); letter-spacing: .22em; color: var(--label-1); text-transform: uppercase; }
 /* dream */
-.icon { position: absolute; left: 50%; width: 330px; height: 330px; margin-left: -165px; border-radius: 76px; overflow: hidden; box-shadow: 0 0 0 2px rgba(242,199,92,.35), 0 0 140px rgba(242,199,92,.35), 0 30px 80px rgba(5,2,15,.7); }
-.icon img { width: 100%; height: 100%; }
-.word { position: absolute; left: 0; right: 0; text-align: center; font: italic 400 150px/1 var(--serif); color: var(--label-1); }
+.mark { position: absolute; left: 50%; width: 420px; height: 420px; margin-left: -210px; }
+.mark svg { width: 100%; height: 100%; overflow: visible; }
+.word { position: absolute; left: 0; right: 0; text-align: center; font: italic 400 150px/1 var(--serif); color: var(--label-1); text-shadow: 0 0 60px rgba(239,230,214,.25); }
 .rank { position: absolute; left: 50%; transform: translateX(-50%); padding: 18px 40px; border-radius: 999px; background: var(--chrome); color: var(--chrome-ink); font: italic 500 46px var(--serif); white-space: nowrap; box-shadow: 0 0 50px rgba(248,237,255,.35); }
 </style>
 </head>
@@ -92,8 +93,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #120a2
   <!-- 1 · the dream -->
   <section class="scene" id="dream">
     <div class="halo" style="top:180px"></div>
-    <div class="icon" style="top:470px"><img src="../../app/public/icons/icon.svg"></div>
-    <div class="word" style="top:860px">Align</div>
+    <div class="mark" id="dreamMark" style="top:420px"></div>
+    <div class="word" style="top:880px">Align</div>
     <div class="eyebrow" style="top:1110px"><b>✦</b>My dream</div>
     <div class="headline" style="top:1170px">The number one<br>dating app.</div>
   </section>
@@ -128,10 +129,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #120a2
     <div class="eyebrow" style="top:250px"><b>✦</b>Alignment card</div>
     <div class="halo" style="top:420px"></div>
     <div class="tcard" style="top:380px"><div class="flip">
-      <div class="back"><div class="mark">
-        <i style="color:#ff6a8a;background:#ff6a8a"></i><i style="color:#ffa25c;background:#ffa25c"></i><i style="color:#f2c75c;background:#f2c75c"></i>
-        <i style="color:#7fd8b0;background:#7fd8b0"></i><i style="color:#6ad5ff;background:#6ad5ff"></i><i style="color:#9a7be0;background:#9a7be0"></i><i style="color:#e9a8ff;background:#e9a8ff"></i>
-        <div class="cword">Align</div></div></div>
+      <div class="back"><div class="field"><div class="bmark" id="backMark"></div><div class="cword">Align</div></div></div>
       <div class="face">
         <div class="bar"><div class="o"></div><span class="topic"></span></div>
         <div class="arch"><div class="sym"></div></div>
@@ -198,6 +196,32 @@ function enter(el, t, { dy = 40, delay = 0, dur = .4, from = .7 } = {}) {
   el.style.opacity = v; el.style.transform = `translateY(${(1 - v) * dy}px)`
 }
 
+// The Align mark (app/src/components/intro/AlignMark.tsx): seed-of-life circles and a glowing chakra column, root red → crown violet
+const CHAKRAS = ['#ff2d3a', '#ff7a2e', '#ffd23f', '#5fdc54', '#2fd0e6', '#4a72ff', '#b45cff']
+function markSVG(id, { strokeOpacity = .6, strokeWidth = .5, glow = 1, dotRadius = 3.7 } = {}) {
+  const R = 20, pts = [[0, 0], ...Array.from({ length: 6 }, (_, k) => { const a = (-90 + k * 60) * Math.PI / 180; return [Math.cos(a) * R, Math.sin(a) * R] })]
+  const circles = [...pts.map(([x, y]) => [x, y, R]), [0, 0, R * 2]]
+  let defs = '', dots = ''
+  CHAKRAS.forEach((c, i) => {
+    defs += `<radialGradient id="${id}g${i}"><stop offset="0" stop-color="${c}" stop-opacity="${.9 * glow}"/><stop offset=".45" stop-color="${c}" stop-opacity="${.35 * glow}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>` +
+      `<radialGradient id="${id}c${i}" cx="42%" cy="38%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${c}"/></radialGradient>`
+    const cy = 3 * 10.6 - i * 10.6
+    dots += `<g class="dot"><circle class="dg" cx="0" cy="${cy}" r="${dotRadius * 3}" fill="url(#${id}g${i})"/><circle class="dc" cx="0" cy="${cy}" r="${dotRadius}" fill="url(#${id}c${i})"/></g>`
+  })
+  const rings = circles.map(([x, y, r], i) => `<circle class="ring" cx="${x}" cy="${y}" r="${r}" pathLength="1" stroke-dasharray="1 1" transform="rotate(${-90 + i * 51} ${x} ${y})"/>`).join('')
+  return `<svg viewBox="-44 -44 88 88"><defs>${defs}</defs><g fill="none" stroke-linecap="round" stroke="#d9cdf0" stroke-opacity="${strokeOpacity}" stroke-width="${strokeWidth}">${rings}</g>${dots}</svg>`
+}
+// draw-in like the splash: circles stroke in, then the chakras light bottom → top
+function markProgress(el, t, { delay = 0, draw = .6, step = .07, dotR = 3.7 } = {}) {
+  el.querySelectorAll('.ring').forEach((c, i) => { const v = ease((t - delay - i * .03) / draw); c.style.strokeDashoffset = 1 - v; c.style.opacity = v })
+  el.querySelectorAll('.dot').forEach((g, i) => {
+    const v = clamp((t - delay - draw * .9 - i * step) / .3), pop = v < .6 ? v / .6 * 1.5 : lerp(1.5, 1, (v - .6) / .4)
+    g.querySelector('.dc').setAttribute('r', dotR * pop); g.querySelector('.dg').setAttribute('r', dotR * 3 * ease(v)); g.style.opacity = v
+  })
+}
+$('#dreamMark').innerHTML = markSVG('dm')
+$('#backMark').innerHTML = markSVG('bm', { strokeOpacity: .32, glow: .55, dotRadius: 2.3 })
+
 const SIGNS = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces']
 $('#signs .grid').innerHTML = SIGNS.map((s) => `<div class="sign"><img src="../../app/public/img/aura/${s}.jpg"><span>${s}</span></div>`).join('')
 
@@ -218,9 +242,10 @@ window.draw = function (scene, t, opts = {}) {
 
   if (scene === 'dream') {
     const s = $('#dream'); s.style.display = 'block'
-    const ic = $('.icon', s), k = lerp(.82, 1, spring(t / .7))
-    ic.style.transform = `scale(${k})`; ic.style.opacity = lerp(.8, 1, ease(t / .2))
-    enter($('.word', s), t, { delay: .1 })
+    const mk = $('#dreamMark'); markProgress(mk, t + .15)
+    mk.style.transform = `scale(${lerp(.9, 1, ease(t / 1.2))})`
+    const w = $('.word', s), wv = ease((t - .5) / .7)
+    w.style.opacity = lerp(.0, 1, wv); w.style.filter = `blur(${(1 - wv) * 8}px)`; w.style.letterSpacing = `${lerp(.12, .01, wv)}em`
     enter($('.eyebrow', s), t, { delay: .25 })
     enter($('.headline', s), t, { delay: .35 })
     $('.halo', s).style.opacity = .7 + .3 * Math.sin(t * 3)

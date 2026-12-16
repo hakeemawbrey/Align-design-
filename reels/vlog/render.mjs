@@ -21,6 +21,34 @@ const plan = JSON.parse(fs.readFileSync(process.argv[3] || path.join(here, 'day2
 if (!src || !fs.existsSync(src)) { console.error('usage: node reels/vlog/render.mjs <source video> [plan.json]'); process.exit(1) }
 
 const out = path.join(root, 'reels/out/vlog')
+fs.mkdirSync(path.join(out, 'frames'), { recursive: true })
+
+// stumbles: cut these ranges out of the source first. Every time in the plan stays in source
+// time and is moved onto the edited timeline here. Put a cut under a B-roll so the jump doesn't show.
+const cuts = (plan.cuts || []).slice().sort((a, b) => a[0] - b[0])
+const at = (t) => cuts.reduce((x, [a, b]) => x - (t >= b ? b - a : t > a ? t - a : 0), t)
+for (const b of plan.broll) { b.from = +at(b.from).toFixed(3); b.to = +at(b.to).toFixed(3) }
+plan.bleep = plan.bleep.map(([a, b]) => [at(a), at(b)])
+plan.duration = at(plan.duration)
+
+let source = src
+if (cuts.length) {
+  const keep = []; let from = 0
+  for (const [a, b] of cuts) { keep.push([from, a]); from = b }
+  keep.push([from, null])
+  const XF = 0.012 // tiny audio fades so the joins don't click
+  let f = ''
+  keep.forEach(([a, b], i) => {
+    const end = b == null ? '' : `:end=${b}`
+    f += `[0:v]trim=start=${a}${end},setpts=PTS-STARTPTS[v${i}];`
+    f += `[0:a]atrim=start=${a}${end},asetpts=PTS-STARTPTS` +
+      (i > 0 ? `,afade=t=in:d=${XF}` : '') + (b != null ? `,areverse,afade=t=in:d=${XF},areverse` : '') + `[a${i}];`
+  })
+  f += keep.map((_, i) => `[v${i}][a${i}]`).join('') + `concat=n=${keep.length}:v=1:a=1[v][a]`
+  source = path.join(out, 'frames', `${plan.id}-cut.mkv`)
+  execSync(`ffmpeg -v error -y -i "${src}" -filter_complex "${f}" -map "[v]" -map "[a]" -c:v libx264 -preset medium -crf 12 -pix_fmt yuv420p -c:a flac -max_muxing_queue_size 9999 "${source}"`)
+  console.log(`cut ${cuts.length} stumble(s): ${cuts.reduce((s, [a, b]) => s + b - a, 0).toFixed(2)} s out`)
+}
 const clips = path.join(out, 'clips')
 const FPS = 30
 
@@ -60,9 +88,9 @@ await browser.close()
 
 // audio: the original voice with each swear replaced by a bleep
 const bleeps = plan.bleep.map(([a, b]) => `between(t,${a},${b})`).join('+')
-const audio = `[0:a]volume='if(${bleeps},0,1)':eval=frame[v0];` +
-  `sine=f=1000:r=44100:d=${plan.duration},volume='if(${bleeps},0.32,0)':eval=frame[bp];` +
-  `[v0][bp]amix=inputs=2:duration=first:normalize=0[aout]`
+const audio = `[0:a]asetnsamples=n=64:p=0,volume='if(${bleeps},0,1)':eval=frame[v0];` +
+  `sine=f=1000:r=44100:d=${plan.duration}:samples_per_frame=64,volume='if(${bleeps},0.32,0)':eval=frame[bp];` +
+  `[v0][bp]amix=inputs=2:duration=first:normalize=0,apad=whole_dur=${plan.duration}[aout]`
 
 // video: hard cuts to each B-roll segment, then back to the talking head
 const inputs = segs.map((s) => `-itsoffset ${s.from} -i "${s.mp4}"`).join(' ')
@@ -73,6 +101,6 @@ segs.forEach((s, i) => {
 chain += `[base${segs.length}]null[vout];` + audio
 
 const file = path.join(out, `${plan.id}.mp4`)
-execSync(`ffmpeg -v error -y -i "${src}" ${inputs} -filter_complex "${chain}" -map "[vout]" -map "[aout]" ` +
+execSync(`ffmpeg -v error -y -i "${source}" ${inputs} -filter_complex "${chain}" -map "[vout]" -map "[aout]" ` +
   `-c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -r ${FPS} -c:a aac -b:a 192k -movflags +faststart "${file}"`, { stdio: 'inherit' })
 console.log('→', path.relative(root, file))

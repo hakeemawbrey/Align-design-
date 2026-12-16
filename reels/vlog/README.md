@@ -4,11 +4,14 @@ Cuts full-screen B-roll into a talking-head vlog: hard cuts away from the
 speaker to the app (or a concept card) when a feature is mentioned, then back.
 Everything is in the comealign.com look: the violet nebula with four-point
 stars, the site's pixel shooting stars, EB Garamond italic headlines, Space
-Mono eyebrows with a gold ✦, and pearl/gold accents. Swears are bleeped.
+Mono eyebrows with a gold ✦, and pearl/gold accents. The logo is the real Align mark
+(seed-of-life circles and the chakra column, ported from
+`app/src/components/intro/AlignMark.tsx`), drawing itself in like the splash, and
+talk cards show the app's card back. Swears are bleeped, and stumbles are cut out.
 
 | Path | What |
 | --- | --- |
-| `day2.json` | the plan for shoot 4, day 2: each B-roll's in/out time (on word boundaries), scene, copy, and the bleep ranges |
+| `day2.json` | the plan for shoot 4, day 2: each B-roll's in/out time (on word boundaries), scene, copy, the bleep ranges, and `cuts` (stumbles removed from the source) |
 | `broll.html` | the scene engine: `draw(scene, t, opts)` paints one 1080 × 1920 frame |
 | `record.cjs` | records an app interaction (deck swipe, match flip, talk cards, Taurus room) at 3× via the CDP screencast |
 | `render.mjs` | frames → B-roll clips → cut into the source video with the bleeped audio |
@@ -29,5 +32,6 @@ node reels/vlog/render.mjs "path/to/shoot 4 day 2 no cap.mov"     # → reels/ou
 ```
 
 For a new shoot, transcribe it with word timestamps, copy `day2.json`, and set
-each B-roll's `from`/`to` to the words it covers. Bleep ranges are in seconds
-on the source.
+each B-roll's `from`/`to` to the words it covers. Bleep ranges and cuts are in seconds
+on the source; every time is moved onto the edited timeline for you. Put a cut
+under a B-roll so the jump in the talking head doesn't show.

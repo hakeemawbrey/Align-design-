@@ -1,29 +1,120 @@
 {
   "id": "shoot4-day2",
   "duration": 55.9,
-  "bleep": [[19.59, 19.90], [46.81, 47.15]],
+  "bleep": [
+    [
+      19.59,
+      19.9
+    ],
+    [
+      46.81,
+      47.15
+    ]
+  ],
+  "cuts": [
+    [
+      35.86,
+      36.26
+    ],
+    [
+      37.11,
+      38.26
+    ]
+  ],
+  "cuts_note": "\"Or … what's one thing that makes you, makes, makes you feel like home\" → \"Or what's one thing that makes you feel like home\". Both cuts sit under the home card.",
   "broll": [
-    { "id": "dream", "from": 7.80, "to": 10.72, "scene": "dream",
-      "line": "My dream is to create the number one dating app." },
-    { "id": "deck", "from": 12.30, "to": 15.50, "scene": "phone", "clip": "deck", "clipStart": 30,
-      "opts": { "eyebrow": "Tonight’s deck", "headline": "The stars deal<br>your matches." },
-      "line": "…letting the stars decide who you match with" },
-    { "id": "blind", "from": 15.50, "to": 17.80, "scene": "phone", "clip": "match", "clipStart": 26,
-      "opts": { "eyebrow": "Blind dating", "headline": "Fall for the chart.<br>The face comes after." },
-      "line": "…a little bit of blind dating to even out the playing field." },
-    { "id": "ai", "from": 20.85, "to": 24.60, "scene": "ai",
-      "line": "People are using ChatGPT to respond to each other and that's insane." },
-    { "id": "talk", "from": 26.20, "to": 30.85, "scene": "phone", "clip": "talk", "clipStart": 12,
-      "opts": { "eyebrow": "Alignment cards", "headline": "Deep talk,<br>dealt to you both." },
-      "line": "In my app, we have alignment cards that bring up deep conversations…" },
-    { "id": "split", "from": 30.90, "to": 32.75, "scene": "card", "opts": { "card": "split" },
-      "line": "How should the first date be split?" },
-    { "id": "home", "from": 35.45, "to": 39.25, "scene": "card", "opts": { "card": "home" },
-      "line": "Or what's one thing that makes you feel like home?" },
-    { "id": "signs", "from": 39.25, "to": 42.45, "scene": "signs",
-      "line": "Most importantly, I wanna build a strong community through Zodiac." },
-    { "id": "club", "from": 47.70, "to": 53.50, "scene": "phone", "clip": "club", "clipSpeed": 1.2,
-      "opts": { "eyebrow": "Club · Taurus only", "headline": "A feed for<br>your sign only." },
-      "line": "…a social feed with only your sign. For me, it's the Taurus club…" }
+    {
+      "id": "dream",
+      "from": 7.8,
+      "to": 10.72,
+      "scene": "dream",
+      "line": "My dream is to create the number one dating app."
+    },
+    {
+      "id": "deck",
+      "from": 12.3,
+      "to": 15.5,
+      "scene": "phone",
+      "clip": "deck",
+      "clipStart": 30,
+      "opts": {
+        "eyebrow": "Tonight’s deck",
+        "headline": "The stars deal<br>your matches."
+      },
+      "line": "…letting the stars decide who you match with"
+    },
+    {
+      "id": "blind",
+      "from": 15.5,
+      "to": 17.8,
+      "scene": "phone",
+      "clip": "match",
+      "clipStart": 26,
+      "opts": {
+        "eyebrow": "Blind dating",
+        "headline": "Fall for the chart.<br>The face comes after."
+      },
+      "line": "…a little bit of blind dating to even out the playing field."
+    },
+    {
+      "id": "ai",
+      "from": 20.85,
+      "to": 24.6,
+      "scene": "ai",
+      "line": "People are using ChatGPT to respond to each other and that's insane."
+    },
+    {
+      "id": "talk",
+      "from": 26.2,
+      "to": 30.85,
+      "scene": "phone",
+      "clip": "talk",
+      "clipStart": 12,
+      "opts": {
+        "eyebrow": "Alignment cards",
+        "headline": "Deep talk,<br>dealt to you both."
+      },
+      "line": "In my app, we have alignment cards that bring up deep conversations…"
+    },
+    {
+      "id": "split",
+      "from": 30.9,
+      "to": 32.75,
+      "scene": "card",
+      "opts": {
+        "card": "split"
+      },
+      "line": "How should the first date be split?"
+    },
+    {
+      "id": "home",
+      "from": 35.45,
+      "to": 39.25,
+      "scene": "card",
+      "opts": {
+        "card": "home"
+      },
+      "line": "Or what's one thing that makes you feel like home?"
+    },
+    {
+      "id": "signs",
+      "from": 39.25,
+      "to": 42.45,
+      "scene": "signs",
+      "line": "Most importantly, I wanna build a strong community through Zodiac."
+    },
+    {
+      "id": "club",
+      "from": 47.7,
+      "to": 53.5,
+      "scene": "phone",
+      "clip": "club",
+      "clipSpeed": 1.2,
+      "opts": {
+        "eyebrow": "Club · Taurus only",
+        "headline": "A feed for<br>your sign only."
+      },
+      "line": "…a social feed with only your sign. For me, it's the Taurus club…"
+    }
   ]
 }
