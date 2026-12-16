@@ -122,9 +122,13 @@ It is private to the owner until shared from the page's Share menu.
 
 ## Deploy the beta on Vercel
 
-`app/vercel.json` builds the beta (`npm run build:beta`, output `dist-beta`),
-the same build as the **Align Beta** artifact. In Vercel, import this repository
-and set **Root Directory** to `app`; everything else comes from `vercel.json`.
+The beta (the **Align Beta** artifact) has its own Vercel project, separate from
+the main app's. Import this repository again in Vercel with:
+
+- **Root Directory:** `app`
+- **Build Command:** `npm run build:beta`
+- **Output Directory:** `dist-beta`
+
 Leave the Supabase env vars unset for the on-device demo, or add them to use
 Supabase (see Backend above).
 
