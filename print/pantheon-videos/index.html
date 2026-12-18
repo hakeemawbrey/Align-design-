@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pantheon card videos</title>
+<meta name="claude:search" content="A gallery of short vertical videos for the Pantheon trading card set. Each video plays inline on a deep violet page with gold engraved art and serif titles, like a collector's display case. Viewers play each reel, see its length and style, and open it full screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120a24;--deep:#0a0616;--ink:#efe8ff;--dim:#b3a6d1;--gold:#e2b863;--line:#2c1f4a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:radial-gradient(ellipse at 50% 0%,#2a1650 0%,var(--bg) 70%)}
+h1{font:italic 500 clamp(40px,7vw,64px)/1.05 "EB Garamond",Georgia,serif;margin:0;color:var(--ink)}
+.sub{margin:.6em 0 0;color:var(--dim);max-width:60ch}
+.sub b{color:var(--gold);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(18px,3vw,36px)}
+figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.frame{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--deep);box-shadow:0 0 0 1px var(--line),0 24px 60px -20px #000}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:var(--deep)}
+figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+figcaption h2{font:italic 500 28px/1.1 "EB Garamond",Georgia,serif;margin:0;color:var(--gold)}
+figcaption span{color:var(--dim);font-size:14px}
+.note{color:var(--dim);font-size:15px;margin:0;max-width:60ch}
+.desc{margin:0;color:var(--ink);font-size:15px}
+footer{border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Pantheon card videos</h1>
+  <p class="sub">Vertical reels for the <b>Pantheon</b> set, Align · Houston. Each one is 25 seconds, 9:16, with sound.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div class="grid" id="grid"></div>
+</div></main>
+
+<footer class="band"><div class="wrap">
+  <p class="note">Two reels so far. The rest of the set will be added as they come in.</p>
+</div></footer>
+
+<script>
+{
+  const reels = [
+    { id: "fall", name: "Fall", file: "v/fall.mp4", poster: "v/fall.jpg", size: "1080 × 1920",
+      desc: "Light shafts in the dark, the Leo and Aries cards up close, a rain of cards, 1 out of 400, the two stacks." },
+    { id: "light", name: "Light", file: "v/light.mp4", poster: "v/light.jpg", size: "720 × 1280",
+      desc: "Holo light across the gold engraving, № 09/50, the event cards, Printed once. Never again., the stack." }
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("grid").innerHTML = reels.map(r => `
+    <figure id="${esc(r.id)}">
+      <div class="frame"><video controls playsinline preload="metadata" poster="${esc(r.poster)}" src="${esc(r.file)}"></video></div>
+      <figcaption><h2>${esc(r.name)}</h2><span>0:25 · ${esc(r.size)}</span></figcaption>
+      <p class="desc">${esc(r.desc)}</p>
+    </figure>`).join("");
+  const vids = [...document.querySelectorAll("video")];
+  vids.forEach(v => v.addEventListener("play", () => vids.forEach(o => o !== v && o.pause())));
+}
+</script>
+</body>
+</html>
