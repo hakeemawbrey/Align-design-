@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop check</title>
+<meta name="claude:search" content="A checker for short-video scripts that finds open loops (questions, teases, promised lists, unexplained statements) and where each one closes, and whether every line answers something and raises something new. Claude can read the script line by line. Paste a script and it draws every loop as a red ring beside the lines, flags dead zones where nothing is open, and scores retention. Like a script linter or a retention analyzer for reels and TikToks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#111,#f2f2f2);--soft:light-dark(#f1f1f1,#1c1c1c);--red:light-dark(#e4002b,#ff3352);--dead:light-dark(#fff0f2,#2a1015);--warn:light-dark(#b25e00,#f0a23a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header{border-top:10px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(34px,5vw,52px);font-stretch:112%;font-weight:800;line-height:1.05;margin:0;display:flex;align-items:center;gap:.35em}
+h1 svg{width:.8em;height:.8em;flex:none}
+header p{margin:0;max-width:56ch;color:var(--mute)}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);padding-top:0;max-width:1400px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:15px;font-weight:700;margin:0 0 8px}
+textarea{width:100%;min-height:420px;font:16px/1.6 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--soft);border:0;border-top:3px solid var(--ink);padding:14px;resize:vertical}
+textarea:focus,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px}
+button,select{font:600 15px Archivo,system-ui,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg)}
+label{display:flex;gap:8px;align-items:center;font-size:15px}
+input[type=number]{width:5em;font:16px Archivo,sans-serif;min-height:44px;padding:0 8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
+.help{font-size:14px;color:var(--mute);margin-top:14px}
+.help code{background:var(--soft);padding:1px 5px;color:var(--ink)}
+.small{font-size:13px;color:var(--mute)}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 24px;align-items:end;border-top:3px solid var(--ink);padding-top:10px}
+.score{font-size:clamp(72px,11vw,128px);font-weight:800;font-stretch:112%;line-height:.9;letter-spacing:-.02em}
+.score small{font-size:.25em;font-weight:600;color:var(--mute);letter-spacing:0}
+.verdict{font-size:20px;font-weight:700;line-height:1.25}
+.stats{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--mute);font-size:14px;margin-top:6px}
+.stats b{color:var(--ink)}
+.meter{grid-column:1/-1;display:flex;height:10px;margin-top:14px;background:var(--dead)}
+.meter i{display:block;height:100%}
+ul{list-style:none;margin:20px 0 0;padding:0}
+.ck{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px;padding:10px 0;border-top:1px solid var(--soft);cursor:pointer}
+.ck b{display:block;line-height:1.3}
+.ck span{color:var(--mute);font-size:15px}
+.ck .ic{font-weight:800;font-size:18px;line-height:1.2;text-align:center}
+.bad .ic{color:var(--red)}.warn .ic{color:var(--warn)}.good .ic{color:var(--mute)}
+.ck:hover b{text-decoration:underline}
+.tl{margin-top:28px;border-top:3px solid var(--ink)}
+.ln{display:grid;grid-template-columns:auto 3em minmax(0,1fr);column-gap:10px;border-bottom:1px solid var(--soft);transition:background .3s}
+.ln.dead{background:var(--dead)}
+.ln.flash{background:color-mix(in srgb,var(--red) 22%,transparent)}
+.lanes{display:flex;padding-left:2px}
+.lane{position:relative;width:18px;align-self:stretch}
+.lane::before{content:"";position:absolute;left:8px;border-left:2px solid var(--red)}
+.lane.m::before{top:0;bottom:0}
+.lane.o::before{top:21px;bottom:0}
+.lane.c::before{top:0;height:12px}
+.lane.u::before{border-left-style:dashed}
+.lane.e::before{display:none}
+.ring{position:absolute;left:1px;top:7px;width:16px;height:16px;border:2.5px solid var(--red);border-radius:50%;background:var(--bg)}
+.ring.open{border-top-color:transparent;transform:rotate(45deg)}
+.ring.shut{background:var(--red)}
+.ring.cta{border-style:dotted}
+.t{font-size:13px;color:var(--mute);padding-top:6px;font-variant-numeric:tabular-nums}
+.tx{padding:4px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin-top:2px}
+.tags .o{color:var(--red);font-weight:600}
+.tags .c{color:var(--mute)}
+.tags .d{color:var(--red)}
+.tags .q{color:var(--ink);font-style:italic}
+#ai-note{flex:1 1 220px}
+.empty{color:var(--mute);padding:20px 0}
+footer{color:var(--mute);font-size:14px;max-width:80ch}
+footer h2{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.ln{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#e4002b" stroke-width="6" stroke-dasharray="80 15" transform="rotate(-60 20 20)"/></svg>Loop check</h1>
+  <p>Every line should answer something and give viewers something new to wonder about. Paste a reel script, one spoken line per row. Each red ring is an open loop: something the viewer is waiting for. The ring fills where you pay it off. Pink rows have nothing open, and that's where viewers scroll away.</p>
+</header>
+<main class="band">
+  <section>
+    <h2><label for="script">Script</label></h2>
+    <textarea id="script" spellcheck="true"></textarea>
+    <div class="row">
+      <span class="small">Examples:</span>
+      <button type="button" id="ex-story">Story chain</button>
+      <button type="button" id="ex-strong">List</button>
+      <button type="button" id="ex-weak">Loses viewers</button>
+      <button type="button" id="clear">Clear</button>
+    </div>
+    <div class="row" id="ai-row" hidden>
+      <button type="button" id="ai" class="on">Ask Claude to read it</button>
+      <span class="small" id="ai-note">The built-in check spots questions, teases and lists. Claude also catches statements that quietly leave viewers wondering.</span>
+    </div>
+    <div class="row">
+      <label for="wpm">Words per minute <input id="wpm" type="number" min="90" max="260" step="5" value="160"></label>
+      <label for="gap">Warn after <input id="gap" type="number" min="2" max="20" step="0.5" value="5"> s idle</label>
+      <label for="auto"><input id="auto" type="checkbox" checked> Auto-detect loops</label>
+    </div>
+    <p class="help">If it misreads a line, mark it yourself: put <code>[open: name]</code> at the end of the line that opens a loop and <code>[close: name]</code> on the line that pays it off. A bare <code>[close]</code> closes the most recent open loop. Labels like <code>HOOK:</code> and timestamps like <code>0:03</code> are ignored.</p>
+  </section>
+  <section aria-live="polite">
+    <div class="top">
+      <div class="score" id="score">0<small>/100</small></div>
+      <div><div class="verdict" id="verdict"></div><div class="stats" id="stats"></div></div>
+      <div class="meter" id="meter" title="Time with at least one loop open"></div>
+    </div>
+    <ul id="checks"></ul>
+    <div class="tl" id="tl"></div>
+    <button type="button" id="copy" style="margin-top:16px">Copy report</button> <span class="small" id="copied"></span>
+  </section>
+</main>
+<footer class="band">
+  <h2>What counts as a loop</h2>
+  <p>A loop opens with a question, a promised list ("3 signs…"), a tease ("here's the thing nobody tells you"), a delay ("I'll show you in a second"), or a line that cuts off mid-thought. It closes when the script answers it, delivers the last item, or reveals the thing it teased. Strong scripts open a loop in the first line and then chain: each line answers the last question and raises a new one ("we found his car at the airport" answers where he went, and asks why). The next loop opens before the current one closes, and the biggest payoff comes in the last third. A question for the comments, or a tease for part two, can stay open at the end on purpose. Timing is estimated from word count, so treat seconds as approximate.</p>
+</footer>
+<script src="loops.js"></script>
+<script>
+{
+const EX = {
+  story: `I got a voicemail from a number I didn't know.
+It was my landlord, saying my rent was paid for the whole year.
+I hadn't paid it.
+Someone left an envelope at the office with my name on it.
+Inside was cash, and a note in my grandma's handwriting.
+But she passed away two years ago.
+Turns out she set it up with the landlord before she died, for the year I'd finish school.`,
+  strong: `There are 3 signs someone is actually into you, and the last one is the one nobody notices.
+Sign one: they remember the small stuff.
+You mentioned your sister's recital once. A week later, they ask how it went.
+Sign two: they make plans, not promises.
+"We should hang out sometime" is a maybe. "Are you free Thursday?" is a yes.
+But here's the thing most people get wrong.
+A slow texter isn't always a bad sign.
+Some people just hate their phone. Watch what they do in person.
+Which brings us to sign three, the one nobody notices.
+They get a little nervous around you.
+Why would someone confident suddenly fumble their words?
+Because you matter to them, and that's scary.
+Which sign have you seen? Tell me in the comments.`,
+  weak: `Dating apps are exhausting.
+You swipe for hours and nothing happens.
+Most matches never message.
+And the ones who do just say hey.
+So try writing a better first message.
+Ask about something in their profile.
+Keep it short and specific, and give them something easy to answer.
+That's really all there is to it.
+Follow for more dating tips.`
+}
+const $ = (id) => document.getElementById(id)
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch {} } }
+let last = null
+let claudeRead = null
+
+function verdict(r) {
+  if (!r.lines.length) return 'Paste a script to start'
+  if (r.score >= 85) return 'Holds attention start to finish'
+  if (r.score >= 65) return 'Mostly holds, with a few weak spots'
+  if (r.score >= 40) return 'Viewers have reasons to leave'
+  return 'Nothing keeps viewers watching'
+}
+
+function render() {
+  const text = $('script').value
+  const ai = claudeRead && claudeRead.text === text ? claudeRead.loops : null
+  if (claudeRead && !ai) { claudeRead = null; $('ai-note').textContent = 'The script changed, so this is the built-in check again. Ask Claude to read it again.' }
+  const r = window.LoopCheck.analyze(text, { wpm: +$('wpm').value || 160, maxGap: +$('gap').value || 5, auto: $('auto').checked, loops: ai })
+  last = r
+  $('score').innerHTML = `${r.score}<small>/100</small>`
+  $('verdict').textContent = verdict(r)
+  const real = r.loops.filter((l) => l.kind !== 'cta' && l.kind !== 'series')
+  $('stats').innerHTML = r.lines.length ? [
+    `<span><b>~${Math.round(r.total)} s</b> spoken</span>`,
+    `<span><b>${real.length}</b> loop${real.length === 1 ? '' : 's'}</span>`,
+    `<span><b>${real.filter((l) => l.close !== null).length}</b> closed</span>`,
+    `<span><b>${Math.round((r.covered || 0) * 100)}%</b> of the time with a loop open</span>`
+  ].join('') : ''
+  $('meter').innerHTML = r.lines.map((l) => `<i style="width:${((l.t1 - l.t0) / r.total * 100).toFixed(2)}%;background:${l.open.length ? 'var(--ink)' : 'transparent'}"></i>`).join('')
+
+  const icon = { bad: '✗', warn: '!', good: '✓' }
+  $('checks').innerHTML = r.checks.map((c, n) => `<li class="ck ${c.level}" data-line="${c.line ?? ''}" tabindex="0"><span class="ic">${icon[c.level]}</span><div><b>${esc(c.title)}</b><span>${esc(c.detail)}</span></div></li>`).join('')
+
+  if (!r.lines.length) { $('tl').innerHTML = '<p class="empty">The timeline appears here.</p>'; return }
+  const lanes = Math.max(1, ...r.loops.map((l) => l.lane + 1))
+  const n = r.lines.length
+  const gapAt = new Map(r.gaps.filter((g) => !(g.to === n - 1 && g.from > 0) || g.secs > 4).map((g) => [g.from, g]))
+  $('tl').innerHTML = r.lines.map((ln) => {
+    let cells = ''
+    for (let k = 0; k < lanes; k++) {
+      const lp = r.loops.find((l) => l.lane === k && l.open <= ln.i && (l.close ?? n - 1) >= ln.i)
+      if (!lp) { cells += '<span class="lane e"></span>'; continue }
+      const u = lp.close === null && lp.kind !== 'cta' ? ' u' : ''
+      if (lp.open === ln.i) {
+        const ring = lp.kind === 'cta' ? 'open cta' : lp.close === ln.i ? 'shut' : 'open'
+        cells += `<span class="lane ${lp.close === null && ln.i === n - 1 || lp.kind === 'cta' ? 'e' : 'o'}${u}" title="${esc('Opens: ' + lp.why)}"><span class="ring ${ring}"></span></span>`
+      } else if (lp.close === ln.i) cells += `<span class="lane c" title="${esc('Closes line ' + (lp.open + 1))}"><span class="ring shut"></span></span>`
+      else cells += `<span class="lane m${u}"></span>`
+    }
+    const tags = r.loops.filter((l) => l.open === ln.i && !l.q).map((l) => `<span class="o">Opens: ${esc(l.why)}${l.close === null && !['cta', 'series'].includes(l.kind) ? ' · never closes' : ''}</span>`)
+      .concat(r.loops.filter((l) => l.close === ln.i).map((l) => `<span class="c">Closes line ${l.open + 1}${l.weak ? ' (probably)' : ''}</span>`))
+    const q = r.loops.find((l) => l.open === ln.i && l.q)
+    if (q) tags.unshift(`<span class="q">Viewer wonders: ${esc(q.q)}</span>`)
+    const g = gapAt.get(ln.i)
+    if (g && g.secs >= (+$('gap').value || 5) * 0.6) tags.push(`<span class="d">Nothing open for ${g.secs.toFixed(1)} s</span>`)
+    return `<div class="ln${ln.open.length ? '' : ' dead'}" id="ln${ln.i}"><div class="lanes">${cells}</div><div class="t">${mmss(ln.t0)}</div><div class="tx">${esc(ln.text)}${tags.length ? `<div class="tags">${tags.join('')}</div>` : ''}</div></div>`
+  }).join('')
+}
+
+function jump(el) {
+  const i = el?.dataset.line
+  if (i === '' || i == null) return
+  const row = $('ln' + i)
+  if (!row) return
+  row.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' })
+  row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1200)
+}
+
+function report() {
+  const r = last; if (!r) return ''
+  const mark = { bad: '✗', warn: '!', good: '✓' }
+  const lines = r.lines.map((ln) => {
+    const tg = r.loops.filter((l) => l.open === ln.i).map((l) => `opens: ${l.why}`).concat(r.loops.filter((l) => l.close === ln.i).map((l) => `closes line ${l.open + 1}`))
+    return `${mmss(ln.t0)}${ln.open.length ? '  ' : ' ·'} ${ln.text}${tg.length ? `   [${tg.join('; ')}]` : ''}`
+  })
+  return `Loop check: ${r.score}/100, ${verdict(r)}\n\n${r.checks.map((c) => `${mark[c.level]} ${c.title}\n  ${c.detail}`).join('\n')}\n\n${lines.join('\n')}\n`
+}
+
+let timer
+$('script').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { store.set('loopcheck.script', $('script').value); render() }, 200) })
+for (const id of ['wpm', 'gap', 'auto']) $(id).addEventListener('change', () => { store.set('loopcheck.' + id, id === 'auto' ? String($(id).checked) : $(id).value); render() })
+for (const k of ['story', 'strong', 'weak']) $('ex-' + k).addEventListener('click', () => { $('script').value = EX[k]; store.set('loopcheck.script', EX[k]); render() })
+$('clear').addEventListener('click', () => { $('script').value = ''; store.set('loopcheck.script', ''); render(); $('script').focus() })
+$('checks').addEventListener('click', (e) => jump(e.target.closest('.ck')))
+$('checks').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(e.target.closest('.ck')) } })
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(report()); $('copied').textContent = 'Copied.' } catch { $('copied').textContent = 'Copy was blocked. Select the timeline and copy it instead.' }
+  setTimeout(() => { $('copied').textContent = '' }, 2500)
+})
+
+const PROMPT = (lines) => `You check short-video scripts for open and closed loops, the retention technique where every line answers something and gives the viewer something new to wonder about.
+A line OPENS a loop when a typical viewer would wonder something after hearing it: an explicit question, a tease, a promised list, or a plain statement that leaves something unexplained ("My brother went missing for two days" makes them wonder what happened). Lines that only explain, summarise or give advice open nothing.
+A line CLOSES a loop when it answers what an earlier line made the viewer wonder.
+A closing question for the comments, or a tease for a next part, counts as an open loop that is meant to stay open: mark it with "end": true.
+Be honest and strict: do not invent curiosity a typical viewer would not feel.
+
+Script, one numbered line each:
+${lines.map((l, i) => `${i + 1}. ${l.text}`).join('\n')}
+
+Reply with JSON only, in this shape:
+{"lines":[{"n":1,"wonder":"what the viewer now wonders, as a short question, or null","answers":[numbers of earlier lines this line answers],"end":false}]}`
+
+async function askClaude() {
+  const sample = await window.claude.use('sample')
+  if (!sample) return
+  const text = $('script').value
+  const lines = window.LoopCheck.split(text)
+  if (lines.length < 2) { $('ai-note').textContent = 'Write at least two lines first.'; return }
+  $('ai').disabled = true; $('ai').textContent = 'Reading…'
+  try {
+    let v
+    if (sample.json) v = await sample.json(PROMPT(lines), { modelTier: 'default' })
+    else { const res = await sample(PROMPT(lines), { modelTier: 'default' }); v = JSON.parse(res.text.slice(res.text.indexOf('{'), res.text.lastIndexOf('}') + 1)) }
+    const rows = Array.isArray(v?.lines) ? v.lines : []
+    const loops = []
+    for (const row of rows) {
+      const n = Number(row.n) - 1
+      if (!(n >= 0 && n < lines.length) || !row.wonder) continue
+      const closer = rows.find((o) => Number(o.n) - 1 > n && Array.isArray(o.answers) && o.answers.map(Number).includes(n + 1))
+      const end = !!row.end || n === lines.length - 1
+      loops.push({ kind: end && !closer ? (/(comment|tell me|which|follow|part)/i.test(lines[n].text) ? 'cta' : 'question') : 'claude', open: n, close: closer ? Number(closer.n) - 1 : null, why: 'makes viewers wonder', q: String(row.wonder).slice(0, 140), closeWhy: 'answers it' })
+    }
+    claudeRead = { text, loops }
+    $('ai-note').textContent = `Claude's reading: ${loops.length} loop${loops.length === 1 ? '' : 's'}. Edit the script to go back to the built-in check.`
+    render()
+  } catch (e) {
+    $('ai-note').textContent = e?.code === 'rate_limited' ? 'Claude is busy. Try again in a minute.' : e?.code === 'not_granted' ? 'Asking Claude isn\'t allowed here, so this uses the built-in check.' : 'Claude\'s answer couldn\'t be read. Try again.'
+  } finally { $('ai').disabled = false; $('ai').textContent = 'Ask Claude to read it' }
+}
+$('ai').addEventListener('click', askClaude)
+window.claude?.use?.('sample').then((smp) => { if (smp) $('ai-row').hidden = false }).catch(() => {})
+
+const saved = store.get('loopcheck.script')
+$('script').value = saved ?? EX.story
+if (store.get('loopcheck.wpm')) $('wpm').value = store.get('loopcheck.wpm')
+if (store.get('loopcheck.gap')) $('gap').value = store.get('loopcheck.gap')
+if (store.get('loopcheck.auto')) $('auto').checked = store.get('loopcheck.auto') === 'true'
+render()
+}
+</script>
+</body>
+</html>
